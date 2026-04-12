@@ -1,5 +1,8 @@
 # CryptoQUBO
 
+[![DOI](https://img.shields.io/badge/DOI-10.48550%2FarXiv.2409.07501-blue)](https://doi.org/10.48550/arXiv.2409.07501)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 Official code supplement for the paper:
 
 > **A compact QUBO encoding of computational logic formulae demonstrated on cryptography constructions**  
