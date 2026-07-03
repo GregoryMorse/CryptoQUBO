@@ -1,5 +1,13 @@
 from .ksat_qubo import *
 
+try:
+  from Crypto.Cipher import AES
+except ModuleNotFoundError as exc:
+  AES = None
+  AES_IMPORT_ERROR = exc
+else:
+  AES_IMPORT_ERROR = None
+
 # AES basis-change matrices (affine<->XOR representation over GF(2^8))
 A2X, X2A, X2S, S2X = [0x98, 0xF3, 0xF2, 0x48, 0x09, 0x81, 0xA9, 0xFF], [0x64, 0x78, 0x6E, 0x8C, 0x68, 0x29, 0xDE, 0x60], [0x58, 0x2D, 0x9E, 0x0B, 0xDC, 0x04, 0x03, 0x24], [0x8C, 0x79, 0x05, 0xEB, 0x12, 0x04, 0x51, 0x53]
 # AES key schedule round constants (for 128-bit blocks; Rijndael never uses more than 10)
@@ -202,16 +210,21 @@ def AES_set_encrypt_key_qubo(userKey, bits):
       rk[r+15] = binary_apply(xor, rk[r+7], rk[r+14])
       r += 8
   return rounds, tuple(rk)
-from Crypto.Cipher import AES
+def require_crypto_aes():
+  if AES is None:
+    raise ModuleNotFoundError("install pycryptodome to use AES reference encrypt/decrypt helpers") from AES_IMPORT_ERROR
 def pad(s):
+  require_crypto_aes()
   return s + bytes((AES.block_size - len(s) % AES.block_size) * [AES.block_size - len(s) % AES.block_size])
 def unpad(s):
   return s[:-ord(s[len(s)-1:])]
 def aes_encrypt(data, key, pad=False):
-  if pad: data = pad(data)
+  require_crypto_aes()
+  if pad: data = globals()['pad'](data)
   cipher = AES.new(key, AES.MODE_ECB)
   return cipher.encrypt(data)
 def aes_decrypt(data, key, pad=False):
+  require_crypto_aes()
   cipher = AES.new(key, AES.MODE_ECB)
   if pad: return unpad(cipher.decrypt(data))
   else: return cipher.decrypt(data)
@@ -240,13 +253,16 @@ def kahn_topo(g):
     for y in g[x]: gpred[y].add(x)
   L, S = [], {x for x in gpred if len(gpred[x]) == 0}
   while len(S) != 0:
-    n = S.pop()
+    n = min(S)
+    S.remove(n)
     L.append(n)
-    for m in g[n]:
+    for m in sorted(g[n]):
       gpred[m].remove(n)
       if len(gpred[m]) == 0: S.add(m)
   assert all(len(gpred[x]) == 0 for x in gpred)
   return L
+def canonical_xor_vars(vs):
+  return tuple(sorted(vs, key=lambda x: (type(x).__name__, repr(x))))
 def simplify_xor_system(submap):
     if len(submap) == 0: return submap
     resubmap, submapitems, processed = [], [k for k in submap], set.union(*(set(x[1][1][1]) if len(x)==2 else {x[1][0]} if len(x)==1 else set(x[1][1:]) for x in submap)) - set.union(*(set(x[0]) if len(x)==2 else {x[0]} for x in submap))
@@ -269,7 +285,8 @@ def simplify_xor_system(submap):
       for i, z in enumerate(tosort):
         for j, q in enumerate(tosort):
           if j <= i: continue
-          ls, lz, lq = len(z[1][1][1][1].intersection(q[1][1][1][1])), len(z[1][1][1][1]), len(q[1][1][1][1]) 
+          zvars, qvars = frozenset(z[1][1][1][1]), frozenset(q[1][1][1][1])
+          ls, lz, lq = len(zvars.intersection(qvars)), len(zvars), len(qvars)
           if 2*ls > lz and 2*ls > lq:
             if lz != lq: g[j if lq > lz else i].add(i if lq > lz else j)
           elif 2*ls > lz: g[j].add(i)
@@ -279,22 +296,34 @@ def simplify_xor_system(submap):
         resubmap.append(val); processed |= x
       for i in reversed(toremove): submapitems.pop(i)
     submap = resubmap
-    resubmap, submapitems, chkidxs = [], [k for k in submap], []    
+    resubmap, submapitems, chkidxs, chkidx_vars = [], [k for k in submap], [], {}
     for i, x in enumerate(submapitems):
       if len(x) != 2 or not x[1][0] in (MULTIXOR, MULTIXNOR):
         resubmap.append(x)
       else:
-        newx, xtype = x[1][1][1], x[1][0]
+        newx, xtype = frozenset(x[1][1][1]), x[1][0]
         while True:
-          chkall = list(filter(lambda z: z[1]>0, ((z, 2*len(z[1].intersection(newx))-len(z[1])) for z in chkidxs)))
-          z = max(chkall, default=None, key=lambda z: z[1])
-          if z is None: break
-          s = z[0][1].intersection(newx)
-          if z[0][0] == MULTIXNOR: xtype = MULTIXNOR if xtype == MULTIXOR else MULTIXOR
-          newx = frozenset((newx - s) | (z[0][1] - s))
-        resubmap.append((x[0], (xtype, (x[1][1][0], newx))))
-        chkidxs.append((x[1][0], x[1][1][1] | {x[0][0]}))
-        chkidxs.append((xtype, newx | {x[0][0]}))
+          counts = {}
+          for v in canonical_xor_vars(newx):
+            for idx in chkidx_vars.get(v, ()):
+              counts[idx] = counts.get(idx, 0) + 1
+          best_idx, best_score = None, 0
+          for idx in sorted(counts):
+            z = chkidxs[idx]
+            score = 2*counts[idx] - len(z[1])
+            if score > best_score:
+              best_idx, best_score = idx, score
+          if best_idx is None: break
+          z = chkidxs[best_idx]
+          s = z[1].intersection(newx)
+          if z[0] == MULTIXNOR: xtype = MULTIXNOR if xtype == MULTIXOR else MULTIXOR
+          newx = frozenset((newx - s) | (z[1] - s))
+        resubmap.append((x[0], (xtype, (x[1][1][0], canonical_xor_vars(newx)))))
+        for chk in ((x[1][0], frozenset(x[1][1][1]) | {x[0][0]}), (xtype, newx | {x[0][0]})):
+          chkidx = len(chkidxs)
+          chkidxs.append(chk)
+          for v in canonical_xor_vars(chk[1]):
+            chkidx_vars.setdefault(v, []).append(chkidx)
         """
         allsets = {}
         for j, z in enumerate(submapitems[i+1:]):
@@ -355,7 +384,9 @@ def get_aes_qubo(keysize, is_enc, M, key):
     #wff = multi_input_reduce(all_(unary_apply(multi_input_reduce, binary_apply(equal_, r, res))))    
     wff = all_(unary_apply(multi_input_reduce, binary_apply(equal_, r, res)))
     cnf, varmap, submap, formmaps = wff_to_cnf(wff)
-    print(len(cnf), max(abs(x) for clause in cnf for x in clause))
+    print("aes_qubo", {"keysize": keysize, "mode": "enc" if is_enc else "dec",
+                       "cnf_clauses": len(cnf),
+                       "cnf_vars": max(abs(x) for clause in cnf for x in clause)})
     solmap = {k[0]: v for k, v in zip(keysub, [y for x in key for y in integer_to_bits(x, 8)])}
     #solmap.update({k[0]: v for k, v in zip(datasub, [y for x in M for y in integer_to_bits(x, 8)])})
     solmap = wff_submap_to_sol(solmap, submap)
@@ -389,7 +420,9 @@ def aes_qubo(keysize, is_enc):
     res = var_to_bits('r', 128)
     wff = multi_input_reduce(all_(unary_apply(multi_input_reduce, binary_apply(equal_, r, res))))
     cnf, varmap, submap, formmaps = wff_to_cnf(wff)
-    print(len(cnf), max(abs(x) for clause in cnf for x in clause))
+    print("aes_qubo", {"keysize": keysize, "mode": "enc" if is_enc else "dec",
+                       "cnf_clauses": len(cnf),
+                       "cnf_vars": max(abs(x) for clause in cnf for x in clause)})
     bqm, const, varmapq, submapq = max_ksat_to_qubo({frozenset(x) for x in cnf}, {varmap[x]: x for x in varmap}, False, formmaps, [z for z in submap if len(z[1])==2 and z[1][0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR)])
     return bqm, const, cnf, varmap, submap, submapq, keysub, datasub, res
 def aes_submap_to_sol(submap, keysub, datasub, key, data):

@@ -1,201 +1,682 @@
-import itertools, operator, functools
+"""Reproduce and validate the paper QUBO instances.
 
-# The path of the QUBO test files and solutions
-qubo_path = "QuboTests/"
+Dependencies used by this file:
+  - numpy
+  - pysettrie, optional fast set-trie backend imported as settrie
+  - pycryptodome, for AES reference encryption/decryption
+  - sat_qubo.cnf_tools
+  - sat_qubo.ksat_qubo
+  - sat_qubo.hash_qubo
+  - sat_qubo.aes_qubo
 
+The generator writes to a separate output directory by default. Treat
+QuboTests/ as the reference corpus and use ``compare`` before replacing it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import filecmp
+import re
+import time
+import zipfile
+from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
-import re
+
+from sat_qubo.aes_qubo import (
+    aes_decrypt,
+    aes_encrypt,
+    aes_qubo,
+    modinv_gf2_4_funcs,
+    mul_gf2_2_funcs,
+    require_crypto_aes,
+    simplify_xor_system,
+)
+import sat_qubo.cnf_tools as cnf_tools
+from sat_qubo.cnf_tools import (
+    QUBOLOGICMARKER,
+    MULTIXNOR,
+    MULTIXOR,
+    all_,
+    binary_apply,
+    check_sat,
+    equal_,
+    integer_to_bits,
+    multi_input_reduce,
+    var_to_bits,
+    wff_submap_to_sol,
+    wff_to_cnf,
+)
+from sat_qubo.hash_qubo import (
+    MD5_hashinfo,
+    SHA1_hashinfo,
+    SHA256_hashinfo,
+)
+import sat_qubo.ksat_qubo as ksat_qubo
+from sat_qubo.ksat_qubo import bqm_to_qubo_file, max_ksat_to_qubo, qubo_submap_to_sol
 
 
-
-def load_qubo_problem(filename, sign=1):
-	"""
-	Call to load a QUBO matrix from a file
-		 
-       
-	Parameters
-	----------
-	filename : string
-		The path to the QUBO file
-
-	sign : int (optional)
-		Set sign to 1 (default) if the QUBO problem is a minimization problem, or to -1 for maximization problem (which is converted to minimization by the -1 factor)
-
-	Return
-	------
-	Returns with the following packed values: 
-		qubo : standing for the QUBO matrix,
-		C : standing for a constant offset,
-		indices : the indices of the QUBO variables paired with keyindices
-		keyindices : the labels of the QUBO variables loaded from the file
-		sz : the number of QUBO variables
-		min_val : the minimal value in the QUBO matrix
-		max_val : the maximal value in the QUBO matrix
-	"""
+# ``max_ksat_to_qubo`` looks this up in its own module globals.  The released
+# AES generator supplies the implementation, so make the dependency explicit.
+ksat_qubo.simplify_xor_system = simplify_xor_system
+cnf_tools.mul_gf2_2_funcs = mul_gf2_2_funcs
+cnf_tools.modinv_gf2_4_funcs = modinv_gf2_4_funcs
 
 
-	qubo = None
-	C = 0
-	sz = None
-	max_val = 0
-	min_val = 0
-	keyindices = None
-
-	with open(filename, 'r') as f:
-		for line in f:
-			if line.startswith('p'):
-				sz = int(line.split()[3])
-				qubo = np.zeros((sz,sz), dtype=np.float64)
-			elif line.startswith('c'):
-				m = re.match("(.*) problem, Optimal Energy: (.*)", line)
-				if not m is None: C = -int(m.group(2))
-
-				m = re.match(".* Message Indices: (.*)", line)
-				if not m is None: indices = [int(x) for x in m.group(1).split(", ")]
-
-				m = re.match(".* Key Indices: (.*)", line)
-				if not m is None: keyindices = [int(x) for x in m.group(1).split(", ")]
-				continue
-			else:
-				i, j, coeff = line.split()[:3]
-				i, j, coeff = int(i), int(j), np.float64(coeff)
-
-				if coeff > max_val:
-					max_val = coeff
-				elif coeff < min_val:
-					min_val = coeff
-
-				if i == j:
-					qubo[i][j] = coeff * sign  #change sign depending on the input
-				else:
-					# qubo[i][j] = coeff * sign #change sign
-					qubo[i][j] = coeff/2.0 * sign #change sign
-					qubo[j][i] = coeff/2.0 * sign #change sign
+REFERENCE_DIR = Path("QuboTests")
+DEFAULT_GENERATED_DIR = Path("generated_qubos")
+DEFAULT_ARTIFACT_ZIP = Path("anonymous-qubo-artifact.zip")
+PASSWORD = b"e=mc^2"
+AES_MESSAGE = bytes.fromhex("653d6d635e3221212121212121212100")
+AES_KEY_MATERIAL = bytes.fromhex(
+    "6162636465666768696a6b6c6d6e6f706162636465666768696a6b6c6d6e6f70"
+)
 
 
-	return qubo, C, indices, keyindices, sz, min_val, max_val
+@dataclass(frozen=True)
+class HashTarget:
+    hashinfo: tuple
+    smallcoeffs: bool = False
+
+    @property
+    def hashname(self) -> str:
+        return self.hashinfo[2]
+
+    @property
+    def stem(self) -> str:
+        suffix = "-smallcoeffs" if self.smallcoeffs else ""
+        return f"{self.hashname}{suffix}-pw-{PASSWORD.hex()}"
 
 
+@dataclass(frozen=True)
+class AESTarget:
+    keysize: int
+    is_enc: bool
+
+    @property
+    def mode(self) -> str:
+        return "enc" if self.is_enc else "dec"
+
+    @property
+    def key(self) -> bytes:
+        return AES_KEY_MATERIAL[: self.keysize // 8]
+
+    @property
+    def stem(self) -> str:
+        return f"AES{self.keysize}-{self.mode}-{AES_MESSAGE.hex()}-{self.key.hex()}"
 
 
-def qubo_bitstring_to_sol(s):
-	"""
-	Call to convert a bitstring input into np array of the solutions
-		 
-       
-	Parameters
-	----------
-	s : string
-		The bitstring of a potential QUBO vector
+@dataclass(frozen=True)
+class GeneratedInstance:
+    qubo_file: Path
+    sol_file: Path
+    variable_map: dict[str, int]
+    solution: list[int]
+    stats: dict[str, int | float | str]
 
 
-	Return
-	------
-	Returns with the QUBO variable values stored in an nunpy array.
-	"""
+HASH_TARGETS = (
+    HashTarget(MD5_hashinfo),
+    HashTarget(SHA1_hashinfo),
+    HashTarget(SHA256_hashinfo),
+    HashTarget(MD5_hashinfo, smallcoeffs=True),
+    HashTarget(SHA1_hashinfo, smallcoeffs=True),
+    HashTarget(SHA256_hashinfo, smallcoeffs=True),
+)
 
-	return np.array([int(x) for x in s], dtype=np.float_)
-
-
-
-def qubo_energy_func_quadratic(q, Q, C_qubo=0):
-	"""
-	Call to evaluate the energy of the QUBO problem for the given QUBO vector q
-		 
-       
-	Parameters
-	----------
-	q : numpy array
-		The array containing the QUBO variables for which the energy is calculated
-
-	Q : numpy array
-		The QUBO matrix
-
-	C_qubo : constant number (optional)
-		The QUBO energy is offsetted by t his value
-
-
-	Return
-	------
-	Returns with the calculated QUBO energy.
-	"""
-
-	return np.sum(q * (Q @ q), axis=0) + C_qubo
+AES_TARGETS = tuple(
+    AESTarget(keysize, is_enc)
+    for keysize in (128, 192, 256)
+    for is_enc in (True, False)
+)
+ALL_TARGETS = (*HASH_TARGETS, *AES_TARGETS)
+ARTIFACT_MODULES = (
+    "bool_exp.py",
+    "cnf_tools.py",
+    "qubo_encoding.py",
+    "ksat_qubo.py",
+    "aes_qubo.py",
+    "hash_qubo.py",
+)
 
 
+def load_qubo_problem(filename: str | Path, sign: int = 1):
+    """Load a QUBO matrix and metadata from a DIMACS-like ``.qubo`` file."""
+    qubo = None
+    C = 0
+    sz = None
+    max_val = 0
+    min_val = 0
+    indices = []
+    keyindices = []
 
-def integer_to_bits(n, l=None):
-	"""
-	Call to determine the bits of an integer and put them into a list
-		 
-       
-	Parameters
-	----------
-	n : int
-		The integer inout for which the bits are determined
+    with Path(filename).open("r") as f:
+        for line in f:
+            if line.startswith("p"):
+                sz = int(line.split()[3])
+                qubo = np.zeros((sz, sz), dtype=np.float64)
+            elif line.startswith("c"):
+                match = re.match(r"(.*) problem, Optimal Energy: (.*)", line)
+                if match is not None:
+                    C = -int(match.group(2))
 
-	l : int (optional)
-		The count of the tracked bits. if None, the bit-length of n is taken.
+                match = re.match(r".* Message Indices: (.*)", line)
+                if match is not None:
+                    indices = [int(x) for x in match.group(1).split(", ")]
 
+                match = re.match(r".* Key Indices: (.*)", line)
+                if match is not None:
+                    keyindices = [int(x) for x in match.group(1).split(", ")]
+            else:
+                i, j, coeff = line.split()[:3]
+                i, j, coeff = int(i), int(j), np.float64(coeff)
+                max_val = max(max_val, coeff)
+                min_val = min(min_val, coeff)
 
-	Return
-	------
-	Returns with the list of bits.
-	"""
+                if i == j:
+                    qubo[i][j] = coeff * sign
+                else:
+                    qubo[i][j] = coeff / 2.0 * sign
+                    qubo[j][i] = coeff / 2.0 * sign
 
-
-	return [True if (n & (1<<i)) != 0 else False for i in range(n.bit_length() if l is None else l)]
-
-
-
-
-def validate_qubos():
-	"""
-	Call to validate the example QUBO instances
-		 
-       
-
-	Return
-	------
-	Returns with the list of bits.
-	"""
-
-
-	for qubofile in ("md5-pw-653d6d635e32", "sha1-pw-653d6d635e32", "sha256-pw-653d6d635e32",
-                   "md5-smallcoeffs-pw-653d6d635e32", "sha1-smallcoeffs-pw-653d6d635e32", "sha256-smallcoeffs-pw-653d6d635e32",
-                   "AES128-enc-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f70",
-                   "AES128-dec-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f70",
-                   "AES192-enc-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f706162636465666768",
-                   "AES192-dec-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f706162636465666768",
-                   "AES256-enc-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f706162636465666768696a6b6c6d6e6f70",
-                   "AES256-dec-653d6d635e3221212121212121212100-6162636465666768696a6b6c6d6e6f706162636465666768696a6b6c6d6e6f70"):
-
-		Q, C, indices, keyindices, _, _, _ = load_qubo_problem(qubo_path + qubofile + ".qubo")
-
-		with open(qubo_path + qubofile + ".sol") as f:
-			sol = qubo_bitstring_to_sol(f.readline())
-
-		if qubofile.startswith("AES"):
-			keysize = int(qubofile[3:6])
-			Mblock, key = b'e=mc^2!!!!!!!!!\x00', b'abcdefghijklmnopabcdefghijklmnop'[:keysize//8]
-			keybits = [y for x in key for y in integer_to_bits(x, 8)]
-
-			for idx, bit in zip(keyindices, keybits):
-				assert int(sol[idx]) == bit
-
-		else:
-			M = bytes("e=mc^2", "ascii")
-			Mblock = M + b'\x80' + b'\0'*(55-len(M)) + (len(M)*8).to_bytes(8, 'little' if qubofile.startswith("md5") else 'big')
+    if qubo is None or sz is None:
+        raise ValueError(f"{filename} is not a valid QUBO file")
+    return qubo, C, indices, keyindices, sz, min_val, max_val
 
 
-		secret = [z for x in Mblock for z in integer_to_bits(x, 8)]
-
-		for idx, bit in zip(indices, secret):
-			assert int(sol[idx]) == bit
-
-		print(qubofile, "Energy with correct message: ", qubo_energy_func_quadratic(sol, Q, C))
+def qubo_bitstring_to_sol(s: str) -> np.ndarray:
+    """Convert a QUBO solution bitstring to a NumPy vector."""
+    return np.array([int(x) for x in s.strip()], dtype=np.float64)
 
 
-# validate the QUBO examples
-validate_qubos()
+def qubo_energy_func_quadratic(q: np.ndarray, Q: np.ndarray, C_qubo: int = 0):
+    """Evaluate ``q.T Q q + C_qubo``."""
+    return np.sum(q * (Q @ q), axis=0) + C_qubo
+
+
+def bits_from_bytes(data: bytes) -> list[bool]:
+    return [bit for byte in data for bit in integer_to_bits(byte, 8)]
+
+
+def padded_hash_block(hashname: str, password: bytes = PASSWORD) -> bytes:
+    byteorder = "little" if hashname == "md5" else "big"
+    return (
+        password
+        + b"\x80"
+        + b"\0" * (55 - len(password))
+        + (len(password) * 8).to_bytes(8, byteorder)
+    )
+
+
+def ordered_variable_map(bqm: dict[tuple[str, str], int]) -> dict[str, int]:
+    """Reproduce the BQM first-encounter variable ordering used for exports."""
+    variable_map: dict[str, int] = {}
+    for u, v in bqm:
+        if u not in variable_map:
+            variable_map[u] = len(variable_map)
+        if v not in variable_map:
+            variable_map[v] = len(variable_map)
+    return variable_map
+
+
+def qubo_solution_bitstring(solution: list[int] | np.ndarray) -> str:
+    return "".join(str(int(x)) for x in solution)
+
+
+def bit_value_expression(bits, variable_map: dict[str, int]) -> list[bool | str]:
+    return [
+        x if x in (False, True) else f"x[{variable_map[x[0]]}]"
+        for x in bits
+    ]
+
+
+def bqm_energy(bqm: dict[tuple[str, str], int], assignment: dict[str, bool]) -> int:
+    return sum(
+        coeff * int(assignment[u]) * int(assignment[v])
+        for (u, v), coeff in bqm.items()
+    )
+
+
+def cnf_stats(cnf, varmap: dict) -> dict[str, int]:
+    return {
+        "cnf_clauses": len(cnf),
+        "cnf_vars": max((abs(x) for clause in cnf for x in clause), default=0),
+        "symbolic_vars": len(varmap),
+    }
+
+
+def bqm_stats(
+    bqm: dict[tuple[str, str], int],
+    variable_map: dict[str, int],
+    const: int,
+) -> dict[str, int | float]:
+    linear_terms = sum(1 for u, v in bqm if u == v)
+    quadratic_terms = len(bqm) - linear_terms
+    coeffs = list(bqm.values())
+    num_vars = len(variable_map)
+    possible_quadratic = num_vars * (num_vars - 1) / 2 if num_vars > 1 else 1
+    return {
+        "qubo_vars": num_vars,
+        "linear_terms": linear_terms,
+        "quadratic_terms": quadratic_terms,
+        "terms": len(bqm),
+        "quadratic_density": quadratic_terms / possible_quadratic,
+        "coeff_min": min(coeffs) if coeffs else 0,
+        "coeff_max": max(coeffs) if coeffs else 0,
+        "coeff_abs_max": max((abs(x) for x in coeffs), default=0),
+        "constant": const,
+        "optimal_energy": -const,
+    }
+
+
+def write_instance(
+    bqm: dict[tuple[str, str], int],
+    const: int,
+    solmap: dict[str, bool],
+    comments: list[str],
+    stem: str,
+    out_dir: Path,
+    extra_stats: dict[str, int | float | str] | None = None,
+) -> GeneratedInstance:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    variable_map = ordered_variable_map(bqm)
+    reverse_map = {idx: var for var, idx in variable_map.items()}
+    solution = [int(solmap[reverse_map[idx]]) for idx in range(len(reverse_map))]
+    energy = bqm_energy(bqm, solmap) + const
+    if energy != 0:
+        raise AssertionError(f"{stem} solution has energy {energy}, expected 0")
+
+    qubo_file = out_dir / f"{stem}.qubo"
+    sol_file = out_dir / f"{stem}.sol"
+    bqm_to_qubo_file(bqm, variable_map, qubo_file, comments)
+    sol_file.write_text(qubo_solution_bitstring(solution))
+    stats = bqm_stats(bqm, variable_map, const)
+    if extra_stats is not None:
+        stats.update(extra_stats)
+    stats.update(
+        {
+            "solution_weight": int(sum(solution)),
+            "solution_energy": energy,
+            "qubo_bytes": qubo_file.stat().st_size,
+            "sol_bytes": sol_file.stat().st_size,
+        }
+    )
+    return GeneratedInstance(qubo_file, sol_file, variable_map, solution, stats)
+
+
+def build_hash_target(target: HashTarget, out_dir: Path) -> GeneratedInstance:
+    hashlen, hashfunc, hashname, oraclefunc = target.hashinfo
+    message_bits = var_to_bits("m", 64 * 8)
+    result_bits = var_to_bits("r", hashlen * 8)
+    h = hashfunc(message_bits, merkledamgard=False)
+    wff = multi_input_reduce(all_(binary_apply(equal_, h, result_bits)))
+    cnf, varmap, submap, formmaps = wff_to_cnf(wff)
+
+    qubomaps = [
+        x
+        for x in submap
+        if len(x[1]) == 2 and x[1][0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR)
+    ]
+    bqm, const, _varmapq, submapq = max_ksat_to_qubo(
+        {frozenset(x) for x in cnf},
+        {varmap[x]: x for x in varmap},
+        False,
+        formmaps,
+        qubomaps,
+        nf_limit=3 if target.smallcoeffs else None,
+    )
+
+    block = padded_hash_block(hashname)
+    digest = oraclefunc(bytearray(PASSWORD))
+    solmap = {
+        x[0]: y
+        for x, y in zip(message_bits, bits_from_bytes(block))
+        if x not in (True, False)
+    }
+    solmap.update(
+        {
+            x[0]: y
+            for x, y in zip(result_bits, bits_from_bytes(bytes.fromhex(digest)))
+            if x not in (True, False)
+        }
+    )
+    solmap = wff_submap_to_sol(solmap, submap)
+    assert check_sat(
+        cnf, {varmap[x] if solmap[x] else -varmap[x] for x in solmap if x in varmap}
+    )
+    solmap = qubo_submap_to_sol(solmap, submapq)
+
+    variable_map = ordered_variable_map(bqm)
+    comments = [
+        f"{hashname}(Password)=={digest} Password {len(PASSWORD)} characters",
+        f"Password Solution: {PASSWORD.decode('ascii')}",
+        f"MIN problem, Optimal Energy: {-const}",
+        "Message Indices: "
+        + ", ".join(str(variable_map[x[0]]) for x in message_bits),
+        "Password Values: "
+        + f"bits_to_integer({bit_value_expression(message_bits, variable_map)}).to_bytes({len(PASSWORD)}, 'little')",
+        "def bits_to_integer(b): return sum(int(x)*(1<<i) for i, x in enumerate(b))",
+    ]
+    extra_stats = cnf_stats(cnf, varmap)
+    extra_stats.update(
+        {
+            "family": "hash",
+            "algorithm": hashname,
+            "smallcoeffs": int(target.smallcoeffs),
+            "qubo_markers": len(qubomaps),
+            "qubo_substitutions": len(submapq),
+        }
+    )
+    return write_instance(bqm, const, solmap, comments, target.stem, out_dir, extra_stats)
+
+
+def build_aes_target(target: AESTarget, out_dir: Path) -> GeneratedInstance:
+    require_crypto_aes()
+    key = target.key
+    oracle = aes_encrypt(AES_MESSAGE, key) if target.is_enc else aes_decrypt(AES_MESSAGE, key)
+    bqm, const, cnf, varmap, submap, submapq, key_bits, data_bits, result_bits = aes_qubo(
+        target.keysize, target.is_enc
+    )
+
+    solmap = {
+        x[0]: y
+        for x, y in zip(key_bits, bits_from_bytes(key))
+        if x not in (True, False)
+    }
+    solmap.update(
+        {
+            x[0]: y
+            for x, y in zip(data_bits, bits_from_bytes(AES_MESSAGE))
+            if x not in (True, False)
+        }
+    )
+    solmap.update(
+        {
+            x[0]: y
+            for x, y in zip(result_bits, bits_from_bytes(oracle))
+            if x not in (True, False)
+        }
+    )
+    solmap = wff_submap_to_sol(solmap, submap)
+    assert check_sat(
+        cnf, {varmap[x] if solmap[x] else -varmap[x] for x in solmap if x in varmap}
+    )
+    solmap = qubo_submap_to_sol(solmap, submapq)
+
+    variable_map = ordered_variable_map(bqm)
+    comments = [
+        f"AES{target.keysize}({AES_MESSAGE!r}, key)=={oracle.hex()}",
+        f"Key Solution: {key.decode('ascii')}",
+        f"MIN problem, Optimal Energy: {-const}",
+        "Message Indices: "
+        + ", ".join(str(variable_map[x[0]]) for x in data_bits),
+        "Key Indices: " + ", ".join(str(variable_map[x[0]]) for x in key_bits),
+        "Key Values: "
+        + f"bits_to_integer({bit_value_expression(key_bits, variable_map)}).to_bytes({target.keysize // 8}, 'little')",
+        "def bits_to_integer(b): return sum(int(x)*(1<<i) for i, x in enumerate(b))",
+    ]
+    extra_stats = cnf_stats(cnf, varmap)
+    extra_stats.update(
+        {
+            "family": "aes",
+            "keysize": target.keysize,
+            "mode": target.mode,
+            "qubo_substitutions": len(submapq),
+        }
+    )
+    return write_instance(bqm, const, solmap, comments, target.stem, out_dir, extra_stats)
+
+
+def validate_qubos(
+    reference_dir: Path = REFERENCE_DIR,
+    kind: str = "all",
+    target_names: list[str] | None = None,
+) -> None:
+    """Validate all reference QUBO instances against their checked-in solutions."""
+    for _family, target in select_targets(kind, target_names):
+        qubo_file = reference_dir / f"{target.stem}.qubo"
+        sol_file = reference_dir / f"{target.stem}.sol"
+        Q, C, indices, keyindices, _sz, _min_val, _max_val = load_qubo_problem(qubo_file)
+        sol = qubo_bitstring_to_sol(sol_file.read_text())
+
+        if isinstance(target, AESTarget):
+            keybits = bits_from_bytes(target.key)
+            for idx, bit in zip(keyindices, keybits):
+                assert int(sol[idx]) == bit, (target.stem, idx)
+            secret = bits_from_bytes(AES_MESSAGE)
+        else:
+            secret = bits_from_bytes(padded_hash_block(target.hashname))
+
+        for idx, bit in zip(indices, secret):
+            assert int(sol[idx]) == bit, (target.stem, idx)
+
+        energy = qubo_energy_func_quadratic(sol, Q, C)
+        print(f"{target.stem}: energy with correct message = {energy:g}")
+
+
+def select_targets(kind: str, target_names: list[str] | None = None):
+    targets = []
+    if kind in ("all", "hash"):
+        targets.extend(("hash", target) for target in HASH_TARGETS)
+    if kind in ("all", "aes"):
+        targets.extend(("aes", target) for target in AES_TARGETS)
+    if target_names:
+        names = set(target_names)
+        targets = [(target_kind, target) for target_kind, target in targets if target.stem in names]
+        missing = names - {target.stem for _target_kind, target in targets}
+        if missing:
+            raise ValueError("unknown target(s): " + ", ".join(sorted(missing)))
+    return targets
+
+
+def generate_targets(
+    kind: str,
+    out_dir: Path,
+    target_names: list[str] | None = None,
+) -> list[GeneratedInstance]:
+    targets = select_targets(kind, target_names)
+    outputs = []
+    for target_kind, target in targets:
+        print(f"generating {target.stem}", flush=True)
+        started = time.perf_counter()
+        if target_kind == "hash":
+            generated = build_hash_target(target, out_dir)
+        else:
+            generated = build_aes_target(target, out_dir)
+        elapsed = time.perf_counter() - started
+        generated.stats["seconds"] = elapsed
+        outputs.append(generated)
+        print_generation_report(target.stem, generated.stats)
+    return outputs
+
+
+def print_generation_report(stem: str, stats: dict[str, int | float | str]) -> None:
+    density = float(stats["quadratic_density"])
+    print(
+        "generated "
+        f"{stem}: "
+        f"time={float(stats['seconds']):.2f}s, "
+        f"cnf={stats['cnf_clauses']} clauses/{stats['cnf_vars']} vars, "
+        f"qubo={stats['qubo_vars']} vars/"
+        f"{stats['linear_terms']} linear/"
+        f"{stats['quadratic_terms']} quadratic, "
+        f"density={density:.6f}, "
+        f"coeff=[{stats['coeff_min']}, {stats['coeff_max']}], "
+        f"|coeff|max={stats['coeff_abs_max']}, "
+        f"optimal_energy={stats['optimal_energy']}, "
+        f"solution_energy={stats['solution_energy']}, "
+        f"solution_weight={stats['solution_weight']}, "
+        f"files={stats['qubo_bytes']}+{stats['sol_bytes']} bytes",
+        flush=True,
+    )
+
+
+def compare_generated(
+    out_dir: Path,
+    reference_dir: Path = REFERENCE_DIR,
+    kind: str = "all",
+    target_names: list[str] | None = None,
+) -> bool:
+    ok = True
+    for _target_kind, target in select_targets(kind, target_names):
+        for suffix in (".qubo", ".sol"):
+            generated = out_dir / f"{target.stem}{suffix}"
+            reference = reference_dir / f"{target.stem}{suffix}"
+            if not generated.exists():
+                print(f"missing generated file: {generated}")
+                ok = False
+            elif not filecmp.cmp(generated, reference, shallow=False):
+                print(f"DIFF {generated} != {reference}")
+                ok = False
+            else:
+                print(f"OK   {generated} == {reference}")
+    return ok
+
+
+def artifact_pyproject_text() -> str:
+    return """[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qubo-artifact"
+version = "0.1.0"
+description = "Reviewer artifact for compact QUBO encodings of cryptographic constructions."
+readme = "README_Artifact.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "scipy",
+  "pycryptodome",
+  "pysettrie",
+]
+
+[project.optional-dependencies]
+gurobi = [
+  "gurobipy",
+]
+
+[tool.setuptools]
+packages = ["sat_qubo"]
+"""
+
+
+def add_file_to_zip(
+    zf: zipfile.ZipFile,
+    source: Path,
+    archive_root: str,
+    archive_name: str | None = None,
+) -> None:
+    archive_name = source.name if archive_name is None else archive_name
+    zf.write(source, f"{archive_root}/{archive_name}")
+
+
+def package_artifact(
+    zip_path: Path = DEFAULT_ARTIFACT_ZIP,
+    archive_root: str = "qubo-artifact",
+    include_generated: bool = False,
+    include_reference: bool = True,
+) -> Path:
+    """Build a reviewer artifact ZIP from the minimal reproducibility surface."""
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for filename in ("README_Artifact.md", "logic_crypto.py"):
+            add_file_to_zip(zf, Path(filename), archive_root)
+
+        zf.writestr(f"{archive_root}/pyproject.toml", artifact_pyproject_text())
+        zf.writestr(
+            f"{archive_root}/sat_qubo/__init__.py",
+            "# Minimal package initializer for the reviewer artifact.\n",
+        )
+        for module in ARTIFACT_MODULES:
+            add_file_to_zip(zf, Path("sat_qubo") / module, f"{archive_root}/sat_qubo")
+
+        if include_reference:
+            for path in sorted(REFERENCE_DIR.glob("*")):
+                if path.is_file():
+                    add_file_to_zip(zf, path, f"{archive_root}/{REFERENCE_DIR.as_posix()}")
+
+        if include_generated and DEFAULT_GENERATED_DIR.exists():
+            for path in sorted(DEFAULT_GENERATED_DIR.glob("*")):
+                if path.is_file():
+                    add_file_to_zip(
+                        zf,
+                        path,
+                        f"{archive_root}/{DEFAULT_GENERATED_DIR.as_posix()}",
+                    )
+
+    print(f"wrote artifact ZIP: {zip_path}")
+    return zip_path
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command")
+
+    validate = subparsers.add_parser("validate", help="validate checked-in QuboTests")
+    validate.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
+    validate.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
+    validate.add_argument("--target", action="append", dest="targets")
+
+    generate = subparsers.add_parser("generate", help="generate QUBO files")
+    generate.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
+    generate.add_argument("--target", action="append", dest="targets")
+    generate.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
+
+    compare = subparsers.add_parser("compare", help="compare generated files to QuboTests")
+    compare.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
+    compare.add_argument("--target", action="append", dest="targets")
+    compare.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
+    compare.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
+
+    reproduce = subparsers.add_parser("reproduce", help="generate, then compare")
+    reproduce.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
+    reproduce.add_argument("--target", action="append", dest="targets")
+    reproduce.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
+    reproduce.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
+
+    artifact = subparsers.add_parser("package-artifact", help="build reviewer ZIP")
+    artifact.add_argument("--zip-path", type=Path, default=DEFAULT_ARTIFACT_ZIP)
+    artifact.add_argument("--archive-root", default="qubo-artifact")
+    artifact.add_argument("--include-generated", action="store_true")
+    artifact.add_argument(
+        "--no-reference",
+        action="store_true",
+        help="omit QuboTests and require reviewers to regenerate before validating",
+    )
+
+    args = parser.parse_args()
+    if args.command is None:
+        args.command = "validate"
+        args.reference_dir = REFERENCE_DIR
+    return args
+
+
+def main() -> int:
+    args = parse_args()
+    if args.command == "validate":
+        validate_qubos(args.reference_dir, args.kind, args.targets)
+        return 0
+    if args.command == "generate":
+        generate_targets(args.kind, args.out_dir, args.targets)
+        return 0
+    if args.command == "compare":
+        return 0 if compare_generated(args.out_dir, args.reference_dir, args.kind, args.targets) else 1
+    if args.command == "reproduce":
+        generate_targets(args.kind, args.out_dir, args.targets)
+        return 0 if compare_generated(args.out_dir, args.reference_dir, args.kind, args.targets) else 1
+    if args.command == "package-artifact":
+        package_artifact(
+            args.zip_path,
+            args.archive_root,
+            args.include_generated,
+            include_reference=not args.no_reference,
+        )
+        return 0
+    raise AssertionError(args.command)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

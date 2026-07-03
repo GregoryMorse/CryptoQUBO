@@ -416,9 +416,15 @@ def wff_to_cnf(exp):
         numoutput = len(outfuncs)
       else: #heuristic logic minimizer marker
         numoutput = len(formulae)
-      k = (fixexp[0], (tuple(formulae), frozenset(inpvars) if fixexp[0] in (MULTIXOR, MULTIXNOR) else tuple(inpvars)))
-      if k in Lrev:
-        s = (VARLIT, Lrev[k][fixexp[1]])
+      if fixexp[0] in (MULTIXOR, MULTIXNOR):
+        inpvars = tuple(inpvars)
+        lookup_key = (fixexp[0], (tuple(formulae), frozenset(inpvars)))
+      else:
+        inpvars = tuple(inpvars)
+        lookup_key = (fixexp[0], (tuple(formulae), inpvars))
+      k = (fixexp[0], (tuple(formulae), inpvars))
+      if lookup_key in Lrev:
+        s = (VARLIT, Lrev[lookup_key][fixexp[1]])
       else:
         for v in inpvars:
           if not v in varmap: varmap[v]=len(varmap)+1
@@ -427,7 +433,7 @@ def wff_to_cnf(exp):
         formsubst = tuple([x[1] for x in formsubst])
         for x in formsubst: varmap[x] = len(varmap)+1
         L.append((formsubst, k))
-        Lrev[k] = formsubst
+        Lrev[lookup_key] = formsubst
       fixexp.clear(); fixexp.append(s[1])
     else: S.append(s); s = next(phi, None)
   psi = [[varmap[S.pop()[1]]]]

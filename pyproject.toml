@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cryptoqubo"
+version = "0.1.0"
+description = "Compact QUBO encodings for computational logic and cryptographic constructions."
+readme = "README_Artifact.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+  "numpy",
+  "scipy",
+  "sympy",
+  "pycryptodome",
+  "pycryptosat",
+  "pyeda",
+  "pysettrie",
+  "scikit-learn",
+]
+
+[project.optional-dependencies]
+sat = [
+  "python-sat",
+  "pycosat",
+  "ortools",
+]
+ilp = [
+  "z3-solver",
+  "pulp",
+  "docplex",
+]
+gurobi = [
+  "gurobipy",
+]
+dwave = [
+  "dimod",
+  "minorminer",
+  "dwave-system",
+  "dwave-qbsolv",
+  "dwave-hybrid",
+]
+plots = [
+  "matplotlib",
+]
+dev = [
+  "python-sat",
+  "pycosat",
+  "ortools",
+  "z3-solver",
+  "pulp",
+  "docplex",
+  "matplotlib",
+]
+all = [
+  "python-sat",
+  "pycosat",
+  "ortools",
+  "z3-solver",
+  "pulp",
+  "docplex",
+  "gurobipy",
+  "dimod",
+  "minorminer",
+  "dwave-system",
+  "dwave-qbsolv",
+  "dwave-hybrid",
+  "matplotlib",
+]
+
+[tool.setuptools]
+packages = ["sat_qubo"]

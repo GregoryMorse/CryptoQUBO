@@ -1,7 +1,13 @@
 from .qubo_encoding import *
 
+def clause_sort_key(clause):
+  return (len(clause), tuple(sorted(clause)))
+def normalize_cnf(cnf):
+  return sorted({frozenset(clause) for clause in cnf}, key=clause_sort_key)
+
 def max_three_sat_qubo(clauses, key, varidx, idx, varmap, bqm, const, submap, nusslein=False):
   import numpy as np
+  clauses = normalize_cnf(clauses)
   #def check(validsub, correct, computed): return (correct == 0) == (computed == 0) if validsub else correct <= computed
   if nusslein:
     #Nusslein - a, b, c: [check(s == (x_i or x_j), 1-(x_i or x_j or x_k), 1+2*x_i*x_j-2*x_i*s-2*x_j*s-x_k+x_k*s+s) for x_i, x_j, x_k, s in [(x_i,x_j,x_k,gen(x_i or x_j)) for gen in (lambda z: z, lambda z: 1-z) for x_i, x_j, x_k in ((0,0,0),(0,0,1),(0,1,0),(0,1,1),(1,0,0),(1,0,1),(1,1,0),(1,1,1))]]
@@ -71,13 +77,13 @@ def max_three_sat_qubo(clauses, key, varidx, idx, varmap, bqm, const, submap, nu
 def find_two_sat_in_three(cnf):
   import itertools
   two_clause = {}
-  for clause in cnf:
+  for clause in normalize_cnf(cnf):
     if len(clause) != 2: continue
     key = frozenset(abs(x) for x in clause)
     if not key in two_clause: two_clause[key] = []
     two_clause[key].append(clause)
   clause_groups = []
-  for clause in cnf:
+  for clause in normalize_cnf(cnf):
     if len(clause) <= 2: continue
     a, b, c = clause
     a, b, c = abs(a), abs(b), abs(c)
@@ -108,7 +114,7 @@ def find_three_sat_common_two(cnf, excluded):
         if not mp[key]-1 in revmap: revmap[mp[key]-1] = []
         revmap[mp[key]-1].append(key)
       mp[key] -= 1
-  for clause in cnf:
+  for clause in normalize_cnf(cnf):
     if len(clause) <= 2 or clause in excluded: continue
     a, b, c = clause
     a, b, c = abs(a), abs(b), abs(c)
@@ -313,20 +319,44 @@ def random_sat_plots():
   fig.savefig("qubosatexp.png", format='png')
   fig.savefig("qubosatexp.svg", format='svg')
 def find_covering_clause_groups(cnf, formmaps):
-  import settrie
-  trie = settrie.SetTrieMap()
-  for clause in cnf:
-    key = set(abs(x) for x in clause)
-    if not key in trie:
-      trie.add((key, set()))
-    trie.get(key).add(clause)
+  cnf = normalize_cnf(cnf)
+  try:
+    import settrie
+  except ModuleNotFoundError:
+    trie = None
+    remaining = []
+    for clause in cnf:
+      key = frozenset(abs(x) for x in clause)
+      for i, (stored_key, clauses) in enumerate(remaining):
+        if stored_key == key:
+          clauses.add(clause)
+          break
+      else:
+        remaining.append((key, {clause}))
+  else:
+    trie = settrie.SetTrieMap()
+    for clause in cnf:
+      key = set(abs(x) for x in clause)
+      if not key in trie:
+        trie.add((key, set()))
+      trie.get(key).add(clause)
   clausegroups = []
   for formmap in formmaps:
     clausegroup = []
-    for k, val in trie.itersubsets(formmap):
-      trie.remove(k)
-      for c in val:
-        clausegroup.append(c)
+    if trie is None:
+      formmap = set(formmap)
+      kept = []
+      for key, val in remaining:
+        if set(key).issubset(formmap):
+          clausegroup.extend(sorted(val, key=clause_sort_key))
+        else:
+          kept.append((key, val))
+      remaining = kept
+    else:
+      for k, val in sorted(list(trie.itersubsets(formmap)), key=lambda item: (len(item[0]), tuple(sorted(item[0])))):
+        trie.remove(k)
+        for c in sorted(val, key=clause_sort_key):
+          clausegroup.append(c)
     clausegroups.append(clausegroup)
   """
   clausesizes = {}
@@ -364,6 +394,7 @@ def find_covering_clause_groups(cnf, formmaps):
   """
   return clausegroups
 def max_ksat_to_qubo(cnf, varmap, nusslein=False, formmaps=None, qubomaps=(), nf_limit=None):
+  cnf = normalize_cnf(cnf)
   bqm, const, idx, varidx = {}, 0, 0, max(max({abs(y) for x in cnf for y in x}), max(varmap))
   submap = {}
   qubomaps = simplify_xor_system(qubomaps)
@@ -454,6 +485,10 @@ def max_ksat_to_qubo(cnf, varmap, nusslein=False, formmaps=None, qubomaps=(), nf
   return bqm, const, varmap, submap
 def max_three_sat_to_qubo(cnf, varmap, nusslein=False):
   import itertools
+  global all_ternary_qubo
+  cnf = normalize_cnf(cnf)
+  if not nusslein and 'all_ternary_qubo' not in globals():
+    all_ternary_qubo = get_all_ternary_qubo_encoding()
   num_vars, num_clauses = len({abs(y) for x in cnf for y in x}), len(cnf)
   num_two_sat_clauses = sum(1 for clause in cnf if len(clause) == 2)
   clause_groups = find_two_sat_in_three(cnf)

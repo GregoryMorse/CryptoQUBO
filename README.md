@@ -31,8 +31,9 @@ The code for that paper is available at: https://github.com/GregoryMorse/ILPSatQ
 | File/Folder | Description |
 |---|---|
 | `sat_qubo/` | Python package containing the QUBO generation code (see module table below) |
-| `logic_crypto.py` | Loads QUBO instances from file and validates that the provided solution achieves the expected ground-state energy |
+| `logic_crypto.py` | Validates reference QUBO instances, regenerates AES/hash QUBOs, compares outputs, and builds a reviewer artifact ZIP |
 | `QuboTests/` | Example `.qubo` instance files and `.sol` solution files for AES-128/192/256, MD5, SHA1, and SHA-256 |
+| `README_Artifact.md` | Reviewer-focused instructions for installing dependencies, validating references, regenerating QUBOs, and packaging the artifact |
 
 The `QuboTests/` folder contains both standard and `smallcoeffs` variants for the hash function instances (MD5, SHA1, SHA-256). The `smallcoeffs` variants demonstrate the low-coefficient-magnitude encodings discussed in the paper.
 
@@ -54,35 +55,17 @@ The `QuboTests/` folder contains both standard and `smallcoeffs` variants for th
 ```
 git clone https://github.com/GregoryMorse/CryptoQUBO.git
 cd CryptoQUBO
-pip install numpy          # required for logic_crypto.py
+pip install -e .
 ```
 
-The `sat_qubo` package has additional optional dependencies depending on which modules are used:
+Optional solver stacks are declared as extras in `pyproject.toml`:
 
 ```
-# Core logic (always required for sat_qubo)
-pip install numpy scipy
-
-# SAT solver interfaces (cnf_tools)
-pip install python-sat pycosat pycryptosat
-pip install ortools                      # Google OR-Tools CP-SAT
-
-# ILP/IQP solver backends (qubo_encoding)
-pip install z3-solver                    # Microsoft Z3
-pip install docplex                      # IBM CPLEX
-pip install gurobipy                     # Gurobi (requires licence)
-
-# Quantum annealing (ksat_qubo)
-pip install dimod minorminer dwave-system dwave-qbsolv
-
-# AES/hash QUBO generation (aes_qubo, hash_qubo)
-pip install pycryptodome                 # Crypto.Cipher.AES reference implementation
-
-# LAD classifier (lad_classifier)
-pip install scikit-learn
-
-# Logic formula minimisation (cnf_tools)
-pip install pyeda                        # optional
+pip install -e ".[sat]"     # python-sat, pycosat, OR-Tools
+pip install -e ".[ilp]"     # Z3, PuLP, docplex
+pip install -e ".[gurobi]"  # Gurobi Python bindings
+pip install -e ".[dwave]"   # D-Wave/minor-embedding tooling
+pip install -e ".[all]"     # everything above
 ```
 
 ## Usage
@@ -90,8 +73,29 @@ pip install pyeda                        # optional
 Run the validation script to verify all included QUBO instances against their known solutions:
 
 ```
-python logic_crypto.py
+python logic_crypto.py validate
 ```
+
+Regenerate the AES and hash QUBO instances into a separate output directory:
+
+```
+python logic_crypto.py generate --kind all --out-dir generated_qubos
+```
+
+Build the compact journal-review artifact ZIP:
+
+```
+python logic_crypto.py package-artifact --zip-path anonymous-qubo-artifact.zip
+```
+
+To omit the checked-in `QuboTests/` corpus and submit a source-only artifact
+that regenerates instances before validation:
+
+```
+python logic_crypto.py package-artifact --zip-path anonymous-qubo-artifact-compact.zip --no-reference
+```
+
+See `README_Artifact.md` for the exact reviewer workflow and dependency notes.
 
 To use the QUBO generation code directly, import from the `sat_qubo` package:
 
@@ -141,4 +145,3 @@ For the underlying ILP-based encoding methodology:
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-

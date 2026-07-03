@@ -67,7 +67,10 @@ def linprog_to_cplex(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None, updfunc=N
         m.parameters.mip.strategy.fpheur = 1 #Apply the feasibility pump heuristic with an emphasis on finding a feasible solution
         #m.parameters.optimalitytarget = 2 #CPX_OPTIMALITYTARGET_FIRSTORDER only for continuous
       import os
-      res = m.solve(LogPeriod=1000000, FailureDirectedSearch='On', SearchType='Auto', SolutionLimit=1, TemporalRelaxation='Off', ConflictRefinerOnVariables='On', DefaultInferenceLevel='Low', MultiPointNumberOfSearchPoints=len(c), **({} if os.name == 'nt' else {'execfile': '/home/morse/ibm/ILOG/CPLEX_Studio2211/cpoptimizer/bin/x86-64_linux/cpoptimizer'})) if use_cp else m.solve(log_output=True)
+      cp_options = {}
+      if use_cp and os.environ.get("CPO_EXECFILE"):
+        cp_options["execfile"] = os.environ["CPO_EXECFILE"]
+      res = m.solve(LogPeriod=1000000, FailureDirectedSearch='On', SearchType='Auto', SolutionLimit=1, TemporalRelaxation='Off', ConflictRefinerOnVariables='On', DefaultInferenceLevel='Low', MultiPointNumberOfSearchPoints=len(c), **cp_options) if use_cp else m.solve(log_output=True)
       if not use_cp and not res is None and res.is_valid_solution():
         res = [int(round(res.get_value(x))) for x in v]
       elif use_cp and res.get_solve_status() == SOLVE_STATUS_FEASIBLE:
@@ -685,7 +688,13 @@ def ilp_ideal_qubo_encoding(f, n, subs, coeff=None, nomin=False, funcevals=None,
   def pfunc(res, idx, sub):
     if len(subs) > 256 and not res is None: print(res, [(nary_func_to_num(sf, n), n) for sf in sub]) #[nary_func_to_num(sf, n) for sf in sub], [num_func_to_formula(nary_func_to_num(sf, n), n) for sf in sub]
     #if n > 3 and not res is None: assert valid_nary_combs(n, [set(nary_func_to_count_nums(sf, n)) for sf in sub]), [nary_func_to_count_nums(sf, n) for sf in sub]
-  cplex, gurobi = False, True
+  cplex, gurobi = False, False
+  try:
+    import gurobipy
+  except ModuleNotFoundError:
+    pass
+  else:
+    gurobi = True
   if cplex or gurobi:
     if cplex: res = linprog_to_cplex(c, Aineq, Bineq, Aeq, Beq, x_bounds, updfunc=updfunc, updenum=enumerate(subs), cb=pfunc)
     else: res = linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, updfunc=updfunc, updenum=enumerate(subs), cb=pfunc)
@@ -2280,7 +2289,7 @@ def all_ternary_qubo_encoding():
   for i in range(4, 16+1):
     covsets, coeffvar, coeffsubvar, coeffsub, coeffsubmix = cnf_linalg_solve(i)
     print('$' + str(i) + '$-CNF', '&', 'Count sets: $' + ','.join('\\{' + ','.join(str(z) for z in x) + '\\}' for x in covsets) + '$',
-          "\\\\", '\\multicolumn{2}{c}{' + '$(' + str(coeffvar[0]) + ' + ' + '+'.join([str(x) + "s_" + str(i) for i, x in enumerate(coeffsubvar)]) + ")\sum\limits_{i \in [1..n]} x_i + " + (str(coeffvar[1]) if coeffvar[1]!=1 else "") + "\sum\limits_{i,j \in [1..n], i<j} x_ix_j + " +
+          "\\\\", '\\multicolumn{2}{c}{' + '$(' + str(coeffvar[0]) + ' + ' + '+'.join([str(x) + "s_" + str(i) for i, x in enumerate(coeffsubvar)]) + ")\\sum\\limits_{i \\in [1..n]} x_i + " + (str(coeffvar[1]) if coeffvar[1]!=1 else "") + "\\sum\\limits_{i,j \\in [1..n], i<j} x_ix_j + " +
           "+".join(str(x) + "s_" + str(i) for i, x in enumerate(coeffsub)) + " + " +
           '+'.join(str(x) + "s_" + str(ij[0]) + "s_" + str(ij[1]) for x, ij in zip(coeffsubmix, ((i, j) for i in range(len(coeffsub)) for j in range(i+1, len(coeffsub))))) + " + " +
           str(coeffvar[2]) + '$' + '}', "\\\\")

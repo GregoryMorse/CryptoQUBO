@@ -396,8 +396,7 @@ elif BOOL_SYS == WFF:
     elif exp[1] in (XOR, XNOR): gate = MULTIXOR
     else: assert False
     S = [exp]
-    inputs = set() if gate == MULTIXOR else []
-    if gate == MULTIXOR: ids = {}
+    inputs = {} if gate == MULTIXOR else []
     while len(S) != 0:
       exp = S.pop()
       isbin = not exp is True and not exp is False and len(exp) == 3
@@ -415,15 +414,15 @@ elif BOOL_SYS == WFF:
         if gate == MULTIAND and not_(exp) in inputs: return False
         if gate == MULTIOR and not_(exp) in inputs: return True 
         if gate == MULTIXOR and not exp is True and not exp is False and len(exp) == 2:
-          if id(True) in inputs: inputs.remove(id(True)); del ids[id(True)]
-          else: inputs.add(id(True)); ids[id(True)] = True
+          if id(True) in inputs: del inputs[id(True)]
+          else: inputs[id(True)] = True
           exp = not_(exp)
         if gate == MULTIXOR:
-          if id(exp) in inputs: inputs.remove(id(exp)); del ids[id(exp)]
-          else: inputs.add(id(exp)); ids[id(exp)] = exp
+          if id(exp) in inputs: del inputs[id(exp)]
+          else: inputs[id(exp)] = exp
         elif exp in inputs: inputs.remove(exp)
         else: inputs.append(exp)
-    if gate == MULTIXOR: inputs = [ids[x] for x in inputs]
+    if gate == MULTIXOR: inputs = list(inputs.values())
     if len(inputs) == 0: assert gate == MULTIXOR; return False
     if True in inputs: inputs.remove(True); gate = MULTIXNOR
     if len(inputs) == 1: return not_(inputs[0]) if gate == MULTIXNOR else inputs[0]
