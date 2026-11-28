@@ -2,7 +2,7 @@
 # In-progress metadata; not a submission-readiness or proof-acceptance claim.
 version: v0.4
 project:
-  name: 'CryptoQUBO: mathematical formalization of two QUBO manuscripts'
+  name: 'Lean-Verified QUBO Encodings for Boolean Logic and Cryptography'
   description: 'Lean formalization of Boolean-to-QUBO encodings, compact modular-addition layouts, selected
     AES constructions and hash/MaxSAT compositions. Accepted results include merged coefficient bounds
     and positive diagonal attainment for the selected AES-128/192/256 generator. The local validation
