@@ -657,7 +657,7 @@ def sumFn (n : Nat) (f : Fin n → Int) : Int := (List.ofFn f).sum
 theorem sumFn_zero (n : Nat) : sumFn n (fun _ => 0) = 0 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [sumFn, List.ofFn_succ, sumFn] at ih ⊢; exact ih
+  | succ n ih => simp [sumFn, List.ofFn_succ] at ih ⊢ <;> exact ih
 
 theorem natBit_cast (b : Bool) : (natBit b : Int) = bit b := by
   cases b <;> rfl
