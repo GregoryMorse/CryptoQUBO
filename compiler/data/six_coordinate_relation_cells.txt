@@ -1,0 +1,68 @@
+SIX-COORDINATE ZERO-AUXILIARY RELATION CELLS
+
+Published source: https://comopt.ifi.uni-heidelberg.de/software/SMAPO/cut/swcut_7
+11cut-symmetry representatives;116764expanded cells,all64local assignments verified.
+Literal maxQ=14;sufficient integer-domain weights<=22.
+These are technology cells,NOT new modular catalog leaves.
+Coefficients below use x1,...,x6 and ordinary Boolean products.
+
+class=1 orbit=6720 aux=0 maxQ=3 nnz=19 couplers=15 degree=5 maxh=1.25 maxJ=0.75 zeroes=21 proved_outside_adjacent_root_cone=True
+q=1*x1 +1*x2 +1*x5 +1*x6 +3*x1*x2 +2*x1*x3 +2*x1*x4 -2*x1*x5 -2*x1*x6 +2*x2*x3 +2*x2*x4 -2*x2*x5 -2*x2*x6 +1*x3*x4 -1*x3*x5 -1*x3*x6 -1*x4*x5 -1*x4*x6 +1*x5*x6
+integer_safe_domain_weights=(15, 15, 10, 10, 10, 10)
+
+class=2 orbit=1344 aux=0 maxQ=2 nnz=18 couplers=15 degree=5 maxh=1.0 maxJ=0.5 zeroes=26 proved_outside_adjacent_root_cone=False
+q=1*x1 +1*x5 +1*x6 +2*x1*x2 +2*x1*x3 +2*x1*x4 -2*x1*x5 -2*x1*x6 +1*x2*x3 +1*x2*x4 -1*x2*x5 -1*x2*x6 +1*x3*x4 -1*x3*x5 -1*x3*x6 -1*x4*x5 -1*x4*x6 +1*x5*x6
+integer_safe_domain_weights=(13, 8, 8, 8, 8, 8)
+
+class=3 orbit=448 aux=0 maxQ=1 nnz=16 couplers=15 degree=5 maxh=0.75 maxJ=0.25 zeroes=21 proved_outside_adjacent_root_cone=False
+q=1*x6 +1*x1*x2 +1*x1*x3 +1*x1*x4 +1*x1*x5 -1*x1*x6 +1*x2*x3 +1*x2*x4 +1*x2*x5 -1*x2*x6 +1*x3*x4 +1*x3*x5 -1*x3*x6 +1*x4*x5 -1*x4*x6 -1*x5*x6
+integer_safe_domain_weights=(8, 8, 8, 8, 8, 8)
+
+class=4 orbit=26880 aux=0 maxQ=2 nnz=17 couplers=14 degree=5 maxh=0.75 maxJ=0.5 zeroes=21 proved_outside_adjacent_root_cone=True
+q=1*x1 +1*x5 +1*x6 +1*x1*x2 +2*x1*x3 +2*x1*x4 -2*x1*x5 -2*x1*x6 +1*x2*x3 +1*x2*x4 -1*x2*x6 +1*x3*x4 -1*x3*x5 -1*x3*x6 -1*x4*x5 -1*x4*x6 +1*x5*x6
+integer_safe_domain_weights=(12, 6, 8, 8, 7, 8)
+
+class=5 orbit=1344 aux=0 maxQ=1 nnz=11 couplers=10 degree=4 maxh=0.5 maxJ=0.25 zeroes=30 proved_outside_adjacent_root_cone=False
+q=1*x6 +1*x1*x2 +1*x1*x3 +1*x1*x4 -1*x1*x6 +1*x2*x3 +1*x2*x4 -1*x2*x6 +1*x3*x4 -1*x3*x6 -1*x4*x6
+integer_safe_domain_weights=(6, 6, 6, 6, 1, 6)
+
+class=6 orbit=40320 aux=0 maxQ=1 nnz=13 couplers=11 degree=4 maxh=0.5 maxJ=0.25 zeroes=21 proved_outside_adjacent_root_cone=True
+q=1*x5 +1*x6 +1*x1*x2 +1*x1*x3 +1*x1*x4 -1*x1*x5 +1*x2*x3 +1*x2*x4 -1*x2*x5 +1*x3*x4 -1*x3*x6 -1*x4*x6 -1*x5*x6
+integer_safe_domain_weights=(6, 6, 6, 6, 5, 5)
+
+class=7 orbit=16128 aux=0 maxQ=2 nnz=11 couplers=10 degree=5 maxh=0.25 maxJ=0.25 zeroes=21 proved_outside_adjacent_root_cone=True
+q=2*x6 +1*x1*x4 +1*x1*x5 -1*x1*x6 +1*x2*x3 +1*x2*x5 -1*x2*x6 +1*x3*x4 -1*x3*x6 -1*x4*x6 -1*x5*x6
+integer_safe_domain_weights=(5, 5, 5, 5, 5, 7)
+
+class=8 orbit=23040 aux=0 maxQ=1 nnz=12 couplers=10 degree=4 maxh=0.25 maxJ=0.25 zeroes=21 proved_outside_adjacent_root_cone=True
+q=1*x5 +1*x6 +1*x1*x4 -1*x1*x5 +1*x1*x6 +1*x2*x3 +1*x2*x5 -1*x2*x6 +1*x3*x4 -1*x3*x6 -1*x4*x5 -1*x5*x6
+integer_safe_domain_weights=(5, 5, 5, 5, 5, 5)
+
+class=9 orbit=64 aux=0 maxQ=1 nnz=17 couplers=15 degree=5 maxh=0.25 maxJ=0.25 zeroes=35 proved_outside_adjacent_root_cone=False
+q=1*x5 +1*x6 +1*x1*x2 +1*x1*x3 +1*x1*x4 -1*x1*x5 -1*x1*x6 +1*x2*x3 +1*x2*x4 -1*x2*x5 -1*x2*x6 +1*x3*x4 -1*x3*x5 -1*x3*x6 -1*x4*x5 -1*x4*x6 +1*x5*x6
+integer_safe_domain_weights=(7, 7, 7, 7, 7, 7)
+
+class=10 orbit=336 aux=0 maxQ=1 nnz=7 couplers=6 degree=3 maxh=0.25 maxJ=0.25 zeroes=40 proved_outside_adjacent_root_cone=False
+q=1*x6 +1*x1*x2 +1*x1*x3 -1*x1*x6 +1*x2*x3 -1*x2*x6 -1*x3*x6
+integer_safe_domain_weights=(5, 5, 5, 1, 1, 5)
+
+class=11 orbit=140 aux=0 maxQ=1 nnz=1 couplers=1 degree=1 maxh=0.25 maxJ=0.25 zeroes=48 proved_outside_adjacent_root_cone=False
+q=1*x1*x2
+integer_safe_domain_weights=(3, 3, 1, 1, 1, 1)
+
+For integer-affine coordinates U_i,compile q(U)+sum(lambda_i*U_i*(U_i-1)/2).
+This introduces0variables and preserves the Boolean zero set,with global integer positivity.
+Native coefficient size/sparsity after substitution and summation MUST be measured separately.
+Proof/replay implementation:compiler/integer_safe_boolean_cells.py.
+The11representatives require full cut symmetries;ordinary NPN alone is not a completeness claim.
+
+SOLVER-FREE LOCAL RELATION COMPILER
+from compiler.finite_relation_cells import FiniteRelationCellCatalog
+catalog = FiniteRelationCellCatalog()
+result = catalog.synthesize(zero_truth_mask, arity=6)
+Bit w of zero_truth_mask means that Boolean assignment w must have zero energy.
+All other assignments must have strictly positive energy. x1 is the least-significant bit.
+Supported arities1..6 have2,4,16,56,368,116764facet cells respectively.
+Positive results are independently checked on the complete cube;no solver is used.
+Negative status explicitly depends on the published complete-facet enumeration.
+Greedy coefficient quality is NOT claimed optimal;polishing remains separate.

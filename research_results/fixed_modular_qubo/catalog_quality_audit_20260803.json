@@ -1,0 +1,197 @@
+{
+  "cache": "C:\\Users\\Gregory\\Documents\\GitHub\\CryptoQUBO\\sat_qubo\\data\\qubo_mod_n_eq_k.json",
+  "limit": 128,
+  "entry_count": 108,
+  "fixed_product_entry_count": 91,
+  "square_entry_count": 17,
+  "cached_square_moduli": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    13,
+    15,
+    16,
+    17,
+    19,
+    23,
+    25,
+    27,
+    32
+  ],
+  "missing_unit_primes": [
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127
+  ],
+  "missing_square_primes": [
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127
+  ],
+  "missing_normalized_classes": {
+    "81": [
+      0,
+      3,
+      9
+    ],
+    "128": [
+      0,
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "largest_coefficient_entries": [
+    {
+      "modulus": 79,
+      "target": 1,
+      "square": false,
+      "variables": 20,
+      "auxiliaries": 0,
+      "maximum_absolute": 155737,
+      "nonzero": 211
+    },
+    {
+      "modulus": 73,
+      "target": 1,
+      "square": false,
+      "variables": 20,
+      "auxiliaries": 0,
+      "maximum_absolute": 136497,
+      "nonzero": 211
+    },
+    {
+      "modulus": 71,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 11641,
+      "nonzero": 172
+    },
+    {
+      "modulus": 61,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 1045,
+      "nonzero": 171
+    },
+    {
+      "modulus": 59,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 758,
+      "nonzero": 172
+    },
+    {
+      "modulus": 81,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 751,
+      "nonzero": 172
+    },
+    {
+      "modulus": 15,
+      "target": -1,
+      "square": true,
+      "variables": 8,
+      "auxiliaries": 1,
+      "maximum_absolute": 392,
+      "nonzero": 44
+    },
+    {
+      "modulus": 53,
+      "target": 1,
+      "square": false,
+      "variables": 16,
+      "auxiliaries": 0,
+      "maximum_absolute": 360,
+      "nonzero": 135
+    },
+    {
+      "modulus": 67,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 173,
+      "nonzero": 172
+    },
+    {
+      "modulus": 43,
+      "target": 1,
+      "square": false,
+      "variables": 14,
+      "auxiliaries": 0,
+      "maximum_absolute": 107,
+      "nonzero": 106
+    }
+  ],
+  "coefficient_quality_limit": 4096,
+  "coefficient_quality_offenders": [
+    {
+      "modulus": 79,
+      "target": 1,
+      "square": false,
+      "variables": 20,
+      "auxiliaries": 0,
+      "maximum_absolute": 155737,
+      "nonzero": 211
+    },
+    {
+      "modulus": 73,
+      "target": 1,
+      "square": false,
+      "variables": 20,
+      "auxiliaries": 0,
+      "maximum_absolute": 136497,
+      "nonzero": 211
+    },
+    {
+      "modulus": 71,
+      "target": 1,
+      "square": false,
+      "variables": 18,
+      "auxiliaries": 0,
+      "maximum_absolute": 11641,
+      "nonzero": 172
+    }
+  ]
+}

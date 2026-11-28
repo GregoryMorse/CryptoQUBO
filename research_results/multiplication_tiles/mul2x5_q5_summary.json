@@ -1,0 +1,36 @@
+{
+  "format": "cryptoqubo.mul2x5-q5-summary.v1",
+  "relation": "complete unsigned 2-by-5 multiplication graph",
+  "result": "q(2,5) <= 5",
+  "certificate": "mul2x5_q5_polished.json",
+  "metrics": {
+    "auxiliaries": 5,
+    "maximum_absolute_coefficient": 4067,
+    "nonzero_coefficients": 144,
+    "verification": "exact exhaustive 2^19-row projected-zero check"
+  },
+  "discovery": {
+    "method": "SAT/Farkas multibit codebook CEGAR",
+    "elapsed_seconds": 785.6070279851556,
+    "changed_labels_from_patch_or_seed": 1,
+    "changed_factor_pair": [3, 27],
+    "old_label": 19,
+    "new_label": 3
+  },
+  "coordinate_pattern": [
+    "z0 = a1*b0*(not a0 OR b2 OR not b1 OR not b3 OR not b4)",
+    "z1 = a1*b1*(not a0 OR not b0)",
+    "z2 = a1*b2*(not a0 OR not b1)",
+    "z3 = a1*b3*(not a0 OR not b2)",
+    "z4 = a0*a1*((b0*b1) OR (b1*b2) OR (b2*b3))"
+  ],
+  "pattern_interpretation": "four local run-boundary coordinates plus one adjacent-run flag; the high multiplier bit is absorbed by product outputs except for one context puncture",
+  "coefficient_polish": {
+    "original_maximum_absolute_coefficient": 1488686,
+    "original_nonzero_coefficients": 153,
+    "polished_l1": 74370,
+    "independent_denominator_lanes": [100, 1000, 10000],
+    "all_lanes_agreed": true
+  },
+  "status": "polished solver-free production certificate installed; four-auxiliary compression remains open"
+}

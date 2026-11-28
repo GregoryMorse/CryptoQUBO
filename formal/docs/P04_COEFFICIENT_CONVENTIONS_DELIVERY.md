@@ -1,0 +1,7 @@
+# Coefficient conventions: independent mathematical component
+
+The nine selected P04 contracts give positive/negative literal meanings, addition of quadratic energies, single/list term compilation, Boolean complement transport, input-only sign flips, the dense matrix energy and the general primary/auxiliary energy pattern. All dimensions and integer coefficients remain universally quantified. Diagonal terms fold using Boolean idempotence; reversed pairs are ordered, shared coefficients add, and constant offsets remain present.
+
+[Challenge](../PaperCoefficientConventionsChallengeV1.lean) and [Solution](../PaperCoefficientConventionsSolutionV1.lean) contain the literal accepted definitions and ordinary proofs, importing only `Std`. No statement holes, research fixtures or runtime models are included. Both are405lines/17598bytes. The standard Comparator checked all nine statements and28 definition bodies. Lean default/paranoid, Lean4Lean, NanoDa and verified con-leche/con-ron accepted the exported Solution; both ordinary owning-module checks also passed.
+
+[Exact source, type, axiom and kernel evidence](../reports/A01-conventions-independent-delivery-v1.json) retains all actual terminals,60 source-block comparisons, source/ALL5 artifacts, allowed axiom sets and unchanged toolchain/all-nine pins. This is one required mathematical component. It confers no new original parent closure, final fresh verification, repository-wide submission eligibility or full-paper completion. Full numerical generator coefficient bounds remain separate accepted mathematics.

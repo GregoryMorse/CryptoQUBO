@@ -620,12 +620,20 @@ def normalize_const_reg_values(include_const_regs=False, const_reg_values=None):
   return [get_true() if bool(value) else get_false()
           for value in const_reg_values]
 
-def xag_min(fs, n, rs=1, guided=True, use_multixor=False):
+def xag_min(fs, n, rs=1, guided=True, use_multixor=False, verbose=True,
+            care=None):
   import itertools
   is_normal = [not bool(f(*([0]*n))) for f in fs]
-  print(is_normal)
-  essential_inputs = essential_variables(fs, n)
-  symmetric_pairs = symmetric_variable_pairs(fs, n)
+  if verbose:
+    print(is_normal)
+  if care is None:
+    essential_inputs = essential_variables(fs, n)
+    symmetric_pairs = symmetric_variable_pairs(fs, n)
+  else:
+    # Care-aware symmetry detection is possible but is not required for
+    # correctness. Avoid imposing total-function symmetries on a partial map.
+    essential_inputs = ()
+    symmetric_pairs = ()
   def construct_xag(r, p=None):
     outfuncs, Ar = [], []
     s = [[[make_sym(f's_{c}_{i}_{j}') for j in range(i)] for i in range(n, n+r)] for c in range(2)]
@@ -662,6 +670,8 @@ def xag_min(fs, n, rs=1, guided=True, use_multixor=False):
       subset_constraints=True, essential_inputs=essential_inputs,
       symmetric_input_pairs=symmetric_pairs)
     for x in itertools.product((False, True), repeat=n):
+      if care is not None and not care(*x):
+        continue
       outs, _ = eval_xag(x, s, sout, use_multixor=use_multixor)
       eqs = [equal_(bool(f(*x)), outs[i]) for i, f in enumerate(fs)]
       outfuncs.append(all_([multi_input_reduce(eq) if use_multixor else eq for eq in eqs]))
@@ -687,37 +697,78 @@ def xag_min(fs, n, rs=1, guided=True, use_multixor=False):
   """
   def check_xag_guided(r, p=None):
     outfuncs, Ar, s, sout = construct_xag(r, p)
-    guideorder = sorted(enumerate(itertools.product((False, True), repeat=n)), reverse=True, key=lambda x: sum([bool(f(*x[1])) for f in fs]))
+    care_inputs = tuple(
+      x for x in itertools.product((False, True), repeat=n)
+      if care is None or care(*x)
+    )
+    guideorder = sorted(
+      enumerate(care_inputs),
+      reverse=True,
+      key=lambda x: sum([bool(f(*x[1])) for f in fs]),
+    )
     exclude = [True if i==0 else make_sym(f'g_{i}') for i in range(len(outfuncs))]
     cnf, varmap, submap, formmaps = wff_to_cnf(multi_input_reduce(all_(binary_apply(or_, exclude, outfuncs)+Ar)))
     xorclauses = extract_xorclauses(submap, varmap)
-    print(n, r, p, len(cnf), len(xorclauses), max(abs(x) for clause in cnf for x in clause))
+    if verbose:
+      print(n, r, p, len(cnf), len(xorclauses),
+            max(abs(x) for clause in cnf for x in clause))
     sat, sol = solve_cnf(cnf, guided=[varmap[exclude[x[0]][0]] for x in guideorder if x[0]!=0], xorclauses=xorclauses)
     return (sol, s, sout, varmap) if sat else None
   def check_xag(r, p=None):
     outfuncs, Ar, s, sout = construct_xag(r, p)
     cnf, varmap, submap, formmaps = wff_to_cnf(multi_input_reduce(all_(outfuncs + Ar)))
     xorclauses = extract_xorclauses(submap, varmap)
-    print(n, r, p, len(cnf), len(xorclauses), max(abs(x) for clause in cnf for x in clause))
+    if verbose:
+      print(n, r, p, len(cnf), len(xorclauses),
+            max(abs(x) for clause in cnf for x in clause))
     sat, sol = solve_cnf(cnf, xorclauses=xorclauses)
     return (sol, s, sout, varmap) if sat else None
   for r in range(rs, n*len(fs)):
     sat = check_xag_guided(r) if guided else check_xag(r) #p=2*r
     if not sat is None:
       sol, s, sout, varmap = sat
-      p = sum([sol[varmap[s[c][i-n][j][0]]] for i in range(n, n+r) for c in range(2) for j in range(i)]) #+ sum([sol[varmap[sout[i][j][0]]] for i in range(len(fs)) for j in range(n+r)])
-      while True:
+      p = (
+        sum(
+          sol[varmap[s[c][i-n][j][0]]]
+          for i in range(n, n+r) for c in range(2) for j in range(i)
+        )
+        + sum(
+          sol[varmap[sout[i][j][0]]]
+          for i in range(len(fs)) for j in range(n+r)
+        )
+      )
+      while p > 0:
         sat = check_xag(r, p-1)
         if not sat is None:
           sol, s, sout, varmap = sat
-          p = sum([sol[varmap[s[c][i-n][j][0]]] for i in range(n, n+r) for c in range(2) for j in range(i)])
+          p = (
+            sum(
+              sol[varmap[s[c][i-n][j][0]]]
+              for i in range(n, n+r) for c in range(2) for j in range(i)
+            )
+            + sum(
+              sol[varmap[sout[i][j][0]]]
+              for i in range(len(fs)) for j in range(n+r)
+            )
+          )
         else: break
-      print(varmap, sol, r, p)
-      for i in range(n, n+r):
-        print(f'x_{i}=' + '&'.join(['⊕ '.join(f'x_{j}' for j in range(i) if sol[varmap[s[c][i-n][j][0]]]) for c in range(2)]))
-      for i in range(len(fs)):
-        print(f'f_{i}(x)=' + '⊕ '.join(f'x_{j}' for j in range(n+r) if sol[varmap[sout[i][j][0]]]))
-      break
+      sol = complete_xag_solution_vars(sol, varmap, s, sout)
+      gate_supports, output_supports = xag_solution_supports(
+        sol, varmap, s, sout, n
+      )
+      if verbose:
+        print(varmap, sol, r, p)
+        for line in format_xag_solution(sol, varmap, s, sout):
+          print(line)
+      return {
+        'input_count': n,
+        'output_count': len(fs),
+        'gate_count': r,
+        'linear_input_count': p,
+        'gate_supports': tuple(gate_supports),
+        'output_supports': tuple(output_supports),
+      }
+  return None
 #xag_min([lambda *args,j=j: mul_gf2_2_funcs(j, *args) for j in range(2)], 4); assert False
 #xag_min([lambda *args,j=j: modinv_gf2_4_funcs(j, *args) for j in range(4)], 4); assert False
 #for j in range(4):

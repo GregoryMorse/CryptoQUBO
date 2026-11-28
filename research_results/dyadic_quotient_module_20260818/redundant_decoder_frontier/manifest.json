@@ -1,0 +1,117 @@
+{
+  "format": "cryptoqubo.redundant-decoder-frontier.v1",
+  "selected": [
+    {
+      "index": 0,
+      "decoder": "decoder_0.json",
+      "state_weights": [
+        64,
+        64,
+        64,
+        64,
+        384
+      ],
+      "ambiguous_semantics": 288,
+      "valid_label_cardinality_mean": 3.3125,
+      "short_candidates": 3
+    },
+    {
+      "index": 1,
+      "decoder": "decoder_1.json",
+      "state_weights": [
+        0,
+        192,
+        256,
+        256,
+        320
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.25,
+      "short_candidates": 4
+    },
+    {
+      "index": 2,
+      "decoder": "decoder_2.json",
+      "state_weights": [
+        0,
+        64,
+        256,
+        256,
+        320
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.25,
+      "short_candidates": 3
+    },
+    {
+      "index": 3,
+      "decoder": "decoder_3.json",
+      "state_weights": [
+        0,
+        192,
+        192,
+        256,
+        256
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.25,
+      "short_candidates": 3
+    },
+    {
+      "index": 4,
+      "decoder": "decoder_4.json",
+      "state_weights": [
+        0,
+        64,
+        64,
+        384,
+        384
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.125,
+      "short_candidates": 4
+    },
+    {
+      "index": 5,
+      "decoder": "decoder_5.json",
+      "state_weights": [
+        0,
+        64,
+        128,
+        128,
+        320
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.125,
+      "short_candidates": 4
+    },
+    {
+      "index": 6,
+      "decoder": "decoder_6.json",
+      "state_weights": [
+        0,
+        128,
+        128,
+        192,
+        192
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.125,
+      "short_candidates": 4
+    },
+    {
+      "index": 7,
+      "decoder": "decoder_7.json",
+      "state_weights": [
+        0,
+        64,
+        320,
+        320,
+        512
+      ],
+      "ambiguous_semantics": 512,
+      "valid_label_cardinality_mean": 3.125,
+      "short_candidates": 3
+    }
+  ]
+}

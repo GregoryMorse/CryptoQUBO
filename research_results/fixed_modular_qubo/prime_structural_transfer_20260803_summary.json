@@ -1,0 +1,33 @@
+{
+  "format": "cryptoqubo.prime-structural-transfer-summary.v1",
+  "date": "2026-08-03",
+  "unrestricted_reconstruction": {
+    "artifact": "prime_structural_ladder_20260803/manifest.json",
+    "targets": [29, 31, 37, 41, 43, 47],
+    "status_counts": {"timeout": 6},
+    "iterations": 1245,
+    "structural_clauses": 1245,
+    "farkas_clauses": 0
+  },
+  "batched_reconstruction": {
+    "artifact": "prime_structural_batch32_20260803/manifest.json",
+    "targets": [29, 31, 37, 41, 43, 47],
+    "maximum_structural_batch": 32,
+    "status_counts": {"timeout": 6},
+    "iterations": 1119,
+    "clauses": 14754,
+    "structural_clauses": 14727,
+    "farkas_clauses": 27
+  },
+  "flexible_prior_prime_repair": {
+    "artifact": "prime_repair_top8_20260803/manifest.json",
+    "targets": [31, 37, 41, 47],
+    "candidate_top_k": 8,
+    "maximum_structural_batch": 16,
+    "status_counts": {"timeout": 4},
+    "clauses": 4841,
+    "structural_clauses": 4830,
+    "farkas_clauses": 11
+  },
+  "conclusion": "The current exact obstruction alphabet removes almost every continuous-theory call but does not construct a positive codebook quickly, even on solved small primes. Literal transfer, local top-eight repair, and lazy batched separation do not constitute a scalable prime ladder."
+}

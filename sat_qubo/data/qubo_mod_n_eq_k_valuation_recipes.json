@@ -1,0 +1,1513 @@
+{
+  "format": "cryptoqubo.dyadic-valuation-constructor-catalog.v1",
+  "interface": "two_overlapping_linear_residue_decoders",
+  "recipe_catalog_not_expanded_QUBO_database": true,
+  "uniform_linear_unit_inverse_compiler_proved": false,
+  "source_shared_catalog_sha256": "c17e8bdca1f0f839ade94344eef9c77c7b6f8b566dff5efc8b46400c5483387f",
+  "entries": [
+    {
+      "modulus": 64,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 5,
+      "bounded_fanout": false,
+      "parent_kind": "free_affine_unit_cube",
+      "affine_branch_route": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 11,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 2,
+        "quadratic_terms": 14,
+        "max_degree": 10,
+        "max_abs_h_times4": 4,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 16,
+        "valid_semantic_pairs": 64,
+        "local_product_cells": 4,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 64,
+      "cube_audit": {
+        "status": "independent_full_child_cube_verified",
+        "assignments": 2048,
+        "covered_semantic_pairs": 64,
+        "zero_states": 64,
+        "minimum_invalid_energy": 1,
+        "integer_arithmetic": true
+      },
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 11,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 2,
+          "quadratic_terms": 14,
+          "max_degree": 10,
+          "max_abs_h_times4": 4,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 16,
+          "valid_semantic_pairs": 64,
+          "local_product_cells": 4,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 64,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 4,
+      "bounded_fanout": false,
+      "parent_kind": "free_affine_unit_cube",
+      "affine_branch_route": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 15,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 23,
+        "max_degree": 9,
+        "max_abs_h_times4": 4,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 8,
+        "valid_semantic_pairs": 96,
+        "local_product_cells": 6,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 96,
+      "cube_audit": {
+        "status": "independent_full_child_cube_verified",
+        "assignments": 32768,
+        "covered_semantic_pairs": 96,
+        "zero_states": 96,
+        "minimum_invalid_energy": 1,
+        "integer_arithmetic": true
+      },
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 21,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 29,
+          "max_degree": 9,
+          "max_abs_h_times4": 4,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 8,
+          "valid_semantic_pairs": 96,
+          "local_product_cells": 6,
+          "local_COPY_cells": 6,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 128,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 6,
+      "bounded_fanout": false,
+      "parent_kind": "free_affine_unit_cube",
+      "affine_branch_route": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 13,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 2,
+        "quadratic_terms": 17,
+        "max_degree": 12,
+        "max_abs_h_times4": 5,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 32,
+        "valid_semantic_pairs": 128,
+        "local_product_cells": 5,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 128,
+      "cube_audit": {
+        "status": "independent_full_child_cube_verified",
+        "assignments": 8192,
+        "covered_semantic_pairs": 128,
+        "zero_states": 128,
+        "minimum_invalid_energy": 1,
+        "integer_arithmetic": true
+      },
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 13,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 2,
+          "quadratic_terms": 17,
+          "max_degree": 12,
+          "max_abs_h_times4": 5,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 32,
+          "valid_semantic_pairs": 128,
+          "local_product_cells": 5,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 128,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 5,
+      "bounded_fanout": false,
+      "parent_kind": "free_affine_unit_cube",
+      "affine_branch_route": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 18,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 29,
+        "max_degree": 11,
+        "max_abs_h_times4": 5,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 16,
+        "valid_semantic_pairs": 192,
+        "local_product_cells": 8,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 192,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 26,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 37,
+          "max_degree": 11,
+          "max_abs_h_times4": 5,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 16,
+          "valid_semantic_pairs": 192,
+          "local_product_cells": 8,
+          "local_COPY_cells": 8,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 256,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 7,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "1791f2a7b72251acfa289cd5ddb334f82dc8022c61f9df75a72fb09afe78fe81",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 16,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 2,
+        "quadratic_terms": 26,
+        "max_degree": 14,
+        "max_abs_h_times4": 6,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 64,
+        "valid_semantic_pairs": 256,
+        "local_product_cells": 6,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 256,
+      "cube_audit": {
+        "status": "independent_full_child_cube_verified",
+        "assignments": 65536,
+        "covered_semantic_pairs": 256,
+        "zero_states": 256,
+        "minimum_invalid_energy": 1,
+        "integer_arithmetic": true
+      },
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 16,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 2,
+          "quadratic_terms": 26,
+          "max_degree": 14,
+          "max_abs_h_times4": 6,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 64,
+          "valid_semantic_pairs": 256,
+          "local_product_cells": 6,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 256,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 6,
+      "bounded_fanout": false,
+      "parent_kind": "free_affine_unit_cube",
+      "affine_branch_route": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 21,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 35,
+        "max_degree": 13,
+        "max_abs_h_times4": 6,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 32,
+        "valid_semantic_pairs": 384,
+        "local_product_cells": 10,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 384,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 31,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 45,
+          "max_degree": 13,
+          "max_abs_h_times4": 6,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 32,
+          "valid_semantic_pairs": 384,
+          "local_product_cells": 10,
+          "local_COPY_cells": 10,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 512,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 8,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "47b2decd1304fefe72e923980668f19f2a71c57ea35d49163c320cfdcfe32b71",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 20,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 2,
+        "quadratic_terms": 37,
+        "max_degree": 18,
+        "max_abs_h_times4": 6,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 128,
+        "valid_semantic_pairs": 512,
+        "local_product_cells": 8,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 512,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 20,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 2,
+          "quadratic_terms": 37,
+          "max_degree": 18,
+          "max_abs_h_times4": 6,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 128,
+          "valid_semantic_pairs": 512,
+          "local_product_cells": 8,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 1024,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 9,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "2bcf22ef874fa83292c9c2df7cef2943ef134d81a92d484b542a38c4ba03a58c",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 25,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 51,
+        "max_degree": 22,
+        "max_abs_h_times4": 8,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 256,
+        "valid_semantic_pairs": 1024,
+        "local_product_cells": 10,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 1024,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 25,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 51,
+          "max_degree": 22,
+          "max_abs_h_times4": 8,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 256,
+          "valid_semantic_pairs": 1024,
+          "local_product_cells": 10,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 512,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 7,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "1791f2a7b72251acfa289cd5ddb334f82dc8022c61f9df75a72fb09afe78fe81",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 26,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 50,
+        "max_degree": 17,
+        "max_abs_h_times4": 7,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 64,
+        "valid_semantic_pairs": 768,
+        "local_product_cells": 13,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 768,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 38,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 62,
+          "max_degree": 17,
+          "max_abs_h_times4": 7,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 64,
+          "valid_semantic_pairs": 768,
+          "local_product_cells": 13,
+          "local_COPY_cells": 12,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 1024,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 8,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "47b2decd1304fefe72e923980668f19f2a71c57ea35d49163c320cfdcfe32b71",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 32,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 67,
+        "max_degree": 21,
+        "max_abs_h_times4": 9,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 128,
+        "valid_semantic_pairs": 1536,
+        "local_product_cells": 17,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 1536,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 48,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 83,
+          "max_degree": 21,
+          "max_abs_h_times4": 9,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 128,
+          "valid_semantic_pairs": 1536,
+          "local_product_cells": 17,
+          "local_COPY_cells": 16,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 2048,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 10,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "36811edca3523333c827981ef5ee401f87e67ca575afacc5923f04b15f913e1f",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 31,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 67,
+        "max_degree": 28,
+        "max_abs_h_times4": 9,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 512,
+        "valid_semantic_pairs": 2048,
+        "local_product_cells": 13,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 2048,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 31,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 67,
+          "max_degree": 28,
+          "max_abs_h_times4": 9,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 512,
+          "valid_semantic_pairs": 2048,
+          "local_product_cells": 13,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 2048,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 9,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "2bcf22ef874fa83292c9c2df7cef2943ef134d81a92d484b542a38c4ba03a58c",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 40,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 90,
+        "max_degree": 27,
+        "max_abs_h_times4": 11,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 256,
+        "valid_semantic_pairs": 3072,
+        "local_product_cells": 22,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 3072,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 60,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 110,
+          "max_degree": 27,
+          "max_abs_h_times4": 11,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 256,
+          "valid_semantic_pairs": 3072,
+          "local_product_cells": 22,
+          "local_COPY_cells": 20,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 4096,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 11,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "4731f1120c2d84378b200ae9e4d7b5daf6bfc2ba110d81477450b2afeff99842",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserve_maxq2": true,
+      "metrics": {
+        "variables": 38,
+        "auxiliary_bits": 0,
+        "maxQ": 2,
+        "max_raw_including_constant": 5,
+        "quadratic_terms": 91,
+        "max_degree": 34,
+        "max_abs_h_times4": 8,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 1024,
+        "valid_semantic_pairs": 4096,
+        "local_product_cells": 16,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 4096,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 38,
+          "auxiliary_bits": 0,
+          "maxQ": 2,
+          "max_raw_including_constant": 5,
+          "quadratic_terms": 91,
+          "max_degree": 34,
+          "max_abs_h_times4": 8,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 1024,
+          "valid_semantic_pairs": 4096,
+          "local_product_cells": 16,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 4096,
+      "target": 4,
+      "valuation": 2,
+      "residual_width": 10,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "36811edca3523333c827981ef5ee401f87e67ca575afacc5923f04b15f913e1f",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 49,
+        "auxiliary_bits": 0,
+        "maxQ": 3,
+        "max_raw_including_constant": 3,
+        "quadratic_terms": 115,
+        "max_degree": 33,
+        "max_abs_h_times4": 14,
+        "max_abs_J_times4": 2,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 512,
+        "valid_semantic_pairs": 6144,
+        "local_product_cells": 28,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 1,
+        "gated_high_cells": 4,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 6144,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 75,
+          "auxiliary_bits": 0,
+          "maxQ": 3,
+          "max_raw_including_constant": 3,
+          "quadratic_terms": 141,
+          "max_degree": 33,
+          "max_abs_h_times4": 14,
+          "max_abs_J_times4": 2,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 512,
+          "valid_semantic_pairs": 6144,
+          "local_product_cells": 28,
+          "local_COPY_cells": 26,
+          "domain_wall_cells": 1,
+          "gated_high_cells": 4,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 8192,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 12,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "9471f84a4e90d8663e94adf2ab797af782f138100c573e8cfe9123ca674c6db6",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 46,
+        "auxiliary_bits": 0,
+        "maxQ": 6,
+        "max_raw_including_constant": 6,
+        "quadratic_terms": 165,
+        "max_degree": 42,
+        "max_abs_h_times4": 20,
+        "max_abs_J_times4": 6,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 2048,
+        "valid_semantic_pairs": 8192,
+        "local_product_cells": 20,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 8192,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 46,
+          "auxiliary_bits": 0,
+          "maxQ": 6,
+          "max_raw_including_constant": 6,
+          "quadratic_terms": 165,
+          "max_degree": 42,
+          "max_abs_h_times4": 20,
+          "max_abs_J_times4": 6,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 2048,
+          "valid_semantic_pairs": 8192,
+          "local_product_cells": 20,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 16384,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 13,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "923f3a2875f04f877b09442b1e43707fc90d6ff65b5f85b1c4dc0706c29b1db8",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 57,
+        "auxiliary_bits": 0,
+        "maxQ": 18,
+        "max_raw_including_constant": 18,
+        "quadratic_terms": 334,
+        "max_degree": 54,
+        "max_abs_h_times4": 26,
+        "max_abs_J_times4": 18,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 4096,
+        "valid_semantic_pairs": 16384,
+        "local_product_cells": 26,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 16384,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 57,
+          "auxiliary_bits": 0,
+          "maxQ": 18,
+          "max_raw_including_constant": 18,
+          "quadratic_terms": 334,
+          "max_degree": 54,
+          "max_abs_h_times4": 26,
+          "max_abs_J_times4": 18,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 4096,
+          "valid_semantic_pairs": 16384,
+          "local_product_cells": 26,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 32768,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 14,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "44e27d10c287a212e2d018c3095a6ca365c797fcee6f1b3a5bf4e04fc8d48d83",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 68,
+        "auxiliary_bits": 0,
+        "maxQ": 6,
+        "max_raw_including_constant": 6,
+        "quadratic_terms": 222,
+        "max_degree": 62,
+        "max_abs_h_times4": 30,
+        "max_abs_J_times4": 6,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 8192,
+        "valid_semantic_pairs": 32768,
+        "local_product_cells": 30,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 32768,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 68,
+          "auxiliary_bits": 0,
+          "maxQ": 6,
+          "max_raw_including_constant": 6,
+          "quadratic_terms": 222,
+          "max_degree": 62,
+          "max_abs_h_times4": 30,
+          "max_abs_J_times4": 6,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 8192,
+          "valid_semantic_pairs": 32768,
+          "local_product_cells": 30,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    },
+    {
+      "modulus": 65536,
+      "target": 2,
+      "valuation": 1,
+      "residual_width": 15,
+      "bounded_fanout": false,
+      "parent_kind": "shared_unit_catalog",
+      "parent_leaf_sha256": "246d35a19cf409a39b40564f551f970773575802c9868410c79d8621ab413789",
+      "parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+      "affine_branch_route": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "metrics": {
+        "variables": 81,
+        "auxiliary_bits": 0,
+        "maxQ": 8,
+        "max_raw_including_constant": 8,
+        "quadratic_terms": 358,
+        "max_degree": 74,
+        "max_abs_h_times4": 36,
+        "max_abs_J_times4": 8,
+        "dense_matrix_allocated": false
+      },
+      "component_proof": {
+        "status": "exact_routed_valuation_components_verified",
+        "parent_unit_pairs": 16384,
+        "valid_semantic_pairs": 65536,
+        "local_product_cells": 36,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "gated_high_cells": 2,
+        "complete_polynomial_identity": true,
+        "integer_arithmetic": true,
+        "changed_columns_paid_once": true,
+        "unit_compiler_proved": false
+      },
+      "every_semantic_pair_constructively_replayed": 65536,
+      "bounded_fanout_variant": {
+        "metrics": {
+          "variables": 81,
+          "auxiliary_bits": 0,
+          "maxQ": 8,
+          "max_raw_including_constant": 8,
+          "quadratic_terms": 358,
+          "max_degree": 74,
+          "max_abs_h_times4": 36,
+          "max_abs_J_times4": 8,
+          "dense_matrix_allocated": false
+        },
+        "component_proof": {
+          "status": "exact_routed_valuation_components_verified",
+          "parent_unit_pairs": 16384,
+          "valid_semantic_pairs": 65536,
+          "local_product_cells": 36,
+          "local_COPY_cells": 0,
+          "domain_wall_cells": 0,
+          "gated_high_cells": 2,
+          "complete_polynomial_identity": true,
+          "integer_arithmetic": true,
+          "changed_columns_paid_once": true,
+          "unit_compiler_proved": false
+        }
+      }
+    }
+  ],
+  "seconds": 1.3544190768152475,
+  "subsequent_verified_parent_rebindings": [
+    {
+      "modulus": 512,
+      "target": 2,
+      "unit_parent": 256,
+      "parent_leaf_sha256": "47b2decd1304fefe72e923980668f19f2a71c57ea35d49163c320cfdcfe32b71",
+      "component_proof": {
+        "status": "exact_compositional_soundness_and_completeness_verified",
+        "parent_cube_assignments": 512,
+        "parent_unit_pairs": 128,
+        "valid_semantic_pairs": 512,
+        "local_product_cells": 10,
+        "local_COPY_cells": 0,
+        "domain_wall_cells": 0,
+        "all_domain_wall_decoder_positions_proved": true,
+        "complete_polynomial_identity": true,
+        "child_full_cube_enumerated": false,
+        "integer_arithmetic": true,
+        "scope": "non-unit targets when t>0; unit case t=0 simply returns its parent"
+      },
+      "cube_audit": {
+        "status": "independent_full_child_cube_verified",
+        "assignments": 2097152,
+        "covered_semantic_pairs": 512,
+        "zero_states": 512,
+        "minimum_invalid_energy": 1,
+        "integer_arithmetic": true
+      }
+    }
+  ],
+  "appended_recipe_epoch": {
+    "base_json_sha256": "c8ff77eb39c3fb6da17e50b20741ffbc933e70dd7d8510009103fc43a5b9bf47",
+    "unit_parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+    "canonical_targets": [
+      [
+        512,
+        4
+      ],
+      [
+        1024,
+        4
+      ],
+      [
+        2048,
+        2
+      ],
+      [
+        2048,
+        4
+      ],
+      [
+        4096,
+        2
+      ]
+    ]
+  },
+  "affine_routing_epoch": {
+    "base_sha256": "aa34d913cdedc9c9df131836a1620679dfc0d297205fa4b9deb890155819c6b0",
+    "unit_parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+    "improved": [
+      [
+        64,
+        2
+      ],
+      [
+        64,
+        4
+      ],
+      [
+        128,
+        2
+      ],
+      [
+        128,
+        4
+      ],
+      [
+        256,
+        2
+      ],
+      [
+        256,
+        4
+      ],
+      [
+        512,
+        2
+      ],
+      [
+        1024,
+        2
+      ],
+      [
+        512,
+        4
+      ],
+      [
+        1024,
+        4
+      ],
+      [
+        2048,
+        2
+      ],
+      [
+        2048,
+        4
+      ],
+      [
+        4096,
+        2
+      ],
+      [
+        4096,
+        4
+      ],
+      [
+        8192,
+        2
+      ],
+      [
+        16384,
+        2
+      ],
+      [
+        32768,
+        2
+      ],
+      [
+        65536,
+        2
+      ]
+    ]
+  },
+  "maxq2_preservation_epoch": {
+    "base_sha256": "28954dfcc5f2681d6dcc3912cc31c80d557168a2af7a0a8a9d2b87d4a81bf0f4",
+    "unit_parent_catalog_sha256": "e83733720860eb47cbdb25a37a448716cbebd6c0717d9c8826aed693ba281b0a",
+    "improved": [
+      [
+        64,
+        2
+      ],
+      [
+        128,
+        2
+      ],
+      [
+        256,
+        2
+      ],
+      [
+        512,
+        2
+      ],
+      [
+        1024,
+        2
+      ],
+      [
+        2048,
+        2
+      ],
+      [
+        4096,
+        2
+      ]
+    ]
+  }
+}

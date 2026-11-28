@@ -1,0 +1,18 @@
+{
+  "format": "cryptoqubo.dyadic512-matched-pair-lift-audit.v1",
+  "scope": "necessary restricted-LP test for affine congruent lifts of the verified modulus-256 zero chart plus one matched high bit per side",
+  "bounded_two": {
+    "coefficient_bound": 2,
+    "distinct_affine_lift_charts": 1024,
+    "restricted_lp_feasible": 0,
+    "feasible_lift_masks": [],
+    "elapsed_seconds": 18.631095200020354
+  },
+  "unbounded": {
+    "coefficient_bound": null,
+    "distinct_affine_lift_charts": 1024,
+    "restricted_lp_feasible": 0,
+    "feasible_lift_masks": [],
+    "elapsed_seconds": 19.501057300018147
+  }
+}

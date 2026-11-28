@@ -1,0 +1,19 @@
+# Three-input Boolean PARITY-READOUT technology cells;generated,do not edit.
+# 16affine cosets cover256functions. XOR is readout,not a free ordinary output wire.
+# Every cell cube verified;state counts are constructive upper bounds,not global optima.
+q=0 cubic=0 truth=0 states=0 vars=3 max|Q|=0 nnz=0 decoder_const=0 decoder_inputs=0 decoder_states=() Q=(0, 0, 0, 0, 0, 0, 0)
+q=1 cubic=0 truth=136 states=1 vars=4 max|Q|=2 nnz=5 decoder_const=0 decoder_inputs=2 decoder_states=(1,) Q=(0, 1, 0, 1, -1, 0, 2, 0, -2, 0, 0)
+q=2 cubic=0 truth=160 states=1 vars=4 max|Q|=2 nnz=5 decoder_const=0 decoder_inputs=4 decoder_states=(1,) Q=(0, 0, 1, 1, 0, -1, 2, 0, 0, -2, 0)
+q=3 cubic=0 truth=40 states=2 vars=5 max|Q|=2 nnz=10 decoder_const=0 decoder_inputs=6 decoder_states=(1, 1) Q=(0, 1, 1, 1, 1, -1, -1, 2, 2, 0, -2, 0, 0, -2, 0, 0)
+q=4 cubic=0 truth=192 states=1 vars=4 max|Q|=2 nnz=5 decoder_const=0 decoder_inputs=4 decoder_states=(1,) Q=(0, 0, 1, 1, 0, 0, 0, -1, 2, -2, 0)
+q=5 cubic=0 truth=72 states=2 vars=5 max|Q|=2 nnz=10 decoder_const=0 decoder_inputs=5 decoder_states=(1, 1) Q=(1, 0, 1, 1, 1, -1, 0, -2, 0, -1, 2, 2, 0, -2, 0, 0)
+q=6 cubic=0 truth=96 states=2 vars=5 max|Q|=2 nnz=10 decoder_const=0 decoder_inputs=3 decoder_states=(1, 1) Q=(1, 1, 0, 1, 1, 0, -1, -2, 0, -1, 0, -2, 2, 2, 0, 0)
+q=7 cubic=0 truth=232 states=1 vars=4 max|Q|=2 nnz=9 decoder_const=0 decoder_inputs=6 decoder_states=(1,) Q=(0, 1, 1, 1, -1, -1, 2, 1, -2, -2, 0)
+q=0 cubic=1 truth=128 states=2 vars=5 max|Q|=2 nnz=12 decoder_const=0 decoder_inputs=0 decoder_states=(1, 1) Q=(0, 1, 1, 2, 1, -1, -1, 1, 2, 1, -2, 0, -2, 0, -2, 0)
+q=1 cubic=1 truth=8 states=2 vars=5 max|Q|=2 nnz=12 decoder_const=0 decoder_inputs=0 decoder_states=(1, 1) Q=(-1, 2, -1, 0, 1, -1, 1, 1, 2, -1, -2, 0, 2, 0, -2, 1)
+q=2 cubic=1 truth=32 states=2 vars=5 max|Q|=2 nnz=12 decoder_const=0 decoder_inputs=0 decoder_states=(1, 1) Q=(-1, -1, 2, 0, 1, 1, -1, 1, 2, -1, 2, 0, -2, 0, -2, 1)
+q=3 cubic=1 truth=168 states=2 vars=5 max|Q|=2 nnz=11 decoder_const=1 decoder_inputs=1 decoder_states=(1, 1) Q=(-1, 0, 0, 2, -1, 1, 1, -1, 2, 1, -2, 0, -2, 0, 2, 1)
+q=4 cubic=1 truth=64 states=2 vars=5 max|Q|=2 nnz=12 decoder_const=0 decoder_inputs=0 decoder_states=(1, 1) Q=(-1, -1, 2, 0, 1, 1, -1, 2, 0, -1, 1, 2, -2, 0, -2, 1)
+q=5 cubic=1 truth=200 states=2 vars=5 max|Q|=2 nnz=11 decoder_const=1 decoder_inputs=2 decoder_states=(1, 1) Q=(0, -1, 0, 2, -1, 1, 1, -2, 0, 1, -1, 2, -2, 0, 2, 1)
+q=6 cubic=1 truth=224 states=2 vars=5 max|Q|=2 nnz=11 decoder_const=1 decoder_inputs=4 decoder_states=(1, 1) Q=(0, 0, -1, 2, -1, 1, 1, -2, 0, 1, -2, 0, -1, 2, 2, 1)
+q=7 cubic=1 truth=104 states=2 vars=5 max|Q|=2 nnz=13 decoder_const=0 decoder_inputs=7 decoder_states=(1, 1) Q=(1, 1, 1, 1, 1, -1, -1, 1, -2, 1, -2, 0, -2, 0, 2, 0)

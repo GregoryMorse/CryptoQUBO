@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049Md5WordAdditionChallenge",
+  "solution_module": "CryptoQUBO.Md5OperationQubo",
+  "theorem_names": [
+    "CryptoQUBO.md5_word_addition_relation",
+    "CryptoQUBO.hash_mixed_allocated_word_sum_encodes",
+    "CryptoQUBO.joinAssignment._proof_2",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.additionPairIndex._proof_2",
+    "CryptoQUBO.hash_block_word_of_flat_bits"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,632 @@
+\documentclass[9pt,a4paper]{amsart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[libertine]{newtxmath}
+\usepackage[tt=false]{libertine}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks]{hyperref}
+\newif\iferratareview
+\erratareviewtrue % Set false to omit struck originals when submitting the errata.
+\newcommand{\errata}[1]{{\color{blue}\relax#1}}
+\newcommand{\erratamathdeleted}[2]{{\let\left\relax\let\right\relax\text{\sout{\ensuremath{#1#2}}}}}
+\newcommand{\erratadeleted}[1]{\iferratareview{\color{blue}\ifmmode\mathpalette\erratamathdeleted{#1}\else\sout{#1}\fi}\fi}
+\newcommand{\erratareplace}[2]{\erratadeleted{#1}\iferratareview\ifmmode\,\else\hspace{0.15em}\fi\fi\errata{#2}}
+\setcounter{MaxMatrixCols}{20}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title[Errata to On Optimal QUBO Encoding]{Errata to\\[3pt]\large On Optimal QUBO Encoding of Boolean Logic,\\
+(Max-)3-SAT and (Max-)k-SAT with Integer Programming}
+\author{Gregory Morse}
+\author{Tam\'{a}s Kozsik}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+\vspace{-12pt}
+\begin{center}
+ICACS 2023, DOI: \href{https://doi.org/10.1145/3631908.3631929}{10.1145/3631908.3631929}
+\end{center}
+This errata sheet lists corrections to the published paper.
+Blue text marks corrections; replaced or deleted text is retained in blue strikethrough for author review.
+Page references are to the nine-page published paper.
+
+\section*{1. Table 1: conditional CNF (page 1)}
+In the \emph{CNF form} column, replace the ternary conditional entry with
+% ERRATA-OLD-CNF
+\[
+\erratareplace{(a\wedge b)\vee(\neg a\wedge c)}
+              {(\neg a\vee b)\wedge(a\vee c)}.
+\]
+The original expression is the equivalent DNF of the same conditional.
+
+\section*{2. QUBO and ILP definitions (pages 1--2)}
+The binary-vector domain in the QUBO definition is
+% ERRATA-OLD-DOMAIN
+\[
+x\erratareplace{=}{\in}\{0,1\}^{k}.
+\]
+In the ILP definition, the constraints are
+% ERRATA-OLD-ILP
+\[
+ A_{ub}x\leq b_{ub}\erratadeleted{x},\qquad
+ A_{eq}x\erratareplace{\leq}{=}b_{eq},\qquad l\leq x\leq u.
+\]
+
+\section*{3. Algorithm 1: covering sets (page 6)}
+The constant term in the initialization of $b$ is
+% ERRATA-G015
+\[
+ b\gets\left[-n+1,\ 1,\ \frac{n(n\erratareplace{+}{-}1)}{2}\right].
+\]
+In the weight-adjustment loop, read $S_v[i]$, double the carried weight,
+and make the second block the \textbf{else} branch:
+% ERRATA-G016
+\[
+\begin{array}{l}
+\text{while}\ c_s\neq0\ \text{do}\\
+\quad\text{if}\ c_s>S_v[i]\ \text{then}\\
+\qquad c_s\gets c_s-\erratareplace{S}{S_v}[i],\\
+\qquad S_v[i]\gets\erratareplace{\lfloor\frac{S_v[i]}{2}\rfloor}{2S_v[i]},
+       \quad i\gets i-1;\\
+\quad\erratareplace{\text{end}}{\text{else}}\\
+\qquad S_v[i]\gets S_v[i]+c_s,\quad c_s\gets0;\\
+\quad\errata{\text{end}}\\
+\text{end}.
+\end{array}
+\]
+
+\newpage
+\section*{3. Algorithm 1 (continued)}
+In the diagnostic array $S_c$, make these three local replacements:
+% ERRATA-G017
+\[
+\begin{aligned}
+&\frac{b[1]i(i\erratareplace{+}{-}1)}{2},\\[3pt]
+&\erratareplace{S_i}{S_s}[k],\\[3pt]
+&j\in[0..2^{n_s}\errata{-1}].
+\end{aligned}
+\]
+The index $j$ enumerates exactly the $2^{n_s}$ auxiliary bit masks.
+
+\section*{4. Table 6: signed 4-SAT formulas (page 7)}
+Only the indicated signs change in the last three rows.
+
+\textbf{Row 3:} $a\vee b\vee \neg c\vee \neg d$.
+% ERRATA-G012
+\[
+(2s-1)(a+b)+(2-2s)(c+d)+a(b-c-d)-b(c\erratareplace{-}{+}d)+cd-s+1
+\]
+
+\textbf{Row 4:} $a\vee \neg b\vee \neg c\vee \neg d$.
+% ERRATA-G013
+\[
++b+c+d-a(b\erratareplace{-}{+}c\erratareplace{-}{+}d)+b(c+d)+cd+2s(a-b-c-d)+s
+\]
+
+\textbf{Row 5:} $\neg a\vee \neg b\vee \neg c\vee \neg d$.
+% ERRATA-G014
+\[
++a(b+c+d)+b(c+d)+cd-2s(a\erratareplace{-}{+}b\erratareplace{-}{+}c\erratareplace{-}{+}d)+3s
+\]
+
+
+\newpage
+\section*{5. ILP synthesis: prescribed and alternative substitutions (page 2)}
+In the upper-inequality rows for unsatisfied inputs, use the same input selection
+as in the right-hand side and negate the feature row:
+% ERRATA-SYN-UNSAT
+\[
+ A_{ub}=\bigcup_{\substack{i\in[1..2^n]\\v_i\erratareplace{=}{\neq}0}}
+       \errata{-}\operatorname{constr}(X_i,S_i),\qquad
+ b_{ub}=\bigcup_{\substack{i\in[1..2^n]\\v_i\neq0}}-v_i .
+\]
+Thus $A_{ub}X\le b_{ub}$ imposes energy at least $v_i$.
+
+For the alternative-substitution rows, the nonzero Boolean mask flips the
+prescribed substitution bits using exclusive OR. The feature rows are again negated:
+% ERRATA-SYN-MASK
+\[
+\begin{aligned}
+ A_{ub}\gets A_{ub}\cup
+ \bigcup_{\substack{i\in[1..2^n],\,T\in\{0,1\}^{n_s}\\
+                    T\neq\{0\}^{\erratareplace{n^s}{n_s}}}}
+ &\errata{-}\operatorname{constr}
+       \bigl(X_i,T\erratareplace{-}{\oplus}S_i\bigr),\\
+ B_{ub}\gets B_{ub}\cup
+ \bigcup_{\substack{i\in[1..2^n]\errata{,\,T\in\{0,1\}^{n_s}}\\
+                    \errata{T\neq\{0\}^{n_s}}}}&-v_i .
+\end{aligned}
+\]
+The mask is applied componentwise. Every substitution other than $S_i$ is reached by a nonzero mask. The stated parsimonious variant uses the same rows with right-hand
+side $-v_i-1$ when $v_i=0$.
+
+\section*{6. McCormick constraints (page 2)}
+The last inequality uses the uppercase coefficient bound $C$:
+% ERRATA-SYN-MCCORMICK
+\[
+ m_{i,j}+\erratareplace{c}{C}s_j-m_i\le C .
+\]
+Together with the other three printed inequalities and $-C\le m_i\le C$,
+these constraints give exactly $m_{i,j}=m_i s_j$.
+
+\section*{7. Figure 1: upper inequalities and auxiliary-use row (page 3)}
+In the block labelled $A_{ub}$, change its matrix relation:
+% ERRATA-SYN-FIGURE-INEQUALITY
+\[
+ [\,A_{ub}\,]X\erratareplace{=}{\le}
+ \begin{bmatrix}-1&-1&0&0&-1&-1&0&-1&-1&-1&-1&0&0&\cdots&0\end{bmatrix}^{\intercal}.
+\]
+The $A_{eq}$ block keeps equality.
+
+When $y_{\{s_0\}}$ is the sum of the absolute-coefficient variables whose labels
+contain $s_0$, include their coefficient bound:
+% ERRATA-SYN-AUX-BOUND
+\[
+ y_{\{s_0\}}-(n+n_s)\errata{C}z_{s_0}\le0 .
+\]
+For the printed $n=3$, $n_s=1$, $C=12$ example, replace the last matrix coefficient
+$\erratareplace{-4}{-48}$.
+
+The printed polynomial coefficients are retained. With the corresponding
+$y_i=|x_i|$ and $z_i=0$ for $x_i=0$ and $z_i=1$ otherwise, the displayed solution is feasible
+for the corrected four equality and 43 upper-inequality rows. Its objective is
+2305 and its zero-energy assignments are precisely
+$a\oplus b\oplus c=1$ with $s_0=a\vee b$.
+
+
+\newpage
+\section*{8. Truth-table function index (page 3)}
+In the sentence preceding Table 4, use binary place-value weights:
+% ERRATA-TRUTH-INDEX
+\[
+ \sum_{a,b,c\in\{0,1\}^{3}}
+ \erratareplace{(4a+2b+c)}{2^{(4a+2b+c)}} f(a,b,c).
+\]
+Here the Boolean values of $a$, $b$, $c$ and $f(a,b,c)$ are read as $0$ or $1$.
+The corrected expression uniquely codes each truth table by an integer in
+$[0,255]$, with the input position $4a+2b+c$ selecting its binary digit.
+The indices and formulas already printed in Table 4 are retained.
+
+
+\newpage
+\section*{9. Counting capacity (page 5)}
+In the paragraph introducing the count construction, make these local replacements:
+% ERRATA-COUNT-CAPACITY
+\begin{quote}
+It is clear that up to
+$\erratareplace{2^{n_s}-1}{2(2^{n_s}-1)}$
+count values are covered. Including
+\erratareplace{the other values}{the two highest satisfying counts}
+mentioned, we have
+\[
+ \erratareplace{2^{n_s}-1+3}{2(2^{n_s}-1)+2}=2^{n_s+1}.
+\]
+\end{quote}
+Each of the $2^{n_s}$ auxiliary bit patterns supplies at most two population
+roots. The zero auxiliary pattern supplies $n-1$ and $n$; the other patterns
+supply at most $2(2^{n_s}-1)$ counts. Overlap can reduce the number of distinct
+counts. The falsifying population count $0$ is excluded from this capacity.
+The formula $n_s=\lceil\log_2 n\rceil-1$ and the constructive bound
+$n+m\lfloor\log_2(k-1)\rfloor$ are retained.
+
+
+\newpage
+\section*{10. Auxiliary-count examples (page 5)}
+For the clause sizes $k=[4..10]$, correct the two indicated entries in
+the sequence stated before Algorithm 1:
+% ERRATA-KSAT-COUNT-EXAMPLES
+\[
+ \erratareplace{2}{1},\ 2,\ 2,\ 2,\ \erratareplace{3}{2},\ 3,\ 3.
+\]
+These are the values of $\lfloor\log_2(k-1)\rfloor$ for
+$k=4,5,6,7,8,9,10$, respectively.
+The general formula and the encodings in Table 5 are retained.
+
+
+\newpage
+\section*{11. Greedy clause grouping (page 3)}
+The maximum-frequency pair procedure is a greedy grouping method.
+Qualify the two minimum claims in its introductory paragraph:
+% ERRATA-GREEDY-GROUPING
+\begin{quote}
+To find the \erratareplace{optimal}{greedy} clause groups, a greedy algorithm
+can make a dictionary of all literal pairs.
+\end{quote}
+\begin{quote}
+This ensures
+\erratareplace{a minimum number of variables}{no more than $n+m$ variables}
+(although not guaranteed to be the most sparse).
+\end{quote}
+Each selected pair removes all remaining clauses containing it.
+Every nonempty iteration removes at least one clause, so the procedure
+terminates after at most $m$ groups and covers all $m$ clauses.
+With one shared auxiliary for each selected pair, the number of variables
+is $n+g\le n+m$, where $g$ is the number of groups.
+The method does not guarantee a globally minimum group count.
+The shared-pair encodings and the stated conditional size estimates are retained.
+
+
+\newpage
+\section*{12. Ternary coefficient bound (page 2)}
+Qualify the substitution domain in the sentence stating $C=12$:
+% ERRATA-TERNARY-C12-DOMAIN
+\begin{quote}
+So $C=12$ will be sufficient for three variable Boolean functions
+\erratareplace{regardless of substitutions}{for each of the eight universal binary substitutions}.
+\end{quote}
+These are AND, NAND, OR, NOR, IMPLY, NIMPLY, converse IMPLY and converse NIMPLY.
+For every ternary truth table and each of these choices, a constructive integer
+quadratic has nonconstant coefficient magnitudes at most $11$, and constant
+offset in $[0,12]\subseteq[0,2C]$. It realizes unit violation cost and has a
+strictly preferred auxiliary witness, uniquely attaining zero on satisfying inputs.
+The unrestricted prescribed-substitution reading is false: the constant-false
+substitution cannot encode odd parity, even without a coefficient bound.
+The coefficient suggestions for general arity are not asserted by this ternary result.
+
+
+\newpage
+\section*{13. Coefficient search domains (page 2)}
+For the coefficient-box paragraph in Section 2, make these minimal corrections:
+\begin{quote}
+We can set a constant maximum and minimum boundary
+\erratareplace{$u=\{C\}^n, l=\{-C\}^n$}{$u=\{C\}^r, l=\{-C\}^r$}
+for all coefficients except the constant which should be in interval $[0..2C]$.
+\errata{Here $r=(n+n_s)(n+n_s+1)/2$ counts the linear and distinct quadratic
+coefficients of all primary and auxiliary variables.}
+A reasonable choice for $C$ is $(n)(n+1)$ since this
+\erratareplace{represents all pairs of original variables linear and quadratic terms}{is twice the number of linear and distinct quadratic coefficients of the original variables, used as a heuristic search cap}.
+\erratareplace{A more relaxed choice}{Another heuristic choice} of $C$ would be $2^{n+n_s}$.
+\end{quote}
+\errata{The constant is a separate coordinate: its nonnegative lower endpoint follows
+from nonnegative energy at the all-zero assignment, while $2C$ is an imposed
+search limit. Increasing $C$ enlarges the coefficient box. The second suggested
+cap is not always larger: at $n=3,n_s=0$, it is $8$, whereas $n(n+1)=12$.
+Neither general-arity cap is a universal feasibility bound or an optimality claim;
+the Boolean semantic constraints of the ILP remain required.
+The previously corrected $C=12$ ternary substitution statement in Section 12
+is retained unchanged. The symbol $n_s$ in the preceding objective paragraph
+counts Boolean auxiliary variables, giving $2^{n_s}$ assignments; specifying
+an objective does not assert that a search attains an unrestricted optimum.}
+
+
+\newpage
+\section*{14. Truth-table index and feature row (page 2)}
+In the paragraph defining $\operatorname{constr}(X_i,S_i)$, repair the
+truth-table index (the rows are numbered $1,\ldots,2^n$):
+\[
+ v_i=1-f(X_i),\qquad
+ \erratareplace{j=\sum\limits_{j\in[1..n]}2^{j-1}x_{i,j}}
+ {i-1=\sum\limits_{j\in[1..n]}2^{j-1}x_{i,j}}.
+\]
+Restrict the last quadratic block of the feature row to distinct auxiliary pairs:
+\[
+ \erratareplace{\sum\limits_{j,k\in[1..n_s]}s_{i,j}s_{i,k}}
+ {\sum\limits_{j,k\in[1..n_s],\ j<k}s_{i,j}s_{i,k}}.
+\]
+\errata{Here the feature-row $\cup$ denotes ordered concatenation, and the
+indexed monomial blocks list coordinates rather than sum their entries or form
+set unions. Keep the printed order: primary linear terms, primary pairs $j<k$,
+primary--auxiliary products, auxiliary linear terms, auxiliary pairs $j<k$,
+and the constant coordinate $1$. Their coefficient-weighted dot product is
+exactly the quadratic energy, including its offset. Diagonal Boolean products
+are linear terms and reversed pairs are duplicates.}
+
+\errata{The prescribed auxiliary coordinate is $s_{i,k}=g_k(X_i)$.
+For Boolean $f$, $v_i=0$ precisely when $f(X_i)=1$ and $v_i=1$ otherwise.
+Keep $A_{eq}$ and $b_{eq}$: their selected prescribed rows require energy zero.
+For unsatisfied inputs use the signed upper rows already corrected in Section 5:
+$-\operatorname{constr}(X_i,S_i)$ selected by $v_i\ne0$, with right-hand side
+$-v_i$. They require energy at least $1$. These rows constrain the prescribed
+assignment only; the additional alternative-substitution rows in the following
+paragraph remain necessary for a full Boolean encoding.}
+
+
+\newpage
+\section*{15. Zero-auxiliary test and search scope (page 2)}
+In the paragraph describing the first goal, replace the variable-count notation:
+\begin{quote}
+The first goal can be realized by solving the ILP without any substitution
+variables introduced making \erratareplace{$s=0$}{$n_s=0$} and not adding bad
+substitution constraints. After that confirms no solution,
+\erratareplace{then all ten various Boolean operators can be tried in succession to see which of them best meets the other goals}{then the ten nonconstant, nonprojection binary Boolean operators can be tried in succession to compare the other goals within the chosen coefficient bounds and candidate substitutions}.
+\end{quote}
+\errata{At $n_s=0$ the auxiliary assignment is unique and there are no alternative
+substitution rows. The remaining integer rows are equivalent to nonnegative
+quadratic energy whose zero set is exactly the satisfying inputs.
+For three primary variables, the explicit zero-auxiliary construction has
+constant in $[0,4]$, linear coefficients in $[-4,4]$ and distinct quadratic
+coefficients in $[-8,8]$, hence lies in the $C=12$ box. Thus the bounded
+zero-auxiliary test is complete at this arity. Exactly the previously classified
+30 truth tables require one auxiliary and the other 226 require none.
+The lower bound also holds for arbitrary real quadratic coefficients; the
+one-auxiliary AND construction lies in the $C=12$ box and proves sufficiency.
+At general arity, infeasibility within a chosen coefficient box alone does not
+prove unrestricted impossibility. Comparing a finite candidate search proves
+only the best result in that search, with coefficient sparsity and magnitude
+objectives requiring their own exact optimization evidence.}
+
+
+\newpage
+\section*{16. Absolute value, support and objective (page 2)}
+In the paragraph describing the secondary and tertiary objectives, make these
+minimal qualifications:
+\begin{quote}
+\erratareplace{To add the mathematical relationship}{To enforce at an optimum the mathematical relationship}
+$y_i=\lvert x_i\rvert$, \errata{use} the simple inequality constraints $-y_i\le x_i\le y_i$.
+\erratareplace{These inequalities are sufficient if}{For positive integer $C$, binary $z_i$, and an optimal integer solution, these inequalities are sufficient if}
+we adjust $c_y=\{1\}$ and $c_z=\{Cn_z\}$,
+$n_z=(n+n_s)(n+n_s+1)/2$, to the minimization goal function.
+The resulting procedure
+\erratareplace{allows for maximally efficient QUBO encoding of an arbitrary three variable Boolean formula}{minimizes nonconstant coefficient support and then its absolute-coefficient sum within the chosen coefficient box and substitution candidates}.
+\end{quote}
+\errata{Keep the printed weight $Cn_z$: it strictly prioritizes the secondary
+objective; no larger weight is needed. The inequalities alone give
+$y_i\ge |x_i|$. Together with $y_i\le Cz_i$ and binary $z_i$, they force
+$x_i=y_i=0$ when $z_i=0$ and $z_i=1$ whenever $x_i\ne0$.
+At an optimum the positive objective weights remove slack:
+$y_i=|x_i|$ and $z_i=0$ exactly when $x_i=0$ (equivalently $y_i=0$).
+The positive-$C$ hypothesis matters: at $C=0$ a zero coefficient with $y_i=0$
+and $z_i=1$ is feasible and has the same objective as its canonical indicator.}
+
+\errata{For bounded integer nonconstant coefficients, write
+$S=\#\{i:x_i\ne0\}$ and $L=\sum_i|x_i|$. Then
+$0\le S\le n_z$ and $S\le L\le CS\le Cn_z$.
+Consequently the scalar objective $Cn_zS+L$ orders coefficient vectors exactly
+by support first and $L$ second, including the zero-coordinate case.
+Each nonempty feasible bounded model has such an optimum. Its absolute/support
+extension is feasible and attains that objective; the constant offset remains
+part of the semantic constraints and has zero objective weight.
+The coordinate count $3n_z+1$ and the zero padding of $c$ are retained:
+$n_z$ coefficients, one offset, $n_z$ absolute-value variables, and $n_z$
+binary indicators. The ordinary integer dot product of this padded $c$ equals
+the stated linearized objective.}
+
+\errata{The optimality statement concerns the specified coefficient box and
+candidate substitutions. It does not assert unrestricted coefficient or
+substitution optimality. The following SciPy solver-correctness and
+16-variable timing sentences require separate implementation and empirical
+provenance; these mathematical proofs do not certify them.}
+
+\section*{17. Universal ternary substitutions and solver scope (page 3)}
+In the paragraph beginning ``We first note that most Boolean operator
+combinations of substitutions are universal,'' make the following minimal
+clarifications; every other clause is retained.
+\begin{quote}
+\erratareplace{We first note that most Boolean operator combinations of substitutions are universal.}{The eight binary substitutions AND, NAND, OR, NOR, NIMPLY, IMPLY, CNIMPLY and CIMPLY are universal for ternary predicates.}  \erratareplace{The ILP solver will find a formula}{The integer constraints admit a feasible formula} for every 3-variable Boolean function \erratareplace{regardless of choice}{for each of those eight substitutions}, \erratareplace{though the sparseness will vary}{and feasible formulas can have different sparsities}.  The exceptions are XOR (inequality) and XNOR (equality) which are never necessary over all 256 possible formulae.  Of the possibilities, 226 of them can be done without a substitution.  This is a surprising fact as it indicates that only 30 of the 3 variable formulae actually require substitutions.  This also gives indication that formulae with more variables may more often than not have representations with fewer than expected or no substitutions.  All of the substitution functions in these cases merely require a function of two variables, though three is also possible.
+\end{quote}
+\errata{Here feasibility means that the integer constraints have a solution; it does not certify a particular solver run. For example, the published OR- and NIMPLY-witness encodings of $a\vee b\vee c$ have five and six nonconstant coefficients, respectively. The larger-arity sentence is a suggestion for further investigation, not a proved frequency bound.}
+
+
+\section*{18. Arithmetic-operation count for covering sets (page 5)}
+In the paragraph preceding Algorithm~1, qualify the operation-count phrase:
+\begin{quote}
+\erratareplace{running in a very reasonable $\mathcal{O}(2^{n_s}n)$}{using $\mathcal{O}(2^{n_s}n)$ unit-cost arithmetic and indexed-array operations when the two mask-only sums are precomputed once per auxiliary mask}
+\end{quote}
+\errata{For each of the $2^{n_s}$ masks $j$, compute and store}
+\[
+\errata{A_j=\sum_{\substack{k\in[0..n_s-1]\\j\mathbin{\&}2^k\ne0}}S_v[k],\qquad
+B_j=\sum_{\substack{k\in[0..n_s-1]\\j\mathbin{\&}2^k\ne0}}S_s[k]
++\sum_{\substack{k,l\in[0..n_s-1],\,k<l\\j\mathbin{\&}2^k\ne0\\j\mathbin{\&}2^l\ne0}}S_v[k]S_v[l].}
+\]
+\errata{Use these same stored values for every population count $i\in[1..n]$:}
+\[
+\errata{S_c[i,j]=-(b[0]i+b[1]i(i-1)/2+b[2]+iA_j+B_j).}
+\]
+\errata{All table entries, zero choices and returned covering sets are unchanged.
+The operation count includes coefficient construction, table generation, zero
+selection and covering-set construction. Arithmetic, bit operations and indexed
+array accesses are unit-cost operations in this model. This is not a
+bit-complexity bound or a certification of empirical running times.}
+
+
+\newpage
+\section*{19. Clause-allocation comparison (pages 1 and 4)}
+% ERRATA-KSAT-GROWTH-ORDER
+In the abstract and in the paragraph beginning ``We hereby show that the
+optimal solution'', qualify the phrase
+\begin{quote}
+\erratareplace{asymptotic improvement}{strict allocation improvement}.
+\end{quote}
+\errata{The comparison is with the cited recursive clause allocation, for
+independently encoded full $k$-input clauses. It is not a claim of a smaller
+asymptotic growth order or a minimum over whole-formula shared allocations.
+Write $L(k)=\lfloor\log_2(k-1)\rfloor$ for our auxiliary count and $A(k)$ for
+the cited recursive count, with base values $A(0)=A(1)=A(2)=0$, $A(3)=1$ and
+$A(k)=\operatorname{size}(k)+A(\operatorname{size}(k))$ for $k\ge4$.
+Here $\operatorname{size}(k)=\lfloor\log_2 k\rfloor+1$ for positive $k$.
+The exact comparison is}
+\[
+\errata{L(k)<A(k)\le6L(k)\qquad(k\ge4).}
+\]
+\errata{Both auxiliary counts therefore have logarithmic growth order.
+The additive saving is unbounded: for every integer $r\ge0$,}
+\[
+\errata{k\ge2^{\,2^r+2}\quad\Longrightarrow\quad L(k)+r<A(k).}
+\]
+\errata{For $m>0$ independently encoded clauses and $k\ge4$, this gives the
+strict total-variable comparison $n+mL(k)<n+mA(k)$.
+The formula $n+m\lfloor\log_2(k-1)\rfloor$, its exact clause-separable
+auxiliary optimum, and the previously corrected examples are retained.}
+
+
+\newpage
+\section*{20. Conjecture and coefficient growth (Section 2)}
+% ERRATA-COEFFICIENT-GROWTH-SCOPE
+In the paragraph beginning ``We can generally conjecture'', retain the
+variable-count proposal as a conjecture and qualify the coefficient-growth sentence:
+\begin{quote}
+\erratareplace{The other caveat, is that the coefficients will scale with order of $2^n$}
+{Coefficient magnitudes depend on the function and encoding and may grow substantially},
+making it so subdividing a formula to limit the coefficients may be necessary
+in practical applications, a strategy commonly used.
+\end{quote}
+\errata{No universal exponential growth law is established here.
+For example, the conjunction of all $n$ inputs is encoded, with no auxiliary
+variables, by the actual linear QUBO}
+\[
+\errata{q_n(x)=n-\sum_{i=1}^{n}x_i.}
+\]
+\errata{It is nonnegative on every Boolean assignment, and it is zero exactly
+when every input is true, including the empty conjunction when $n=0$.
+Its offset is $n$, every linear coefficient is $-1$, and every distinct
+quadratic coefficient is zero. Thus even a predicate involving every input
+need not have exponentially growing coefficients. This example does not
+exclude an exponential worst-case bound for other functions or encodings.
+The preceding general small-variable encoding and optimality proposal remains
+conjectural; no such theorem follows from this paragraph or this example.}
+
+\section*{21. Circuit-SAT variables and bounded preprocessing (page 5)}
+In the Circuit-SAT paragraph, distinguish existing input and gate/Tseitin wires
+from the further auxiliaries used to quadratize individual gate relations:
+\begin{quote}
+\erratareplace{If the Circuit-SAT is expressed in terms of any Boolean operators other than XOR and XNOR, then no QUBO substitution variables will be needed.  Otherwise one substitution QUBO variable corresponding to every unique XOR and XNOR clause in the formula is needed.}
+{For a circuit represented as a shared DAG of unary NOT and binary gates, the gate-wise construction uses no further QUBO auxiliaries for AND, OR, NAND, NOR, IMPLY, NIMPLY, CIMPLY or CNIMPLY. Each represented XOR or XNOR gate is allocated one further auxiliary. Input and gate/Tseitin wires are counted separately.}
+\end{quote}
+\errata{These are allocation counts for the stated construction, not a global
+minimum over all encodings of the circuit. A shared subexpression is represented
+by one DAG vertex; independently represented duplicate vertices are counted
+separately. Output complementation implements XNOR without a second auxiliary.
+For a binary DAG with $n$ input wires, $k$ represented gate vertices and $p$
+parity vertices, the gate-wise QUBO has $n+k+p$ variables. The same distinction
+applies to the paragraph's later ``will not require any substitutions'' wording.
+Negation can be absorbed into signed wires and gate relations; double negation
+preserves the original Boolean value. Tseitin clauses for these binary and unary
+gates have at most three literals.}
+
+At the end of the same paragraph, qualify the preprocessing complexity claim:
+\begin{quote}
+As the goal is simplification, not solving,
+\erratareplace{a depth limit in CDCL can be applied which avoids exponential complexity}
+{a fixed search-depth limit bounds the binary search prefix; total preprocessing work must also be bounded, including restarts, clause learning and per-node work}.
+\end{quote}
+\errata{A binary search prefix processing at most $d$ levels visits at most
+$2^d-1$ nodes, including zero visits at $d=0$. This bound is exponential in $d$;
+it is not a polynomial-time guarantee for unrestricted CDCL or for SAT solving.
+A sound preprocessing transformation must retain projection and reconstruction
+of satisfying assignments. No particular CDCL implementation or universal
+simplification/performance advantage is certified by this paragraph.}
+
+\section*{\errata{22. Binary count sets in the prior construction (page 5)}}
+\errata{In the paragraph defining $iscount$, correct the description of the
+binary counting method of N\"usslein et al. (2022), DOI
+10.1145/3520304.3533952:}
+\begin{quote}
+\erratareplace{the $X$ sets chosen would correspond to the power of two ranges $2^k..2^{k+1}$}
+{the sets $X_j$ indicate the $j$th binary digit of the satisfied-literal count}.
+\end{quote}
+\[
+ \errata{X_j=\{c\in\{0,\ldots,k\}:\operatorname{bit}_j(c)=1\},
+ \qquad 0\le j<h,\qquad h=\lceil\log_2(k+1)\rceil.}
+\]
+\errata{Here $j$ is indexed from zero: the corresponding auxiliary has
+weight $2^j$ in the cited equation (5), where the source indexes from one.
+The count is the number of satisfied literals, including negated literals.
+For every reachable count $c$, these auxiliary bits are its unique
+$h$-bit binary representation. The squared residual in the cited
+equation (6) is nonnegative and is zero exactly for those bits.}
+
+\errata{The sets need not be disjoint and are not single intervals between
+successive powers of two. For example, when $k=4$, $3\in X_0$ but
+$2\notin X_0$, whereas $2\in[2^0,2^1]$ and $3\notin[2^0,2^1]$.
+Restricting to the reachable count range includes count zero, whose digits
+are all zero. This local correction retains the cited allocation recurrence
+and does not assert an unrestricted optimality bound for either method.}
+
+\errata{In the same sentence, qualify the allocation description:}
+\begin{quote}
+\erratareplace{which required an iterated logarithm amount of variables}
+{which uses the recursive binary-count allocation described in Section~19}.
+\end{quote}
+\errata{Section~19 states the exact recurrence and comparison. The new
+construction is optimal for independently encoded full clauses, not for
+arbitrary whole-formula sharing. Claims about the historical ILP runs at
+five through nine variables are reports of the authors' method of discovery,
+not an additional proof of solver execution or unrestricted coefficient optima.}
+
+\newpage
+\section*{23. Scope of the abstract and conclusion (pages 1 and 9)}
+In the abstract, qualify the greedy grouping claim consistently with Section~11:
+\begin{quote}
+We further show a variable reduction technique (max-)$3$-SAT formula
+\erratareplace{which achieves the optimal number of substitution variables}
+{with a greedy grouping bound of at most $n+m$ total variables}.
+\end{quote}
+For the following ILP sentence, distinguish the mathematical model from reported
+finite searches:
+\begin{quote}
+\erratareplace{We show optimality empirically by presenting an integer linear programming (ILP) construction for arbitrary Boolean formulas.}
+{We present an integer linear programming (ILP) search model for arbitrary Boolean formulas and report finite-search results within stated coefficient and substitution domains.}
+\end{quote}
+\errata{The semantic construction and reconstruction theorems apply to arbitrary
+Boolean target functions. Feasibility and optimization are relative to the
+specified coefficient box, auxiliary budget and substitution candidates;
+no successful historical solver call or universal small coefficient cap is implied.
+}
+In the first concluding paragraph, make the same search-domain qualification:
+\begin{quote}
+Using ILPs to \erratareplace{find optimal formulations}
+{search for formulations within the stated coefficient and substitution domains}
+of QUBO problems represents a powerful technique.
+\end{quote}
+\errata{This qualification also applies to the reference to arbitrary three-,
+four- and five-variable target functions.}
+
+
+For the abstract's cubic comparison, state the optimality domain explicitly:
+\begin{quote}
+Lastly, we show
+\erratareplace{the optimal high-order substitution reduction in cubic QUBO equations which has smaller coefficients than the typical construction used}
+{one-auxiliary reductions for nonzero cubic terms, with smaller maximum coefficient magnitude and $L_1$ norm than the stated traditional construction, and optimal metrics within the stated fixed-AND class}.
+\end{quote}
+\errata{A nonzero real cubic monomial requires one Boolean auxiliary even for
+arbitrary real quadratic coefficients. The displayed positive and negative
+constructions attain that auxiliary minimum. Their coefficient and support
+optimality assertions retain the fixed substitution $s=ab$ and the stated
+canonical coefficient conventions; no unrestricted metric optimum over all
+substitution functions is asserted. A zero cubic coefficient needs no auxiliary.
+Section~19 already supplies the abstract's strict allocation comparison in
+place of a different asymptotic growth-order claim.}
+
+\section*{24. Substitution truth-table size in the conclusion (page 9)}
+The printed number of Boolean variables confuses the truth-table size with
+the number of possible substitution functions. For the unknown substitution
+truth-table block, replace
+\[
+ \erratareplace{2^{2^n}n_s}{2^n n_s}.
+\]
+\errata{There is one Boolean entry for each of the $2^n$ original input
+assignments and each of the $n_s$ substitution functions. Thus the complete
+truth table has $2^n n_s$ entries and $2^{\,2^n n_s}$ possible assignments.
+These identities include $n=0$ and $n_s=0$. Separate product-linearization
+variables, coefficient variables and support markers are not included in
+this truth-table block count. This correction makes no solver running-time
+or unrestricted QUBO-optimality assertion.}
+
+\section*{25. Experiment and reference-code scope (pages 7--8)}
+In the Figure~2 caption, replace
+\erratareplace{Comparison of number of variables, non-zero couplings in QUBO Encoding}
+{Comparison of the reported numbers of substitution variables and nonzero couplings in the QUBO encodings}.
+
+In the first sentence of the final results discussion, replace
+\erratareplace{the number of QUBO variables and non-zero couplings requirements}
+{the reported numbers of substitution variables and nonzero couplings}.
+In the same paragraph, replace
+\begin{quote}
+\erratareplace{As seen, the number of variables does correlate to the optimality of the solution as the underlying problem hardness remains the same, but it very significantly reduces the computational demand of a hardware solver and increases the problem size which can fit on the QA.}
+{For the selected random instances, Figure~3 reports fewer physical qubits for the new encoding at the plotted sizes shared with the old encoding. Solution quality is reported as the number of satisfied clauses found by the tested solvers. These comparisons concern the tested instances, embedding procedure and machine.}
+\end{quote}
+\errata{The plotted counts alone do not establish a correlation with distance
+from the optimum, a solver speedup or a general hardware capacity bound.}
+
+In the reference-code statement, replace
+\erratareplace{We provide the reference code for all the constructions, experiments and generated tables in a publicly accessible repository at}
+{The paper cites the historical reference-code location}
+\begin{quote}
+{\urlstyle{same}\errata{\url{https://github.com/GregoryMorse/ILPSatQubo}}}.
+\end{quote}
+\errata{The citation does not pin the revision, establish coverage of every
+printed result or confirm current availability.}
+
+\end{document}
+

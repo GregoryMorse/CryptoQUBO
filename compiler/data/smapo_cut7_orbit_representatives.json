@@ -1,0 +1,23 @@
+{
+  "format":"cryptoqubo.published-cut-facet-orbit-representatives.v1",
+  "source":"https://comopt.ifi.uni-heidelberg.de/software/SMAPO/cut/swcut_7",
+  "source_description":"SMAPO, Heidelberg: CUT(7) facet representatives under node permutations and switching;11classes,116764facets. Numerical inequality data;not executable code.",
+  "coordinate_order":"AB AC AD AE AF AG BC BD BE BF BG CD CE CF CG DE DF DG EF EG FG",
+  "inequality":"sum(coefficients_ij*cut_ij)<=rhs",
+  "node_count":7,
+  "published_orbit_count":11,
+  "published_total_facets":116764,
+  "representatives":[
+    {"class":1,"rhs":0,"coefficients":[-5,-5,-3,-3,3,3,3,2,2,-2,-2,2,2,-2,-2,1,-1,-1,-1,-1,1]},
+    {"class":2,"rhs":0,"coefficients":[-4,-2,-2,-2,2,2,2,2,2,-2,-2,1,1,-1,-1,1,-1,-1,-1,-1,1]},
+    {"class":3,"rhs":0,"coefficients":[-3,-3,-3,-3,-3,3,1,1,1,1,-1,1,1,1,-1,1,1,-1,1,-1,-1]},
+    {"class":4,"rhs":0,"coefficients":[-3,-2,-2,-2,1,2,1,2,2,-2,-2,1,1,0,-1,1,-1,-1,-1,-1,1]},
+    {"class":5,"rhs":0,"coefficients":[-2,-2,-2,-2,0,2,1,1,1,0,-1,1,1,0,-1,1,0,-1,0,-1,0]},
+    {"class":6,"rhs":0,"coefficients":[-2,-2,-2,-2,1,1,1,1,1,-1,0,1,1,-1,0,1,0,-1,0,-1,-1]},
+    {"class":7,"rhs":0,"coefficients":[-1,-1,-1,-1,-1,1,0,0,1,1,-1,1,0,1,-1,1,0,-1,0,-1,-1]},
+    {"class":8,"rhs":0,"coefficients":[-1,-1,-1,-1,0,0,0,0,1,-1,1,1,0,1,-1,1,0,-1,-1,0,-1]},
+    {"class":9,"rhs":0,"coefficients":[-1,-1,-1,-1,1,1,1,1,1,-1,-1,1,1,-1,-1,1,-1,-1,-1,-1,1]},
+    {"class":10,"rhs":0,"coefficients":[-1,-1,-1,0,0,1,1,1,0,0,-1,1,0,0,-1,0,0,-1,0,0,0]},
+    {"class":11,"rhs":0,"coefficients":[-1,-1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+  ]
+}

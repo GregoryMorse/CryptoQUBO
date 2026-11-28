@@ -1,0 +1,4 @@
+# Verified affine prime unit leaves, aux=0 and literal max|Q|<=2 (generated)
+# Offsets are part of the decoder; NEVER discard them.
+# Other dyadic affine leaves remain in qubo_mod_n_eq_k_affine_dyadic_maxQ2.json.
+n=23 k=1 Lo=1 L=(8, 10, 18, 17, 16, 8, 13) Ro=3 R=(1, 5, 21, 17, 10, 9) vars=13 aux=0 max|Q|=2 nnz=69 L1=101 status=best-verified-observed source=research_results/compact_campaign_20261001/round139/exact23_centered_swap.json

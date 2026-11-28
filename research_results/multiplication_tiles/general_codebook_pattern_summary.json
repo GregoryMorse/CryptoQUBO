@@ -1,0 +1,43 @@
+{
+  "format": "cryptoqubo.multiplication-codebook-pattern.v1",
+  "object": "minimum-dimensional Boolean coloring exposing the valid multiplication rows in the quadratic moment lift",
+  "evidence": {
+    "two_by_four": {
+      "exact_four_auxiliary_certificates": 9,
+      "common_label_partition_blocks": 1,
+      "interpretation": "raw auxiliary labels are gauge-dependent and no universal literal coordinate survives across certificates"
+    },
+    "three_wide_family": {
+      "robust_partition_sizes": [48, 15, 1],
+      "observed_in": ["3-by-3", "3-by-4"],
+      "interpretation": "an arithmetic quotient can be stable within a width family even though it is not universal"
+    },
+    "two_by_five_patch_or": {
+      "octahedral_trades": 536,
+      "unbroken_octahedral_trades": 0,
+      "fixed_exposure": "infeasible",
+      "repair": "changing only the label at (A,B)=(3,27) from 19 to 3 yields an exact five-auxiliary QUBO",
+      "interpretation": "four-row trade coverage is necessary but higher signed moment circuits are decisive and can be repaired from exact Farkas feedback"
+    }
+  },
+  "search_architecture": [
+    "SAT chooses valid-row labels",
+    "octahedral parity clauses reject cheap local obstructions",
+    "a continuous coefficient LP tests global exposure",
+    "an exact Farkas support becomes a reusable codebook no-good"
+  ],
+  "trade_encoding": {
+    "old_clauses_per_four_row_trade": "2^(3*q)",
+    "new_clauses_per_four_row_trade": "16*q+1",
+    "two_by_five_q5_old_total": 17563648,
+    "two_by_five_q5_new_total": 43416
+  },
+  "working_recurrence": "amortized bounded-state moment coloring across multi-column windows",
+  "asymptotic_target": "q(r,s)=O(max(r,s)*log2(min(r,s)))",
+  "new_exact_upper_bounds": {
+    "q(2,3)": 2,
+    "q(2,4)": 3,
+    "q(2,5)": 5
+  },
+  "status": "general search produced three new exact certificates; q(2,5)<=4 and the recurrence remain open"
+}

@@ -1,5 +1,89 @@
 from .cnf_tools import *
 
+def _solve_pulp_with_scipy_milp(prob, msg=True):
+  """Solve a PuLP MILP with SciPy/HiGHS and copy the solution back to PuLP."""
+  import numpy as np
+  import pulp
+  from scipy.optimize import Bounds, LinearConstraint, milp
+  from scipy.sparse import csc_array
+
+  variables = prob.variables()
+  variable_index = {variable: index for index, variable in enumerate(variables)}
+  objective = np.zeros(len(variables), dtype=float)
+  if prob.objective is not None:
+    for variable, coefficient in prob.objective.items():
+      objective[variable_index[variable]] = float(coefficient)
+
+  lower_bounds = np.array([
+    -np.inf if variable.lowBound is None else variable.lowBound
+    for variable in variables
+  ], dtype=float)
+  upper_bounds = np.array([
+    np.inf if variable.upBound is None else variable.upBound
+    for variable in variables
+  ], dtype=float)
+  integrality = np.array([
+    0 if variable.cat == pulp.LpContinuous else 1 for variable in variables
+  ], dtype=np.uint8)
+
+  row_indices, column_indices, coefficients = [], [], []
+  constraint_lower, constraint_upper = [], []
+  for row, constraint in enumerate(prob.constraints.values()):
+    for variable, coefficient in constraint.items():
+      row_indices.append(row)
+      column_indices.append(variable_index[variable])
+      coefficients.append(float(coefficient))
+    rhs = -float(constraint.constant)
+    if constraint.sense == pulp.LpConstraintEQ:
+      constraint_lower.append(rhs)
+      constraint_upper.append(rhs)
+    elif constraint.sense == pulp.LpConstraintLE:
+      constraint_lower.append(-np.inf)
+      constraint_upper.append(rhs)
+    else:
+      constraint_lower.append(rhs)
+      constraint_upper.append(np.inf)
+
+  matrix = csc_array(
+    (coefficients, (row_indices, column_indices)),
+    shape=(len(constraint_lower), len(variables)),
+  )
+  result = milp(
+    objective,
+    integrality=integrality,
+    bounds=Bounds(lower_bounds, upper_bounds),
+    constraints=LinearConstraint(matrix, constraint_lower, constraint_upper),
+    options={"disp": msg},
+  )
+  if result.x is None:
+    prob.assignStatus(pulp.LpStatusInfeasible, pulp.LpSolutionInfeasible)
+    return pulp.LpStatusInfeasible
+
+  for variable, value in zip(variables, result.x):
+    variable.varValue = round(value) if variable.cat != pulp.LpContinuous else value
+  prob.assignStatus(pulp.LpStatusOptimal, pulp.LpSolutionOptimal)
+  return pulp.LpStatusOptimal
+
+def solve_pulp_with_gurobi_fallback(prob, msg=True, **gurobi_options):
+  """Use Gurobi, then SciPy/HiGHS, retaining CBC as the final fallback."""
+  import pulp
+  try:
+    solver = pulp.GUROBI(
+      manageEnv=True,
+      msg=msg,
+      **gurobi_options,
+    )
+    if not solver.available():
+      raise pulp.PulpSolverError("PuLP Gurobi backend is unavailable")
+    return prob.solve(solver)
+  except Exception as error:
+    print(f"PuLP Gurobi unavailable ({error}); trying SciPy/HiGHS")
+  try:
+    return _solve_pulp_with_scipy_milp(prob, msg=msg)
+  except Exception as error:
+    print(f"SciPy/HiGHS unavailable ({error}); falling back to CBC")
+    return prob.solve(pulp.PULP_CBC_CMD(msg=msg))
+
 def linprog_to_z3(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None, updfunc=None, updenum=None, cb=None, constraints=None):
   from z3 import And, Bool, Int, Solver, BoolRef, is_true, CheckSatResult, Z3_L_TRUE, set_param
   set_param('parallel.enable', True)
@@ -83,8 +167,7 @@ def qubo_to_gurobi(Q, const=None):
   N = Q.shape[0]
   import numpy as np #; print(np.sum(Q))
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     env.start()
     with Model(env=env) as m:
       m.setParam(GRB.Param.Presolve, 2)
@@ -125,10 +208,11 @@ def test_qubo_to_gurobi():
     with open(filename + ".sol", "w") as f:
         f.write(qubo_sol_tobitstring(res))
 #test_qubo_to_gurobi()
-def linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None, updfunc=None, updenum=None, cb=None, constraints=None):
+def linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None,
+                      updfunc=None, updenum=None, cb=None, constraints=None,
+                      time_limit=None, threads=None, solver_metadata=None):
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     if not cb is None or True: env.setParam("OutputFlag", 0)
     env.start()
     #with read("curmodel.mps") as m:
@@ -146,7 +230,9 @@ def linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None, updfunc=
       m.setParam(GRB.Param.Heuristics, 1.0) #minimum heuristics
       m.setParam(GRB.Param.NoRelHeurWork, 0 if not cb is None else 0) #float('inf'))
       #m.setParam(GRB.Param.VarBranch, 2)
-      m.setParam(GRB.Param.Threads, 120)
+      m.setParam(GRB.Param.Threads, 120 if threads is None else max(1, int(threads)))
+      if time_limit is not None:
+        m.setParam(GRB.Param.TimeLimit, max(0.001, float(time_limit)))
       m.setParam(GRB.Param.TuneTimeLimit, 480)
       m.setParam(GRB.Param.TuneCriterion, 3)
       #m.setParam(GRB.Param.NonConvex, -1)
@@ -202,7 +288,32 @@ def linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels=None, updfunc=
               m._time = time.time()
             if time.time() - m._time > time_threshold: m.terminate()
         m.optimize(callback=cblimit)
-        res = [int(round(v.x)) for v in m.getVars()] if m.Status == GRB.OPTIMAL or m.Status == GRB.SOLUTION_LIMIT or m.Status == GRB.USER_OBJ_LIMIT or m.Status == GRB.INTERRUPTED else None
+        if solver_metadata is not None:
+          status_names = {
+            GRB.LOADED: "loaded", GRB.OPTIMAL: "optimal",
+            GRB.INFEASIBLE: "infeasible", GRB.INF_OR_UNBD: "inf_or_unbd",
+            GRB.UNBOUNDED: "unbounded", GRB.CUTOFF: "cutoff",
+            GRB.ITERATION_LIMIT: "iteration_limit",
+            GRB.NODE_LIMIT: "node_limit", GRB.TIME_LIMIT: "time_limit",
+            GRB.SOLUTION_LIMIT: "solution_limit",
+            GRB.INTERRUPTED: "interrupted",
+            GRB.NUMERIC: "numeric", GRB.SUBOPTIMAL: "suboptimal",
+            GRB.USER_OBJ_LIMIT: "user_obj_limit",
+          }
+          solver_metadata.clear()
+          solver_metadata.update({
+            "status_code": int(m.Status),
+            "status": status_names.get(m.Status, f"status_{m.Status}"),
+            "solution_count": int(m.SolCount),
+            "runtime_seconds": float(m.Runtime),
+            "node_count": float(m.NodeCount),
+          })
+        res = [int(round(v.x)) for v in m.getVars()] if (
+          m.Status in (
+            GRB.OPTIMAL, GRB.SOLUTION_LIMIT,
+            GRB.USER_OBJ_LIMIT, GRB.INTERRUPTED,
+          ) or (m.Status == GRB.TIME_LIMIT and m.SolCount > 0)
+        ) else None
         best.append(res)
         if not cb is None: cb(res, *vals)
       return res if updfunc is None else best
@@ -354,7 +465,12 @@ def iqp_ideal_qubo_encoding_greedy(f, n):
       res = ilp_ideal_qubo_encoding(f, n, [[get_nary_func(x, n) for x in subres]])
       return res, subres
     nsubs += 1
-def iqp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=[], subparts=None, strongsubidxs=[], knownsubidxs=[], max_non_minterms=False, remove_nminterms=set(), mtermgroups=None):
+def iqp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=[],
+                                    subparts=None, strongsubidxs=[],
+                                    knownsubidxs=[], max_non_minterms=False,
+                                    remove_nminterms=set(), mtermgroups=None,
+                                    time_limit=None, threads=None,
+                                    solver_metadata=None):
   import itertools, operator
   d = (n+nsubs)*(n+nsubs+1)//2
   dn = n*(n+1)//2
@@ -476,7 +592,11 @@ def iqp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=[], subpa
   if cplex or gurobi or z3: 
     if z3: res = linprog_to_z3(c, None, None, None, None, x_bounds, labels, constraints=constraints_from_vars)
     elif cplex: res = linprog_to_cplex(c, None, None, None, None, x_bounds, labels, constraints=constraints_from_vars)
-    else: res = linprog_to_gurobi(c, None, None, None, None, x_bounds, labels, constraints=constraints_from_vars)
+    else: res = linprog_to_gurobi(
+      c, None, None, None, None, x_bounds, labels,
+      constraints=constraints_from_vars, time_limit=time_limit, threads=threads,
+      solver_metadata=solver_metadata,
+    )
     if res is None: return res
     res, subres = (res[:d+1], [nary_func_to_num(knownsubs[j], n) if not knownsubs is None and j < len(knownsubs) else
                               sum((1 if any(not badsub is None and badsub[j-len(knownsubs)] for badsub in (min((badsub for sidx, badsub in enumerate(itertools.product((0,1), repeat=nsubs-len(knownsubs))) if res[d+1+popcount*sidx+popidx]==0), default=None, key=lambda x: sum(x)),)) else 0)<<i
@@ -485,7 +605,10 @@ def iqp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=[], subpa
     print(res, subres)
     #if not max_non_minterms: res = ilp_ideal_qubo_encoding(f, n, [[get_nary_func(x, n) for x in subres]])
     return res, subres
-def ilp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=None, strongsubidxs=[], knownsubidxs=[]):
+def ilp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=None,
+                                    strongsubidxs=[], knownsubidxs=[],
+                                    time_limit=None, threads=None,
+                                    solver_metadata=None):
   from scipy.optimize import linprog
   import numpy as np
   import itertools
@@ -608,7 +731,11 @@ def ilp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=None, str
   elif cplex or gurobi or z3: 
     if z3: res = linprog_to_z3(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels)
     elif cplex: res = linprog_to_cplex(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels)
-    else: res = linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, labels)
+    else: res = linprog_to_gurobi(
+      c, Aineq, Bineq, Aeq, Beq, x_bounds, labels,
+      time_limit=time_limit, threads=threads,
+      solver_metadata=solver_metadata,
+    )
     return (res[:d+1], [sum(res[d+1+i*nsubs+j]<<i for i in range(1<<n)) for j in range(nsubs)]) if not res is None else res
   else:
     res = linprog(c, A_ub=Aineq, b_ub=Bineq, A_eq=None if len(Aeq) == 0 else Aeq, b_eq=None if len(Beq) == 0 else Beq, bounds=x_bounds, method="highs", integrality=1)
@@ -618,7 +745,11 @@ def ilp_ideal_qubo_encoding_allsubs(f, n, nsubs, coeff=None, knownsubs=None, str
       print(np.rint(res.x).astype(np.int64))
     #print(res)
     return np.rint(res.x[:d+1]).astype(np.int64) if not res.x is None else None, [sum(np.rint(res.x[d+1+i*nsubs+j]).astype(np.int64)<<i for i in range(1<<n)) for j in range(nsubs)] if not res.x is None else res.x
-def ilp_ideal_qubo_encoding(f, n, subs, coeff=None, nomin=False, funcevals=None, strongsubidxs=[], knownsubidxs=[]): #coeff==1 is not relaxed
+def ilp_ideal_qubo_encoding(
+    f, n, subs, coeff=None, nomin=False, funcevals=None,
+    strongsubidxs=[], knownsubidxs=[], *, time_limit=None,
+    threads=None, solver_metadata=None,
+): #coeff==1 is not relaxed
   from scipy.optimize import linprog
   import numpy as np
   import itertools
@@ -629,7 +760,11 @@ def ilp_ideal_qubo_encoding(f, n, subs, coeff=None, nomin=False, funcevals=None,
   x_bounds = [(-C, C)]*d + [(0, 2*C)] if nomin else [(-C, C)]*d+[(0, 2*C)] + [(0, C)]*d + [(0, 1)]*d + [(0, C)] #+ [(0, 1)]*nsubs #[(-n+1, n-1)]*n+[(0,n//2)]*(dn-n)+[(-C, C)]*(d-dn+1)
   allbest = []
   #zero or one zero range where C=abs(max(x_bounds)): (xn, xCn) while two zeros (x(n-1), xC(n-1)) so xC(n-1) < xn in this case x*12*9<x*10
-  c = [0]*d + [0] + ([] if nomin else [0]*d + [1]*d + [d]*1) #introduce new variables to do absolute value abs(x_i)=y_i where -y_i<=x_i<=y_i
+  # Exact lexicographic order for the legacy one-shot objective:
+  #   1. minimum max |Q|, 2. minimum nnz(Q).
+  # There are d support indicators, so d+1 makes a one-unit max-|Q|
+  # improvement strictly dominate every possible change in support.
+  c = [0]*d + [0] + ([] if nomin else [0]*d + [1]*d + [d+1]*1) #introduce new variables to do absolute value abs(x_i)=y_i where -y_i<=x_i<=y_i
   #sign(abs(x_i))=sign(y_i)=z_i where y_i<=Cz_i
   Aeq, Beq, Aineq, Bineq = [], [], [], []
   fdict = {}
@@ -697,7 +832,12 @@ def ilp_ideal_qubo_encoding(f, n, subs, coeff=None, nomin=False, funcevals=None,
     gurobi = True
   if cplex or gurobi:
     if cplex: res = linprog_to_cplex(c, Aineq, Bineq, Aeq, Beq, x_bounds, updfunc=updfunc, updenum=enumerate(subs), cb=pfunc)
-    else: res = linprog_to_gurobi(c, Aineq, Bineq, Aeq, Beq, x_bounds, updfunc=updfunc, updenum=enumerate(subs), cb=pfunc)
+    else: res = linprog_to_gurobi(
+      c, Aineq, Bineq, Aeq, Beq, x_bounds,
+      updfunc=updfunc, updenum=enumerate(subs), cb=pfunc,
+      time_limit=time_limit, threads=threads,
+      solver_metadata=solver_metadata,
+    )
     allbest.extend([x[:d+1] if not x is None else x for x in res])
   else:
     for idx, sub in enumerate(subs):
@@ -860,10 +1000,9 @@ def find_quadratic_non_minterms(f, n):
 def ilp_linear_eq_encoding(f, n, Cmin=None, Cmax=None, Cminr=None, Cmaxr=None):
   import itertools
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
   def indicator_constraint(x, y, z, M): #x<=y <== z where M is max(x)-min(y)
     return x<=y+(M+1)*(1-z)
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     env.start()
     with Model(env=env) as m:
       m.setParam(GRB.Param.MIPFocus, 1)
@@ -1039,8 +1178,7 @@ def ilp_factor_qubo_encoding(f, n, nsubs, is_symmetric=False, is_square=False, l
   for i in range(2*N):
     for z in abs_inequalities(absvs[i], vs[i]): prob += z
   prob.setObjective(lpSum(absvs))
-  from gurobilic import get_gurobi_options
-  prob.solve(pulp.GUROBI(manageEnv=True, envOptions=get_gurobi_options()))
+  solve_pulp_with_gurobi_fallback(prob)
   #import mosek
   #prob.solve(pulp.MOSEK(options={mosek.dparam.optimizer_max_time: 60.0})) #['CPLEX_PY', 'GUROBI', 'MOSEK', 'PULP_CBC_CMD']
   res = [value(v) for v in vs] 
@@ -1050,8 +1188,7 @@ def ilp_factor_qubo_encoding(f, n, nsubs, is_symmetric=False, is_square=False, l
 def iqp_factor_qubo_encoding(f, n, nsubs, is_symmetric=False, is_square=False, lineq=None):
   import itertools
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     env.start()
     with Model(env=env) as m:
       m.setParam(GRB.Param.MIPFocus, 1)
@@ -1134,8 +1271,7 @@ def find_linear_combination(popset, n, ns):
     s = {sum(C[i]*subs[i] for i in range(ns))+C[ns] for subs in itertools.product((0,1), repeat=ns)}
     if all(x < 0 or x > n or x in popset for x in s) and s.issuperset(popset): print("Solution found: ", C, s); break
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     env.start()
     with Model(env=env) as m:
       C = 2*n
@@ -1168,8 +1304,7 @@ def check_encoding(coeffs, f, n, nsubs):
 def factor_encoding(coeffs, n, nsubs, mplier=1): #search for (x-k)^2 and (x-k)(x-k-1)/2 the two most important squeezed root patterns
   assert check_encoding(coeffs, lambda *args: True, n, nsubs) 
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     #env.setParam("OutputFlag", 0)
     env.start()
     with Model(env=env) as m:
@@ -1935,8 +2070,7 @@ def gen_anf(num, n):
   return [sum([y&(1 if num&(1<<i) else 0) for i, y in enumerate(reversed(x))])&1 for x in reversed(Mn)]
 def xor_set_to_gurobi(target_numbers, numbers):
   from gurobipy import Env, Model, GRB, read
-  from gurobilic import get_gurobi_options
-  with Env(params=get_gurobi_options(), empty=True) as env:
+  with Env(empty=True) as env:
     env.start()
     with Model(env=env) as m:
       m.setParam(GRB.Param.Presolve, 2)

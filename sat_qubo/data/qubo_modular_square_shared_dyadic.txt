@@ -1,0 +1,15 @@
+# Verified shared-input modular square cores (generated).
+# Relation X^2=Y mod n. Input bits overlap the affine output; not a disjoint X/Y radix entry.
+# Input bindings cost zero for ordinary binary wires; separate binary-output bindings are not included.
+# Scope: <=3r physical state bits, zero hidden auxiliaries, maxQ<=2 including constant.
+# Constructive quadratic-size family, not a claim of global minimality.
+n=2 square vars=1 aux=0 max|Q|=0 max|h|=0 max|J|=0 edges=0 degree=0 X=binary_shared Yoffset=0 Y=(1,)
+n=4 square vars=2 aux=0 max|Q|=0 max|h|=0 max|J|=0 edges=0 degree=0 X=binary_shared Yoffset=0 Y=(1, 0)
+n=8 square vars=4 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=3 degree=2 X=binary_shared Yoffset=0 Y=(5, 4, 0, 4)
+n=16 square vars=6 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=6 degree=4 X=binary_shared Yoffset=0 Y=(13, 4, 0, 0, 12, 8)
+n=32 square vars=9 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=12 degree=6 X=binary_shared Yoffset=0 Y=(21, 20, 24, 0, 0, 28, 24, 16, 16)
+n=64 square vars=12 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=18 degree=8 X=binary_shared Yoffset=0 Y=(37, 52, 24, 16, 0, 0, 60, 56, 48, 32, 48, 32)
+n=128 square vars=16 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=27 degree=10 X=binary_shared Yoffset=0 Y=(21, 84, 88, 96, 32, 64, 0, 124, 120, 112, 96, 64, 112, 96, 64, 64)
+n=256 square vars=20 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=36 degree=12 X=binary_shared Yoffset=0 Y=(13, 52, 208, 80, 96, 192, 128, 0, 252, 248, 240, 224, 192, 128, 240, 224, 192, 128, 192, 128)
+n=512 square vars=25 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=48 degree=14 X=binary_shared Yoffset=508 Y=(205, 120, 336, 336, 416, 128, 256, 256, 0, 4, 504, 496, 480, 448, 384, 256, 496, 480, 448, 384, 256, 448, 384, 256, 256)
+n=1024 square vars=30 aux=0 max|Q|=2 max|h|=0.5 max|J|=0.5 edges=60 degree=16 X=binary_shared Yoffset=1020 Y=(61, 184, 592, 832, 448, 320, 384, 768, 512, 0, 4, 1016, 1008, 992, 960, 896, 768, 512, 1008, 992, 960, 896, 768, 512, 960, 896, 768, 512, 768, 512)

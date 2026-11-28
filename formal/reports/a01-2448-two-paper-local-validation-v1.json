@@ -1,0 +1,245 @@
+{
+  "schema": "two-paper-local-validation-handoff/v1",
+  "checkpoint": {
+    "continuation": 2448,
+    "native": 2496
+  },
+  "policy": {
+    "path": "plans/CURRENT_PAPER_LOCAL_CLOSURE_20261126.md",
+    "sha256": "e7edcd1e805ebf2a3ce38f91488ef767c78917407d7d80a3eea2acab51b28a6e"
+  },
+  "current_paper": {
+    "path": "reports/a01-2447-current-paper-local-result-v1.json",
+    "sha256": "7af6a2abfaf560af5749a5ce450fd269993d45234ccd85daeb5ee9b4108c6b88"
+  },
+  "older_paper": {
+    "local_validation_package": {
+      "path": "reports/a01-2402-older-validation-package-v1.json",
+      "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+    },
+    "mathematical_and_documentary_account": {
+      "path": "reports/OLDER_PAPER_CLOSURE.json",
+      "sha256": "1ac0e1b7378624fe6478b1f5ad39b704a4102c7f0cbecc49b7ed2a02bc96a3fb"
+    },
+    "exact_statement_selection": {
+      "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+      "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+    },
+    "fresh_selected_statements": 62,
+    "locally_validated_configurations": 26,
+    "direct_placements": 57,
+    "exact_compositions": {
+      "CryptoQUBO.older_covering_source_signed_contract": {
+        "local_composition": "signed_covering_full_conjunction",
+        "owner": "CryptoQUBO.OlderCoveringSourceRecords",
+        "current_source": {
+          "path": "CryptoQUBO/OlderCoveringSourceRecords.lean",
+          "sha256": "c58d71c64554bbadbea85c633c4201c9a6a2bf5fad9399410e582a10b8c1e868"
+        },
+        "full_statement": "theorem older_covering_source_signed_contract (n : Nat) (hn : 3 \u2264 n) (flags : Assignment n) : RealizesCost (fun (x : Assignment n) (s : Assignment (olderCoveringSourceWeights n).length) => (flipInputQubo n (olderCoveringSourceWeights n).length flags (olderCoveringSourceQubo n)).eval (joinAssignment x s)) (fun x => if disjunction n (clauseLiteralAssignment flags x) then 0 else 1) \u2227 (\u2200 m (q : Quadratic (n+m)), Encodes (fun (x : Assignment n) (s : Assignment m) => q.eval (joinAssignment x s)) (fun x => disjunction n (clauseLiteralAssignment flags x) = true) \u2192 (olderCoveringSourceWeights n).length \u2264 m) \u2227 (\u2200 choose : Fin n \u2192 Nat, OlderCoveringSourceSelector n choose \u2192 \u2200 x : Assignment n, (flipInputQubo n (olderCoveringSourceWeights n).length flags (olderCoveringSourceQubo n)).eval (joinAssignment x (olderCoveringSourceAssignment n choose (population n (clauseLiteralAssignment flags x)))) = 0 \u2194 disjunction n (clauseLiteralAssignment flags x) = true)",
+        "elaborated_type_if_retained": null,
+        "allowed_axioms_used": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ordinary_acceptance": {
+          "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+          "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+        },
+        "fresh_terminal": {
+          "path": "reports/A01-final-fresh-older-covering-ram-kernel-v1.json",
+          "sha256": "113ffac55a597e0ec615d66c034ee3012ad9fe0db763174cb8d371b3809d222b"
+        },
+        "fresh_log": {
+          "path": "reports/A01-final-fresh-older-covering-ram-kernel-v1.log",
+          "sha256": "5a7ee71c86910b09bf4867a08bf75345430ac1a0f6ddb2ca53a24fff6959b553"
+        }
+      },
+      "CryptoQUBO.older_binary_circuit_auxiliary_count": {
+        "local_composition": "exact_compiler_projection",
+        "owner": "CryptoQUBO.OlderCircuitAuxiliaryCounts",
+        "current_source": {
+          "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+          "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+        },
+        "full_statement": "theorem older_binary_circuit_auxiliary_count {n k : Nat} (c : BooleanCircuit n k) (binary : OlderBinaryCircuit c) : circuitAuxiliaryCount c = olderCircuitParityNodes c",
+        "elaborated_type_if_retained": null,
+        "allowed_axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ordinary_acceptance": {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        },
+        "fresh_terminal": {
+          "path": "reports/A01-final-fresh-older-circuit-counts-kernel-v1.json",
+          "sha256": "1456d80baccaff3a9f2fa251d3e1b183003a7b473355b22f73ede88922941c73"
+        },
+        "fresh_log": {
+          "path": "reports/A01-final-fresh-older-circuit-counts-kernel-v1.log",
+          "sha256": "2fc615243730f634481a8358b9865b2a43b7de1b02745683baf98553f44fc7c3"
+        }
+      },
+      "CryptoQUBO.older_binary_circuit_total_variables": {
+        "local_composition": "exact_compiler_projection",
+        "owner": "CryptoQUBO.OlderCircuitAuxiliaryCounts",
+        "current_source": {
+          "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+          "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+        },
+        "full_statement": "theorem older_binary_circuit_total_variables {n k : Nat} (c : BooleanCircuit n k) (binary : OlderBinaryCircuit c) : (n+k)+circuitAuxiliaryCount c = n+k+olderCircuitParityNodes c",
+        "elaborated_type_if_retained": null,
+        "allowed_axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ordinary_acceptance": {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        },
+        "fresh_terminal": {
+          "path": "reports/A01-final-fresh-older-circuit-counts-kernel-v1.json",
+          "sha256": "1456d80baccaff3a9f2fa251d3e1b183003a7b473355b22f73ede88922941c73"
+        },
+        "fresh_log": {
+          "path": "reports/A01-final-fresh-older-circuit-counts-kernel-v1.log",
+          "sha256": "2fc615243730f634481a8358b9865b2a43b7de1b02745683baf98553f44fc7c3"
+        }
+      },
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes": {
+        "local_composition": "exact_assertion_trace_projection",
+        "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+        "current_source": {
+          "path": "CryptoQUBO/CurrentCircuitTseitinQubo.lean",
+          "sha256": "2b80c84e248d6ee807a88c746181cb3aef10b04c5ea80bdd784d335188e3288c"
+        },
+        "full_statement": "theorem current_method_circuit_assertion_qubo_encodes {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) : Encodes (fun (x : Assignment n) (a : Assignment (currentMethodCircuitAssertionAuxiliaryCount c outputs target)) => (currentMethodCircuitAssertionQubo c outputs target).eval (joinAssignment x a)) (fun x => \u2200 i, circuitEvaluation c x (outputs i) = target i)",
+        "elaborated_type_if_retained": null,
+        "allowed_axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ordinary_acceptance": {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        },
+        "fresh_terminal": {
+          "path": "reports/A01-final-fresh-older-circuit-arity-kernel-v1.json",
+          "sha256": "5b5a5f1dba0bb45939a34a005862de1331b914ac273b5146880e7835744d20f0"
+        },
+        "fresh_log": {
+          "path": "reports/A01-final-fresh-older-circuit-arity-kernel-v1.log",
+          "sha256": "6e95f9dde5163752b99a391cafac3effc70cb1f4df97ae65a90a6ef6c60b5520"
+        }
+      },
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction": {
+        "local_composition": "exact_assertion_trace_projection",
+        "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+        "current_source": {
+          "path": "CryptoQUBO/CurrentCircuitTseitinQubo.lean",
+          "sha256": "2b80c84e248d6ee807a88c746181cb3aef10b04c5ea80bdd784d335188e3288c"
+        },
+        "full_statement": "theorem current_method_circuit_assertion_reconstruction {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) (z : Assignment (n+k)) (s : Assignment (normalFormAuxiliaryCount .andGate .orGate (currentMethodCircuitAssertionRows c outputs target))) (zero : (normalFormQubo .andGate .orGate (currentMethodCircuitAssertionRows c outputs target)).eval (joinAssignment z s) = 0) : z = circuitEvaluation c (circuitInitialAssignment n k z) \u2227 \u2200 i, circuitEvaluation c (circuitInitialAssignment n k z) (outputs i) = target i",
+        "elaborated_type_if_retained": null,
+        "allowed_axioms_used": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ordinary_acceptance": {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        },
+        "fresh_terminal": {
+          "path": "reports/A01-final-fresh-older-circuit-arity-kernel-v1.json",
+          "sha256": "5b5a5f1dba0bb45939a34a005862de1331b914ac273b5146880e7835744d20f0"
+        },
+        "fresh_log": {
+          "path": "reports/A01-final-fresh-older-circuit-arity-kernel-v1.log",
+          "sha256": "6e95f9dde5163752b99a391cafac3effc70cb1f4df97ae65a90a6ef6c60b5520"
+        }
+      }
+    },
+    "signed_covering_comparison": {
+      "v1": {
+        "terminal": {
+          "path": "reports/a01-2402-older-signed-exact-clause-join-v1.json",
+          "sha256": "393a04b0533e20e162a2812bfb023646cc4af3f45db7b1887b96edbf518c9908"
+        },
+        "log": {
+          "path": "reports/a01-2402-older-signed-exact-clause-join-v1.log",
+          "sha256": "c6a3ea9cbed9724241111ac7f46c0a1cf279c5de2169b5d382c17c2a62bc3299"
+        },
+        "actual_exit": 1
+      },
+      "v2": {
+        "terminal": {
+          "path": "reports/a01-2402-older-signed-exact-clause-join-v2.json",
+          "sha256": "ce14e5d27dfa0a9325fe6def40fe26d993e0a8dfc3973361630507789a60bac2"
+        },
+        "log": {
+          "path": "reports/a01-2402-older-signed-exact-clause-join-v2.log",
+          "sha256": "afd22ea821c3d90b38d9322a1707c83ddf1411bfcd79c5f9308b2afcb2676997"
+        },
+        "actual_exit": 0
+      }
+    },
+    "compiler_count_local_composition": {
+      "path": "reports/a01-2396-older-circuit-counts-data-v1.json",
+      "sha256": "ff4b3281b907784634b34cf91ae6a914e86b318f9f1e01ee6090f3938d3b9b92"
+    },
+    "circuit_assertion_local_composition": {
+      "path": "reports/a01-2397-older-circuit-assertion-data-v1.json",
+      "sha256": "22ebd783afea87289c8f3b5a087dddfa2a56d0f3d0a206ffc442e61cae395f83"
+    },
+    "standalone_errata_publication_target": {
+      "tex": {
+        "path": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.tex",
+        "sha256": "7ad46de2517f352bb8d1428f448b72ae22a511ae2272304611be45b839d98779"
+      },
+      "pdf": {
+        "path": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.pdf",
+        "sha256": "bc4e0c380f4e12237f72cbb703a220e87d129f1a61dd2515bc6b03314edc2bd4"
+      },
+      "existing_render": {
+        "path": "reports/A01-older-benchmark-scope-render-v4.json",
+        "sha256": "41453b5a601598ba6ac0ac0b146f7679a6ea1bcb97791458a67d89a1aabaa4aa"
+      },
+      "publication_manifest": {
+        "path": "errata/publication-targets.json",
+        "sha256": "500c117ca6385ce6346702c3fd795871738f1003375071069300cc65557916ae"
+      }
+    },
+    "historical_pending_ids_preserved": [
+      "OLD-W08",
+      "OLD-W09",
+      "O-FLOAT10",
+      "O-FLOAT11"
+    ],
+    "required_local_gaps_identified": []
+  },
+  "required_current_paper_local_gaps_identified": [],
+  "skipped_checks": [
+    "CI",
+    "human verification",
+    "public release",
+    "protected registry acceptance"
+  ],
+  "historical_public_delivery_projection": {
+    "path": "reports/a01-2445-older-public-closure-account-refresh-v1.json",
+    "sha256": "1ef34dd1660bbbb0d8d1fa86d60946013420d533fa60ede1746fcdf9ebb6f6a7"
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "original_ids_closed": [],
+  "new_proof_or_checker_jobs": 0,
+  "live_jobs": [],
+  "goal_status": "active"
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PalomarOlderCircuitAssertionDataChallenge",
+  "solution_module": "PalomarOlderCircuitAssertionDataSolution",
+  "theorem_names": [
+    "CryptoQUBO.current_method_circuit_assertion_rows_relation",
+    "CryptoQUBO.current_method_circuit_assertion_projected_relation",
+    "CryptoQUBO.assertion_data_reconstruction_from_cnf",
+    "CryptoQUBO.assertion_data_encoding_from_cnf"
+  ],
+  "definition_names": [
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.currentMethodCircuitAssertionClauses",
+    "CryptoQUBO.assertionDataConstraints",
+    "CryptoQUBO.assertionDataTrace",
+    "CryptoQUBO.assertionDataProject",
+    "CryptoQUBO.AssertionDataCnfChecked",
+    "CryptoQUBO.AssertionDataProjectionChecked",
+    "CryptoQUBO.AssertionDataReconstruction",
+    "CryptoQUBO.AssertionDataProjectedEncoding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

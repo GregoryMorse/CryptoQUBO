@@ -1,0 +1,9 @@
+{
+  "relation": "direct-joint-multiplication-root-filter",
+  "configurations": 1400,
+  "completed": 1400,
+  "statuses": {
+    "unsat": 1400
+  },
+  "survivors": []
+}

@@ -1,0 +1,1710 @@
+{
+  "schema": "cryptoqubo.maxq2-feature-fiber-graph-audit.v1",
+  "canonical_label_available": false,
+  "equivalence_rule": "WL hash is a prefilter only; equality requires exact color-preserving NetworkX graph isomorphism",
+  "proxy_pruning": false,
+  "positive_controls": [
+    {
+      "modulus": 11,
+      "transformation": "coordinate_permutation",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 11,
+      "transformation": "side_swap",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 11,
+      "transformation": "paired_unit_scaling",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 13,
+      "transformation": "coordinate_permutation",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 13,
+      "transformation": "side_swap",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 13,
+      "transformation": "paired_unit_scaling",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 17,
+      "transformation": "coordinate_permutation",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 17,
+      "transformation": "side_swap",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 17,
+      "transformation": "paired_unit_scaling",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 19,
+      "transformation": "coordinate_permutation",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 19,
+      "transformation": "side_swap",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    },
+    {
+      "modulus": 19,
+      "transformation": "paired_unit_scaling",
+      "wl_prefilter_equal": true,
+      "exact_isomorphic": true,
+      "transported_max_abs_coefficient": 2,
+      "transport_exhaustively_verified": true,
+      "transport_message": "verified"
+    }
+  ],
+  "positive_controls_passed": true,
+  "p23_boundary_audit": {
+    "input_records": 55,
+    "processed_records": 55,
+    "complete": true,
+    "elapsed_seconds": 4.249247099971399,
+    "wl_bucket_count": 49,
+    "exact_class_count": 49,
+    "compression_fraction": 0.10909090909090913,
+    "raw_status_homogeneous_classes": 49,
+    "feasibility_status_homogeneous_classes": 49,
+    "all_raw_status_homogeneous": true,
+    "all_feasibility_status_homogeneous": true,
+    "classes": [
+      {
+        "class_index": 0,
+        "wl_prefilter_hash": "3ef967fd8f8b8bfb5a9dc42bdc04c1cd",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 0,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 1,
+        "wl_prefilter_hash": "d5b4f1ceab6bae381d5d78752f17899a",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 1,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 2,
+        "wl_prefilter_hash": "2f2c35281b5bc714f7a08bbe54619874",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 2,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 3,
+        "wl_prefilter_hash": "a719c41f61f161c824ebfe75f2a6f24b",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 3,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 4,
+        "wl_prefilter_hash": "a7cd1fb1e732aff52d2a9f641e035604",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 4,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 5,
+        "wl_prefilter_hash": "44d814a8f66e53b9eebdae6519432fbe",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 5,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "bounded_unsat"
+          },
+          {
+            "pair_index": 10,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 6,
+        "wl_prefilter_hash": "eb24b5223d2be4033ff0dbd6b6cfa656",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 6,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 7,
+        "wl_prefilter_hash": "2b37ff43d1c497927b8b3a407f097030",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 7,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "relaxation_unsat"
+          },
+          {
+            "pair_index": 11,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 8,
+        "wl_prefilter_hash": "2fe9cc713932cb6e319259b2e7b5e8bc",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 8,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 9,
+        "wl_prefilter_hash": "83253435711c881e97bf92c8c5e23bfe",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 9,
+            "left_basis": [
+              1,
+              1,
+              3,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "relaxation_unsat"
+          },
+          {
+            "pair_index": 14,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 10,
+        "wl_prefilter_hash": "31de168acde1503f80d43530f682b657",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 12,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 11,
+        "wl_prefilter_hash": "8fb5663b374f66d7e7a80071c4f4d340",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 13,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 12,
+        "wl_prefilter_hash": "6f6d9120edab0fd654619c19715b1a6b",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 15,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 13,
+        "wl_prefilter_hash": "60f757ce9d958ea474f9903b646ac917",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 16,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          },
+          {
+            "pair_index": 22,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 14,
+        "wl_prefilter_hash": "e2598de137da93493e4aef18ea61fcb8",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 17,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 15,
+        "wl_prefilter_hash": "4c0893963c799d259adb20122672b1ad",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 18,
+            "left_basis": [
+              1,
+              2,
+              2,
+              6,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          },
+          {
+            "pair_index": 40,
+            "left_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 16,
+        "wl_prefilter_hash": "d6a5a8894a2401d9539db5f62d1417e0",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 19,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 17,
+        "wl_prefilter_hash": "8ead0c6e487fc391979c961d98e37a5d",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 20,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 18,
+        "wl_prefilter_hash": "51906a1ed878fef774a6e4b99f90581e",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 21,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 19,
+        "wl_prefilter_hash": "353d290c7198ba24510456935198027a",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 23,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 20,
+        "wl_prefilter_hash": "b9bfa4ea20918db6c68473aafa5c775d",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 24,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 21,
+        "wl_prefilter_hash": "d93c77316ed14942c0adfd66a824470d",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 25,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 22,
+        "wl_prefilter_hash": "326cf30c04b7f3f0f6052d2dfdb71d4c",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 26,
+            "left_basis": [
+              1,
+              2,
+              3,
+              5,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          },
+          {
+            "pair_index": 42,
+            "left_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 23,
+        "wl_prefilter_hash": "3d042b703fc6890e5d874ecd458fc3e2",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 27,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 24,
+        "wl_prefilter_hash": "d133801735084efeecc7a1e4c6999fe3",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 28,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 25,
+        "wl_prefilter_hash": "84396df24164e76f89a61810f096e66f",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 29,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 26,
+        "wl_prefilter_hash": "cb47863d43d17576cc501ca0213d2394",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 30,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 27,
+        "wl_prefilter_hash": "974f0d147bc274bf863bc26ea563a68a",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 31,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 28,
+        "wl_prefilter_hash": "4aad622130c8dcd22be326baf6b1ea4b",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 32,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 29,
+        "wl_prefilter_hash": "71fbd32684af1dc95667984da56adbb0",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 33,
+            "left_basis": [
+              1,
+              2,
+              3,
+              6,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 30,
+        "wl_prefilter_hash": "b0553d31601d06523cbb1e09604918e3",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 34,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 31,
+        "wl_prefilter_hash": "ddad706ab85b087f5af1598b2ce183c9",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 35,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 32,
+        "wl_prefilter_hash": "151637a6d23d3b5255417b845585b319",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 36,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 33,
+        "wl_prefilter_hash": "c0c1172c7b293620ffb66e5edf600818",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 37,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 34,
+        "wl_prefilter_hash": "19fa4274bec4f3f843ca609b4e4ebf20",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 38,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 35,
+        "wl_prefilter_hash": "8201f9e66e87c2167f64eec37219496b",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 39,
+            "left_basis": [
+              1,
+              2,
+              3,
+              7,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 36,
+        "wl_prefilter_hash": "f9772fe9df84bddea58a762355724cb1",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 41,
+            "left_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 37,
+        "wl_prefilter_hash": "3493e11e29ec837093d59d4fca3c9ed7",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 43,
+            "left_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 38,
+        "wl_prefilter_hash": "04646d8ab815c4723a61f52835ad4e51",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 44,
+            "left_basis": [
+              1,
+              2,
+              4,
+              4,
+              12
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 39,
+        "wl_prefilter_hash": "12dd48e2276bf09f75ee32a25649c766",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 45,
+            "left_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 40,
+        "wl_prefilter_hash": "65eb99d17c539fc84277f9477ac110d7",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 46,
+            "left_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 41,
+        "wl_prefilter_hash": "2b00eb817a24dd9c2a8024cda68c642d",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 47,
+            "left_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 42,
+        "wl_prefilter_hash": "facd96c4f4cdbbd89a3c893a5ac1f56e",
+        "statuses": [
+          "relaxation_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 48,
+            "left_basis": [
+              1,
+              2,
+              4,
+              5,
+              11
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "relaxation_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 43,
+        "wl_prefilter_hash": "1314f6b97986db27a601b9ec9744a8ad",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 49,
+            "left_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 44,
+        "wl_prefilter_hash": "139a9a72d6f50c6284956632c356e797",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 50,
+            "left_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 45,
+        "wl_prefilter_hash": "54823f3013bdcc156902fc57b2fe95bb",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 51,
+            "left_basis": [
+              1,
+              2,
+              4,
+              6,
+              10
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 46,
+        "wl_prefilter_hash": "c699ce0c8b9742474e4e6c4c3fac0df8",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 52,
+            "left_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 47,
+        "wl_prefilter_hash": "41d982cadd0c785471201479d58a08b6",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 53,
+            "left_basis": [
+              1,
+              2,
+              4,
+              7,
+              9
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      },
+      {
+        "class_index": 48,
+        "wl_prefilter_hash": "fc1fa7ed444b23f8cda4716ed453c2ce",
+        "statuses": [
+          "bounded_unsat"
+        ],
+        "feasibility_statuses": [
+          "unsat"
+        ],
+        "members": [
+          {
+            "pair_index": 54,
+            "left_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "right_basis": [
+              1,
+              2,
+              4,
+              8,
+              8
+            ],
+            "status": "bounded_unsat"
+          }
+        ]
+      }
+    ]
+  }
+}

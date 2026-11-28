@@ -1,0 +1,600 @@
+{
+  "schema": "paper-older-validation-packets-continuation/v1",
+  "checkpoint": "A01 2380 / native2428",
+  "goal_status": "active",
+  "previous_packets": {
+    "path": "reports/a01-2379-older-covering-chosen-zero-v1.json",
+    "sha256": "1b357f8a86750268a53e3b4210a624bb699459c40c85feede66acd5d0dac4282"
+  },
+  "source_selection": {
+    "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+    "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+  },
+  "selected_statement_manifest": {
+    "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json",
+    "sha256": "82db2ee5c26e87a21dd1047ac9f180722981404594685f17a07108e776ad9c53"
+  },
+  "idle_file_cache": [
+    {
+      "path": "reports/a01-2380-grouped-real-idle-reclaim-v1.json",
+      "sha256": "62e07053b03f918dfd5b66d645b7be0123cb88d5e80acb2752206f7297c88216"
+    },
+    {
+      "path": "reports/a01-2380-grouped-real-idle-reclaim-v2.json",
+      "sha256": "2fd2fbc51b10a8622703601e34d728a8922e550a5a4780080115460838bde503"
+    }
+  ],
+  "older_selected_stock_fresh_count": 62,
+  "older_standalone_local_complete_count": 55,
+  "older_standalone_local_remaining_count": 7,
+  "exact_cumulative_covered_names": [
+    "CryptoQUBO.covering_ram_program_returned_sets",
+    "CryptoQUBO.covering_ram_program_runtime",
+    "CryptoQUBO.covering_ram_program_total_budget",
+    "CryptoQUBO.covering_ram_program_value",
+    "CryptoQUBO.current_grouping_complement_eval",
+    "CryptoQUBO.current_grouping_from_basis_eval",
+    "CryptoQUBO.current_method_binary_gate_clause_bound",
+    "CryptoQUBO.current_method_circuit_assertion_clauses_relation",
+    "CryptoQUBO.current_method_full_Tseitin_CNF",
+    "CryptoQUBO.current_method_presolve_equisatisfiable",
+    "CryptoQUBO.current_method_presolve_reconstruction",
+    "CryptoQUBO.grouped_greedy_compiler_variable_bound",
+    "CryptoQUBO.grouped_real_greedy_weighted_maxsat",
+    "CryptoQUBO.older_binary_assertion_clause_arity",
+    "CryptoQUBO.older_binary_circuit_clause_arity",
+    "CryptoQUBO.older_covering_source_atom_card_le_two",
+    "CryptoQUBO.older_covering_source_atom_eq_decompose",
+    "CryptoQUBO.older_covering_source_chosen_zero_iff",
+    "CryptoQUBO.older_covering_source_coverage",
+    "CryptoQUBO.older_covering_source_selector_exists",
+    "CryptoQUBO.older_depth_prefix_visit_bound",
+    "CryptoQUBO.older_eight_nonparity_gate_encodes",
+    "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries",
+    "CryptoQUBO.older_eight_nonparity_gate_relation",
+    "CryptoQUBO.older_gate_clause_literal_count",
+    "CryptoQUBO.older_iscount_restrict",
+    "CryptoQUBO.older_iscount_sum_iff",
+    "CryptoQUBO.older_joint_bounded_encoding_complete",
+    "CryptoQUBO.older_joint_model_encodes",
+    "CryptoQUBO.older_k_sat_four_to_ten_auxiliary_counts",
+    "CryptoQUBO.older_k_sat_manuscript_separate_clause_optimum",
+    "CryptoQUBO.older_nusslein_additive_saving_unbounded",
+    "CryptoQUBO.older_nusslein_family_strict_reduction",
+    "CryptoQUBO.older_nusslein_historical_counts_four_through_ten",
+    "CryptoQUBO.older_nusslein_same_order_count_bounds",
+    "CryptoQUBO.older_printed_count_range",
+    "CryptoQUBO.older_prior_binary_count_exact",
+    "CryptoQUBO.older_prior_binary_count_set_mem",
+    "CryptoQUBO.older_prior_binary_sets_are_not_single_intervals",
+    "CryptoQUBO.older_prior_signed_binary_square_contract",
+    "CryptoQUBO.older_pullback_family_auxiliary_count",
+    "CryptoQUBO.older_sparsity_family_eval",
+    "CryptoQUBO.older_sparsity_shared_weighted_maxsat",
+    "CryptoQUBO.older_substitution_table_assignment_count",
+    "CryptoQUBO.older_substitution_table_variable_count",
+    "CryptoQUBO.older_synthesis_bounded_minimum_exists",
+    "CryptoQUBO.older_synthesis_qubo_bounded_lex_optimum",
+    "CryptoQUBO.older_uniform_family_real_matrix_cost",
+    "CryptoQUBO.older_uniform_family_variable_count",
+    "CryptoQUBO.real_cubic_exact_minimum_one_auxiliary",
+    "CryptoQUBO.real_cubic_zero_auxiliary_iff",
+    "CryptoQUBO.real_negative_cubic_compared_to_traditional",
+    "CryptoQUBO.real_negative_cubic_fixed_and_optimal",
+    "CryptoQUBO.real_positive_cubic_compared_to_traditional",
+    "CryptoQUBO.real_positive_cubic_fixed_and_optimal"
+  ],
+  "packets": {
+    "grouped-real": {
+      "configuration": {
+        "path": "comparator-older-grouped-real-v1.json",
+        "sha256": "c77a0a5efb7a03bd859b0b9a92dc09a54fd476cb305a9d293dd10d5e53ed568b"
+      },
+      "Challenge": {
+        "path": "PalomarOlderGroupedRealChallenge.lean",
+        "sha256": "f11e344e17af8cd16c39ce00aac3707b1e2e5d6b07c78f896e2c13f02a7d691b"
+      },
+      "Solution": {
+        "path": "PalomarOlderGroupedRealSolution.lean",
+        "sha256": "7b8960cc3856085c5b543182b2138c30686dc0fd058c5cfbe6c7f917ff0faace"
+      },
+      "selected_names": [
+        "CryptoQUBO.grouped_real_greedy_weighted_maxsat"
+      ],
+      "Challenge_physical_lines": 901,
+      "Challenge_bytes": 44471,
+      "Challenge_artifact": {
+        "path": ".lake/planning/a01-older-grouped-real-v1/PalomarOlderGroupedRealChallenge.olean",
+        "sha256": "e4bb6cd426c1848892926f43355808290999362df6ee438da71a5bd3349005d0"
+      },
+      "Solution_artifact": {
+        "path": ".lake/planning/a01-older-grouped-real-v1/PalomarOlderGroupedRealSolution.olean",
+        "sha256": "ba3a45832932c4b852b296c7d82460360f66986b56917caa96e8160cd37c7e8f"
+      },
+      "Challenge_imports": {
+        "Lean": 1850,
+        "batteries": 75,
+        "mathlib": 717,
+        "importGraph": 35,
+        "aesop": 132,
+        "Qq": 14,
+        "plausible": 13,
+        "LeanSearchClient": 4,
+        "proofwidgets": 10
+      },
+      "exact_values_compared": 110,
+      "supporting_theorem_types_compared": 6,
+      "explicitly_checked_definitions_and_inductives": [
+        "CryptoQUBO.groupedRealGreedyEnergy",
+        "CryptoQUBO.groupedOriginalCost",
+        "CryptoQUBO.groupedClauseUnitCost",
+        "CryptoQUBO.groupedClauseHolds",
+        "CryptoQUBO.groupedLiteralEval",
+        "CryptoQUBO.groupedGreedyQubo",
+        "CryptoQUBO.groupedChunksQubo",
+        "CryptoQUBO.groupedChunksTerms",
+        "CryptoQUBO.groupedChunksAuxiliaryCount",
+        "CryptoQUBO.groupedChunkQubo",
+        "CryptoQUBO.groupedChunkRows",
+        "CryptoQUBO.groupedGreedyChunks",
+        "CryptoQUBO.groupedClauseInputRows",
+        "CryptoQUBO.groupedClauseIncidence",
+        "CryptoQUBO.groupedCanonicalPair",
+        "CryptoQUBO.groupedLiteralCode",
+        "CryptoQUBO.groupedPairSharedClause",
+        "CryptoQUBO.groupedPairRemainingLiteral",
+        "CryptoQUBO.groupedSharedSignTag",
+        "CryptoQUBO.sharedClauseFamilyQubo",
+        "CryptoQUBO.sharedClauseTerms",
+        "CryptoQUBO.sharedClauseIndex",
+        "CryptoQUBO.olderSharedSelectedTerms",
+        "CryptoQUBO.familyLeftWires",
+        "CryptoQUBO.familyTailWires",
+        "CryptoQUBO.realJoinedIntegerMatrixEnergy",
+        "CryptoQUBO.realIntegerQuadraticMatrix",
+        "CryptoQUBO.realBoolMatrixEnergy",
+        "CryptoQUBO.realBooleanDegreeJoin",
+        "CryptoQUBO.GroupedTernaryClause",
+        "CryptoQUBO.SharedTernaryClause",
+        "CryptoQUBO.PairIncidenceRow",
+        "CryptoQUBO.RealRealizesCost",
+        "CryptoQUBO.Quadratic",
+        "CryptoQUBO.QTerm"
+      ],
+      "exports": [
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/GroupedRealChallengeV2.export",
+          "sha256": "8a7b86ce20f150250f2d5bda6b7790fc18ae23e8aee38b4e53a203c389dfed65"
+        },
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/GroupedRealSolution.export",
+          "sha256": "4ae00accec1e2ef7f69b226fc860781811b2c47d306648b4a1db908a5bc6380f"
+        }
+      ],
+      "checks": {
+        "challenge-v5": {
+          "path": "reports/a01-2380-older-grouped-real-challenge-v5.json",
+          "sha256": "ef79c0a9383f09b74bcb07505b109ec7ca88784ac4aac8816f0192d9fae77ead"
+        },
+        "solution-v1": {
+          "path": "reports/a01-2380-older-grouped-real-solution-v1.json",
+          "sha256": "4f716b98259f66d237fe654caa061b9469b79d5f328ba6dc973efaaa1b214ae4"
+        },
+        "export-v1": {
+          "path": "reports/a01-2380-older-grouped-real-export-v1.json",
+          "sha256": "1be62421ce873b6f1cc30058227384cd9b3b0c6b24873c2849df02c0ca854219"
+        },
+        "strict-v2": {
+          "path": "reports/a01-2380-older-grouped-real-strict-v2.json",
+          "sha256": "e7df5da429a71e52c40a0c91fa0b17369e9d9c3bdba3b638548cf7962ad25039"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2380-older-grouped-real-comparator-v1.json",
+          "sha256": "8e62b4cbc8660500d4c765f58cc97ff324aa04ae6c26722a80683f7389cde4e3"
+        },
+        "own-v1": {
+          "path": "reports/a01-2380-older-grouped-real-own-v1.json",
+          "sha256": "b194733e9f5404d90dbf894b80f4b0517a5019a6f91e07b4bb9ed9db3c99ad72"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2380-older-grouped-real-audit-v1.json",
+          "sha256": "1f435165aa3981a22883cb9720061e2ff718c93fe46502783230001acab1017a"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2380-older-grouped-real-imports-v1.json",
+          "sha256": "8f44eb0af8fb2660db29691ab876adefe79aa1e0353d9757d8f3e73bdf636bff"
+        },
+        "challenge-export-v2": {
+          "path": "reports/a01-2380-older-grouped-real-challenge-export-v2.json",
+          "sha256": "7fe89bf4d0b5f2b5f1d37f93f806aeeb3afd03b67e4754dd09b49692054f4527"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/AuditGroupedReal.lean",
+          "sha256": "63cc1678a752db63a7b20d5b614cc3179d2172f49f7a31e630975014ea3cf949",
+          "exact_text": "import PalomarOlderGroupedRealChallenge\n\n#print axioms CryptoQUBO.grouped_real_greedy_weighted_maxsat\n#print axioms CryptoQUBO.groupedRealGreedyEnergy\n#print axioms CryptoQUBO.groupedOriginalCost\n#print axioms CryptoQUBO.groupedClauseUnitCost\n#print axioms CryptoQUBO.groupedClauseHolds\n#print axioms CryptoQUBO.groupedLiteralEval\n#print axioms CryptoQUBO.groupedGreedyQubo\n#print axioms CryptoQUBO.groupedChunksQubo\n#print axioms CryptoQUBO.groupedChunksTerms\n#print axioms CryptoQUBO.groupedChunksAuxiliaryCount\n#print axioms CryptoQUBO.groupedChunkQubo\n#print axioms CryptoQUBO.groupedChunkRows\n#print axioms CryptoQUBO.groupedGreedyChunks\n#print axioms CryptoQUBO.groupedClauseInputRows\n#print axioms CryptoQUBO.groupedClauseIncidence\n#print axioms CryptoQUBO.groupedCanonicalPair\n#print axioms CryptoQUBO.groupedLiteralCode\n#print axioms CryptoQUBO.groupedPairSharedClause\n#print axioms CryptoQUBO.groupedPairRemainingLiteral\n#print axioms CryptoQUBO.groupedSharedSignTag\n#print axioms CryptoQUBO.sharedClauseFamilyQubo\n#print axioms CryptoQUBO.sharedClauseTerms\n#print axioms CryptoQUBO.sharedClauseIndex\n#print axioms CryptoQUBO.olderSharedSelectedTerms\n#print axioms CryptoQUBO.familyLeftWires\n#print axioms CryptoQUBO.familyTailWires\n#print axioms CryptoQUBO.realJoinedIntegerMatrixEnergy\n#print axioms CryptoQUBO.realIntegerQuadraticMatrix\n#print axioms CryptoQUBO.realBoolMatrixEnergy\n#print axioms CryptoQUBO.realBooleanDegreeJoin\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/TraceGroupedReal.lean",
+          "sha256": "2edce8d9e19542b9784f6d3cd1399ef2e0c0d77218d49f066e98aae01f81811e",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderGroupedRealChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/theorems.txt",
+          "sha256": "e03bac8b6349f30325044ccc297376b4c246ec914e92887d6a7456674ee739d9",
+          "exact_text": "CryptoQUBO.grouped_real_greedy_weighted_maxsat\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-grouped-real-v1/definitions.txt",
+          "sha256": "c932c4bbb5e1e637f2c09aec1677ee7280c82b48bc35b4a6d664c31ec273fb0d",
+          "exact_text": "CryptoQUBO.groupedRealGreedyEnergy\nCryptoQUBO.groupedOriginalCost\nCryptoQUBO.groupedClauseUnitCost\nCryptoQUBO.groupedClauseHolds\nCryptoQUBO.groupedLiteralEval\nCryptoQUBO.groupedGreedyQubo\nCryptoQUBO.groupedChunksQubo\nCryptoQUBO.groupedChunksTerms\nCryptoQUBO.groupedChunksAuxiliaryCount\nCryptoQUBO.groupedChunkQubo\nCryptoQUBO.groupedChunkRows\nCryptoQUBO.groupedGreedyChunks\nCryptoQUBO.groupedClauseInputRows\nCryptoQUBO.groupedClauseIncidence\nCryptoQUBO.groupedCanonicalPair\nCryptoQUBO.groupedLiteralCode\nCryptoQUBO.groupedPairSharedClause\nCryptoQUBO.groupedPairRemainingLiteral\nCryptoQUBO.groupedSharedSignTag\nCryptoQUBO.sharedClauseFamilyQubo\nCryptoQUBO.sharedClauseTerms\nCryptoQUBO.sharedClauseIndex\nCryptoQUBO.olderSharedSelectedTerms\nCryptoQUBO.familyLeftWires\nCryptoQUBO.familyTailWires\nCryptoQUBO.realJoinedIntegerMatrixEnergy\nCryptoQUBO.realIntegerQuadraticMatrix\nCryptoQUBO.realBoolMatrixEnergy\nCryptoQUBO.realBooleanDegreeJoin\nCryptoQUBO.GroupedTernaryClause\nCryptoQUBO.SharedTernaryClause\nCryptoQUBO.PairIncidenceRow\nCryptoQUBO.RealRealizesCost\nCryptoQUBO.Quadratic\nCryptoQUBO.QTerm\n"
+        }
+      ]
+    }
+  },
+  "exact_new_older_coverage": {
+    "CryptoQUBO.grouped_real_greedy_weighted_maxsat": {
+      "exact_full_statement": "theorem grouped_real_greedy_weighted_maxsat {n : Nat} (cs : List (GroupedTernaryClause n)) (hw : \u2200 c\u2208cs,0\u2264c.weight) : RealRealizesCost (groupedRealGreedyEnergy cs) (fun x=>(groupedOriginalCost cs x : \u211d))",
+      "owner": {
+        "path": "CryptoQUBO/OlderGroupedReal.lean",
+        "sha256": "bc2309463ecf4fbe1a1e73f7f610f1d48dd037f350840b9223727fe8ffe2f8f3"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-older-summary-originals-closeout-v1-validated.json",
+        "sha256": "ff84d57b671388f228a4b8c3865a937ce6aa72c72460b1ec9e69d13e63bf7feb"
+      },
+      "exact_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "remaining_by_owner": {
+    "CryptoQUBO.CurrentCircuitTseitinQubo": [
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction"
+    ],
+    "CryptoQUBO.OlderCircuitAuxiliaryCounts": [
+      "CryptoQUBO.older_binary_circuit_auxiliary_count",
+      "CryptoQUBO.older_binary_circuit_total_variables",
+      "CryptoQUBO.older_binary_gate_auxiliary_count"
+    ],
+    "CryptoQUBO.OlderCoveringSourceRecords": [
+      "CryptoQUBO.older_covering_source_realizes_cost",
+      "CryptoQUBO.older_covering_source_signed_contract"
+    ]
+  },
+  "terminals": {
+    "grouped-real-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-audit-v1.json",
+        "sha256": "1f435165aa3981a22883cb9720061e2ff718c93fe46502783230001acab1017a"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-audit-v1.log",
+        "sha256": "f3d74ecfde7582b1c45f6e905acb8527fdde44ccb6f4f3dca856cadca1a1b969"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.1331781689077616,
+      "sampled_tool_bytes_max": 1283571712,
+      "termination_reason": null
+    },
+    "grouped-real-challenge-export-v2": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-export-v2.json",
+        "sha256": "7fe89bf4d0b5f2b5f1d37f93f806aeeb3afd03b67e4754dd09b49692054f4527"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-export-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.822606448084116,
+      "sampled_tool_bytes_max": 1505456128,
+      "termination_reason": null
+    },
+    "grouped-real-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v1.json",
+        "sha256": "c59ac1bb9a998b08d5af4966bec0f3e91238d15fc2894e2bec0abd5042423756"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": -15,
+      "elapsed_seconds": 0.01877712830901146,
+      "sampled_tool_bytes_max": 5910847488,
+      "termination_reason": "soft_tool_memory_threshold"
+    },
+    "grouped-real-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v2.json",
+        "sha256": "b87aa7670042bf1afecb278eb4b2c7495d8c3471cfd06a7c2f6e79ffed73d5f5"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v2.log",
+        "sha256": "1e3572e789ca5c6bb20a760fa5402167c92e989bd7b5afab7f3dd2ae25bb8961"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 6.728585856035352,
+      "sampled_tool_bytes_max": 1328164864,
+      "termination_reason": null
+    },
+    "grouped-real-challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v3.json",
+        "sha256": "027f14a3672f031b1782161ee04c2c455c7e0445b33a83db5a1f765d46d9568b"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.0379472859203815,
+      "sampled_tool_bytes_max": 1261367296,
+      "termination_reason": null
+    },
+    "grouped-real-challenge-v4": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v4.json",
+        "sha256": "cd1d490a1d8c3782c234dd2f3599aae21e859c957e2c6e04db8f1f4d71a43b82"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v4.log",
+        "sha256": "c0e123ac5bd969524ab1ed1fedaa88bbe54c8fb5b60e6d0c8bca9e5119e37dc3"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 6.027383977547288,
+      "sampled_tool_bytes_max": 5266685952,
+      "termination_reason": null
+    },
+    "grouped-real-challenge-v5": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v5.json",
+        "sha256": "ef79c0a9383f09b74bcb07505b109ec7ca88784ac4aac8816f0192d9fae77ead"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-challenge-v5.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.245594656094909,
+      "sampled_tool_bytes_max": 1261977600,
+      "termination_reason": null
+    },
+    "grouped-real-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-comparator-v1.json",
+        "sha256": "8e62b4cbc8660500d4c765f58cc97ff324aa04ae6c26722a80683f7389cde4e3"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 11.145567815750837,
+      "sampled_tool_bytes_max": 1165352960,
+      "termination_reason": null
+    },
+    "grouped-real-export-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-export-v1.json",
+        "sha256": "1be62421ce873b6f1cc30058227384cd9b3b0c6b24873c2849df02c0ca854219"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-export-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.139127781614661,
+      "sampled_tool_bytes_max": 1554276352,
+      "termination_reason": null
+    },
+    "grouped-real-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-imports-v1.json",
+        "sha256": "8f44eb0af8fb2660db29691ab876adefe79aa1e0353d9757d8f3e73bdf636bff"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-imports-v1.log",
+        "sha256": "725deb172b4ed300db3367ce6897c721b6d8d9769912e121016e5b50cc842214"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.132672164589167,
+      "sampled_tool_bytes_max": 2136223744,
+      "termination_reason": null
+    },
+    "grouped-real-own-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-own-v1.json",
+        "sha256": "b194733e9f5404d90dbf894b80f4b0517a5019a6f91e07b4bb9ed9db3c99ad72"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-own-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.835295597091317,
+      "sampled_tool_bytes_max": 1211650048,
+      "termination_reason": null
+    },
+    "grouped-real-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-solution-v1.json",
+        "sha256": "4f716b98259f66d237fe654caa061b9469b79d5f328ba6dc973efaaa1b214ae4"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.6169876493513584,
+      "sampled_tool_bytes_max": 1209774080,
+      "termination_reason": null
+    },
+    "grouped-real-strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-strict-v1.json",
+        "sha256": "79ffd74212874e3cbac3fda4a72bbc4518a32f6d5c8eeed3d503cce77d109728"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-strict-v1.log",
+        "sha256": "c02f0092ffc93cd53d3bc8787c557f57d24f3be59d9659b0b133a2e34653aa31"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.734563274309039,
+      "sampled_tool_bytes_max": 1229922304,
+      "termination_reason": null
+    },
+    "grouped-real-strict-v2": {
+      "terminal": {
+        "path": "reports/a01-2380-older-grouped-real-strict-v2.json",
+        "sha256": "e7df5da429a71e52c40a0c91fa0b17369e9d9c3bdba3b638548cf7962ad25039"
+      },
+      "log": {
+        "path": "reports/a01-2380-older-grouped-real-strict-v2.log",
+        "sha256": "f0543d753721a4d8f892e00476b73eb3a0459b16dc33bd335d7d534b5e7b4cf1"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.825115203857422,
+      "sampled_tool_bytes_max": 1197817856,
+      "termination_reason": null
+    }
+  },
+  "circuit_counts_draft": {
+    "files": [
+      {
+        "path": "plans/older-circuit-counts-v1/PalomarOlderCircuitCountsChallenge.lean.draft",
+        "sha256": "7e5add5b2f859c67b4d3d31543e8d1789a8f2576ed2b8485cd5fedf93b8b3fae"
+      },
+      {
+        "path": "plans/older-circuit-counts-v1/PalomarOlderCircuitCountsSolution.lean.draft",
+        "sha256": "ceb28f4dc2f7fcbf388f37ecb0b2882f90c49e94f138cb90e9fb980c21648443"
+      },
+      {
+        "path": "plans/older-circuit-counts-v1/comparator-older-circuit-counts-v1.json.draft",
+        "sha256": "8e7c512ed7ed05a6c3f6fd3b185c64be9c2d9819f01a24b65ba5f7185877777d"
+      }
+    ],
+    "challenge_physical_lines": 1588,
+    "challenge_bytes": 72738,
+    "compiled": false,
+    "standalone_credit": false,
+    "blocker": "The independent construction and arbitrary-arity gate witnesses exceed 1,000 physical lines."
+  },
+  "reused_exact_comparator_source": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "reused_standard_export_primitives": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "pins": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "installed_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "toolchain_version": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "snapshot_ci_inputs": {
+    "path": "plans/PUBLIC_SNAPSHOT_INPUTS_20261126.md",
+    "sha256": "9c8fbda682cdbb7dbfe9c5458002628d6b9efe28a8fa2875e6388dfd336251fd"
+  },
+  "staged_ci_receipt": {
+    "path": "reports/A01-staged-selected-paper-ci-local-v1.json",
+    "sha256": "9c2fb1e2a65ecdcab73aed01acc5d31d78e3c430fff5880f77750fbe8be25874"
+  },
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "current_aes_targets": {
+    "P07": [
+      "CryptoQUBO.paper_inverse34_cipher_merged_metrics",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_global_nonnegative",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_real_symmetric_maximum"
+    ],
+    "P20": [
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer"
+    ]
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "ledger_statuses": {
+    "lean_verified": 6751,
+    "source_verified": 60,
+    "pending": 35,
+    "claim_disputed": 1,
+    "proof_written": 0
+  },
+  "selected_stock_fresh_count": 247,
+  "new_stock_fresh_coverage": 0,
+  "new_mathematical_theorem_credit": 0,
+  "original_ids_closed": [],
+  "live_jobs": [],
+  "public_snapshot_committed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "next": "Finish the 7 remaining older standalone statements. Validate the assertion-QUBO reconstruction and encoding from the existing Tseitin relation and normal-form compiler. The covering unit-cost and signed contracts need a compact positive-population witness and the sharp all-false minimum. The signed contract also needs exact literal transport and the disjunction auxiliary lower bound. Split the three circuit counts into exact packets if the gate support cannot fit, and retain staged public snapshot and CI inputs. Then check the shorter P07 or independent AES outcomes before the inverse cipher."
+}

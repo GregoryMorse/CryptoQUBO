@@ -414,6 +414,13 @@ def wff_to_cnf(exp):
       elif fixexp[0] == QUBOLOGICMARKER: #qubo logic marker
         coeffs, subfuncs, outfuncs = formulae
         numoutput = len(outfuncs)
+      elif fixexp[0] == AFFINEOUTPUTBASIS:
+        source_masks, source_constants, equation_basis = formulae
+        if not (
+          len(source_masks) == len(source_constants) == len(equation_basis)
+        ):
+          raise ValueError("malformed affine output-basis marker")
+        numoutput = len(source_masks)
       else: #heuristic logic minimizer marker
         numoutput = len(formulae)
       if fixexp[0] in (MULTIXOR, MULTIXNOR):
@@ -440,7 +447,12 @@ def wff_to_cnf(exp):
   formmaps = []
   for x, psiq in L:
     if len(psiq) == 2:
-      if psiq[0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR): continue
+      if psiq[0] in (
+        QUBOLOGICMARKER,
+        MULTIXOR,
+        MULTIXNOR,
+        AFFINEOUTPUTBASIS,
+      ): continue
       elif psiq[0] == MULTIAND: #z==AND(x0...) a XOR b == (a OR b) and (not a OR not b) not z OR AND(x0...) and z OR not AND(x0...) 
         x, psiq = varmap[x[0]], psiq[1]
         psi.extend([[varmap[z], -x] for z in psiq[1]] + [[-varmap[z] for z in psiq[1]] + [x]])
@@ -483,6 +495,133 @@ def wff_to_cnf(exp):
       elif op == XOR:     psi.extend([[-l, r, x], [l, -r, x], [l, r, -x], [-l, -r, -x]])
       else: assert False
   return psi, varmap, L, formmaps
+def wff_outputs_to_cnf(outputs, values, constrain=True):
+  """Encode a list of WFF outputs fixed to Boolean values without wrapper auxiliaries.
+
+  Building ``AND(output == value, ...)`` naively introduces a unary Tseitin
+  variable for every false output and one more variable for the aggregate AND.
+  Traverse that wrapper to name the underlying circuit outputs, remove only
+  the wrapper definitions, and constrain the circuit-output literals directly.
+  """
+  outputs = [multi_input_reduce(output) for output in outputs]
+  values = tuple(bool(value) for value in values)
+  if len(outputs) != len(values):
+    raise ValueError("outputs and values must have the same length")
+  if len(outputs) < 2:
+    raise ValueError("at least two fixed outputs are required")
+
+  signed_outputs = [
+    output if value else not_(output)
+    for output, value in zip(outputs, values)
+  ]
+  wrapper = multi_input_reduce(all_(signed_outputs))
+  cnf, varmap, submap, formmaps = wff_to_cnf(wrapper)
+
+  root_outputs, root_definition = submap[-1]
+  if (
+    len(root_outputs) != 1
+    or len(root_definition) != 2
+    or root_definition[0] != MULTIAND
+  ):
+    raise AssertionError("fixed-output wrapper was not encoded as a multi-input AND")
+  root_symbol = root_outputs[0]
+  root_inputs = tuple(root_definition[1][1])
+  root_var = varmap[root_symbol]
+
+  def remove_clause(clause):
+    frozen = frozenset(clause)
+    for index, existing in enumerate(cnf):
+      if frozenset(existing) == frozen:
+        cnf.pop(index)
+        return
+    raise AssertionError(("missing fixed-output wrapper clause", frozen))
+
+  for input_symbol in root_inputs:
+    remove_clause((varmap[input_symbol], -root_var))
+  remove_clause(tuple(-varmap[input_symbol] for input_symbol in root_inputs) + (root_var,))
+  remove_clause((root_var,))
+  submap.pop()
+
+  unary_by_source = {
+    definition[0]: (index, output)
+    for index, (output, definition) in enumerate(submap)
+    if isinstance(output, str) and len(definition) == 1
+  }
+  remove_submap_indices = []
+  for output, value in zip(outputs, values):
+    if output is True or output is False:
+      if bool(output) != value:
+        raise ValueError("fixed outputs are inconsistent")
+      continue
+    if len(output) != 1:
+      raise AssertionError(("circuit output was not reduced to a literal", output))
+    source_symbol = output[0]
+    if value:
+      if source_symbol not in root_inputs:
+        raise AssertionError(("positive output missing from wrapper", source_symbol))
+    else:
+      index, negated_symbol = unary_by_source[source_symbol]
+      if negated_symbol not in root_inputs:
+        raise AssertionError(("negative output missing from wrapper", source_symbol))
+      negated_var, source_var = varmap[negated_symbol], varmap[source_symbol]
+      remove_clause((negated_var, source_var))
+      remove_clause((-negated_var, -source_var))
+      remove_submap_indices.append(index)
+    if constrain:
+      cnf.append([varmap[source_symbol] if value else -varmap[source_symbol]])
+
+  for index in sorted(remove_submap_indices, reverse=True):
+    submap.pop(index)
+  if constrain:
+    return cnf, varmap, submap, formmaps
+  return cnf, varmap, submap, formmaps, tuple(outputs)
+def wff_outputs_to_cnf_unconstrained(outputs):
+  """Traverse a circuit and expose its existing output literals symbolically.
+
+  A temporary multi-input AND makes all output cones reachable by the Tseitin
+  traversal.  Removing that AND's definition and root unit leaves the circuit
+  relations intact without adding a duplicate result-variable/equality layer.
+  """
+  outputs = [multi_input_reduce(output) for output in outputs]
+  if len(outputs) < 2:
+    raise ValueError("at least two symbolic outputs are required")
+  wrapper = multi_input_reduce(all_(outputs))
+  cnf, varmap, submap, formmaps = wff_to_cnf(wrapper)
+
+  root_outputs, root_definition = submap[-1]
+  if (
+    len(root_outputs) != 1
+    or len(root_definition) != 2
+    or root_definition[0] != MULTIAND
+  ):
+    raise AssertionError("symbolic-output wrapper was not encoded as a multi-input AND")
+  root_symbol = root_outputs[0]
+  root_inputs = tuple(root_definition[1][1])
+  root_var = varmap[root_symbol]
+
+  def remove_clause(clause):
+    frozen = frozenset(clause)
+    for index, existing in enumerate(cnf):
+      if frozenset(existing) == frozen:
+        cnf.pop(index)
+        return
+    raise AssertionError(("missing symbolic-output wrapper clause", frozen))
+
+  for input_symbol in root_inputs:
+    remove_clause((varmap[input_symbol], -root_var))
+  remove_clause(tuple(-varmap[input_symbol] for input_symbol in root_inputs) + (root_var,))
+  remove_clause((root_var,))
+  submap.pop()
+
+  result_bits = []
+  for output in outputs:
+    if output is True or output is False:
+      result_bits.append(output)
+      continue
+    if len(output) != 1 or output[0] not in root_inputs:
+      raise AssertionError(("circuit output was not exposed as a literal", output))
+    result_bits.append(output)
+  return cnf, varmap, submap, formmaps, tuple(result_bits)
 def wff_submap_to_sol(solmap, submap):
   import functools, operator
   for x, psiq in submap:
@@ -497,7 +636,27 @@ def wff_submap_to_sol(solmap, submap):
           elif outfuncs[i][0] == XORCIMPLY: solmap[z] = xorcimply(*(int(solmap[y]) for y in psiq[1]))
           elif outfuncs[i][0] == MUL_GF2_2: solmap[z] = mul_gf2_2_funcs(*outfuncs[i][1:], *(int(solmap[y]) for y in psiq[1]))
           elif outfuncs[i][0] == MODINV_GF2_4: solmap[z] = modinv_gf2_4_funcs(*outfuncs[i][1:], *(int(solmap[y]) for y in psiq[1]))
+          elif outfuncs[i][0] == TRUTHTABLE:
+            truth_index = 0
+            for input_variable in psiq[1]:
+              truth_index = (
+                (truth_index << 1) | int(solmap[input_variable])
+              )
+            solmap[z] = bool((outfuncs[i][1] >> truth_index) & 1)
           else: assert False
+      elif psiq[0] == AFFINEOUTPUTBASIS:
+        specification, inputs = psiq[1]
+        source_masks, source_constants, equation_basis = specification
+        if len(x) != len(source_masks):
+          raise AssertionError("affine output marker has the wrong arity")
+        for index, output in enumerate(x):
+          solmap[output] = bool(source_constants[index] ^ (
+            sum(
+              int(solmap[inputs[position]])
+              for position in range(len(inputs))
+              if source_masks[index] & (1 << position)
+            ) & 1
+          ))
       elif psiq[0] == MULTIAND:
         psiq = psiq[1]
         solmap[x[0]] = True if functools.reduce(operator.and_, (int(solmap[y]) for y in psiq[1])) else False

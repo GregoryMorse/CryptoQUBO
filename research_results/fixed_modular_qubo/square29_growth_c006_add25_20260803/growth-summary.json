@@ -1,0 +1,52 @@
+{
+  "relation": "square-semantic-core-growth",
+  "modulus": 29,
+  "input_basis": [
+    1,
+    2,
+    4,
+    8,
+    14
+  ],
+  "output_basis": [
+    9,
+    14,
+    16,
+    20,
+    28
+  ],
+  "auxiliary_bits": 0,
+  "selection": "hardest",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/square29_branch_c006_20260803/branch06-add25.json",
+  "steps": [
+    {
+      "step": 1,
+      "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/square29_branch_c006_20260803/branch06-add25.json",
+      "output": "research_results/fixed_modular_qubo/square29_growth_c006_add25_20260803/step01-add27.json",
+      "added_input": 27,
+      "added_gap": 271.0,
+      "missing_gaps": {
+        "12": 11.0,
+        "13": 35.0,
+        "15": 17.0,
+        "16": 24.0,
+        "17": 17.0,
+        "18": 71.0,
+        "19": 122.0,
+        "20": 10.0,
+        "21": 99.0,
+        "23": 34.0,
+        "24": 28.0,
+        "27": 271.0,
+        "28": 75.0
+      },
+      "returncode": 0,
+      "status": "core_unsat",
+      "active_fibers": 17,
+      "closure_fibers": null,
+      "iterations": 56
+    }
+  ],
+  "status": "stopped:core_unsat",
+  "result": "research_results/fixed_modular_qubo/square29_growth_c006_add25_20260803/step01-add27.json"
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P03GroupingNormalFormChallenge",
+  "solution_module": "CryptoQUBO.Palomar.P03GroupingNormalFormSolution",
+  "theorem_names": [
+    "CryptoQUBO.grouping_normal_form_qubo_encodes_with",
+    "CryptoQUBO.GroupingAssemblyCertificate.hide",
+    "CryptoQUBO.GroupingAssemblyCertificate.family",
+    "CryptoQUBO.familyLeftWires._proof_2",
+    "CryptoQUBO.familyTailWires._proof_2",
+    "CryptoQUBO.familyTailWires._proof_4",
+    "CryptoQUBO.reassociatePrimaryWires._proof_2",
+    "CryptoQUBO.pullbackPrimaryWires._proof_2",
+    "CryptoQUBO.orOutputQubo._proof_1",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.boundedAffine._proof_3",
+    "CryptoQUBO.boundedAffine._proof_4",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.joinAssignment._proof_2",
+    "CryptoQUBO.groupingSimplifiedConstraintUsing._proof_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

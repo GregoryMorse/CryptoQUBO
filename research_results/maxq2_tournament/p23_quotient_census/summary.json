@@ -1,0 +1,41 @@
+{
+  "format": "cryptoqubo.p23-maxq2-quotient-census.v1",
+  "modulus": 23,
+  "target": 1,
+  "widths": [
+    5,
+    5
+  ],
+  "auxiliary_variables": 0,
+  "coefficient_bound": 2,
+  "full_156_class_quotient_pairs": 269412,
+  "g2_top32_shortlist_pairs": 11616,
+  "processed_unique": 11616,
+  "shortlist_coverage_fraction": 1.0,
+  "full_quotient_coverage_fraction": 0.04311611954924057,
+  "status_counts": {
+    "bounded_unsat": 1726,
+    "relaxation_unsat": 9890
+  },
+  "exact_decisions": 11616,
+  "exact_decision_fraction_of_processed": 1.0,
+  "unknown": 0,
+  "verified_sat": 0,
+  "recorded_solver_seconds": 1243.4155991822481,
+  "session": {
+    "elapsed_seconds": 0.0,
+    "processed": 0,
+    "throughput_pairs_per_second": 9.342009226552607,
+    "throughput_source": "aggregate-recorded-solver-seconds"
+  },
+  "extrapolated_shortlist_remaining_seconds_at_session_rate": 0.0,
+  "extrapolated_full_quotient_remaining_seconds_at_session_rate": 27595.34846821512,
+  "timeouts_are_unknown": true,
+  "ordering": "three best-unvisited G2 ranks, then one round-robin sample from score-rank strata 2..12",
+  "sound_quotient": [
+    "coordinate permutations within each side",
+    "paired unit scaling (L,R)->(tL,t^-1R)",
+    "whole-side swap"
+  ],
+  "warning": "G2 scores and strata order candidates only; they do not prune."
+}

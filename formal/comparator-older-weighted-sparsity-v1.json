@@ -1,0 +1,29 @@
+{
+  "challenge_module": "PalomarOlderWeightedSparsityChallenge",
+  "solution_module": "PalomarOlderWeightedSparsitySolution",
+  "theorem_names": [
+    "CryptoQUBO.older_sparsity_family_eval",
+    "CryptoQUBO.older_sparsity_shared_weighted_maxsat"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.termsCompile",
+    "CryptoQUBO.extendSharedAssignment",
+    "CryptoQUBO.sharedClauseIndex",
+    "CryptoQUBO.ternaryAuxiliaryAssignment",
+    "CryptoQUBO.olderSparsityOrbitTerms",
+    "CryptoQUBO.olderSparsityOrbitQubo",
+    "CryptoQUBO.olderSparsityOrbitPredicate",
+    "CryptoQUBO.olderSparsityFamilyTerms",
+    "CryptoQUBO.sharedWeightedEnergy",
+    "CryptoQUBO.sharedWeightedCost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P09Sha1PreimageCompositionChallenge",
+  "solution_module": "CryptoQUBO.Palomar.P09Sha1PreimageCompositionSolution",
+  "theorem_names": [
+    "CryptoQUBO.sha1_initial_blocks_qubo_encodes_with",
+    "CryptoQUBO.sha1_padded_qubo_encodes_with",
+    "CryptoQUBO.sha1_symbolic_digest_qubo_encodes_with",
+    "CryptoQUBO.sha1_fixed_digest_qubo_encodes_with",
+    "CryptoQUBO.sha1_preimage_empty_with",
+    "CryptoQUBO.sha1_preimage_outside_domain_with",
+    "CryptoQUBO.md5HexHigh._proof_2",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.quboBlockAuxIndex._proof_3",
+    "CryptoQUBO.joinAssignment._proof_2",
+    "CryptoQUBO.restrictPrimaryWires._proof_2",
+    "CryptoQUBO.restrictPrimaryWires._proof_4",
+    "CryptoQUBO.restrictPrimaryWires._proof_6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

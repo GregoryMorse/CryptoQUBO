@@ -1,0 +1,613 @@
+{
+  "format": "cryptoqubo.shared-dyadic-square-catalog.v1",
+  "scope": {
+    "ordinary_binary_input": true,
+    "overlapping_affine_output": true,
+    "maximum_vars_per_modulus_bit": 3,
+    "maximum_abs_binary_coefficient_including_offset": 2,
+    "independent_explicit_cube_through_variables": 20,
+    "binary_output_binding_counted": false
+  },
+  "entries": [
+    {
+      "modulus": 2,
+      "exponent": 1,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        1
+      ],
+      "metrics": {
+        "variables": 1,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 0,
+        "max_degree": 0,
+        "max_binary_linear": 0,
+        "max_binary_coupling": 0,
+        "maxQ_excluding_offset": 0,
+        "maxQ_including_offset": 0,
+        "max_ising_h": 0.0,
+        "max_ising_J": 0.0
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 2,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 0,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 2,
+        "independent_explicit_cube": {
+          "assignments": 2,
+          "zero_words": 2,
+          "minimum_positive_energy": null
+        }
+      }
+    },
+    {
+      "modulus": 4,
+      "exponent": 2,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        1,
+        0
+      ],
+      "metrics": {
+        "variables": 2,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 0,
+        "max_degree": 0,
+        "max_binary_linear": 0,
+        "max_binary_coupling": 0,
+        "maxQ_excluding_offset": 0,
+        "maxQ_including_offset": 0,
+        "max_ising_h": 0.0,
+        "max_ising_J": 0.0
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 4,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 0,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 2,
+        "independent_explicit_cube": {
+          "assignments": 4,
+          "zero_words": 4,
+          "minimum_positive_energy": null
+        }
+      }
+    },
+    {
+      "modulus": 8,
+      "exponent": 3,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        5,
+        4,
+        0,
+        4
+      ],
+      "metrics": {
+        "variables": 4,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 3,
+        "max_degree": 2,
+        "max_binary_linear": 1,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 8,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 8,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 3,
+        "independent_explicit_cube": {
+          "assignments": 16,
+          "zero_words": 8,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 16,
+      "exponent": 4,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        0,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        13,
+        4,
+        0,
+        0,
+        12,
+        8
+      ],
+      "metrics": {
+        "variables": 6,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 6,
+        "max_degree": 4,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 16,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 16,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 4,
+        "independent_explicit_cube": {
+          "assignments": 64,
+          "zero_words": 16,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 32,
+      "exponent": 5,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        21,
+        20,
+        24,
+        0,
+        0,
+        28,
+        24,
+        16,
+        16
+      ],
+      "metrics": {
+        "variables": 9,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 12,
+        "max_degree": 6,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 32,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 32,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 7,
+        "independent_explicit_cube": {
+          "assignments": 512,
+          "zero_words": 32,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 64,
+      "exponent": 6,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        37,
+        52,
+        24,
+        16,
+        0,
+        0,
+        60,
+        56,
+        48,
+        32,
+        48,
+        32
+      ],
+      "metrics": {
+        "variables": 12,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 18,
+        "max_degree": 8,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 64,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 48,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 12,
+        "independent_explicit_cube": {
+          "assignments": 4096,
+          "zero_words": 64,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 128,
+      "exponent": 7,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        21,
+        84,
+        88,
+        96,
+        32,
+        64,
+        0,
+        124,
+        120,
+        112,
+        96,
+        64,
+        112,
+        96,
+        64,
+        64
+      ],
+      "metrics": {
+        "variables": 16,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 27,
+        "max_degree": 10,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 128,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 72,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 23,
+        "independent_explicit_cube": {
+          "assignments": 65536,
+          "zero_words": 128,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 256,
+      "exponent": 8,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 0,
+      "output_weights": [
+        13,
+        52,
+        208,
+        80,
+        96,
+        192,
+        128,
+        0,
+        252,
+        248,
+        240,
+        224,
+        192,
+        128,
+        240,
+        224,
+        192,
+        128,
+        192,
+        128
+      ],
+      "metrics": {
+        "variables": 20,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 36,
+        "max_degree": 12,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 256,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 96,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 44,
+        "independent_explicit_cube": {
+          "assignments": 1048576,
+          "zero_words": 256,
+          "minimum_positive_energy": 1
+        }
+      }
+    },
+    {
+      "modulus": 512,
+      "exponent": 9,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 508,
+      "output_weights": [
+        205,
+        120,
+        336,
+        336,
+        416,
+        128,
+        256,
+        256,
+        0,
+        4,
+        504,
+        496,
+        480,
+        448,
+        384,
+        256,
+        496,
+        480,
+        448,
+        384,
+        256,
+        448,
+        384,
+        256,
+        256
+      ],
+      "metrics": {
+        "variables": 25,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 48,
+        "max_degree": 14,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 512,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 128,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 87
+      }
+    },
+    {
+      "modulus": 1024,
+      "exponent": 10,
+      "method": "small_offset_matching",
+      "input_offset": 0,
+      "input_weights": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_offset": 1020,
+      "output_weights": [
+        61,
+        184,
+        592,
+        832,
+        448,
+        320,
+        384,
+        768,
+        512,
+        0,
+        4,
+        1016,
+        1008,
+        992,
+        960,
+        896,
+        768,
+        512,
+        1008,
+        992,
+        960,
+        896,
+        768,
+        512,
+        960,
+        896,
+        768,
+        512,
+        768,
+        512
+      ],
+      "metrics": {
+        "variables": 30,
+        "auxiliary_bits": 0,
+        "quadratic_terms": 60,
+        "max_degree": 16,
+        "max_binary_linear": 2,
+        "max_binary_coupling": 2,
+        "maxQ_excluding_offset": 2,
+        "maxQ_including_offset": 2,
+        "max_ising_h": 0.5,
+        "max_ising_J": 0.5
+      },
+      "verification": {
+        "status": "symbolically_verified",
+        "all_residues": 1024,
+        "full_qubo_checked_by_cell_replay": true,
+        "checked_local_truth_rows": 160,
+        "zero_gap_at_least_one": true,
+        "distinct_square_residues": 172
+      }
+    }
+  ]
+}

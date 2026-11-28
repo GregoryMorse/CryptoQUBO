@@ -1,0 +1,1225 @@
+{
+  "schema": "a01-p20-principal-claims/v1",
+  "checkpoint": "A01 2407 / native2455",
+  "goal_status": "active",
+  "previous_turn": {
+    "path": "plans/closure-rounds/A01_TURN2406_P13_XAG_PAIR_CAPPED_v1.json",
+    "sha256": "847040a6b8ca78340de3a7a57dc37c044c5a0c52c73435ea1b0c8bd0ed796bc6"
+  },
+  "prior_metric_composition": {
+    "path": "reports/a01-2390-inverse34-metric-composition-v1.json",
+    "sha256": "96247b99d80dab0fc6488d430722027fe9c711e9edca25b3a2acf6cdc9f6dcdf"
+  },
+  "challenge": {
+    "source": {
+      "path": "CryptoQUBO/Palomar/P20PrincipalClaimsChallenge.lean",
+      "sha256": "ef95bccc6f4cc998ee2c07202b4269f742c8386c8893e1e550233a5888c10aa5"
+    },
+    "lines": 984,
+    "bytes": 96074
+  },
+  "solution": {
+    "path": "CryptoQUBO/Palomar/P20PrincipalClaimsSolution.lean",
+    "sha256": "e842ded07f18818dbaf5d3a7e6518a3589e9a1e0e965de14b50531703c589c53"
+  },
+  "configuration": {
+    "path": "comparator-p20-principal-claims-v1.json",
+    "sha256": "b8d4f4b7d82a4f81f307d926596280d410164e30cff4b996e7e86fb5b074613c"
+  },
+  "exact_principal_propositions": {
+    "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer": {
+      "fixed_proposition": "CryptoQUBO.p20DiagonalBound",
+      "exact_type": "(size : CryptoQUBO.AesKeySize)\n  (i :\n    Fin\n      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n            (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n              size))))) :\n  @LE.le Nat instLENat\n    (Int.natAbs\n      (@CryptoQUBO.Quadratic.linear\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size))))\n        (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n    (@OfNat.ofNat Nat (nat_lit 234808) (instOfNatNat (nat_lit 234808)))",
+      "solution_theorem": "CryptoQUBO.p20_diagonal_bound_reassembled",
+      "exact_solution_type": "(size : CryptoQUBO.AesKeySize)\n  (i :\n    Fin\n      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n            (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n              size))))) :\n  @LE.le Nat instLENat\n    (Int.natAbs\n      (@CryptoQUBO.Quadratic.linear\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size))))\n        (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n    (@OfNat.ofNat Nat (nat_lit 234808) (instOfNatNat (nat_lit 234808)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer": {
+      "fixed_proposition": "CryptoQUBO.p20DiagonalMaximum",
+      "exact_type": "(size : CryptoQUBO.AesKeySize) :\n  And\n    (\u2200\n      (i :\n        Fin\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))),\n      @LE.le Nat instLENat\n        (Int.natAbs\n          (@CryptoQUBO.Quadratic.linear\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n        (@OfNat.ofNat Nat (nat_lit 234808) (instOfNatNat (nat_lit 234808))))\n    (@Exists\n      (Fin\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size)))))\n      fun\n        (i :\n          Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))) =>\n      @Eq Int\n        (@CryptoQUBO.Quadratic.linear\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))\n          (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i)\n        (@OfNat.ofNat Int (nat_lit 234808) (@instOfNat (nat_lit 234808))))",
+      "solution_theorem": "CryptoQUBO.p20_diagonal_maximum_reassembled",
+      "exact_solution_type": "(size : CryptoQUBO.AesKeySize) :\n  And\n    (\u2200\n      (i :\n        Fin\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))),\n      @LE.le Nat instLENat\n        (Int.natAbs\n          (@CryptoQUBO.Quadratic.linear\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n        (@OfNat.ofNat Nat (nat_lit 234808) (instOfNatNat (nat_lit 234808))))\n    (@Exists\n      (Fin\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size)))))\n      fun\n        (i :\n          Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))) =>\n      @Eq Int\n        (@CryptoQUBO.Quadratic.linear\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))\n          (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i)\n        (@OfNat.ofNat Int (nat_lit 234808) (@instOfNat (nat_lit 234808))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer": {
+      "fixed_proposition": "CryptoQUBO.p20SymmetricMaximum",
+      "exact_type": "(size : CryptoQUBO.AesKeySize) :\n  And\n    (\u2200\n      (i j :\n        Fin\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))),\n      @LE.le Nat instLENat\n        (Int.natAbs\n          (@ite Int\n            (@Eq\n              (Fin\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size)))))\n              i j)\n            (instDecidableEqFin\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                  (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                    (@CryptoQUBO.aesInverseCipherPolynomialData\n                      (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                      (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                      (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                      size))))\n              i j)\n            (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n              (@CryptoQUBO.Quadratic.linear\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))\n                (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n            (@ite Int\n              (@LT.lt Nat instLTNat\n                (@Fin.val\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                      (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                        (@CryptoQUBO.aesInverseCipherPolynomialData\n                          (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                          (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                          (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                          CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                  i)\n                (@Fin.val\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                      (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                        (@CryptoQUBO.aesInverseCipherPolynomialData\n                          (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                          (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                          (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                          CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                  j))\n              (Nat.decLt\n                (@Fin.val\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                      (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                        (@CryptoQUBO.aesInverseCipherPolynomialData\n                          (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                          (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                          (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                          CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                  i)\n                (@Fin.val\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                      (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                        (@CryptoQUBO.aesInverseCipherPolynomialData\n                          (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                          (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                          (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                          CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                  j))\n              (@CryptoQUBO.Quadratic.pair\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))\n                (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i j)\n              (@CryptoQUBO.Quadratic.pair\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))\n                (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) j i))))\n        (@OfNat.ofNat Nat (nat_lit 469616) (instOfNatNat (nat_lit 469616))))\n    (@Exists\n      (Fin\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size)))))\n      fun\n        (i :\n          Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))) =>\n      @Eq Int\n        (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n          (@CryptoQUBO.Quadratic.linear\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n        (@OfNat.ofNat Int (nat_lit 469616) (@instOfNat (nat_lit 469616))))",
+      "solution_theorem": "CryptoQUBO.p20_symmetric_maximum_reassembled",
+      "exact_solution_type": "(size : CryptoQUBO.AesKeySize) :\n  And\n    (\u2200\n      (i j :\n        Fin\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))),\n      @LE.le Nat instLENat\n        (Int.natAbs\n          (@CryptoQUBO.paperTwiceSymmetricEntry\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i j))\n        (@OfNat.ofNat Nat (nat_lit 469616) (instOfNatNat (nat_lit 469616))))\n    (@Exists\n      (Fin\n        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n            (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n              (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                size)))))\n      fun\n        (i :\n          Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))) =>\n      @Eq Int\n        (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n          (@CryptoQUBO.Quadratic.linear\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n        (@OfNat.ofNat Int (nat_lit 469616) (@instOfNat (nat_lit 469616))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer": {
+      "fixed_proposition": "CryptoQUBO.p20DirectMetrics",
+      "exact_type": "(size : CryptoQUBO.AesKeySize) :\n  And\n    (\u2200\n      (i :\n        Fin\n          (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n              (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                  (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                  (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                  size))))),\n      @LE.le Nat instLENat\n        (Int.natAbs\n          (@CryptoQUBO.Quadratic.linear\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))\n            (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n        (@OfNat.ofNat Nat (nat_lit 234808) (instOfNatNat (nat_lit 234808))))\n    (And\n      (\u2200\n        (i j :\n          Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size))))),\n        @LT.lt Nat instLTNat\n            (@Fin.val\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                  (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                    (@CryptoQUBO.aesInverseCipherPolynomialData\n                      (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                      (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                      (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                      size))))\n              i)\n            (@Fin.val\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                  (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                    (@CryptoQUBO.aesInverseCipherPolynomialData\n                      (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                      (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                      (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                      size))))\n              j) \u2192\n          @LE.le Nat instLENat\n            (Int.natAbs\n              (@CryptoQUBO.Quadratic.pair\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))\n                (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i j))\n            (@OfNat.ofNat Nat (nat_lit 442614) (instOfNatNat (nat_lit 442614))))\n      (And\n        (\u2200\n          (i j :\n            Fin\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                  (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                    (@CryptoQUBO.aesInverseCipherPolynomialData\n                      (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                      (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                      (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                      size))))),\n          @LE.le Nat instLENat\n            (Int.natAbs\n              (@ite Int\n                (@Eq\n                  (Fin\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                        (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                          (@CryptoQUBO.aesInverseCipherPolynomialData\n                            (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                            (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                            (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                            CryptoQUBO.aesStructuralInverse34Polynomial size)))))\n                  i j)\n                (instDecidableEqFin\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                      (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                        (@CryptoQUBO.aesInverseCipherPolynomialData\n                          (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                          (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                          (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                          CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                  i j)\n                (@HMul.hMul Int Int Int (@instHMul Int Int.instMul)\n                  (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n                  (@CryptoQUBO.Quadratic.linear\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                        (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                          (@CryptoQUBO.aesInverseCipherPolynomialData\n                            (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                            (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                            (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                            CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                    (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n                (@ite Int\n                  (@LT.lt Nat instLTNat\n                    (@Fin.val\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                            (@CryptoQUBO.aesInverseCipherPolynomialData\n                              (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                              CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                      i)\n                    (@Fin.val\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                            (@CryptoQUBO.aesInverseCipherPolynomialData\n                              (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                              CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                      j))\n                  (Nat.decLt\n                    (@Fin.val\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                            (@CryptoQUBO.aesInverseCipherPolynomialData\n                              (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                              CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                      i)\n                    (@Fin.val\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                        (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                          (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                            (@CryptoQUBO.aesInverseCipherPolynomialData\n                              (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                              (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                              (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                              CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                      j))\n                  (@CryptoQUBO.Quadratic.pair\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                        (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                          (@CryptoQUBO.aesInverseCipherPolynomialData\n                            (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                            (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                            (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                            CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                    (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i j)\n                  (@CryptoQUBO.Quadratic.pair\n                    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                        (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                          (@CryptoQUBO.aesInverseCipherPolynomialData\n                            (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                            (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                            (CryptoQUBO.aesStructuralSelectedKeyPolynomial size)\n                            CryptoQUBO.aesStructuralInverse34Polynomial size))))\n                    (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) j i))))\n            (@OfNat.ofNat Nat (nat_lit 469616) (instOfNatNat (nat_lit 469616))))\n        (@Exists\n          (Fin\n            (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n              (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                  (@CryptoQUBO.aesInverseCipherPolynomialData\n                    (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                    (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                    (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                    size)))))\n          fun\n            (i :\n              Fin\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))) =>\n          @Eq Int\n            (@HMul.hMul Int Int Int (@instHMul Int Int.instMul) (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2)))\n              (@CryptoQUBO.Quadratic.linear\n                (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n                  (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n                    (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n                      (@CryptoQUBO.aesInverseCipherPolynomialData\n                        (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n                        (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n                        (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial\n                        size))))\n                (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size) i))\n            (@OfNat.ofNat Int (nat_lit 469616) (@instOfNat (nat_lit 469616))))))",
+      "solution_theorem": "CryptoQUBO.p20_direct_metrics_reassembled",
+      "exact_solution_type": "(size : CryptoQUBO.AesKeySize) :\n  @CryptoQUBO.paperInverse34MergedCipherMetrics\n    (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherExternalCount size)\n      (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) (CryptoQUBO.aesCipherIntermediateCount size)\n        (@CryptoQUBO.polynomialFamilyAuxiliaryCount (CryptoQUBO.aesCipherLogicalCount size)\n          (@CryptoQUBO.aesInverseCipherPolynomialData (@OfNat.ofNat Nat (nat_lit 94) (instOfNatNat (nat_lit 94)))\n            (@OfNat.ofNat Nat (nat_lit 125) (instOfNatNat (nat_lit 125)))\n            (CryptoQUBO.aesStructuralSelectedKeyPolynomial size) CryptoQUBO.aesStructuralInverse34Polynomial size))))\n    (CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo size)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "compared_definition_binding_type": "CryptoQUBO.p20_exact_principal_statements",
+  "reached_exact_definition_values": 295,
+  "reached_exact_supporting_proof_types": 231,
+  "exact_diagonal_and_pair_conventions": {
+    "diagonal_abs_max": 234808,
+    "ascending_pair_abs_bound": 442614,
+    "doubled_symmetric_abs_max": 469616,
+    "exact_attaining_doubled_positive_diagonal": 469616
+  },
+  "actual_terminals": {
+    "audit-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-audit-challenge-v1.json",
+        "sha256": "ee9a556fabbdaf92904822d8e5738418628175615a71d4876eea70421ce0c0f7"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-audit-challenge-v1.log",
+        "sha256": "3139a7b25af62d9b66fe7f6ed07b082906fc80a6c1af597e69785e5eb055ba89"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.218638950958848,
+      "sampled_tool_bytes_max": 2951274496,
+      "termination_reason": null
+    },
+    "audit-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-audit-solution-v1.json",
+        "sha256": "204db36dfb0b6fd09fdec6461a8c551aa52cc2bb04f365ebf777d5474f94fcd2"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-audit-solution-v1.log",
+        "sha256": "af172986ccbccd93c66639ad472bb08c41a8c94da45efd8e7ed2868496a7f365"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.621112819761038,
+      "sampled_tool_bytes_max": 3002732544,
+      "termination_reason": null
+    },
+    "comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-comparator-v1.json",
+        "sha256": "08d964de2d6eea20aa7776e66f120de4ce267e813d684b475b5fe2f1d195b0ab"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 11.843095734715462,
+      "sampled_tool_bytes_max": 2695847936,
+      "termination_reason": null
+    },
+    "compile-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-compile-challenge-v1.json",
+        "sha256": "b69134a5fd7886ea33bc4657912a8a0401f16566ee36b30ef36a4aa39f81e865"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-compile-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 17.264635844156146,
+      "sampled_tool_bytes_max": 2846441472,
+      "termination_reason": null
+    },
+    "compile-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-compile-challenge-v2.json",
+        "sha256": "b40aa48c0c08d860440a7c2c84523694cf32192078e2aada5ebf28055bef0e2a"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-compile-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 17.49479734711349,
+      "sampled_tool_bytes_max": 2859569152,
+      "termination_reason": null
+    },
+    "compile-solution-v2": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-compile-solution-v2.json",
+        "sha256": "7bfbf766049ec3052134700f5de403c4ad77181433435a4ca9ce3adddc55f80c"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-compile-solution-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.331854185089469,
+      "sampled_tool_bytes_max": 2684329984,
+      "termination_reason": null
+    },
+    "export-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-export-challenge-v1.json",
+        "sha256": "246844f66410cdf9944904e4774150f0943787647d49a56630dc399ea5271fb7"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-export-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.626761728897691,
+      "sampled_tool_bytes_max": 2981236736,
+      "termination_reason": null
+    },
+    "export-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-export-solution-v1.json",
+        "sha256": "8e4f4d3583b900f2f65b6140364acab6ba760184cad9a5d03438e29556306d6a"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-export-solution-v1.log",
+        "sha256": "4068a71d304e17b8a16d1c36efd8438fd88d6f623812b1b3bc1f3f2fc8eef8e4"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 1.4214500561356544,
+      "sampled_tool_bytes_max": 2530750464,
+      "termination_reason": null
+    },
+    "export-solution-v2": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-export-solution-v2.json",
+        "sha256": "80181702b329b227031f7f51b57119fda0c69f3599456fdcabcc1a9ad1c1f377"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-export-solution-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.5279177762568,
+      "sampled_tool_bytes_max": 3128741888,
+      "termination_reason": null
+    },
+    "imports-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-imports-challenge-v2.json",
+        "sha256": "c4cf6af74568bce91dcda4ccf9d0459de64cee85770800b958ba07c1519c73a2"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-imports-challenge-v2.log",
+        "sha256": "7e867a4998475538a23446970aa235fcdd8721da78d2cd450fc3cc1f35f368ac"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.638666914775968,
+      "sampled_tool_bytes_max": 3602145280,
+      "termination_reason": null
+    },
+    "imports-solution-v2": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-imports-solution-v2.json",
+        "sha256": "fcfb6c8426e0da26eec5fa9e15938283f412e0f16f2bb19ec84960a2fcbdea4e"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-imports-solution-v2.log",
+        "sha256": "c3c6c503ff8fa072b7242239c0f09573e5dc779d969d901836f785e7026b7803"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.027332900092006,
+      "sampled_tool_bytes_max": 3633029120,
+      "termination_reason": null
+    },
+    "imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-imports-v1.json",
+        "sha256": "a30b13fdd2780a52c13d04725adaafafd09f7c466aeb2b5a4b8656c5d69e54e0"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-imports-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": -15,
+      "elapsed_seconds": 6.3465384636074305,
+      "sampled_tool_bytes_max": 5447602176,
+      "termination_reason": "soft_tool_memory_threshold"
+    },
+    "own-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-own-challenge-v1.json",
+        "sha256": "c3b26e285335d1880d7d2a64c920fe4e43f6840b26e2a2482249905cb9d5eda7"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-own-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 10.849755501374602,
+      "sampled_tool_bytes_max": 2784808960,
+      "termination_reason": null
+    },
+    "own-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-own-solution-v1.json",
+        "sha256": "e74f96f6553731d1b4d82a106e62160f9e4881ec3ec7f6a404689d876f815848"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-own-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.129138885065913,
+      "sampled_tool_bytes_max": 2812940288,
+      "termination_reason": null
+    },
+    "source-targets-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-source-targets-v1.json",
+        "sha256": "28adc436e93d6c188bbc25758d3e53c862d58344130d0a69b8f9a7301a35926f"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-source-targets-v1.log",
+        "sha256": "66da087362d83827e5e5fb7c1bad05a5c3ed4152894e5652b0711a4557f1b673"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 1.2090780194848776,
+      "sampled_tool_bytes_max": 2625245184,
+      "termination_reason": null
+    },
+    "strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2407-p20-principal-strict-v1.json",
+        "sha256": "1722e74b86af781bdcd91eb50e0197b0873398c71a0bf59d04e35da995852a34"
+      },
+      "log": {
+        "path": "reports/a01-2407-p20-principal-strict-v1.log",
+        "sha256": "3048158bd62e1fa0ea8ccf2176908991b387db31ca753894da22960e0c6b9dcf"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.92938869446516,
+      "sampled_tool_bytes_max": 2793009152,
+      "termination_reason": null
+    }
+  },
+  "axioms": {
+    "Challenge": {
+      "CryptoQUBO.inverse34_metric_diagonal_bound_from_parts": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34_metric_diagonal_maximum": [],
+      "CryptoQUBO.inverse34_metric_assemble": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34_metric_transport": [],
+      "CryptoQUBO.inverse34_real_maximum_from_metrics": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34MetricFamily": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.polynomialFamilyQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inputIndex": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.auxIndex": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.paperInverse34MergedCipherMetrics": [],
+      "CryptoQUBO.paperSymmetricRealMatrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.paperTwiceSymmetricEntry": [],
+      "CryptoQUBO.realIntegerQuadraticMatrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.Quadratic": [],
+      "CryptoQUBO.AesKeySize": [],
+      "CryptoQUBO.aesBytePairReverseWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesBytePairReverseWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundInputSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundOutputSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherStateIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesColumnRow._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_6": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_8": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyTraceIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordTempWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordXorWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordXorWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesMixLayerWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectBitIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectColumn._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectRow._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRoundStateIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerColumn._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceByteReverse._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_6": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_8": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundSubWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundSubWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundAddWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundAddWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundSubWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceRoundConstantAt._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceStoredIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceStoredSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesWordSboxWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesWordSboxWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aes_round_key_index_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aes_source_key_group_index_bounds": [],
+      "CryptoQUBO.boundedAffine._proof_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.boundedAffine._proof_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.familyLeftWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.familyTailWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.familyTailWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.joinAssignment._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.publishedGF16Terms._proof_1": [],
+      "CryptoQUBO.publishedGF4Terms._proof_1": [],
+      "CryptoQUBO.pullbackPrimaryWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboBlockAuxIndex._proof_3": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboBlockWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboLiftWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.reassociatePrimaryWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.towerForward0Terms._proof_1": [],
+      "CryptoQUBO.towerForward4Terms._proof_1": [],
+      "CryptoQUBO.p20_exact_principal_statements": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DiagonalBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DiagonalMaximum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20SymmetricMaximum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DirectMetrics": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "Solution": {
+      "CryptoQUBO.inverse34_metric_diagonal_bound_from_parts": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34_metric_diagonal_maximum": [],
+      "CryptoQUBO.inverse34_metric_assemble": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34_metric_transport": [],
+      "CryptoQUBO.inverse34_real_maximum_from_metrics": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inverse34MetricFamily": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesStructuralSelectedInverse34PolynomialQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.polynomialFamilyQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.inputIndex": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.auxIndex": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.paperInverse34MergedCipherMetrics": [],
+      "CryptoQUBO.paperSymmetricRealMatrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.paperTwiceSymmetricEntry": [],
+      "CryptoQUBO.realIntegerQuadraticMatrix": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20_diagonal_bound_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20_diagonal_maximum_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20_direct_metrics_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20_symmetric_maximum_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p07_merged_metrics_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p07_real_symmetric_maximum_reassembled": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesBytePairReverseWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesBytePairReverseWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundInputSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundOutputSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherRoundWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesCipherStateIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesColumnRow._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_6": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyScheduleWordWires._proof_8": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyTraceIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordTempWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordXorWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesKeyWordXorWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesMixLayerWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectBitIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectColumn._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRectRow._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesRoundStateIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerColumn._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSboxLayerWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceByteReverse._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_6": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundAddWires._proof_8": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundSubWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseLastRoundSubWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundAddWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundAddWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceInverseRoundSubWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceRoundConstantAt._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceStoredIndex._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesSourceStoredSlot._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesWordSboxWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aesWordSboxWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aes_round_key_index_bound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.aes_source_key_group_index_bounds": [],
+      "CryptoQUBO.boundedAffine._proof_3": [
+        "propext"
+      ],
+      "CryptoQUBO.boundedAffine._proof_4": [
+        "propext"
+      ],
+      "CryptoQUBO.familyLeftWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.familyTailWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.familyTailWires._proof_4": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.joinAssignment._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.publishedGF16Terms._proof_1": [
+        "propext"
+      ],
+      "CryptoQUBO.publishedGF4Terms._proof_1": [
+        "propext"
+      ],
+      "CryptoQUBO.pullbackPrimaryWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboBlockAuxIndex._proof_3": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboBlockWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.quboLiftWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.reassociatePrimaryWires._proof_2": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.towerForward0Terms._proof_1": [
+        "propext"
+      ],
+      "CryptoQUBO.towerForward4Terms._proof_1": [
+        "propext"
+      ],
+      "CryptoQUBO.p20_exact_principal_statements": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DiagonalBound": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DiagonalMaximum": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20SymmetricMaximum": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.p20DirectMetrics": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "exports": [
+    {
+      "path": ".lake/planning/a01-p20-principal-claims-v1/Challenge.export",
+      "sha256": "fefa803831d85589e144bb7a456747b60752c9ef7523598a7d01cb3d7d8e1a89"
+    },
+    {
+      "path": ".lake/planning/a01-p20-principal-claims-v1/Solution-v2.export",
+      "sha256": "2a7e4f75b34900455bf559db729e3cb5bddfd6c51adfa27ddd423cd0c34ba1d7"
+    }
+  ],
+  "checked_owner_artifacts": {
+    "Challenge": [
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsChallenge.olean",
+        "sha256": "5d82b7860c50255e532d7a1a14ace2d22dc4f7c63fb799fa8dc41c000a567acf"
+      },
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsChallenge.olean.private",
+        "sha256": "3a7a22de238f3f91dae8c0f28a3c78bac04c90a340b8803b9eac788905971bc9"
+      },
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsChallenge.olean.server",
+        "sha256": "b7bb6a4ba86f6b8327988f8b78287650003046068aa8eedf98e16430e33bc385"
+      }
+    ],
+    "Solution": [
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsSolution.olean",
+        "sha256": "852d0176481412a9defa8eaa48d3f914f5dd5aa087abb862dd4f70716813c376"
+      },
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsSolution.olean.private",
+        "sha256": "c75e2224972a8432f9152e06f631f913723ad2de9e0fbc4f73d53204fd910060"
+      },
+      {
+        "path": ".lake/build/lib/lean/CryptoQUBO/Palomar/P20PrincipalClaimsSolution.olean.server",
+        "sha256": "a3d2660806a213fd66574db0e147ee3b2874e870131ccd32babbb1b017177812"
+      }
+    ]
+  },
+  "import_context": {
+    "exact_same_resolution_as_previous_packet": true,
+    "project_import_count": 455,
+    "matched_to_accepted_source_and_artifact_receipts": [
+      {
+        "path": "reports/A01-P07-direct-metrics-scoped-v1-accepted.json",
+        "sha256": "6e7ed20f1b83310243495086d055d101984246cfd1d8ef6077015a87da023ead"
+      },
+      {
+        "path": "reports/A01-P07-real-maxima-independent-results-v1.json",
+        "sha256": "ac4731fd2552fc11eca75a59e0283792c8b9aa45e05451c7afea36491a0dbba4"
+      },
+      {
+        "path": "reports/A01-P07-real-symmetric-scoped-v4-accepted.json",
+        "sha256": "3179fcea3fef582bbb9e936d60c7fbf6081c5c750ce3fa2ca9ed4edfff8646cc"
+      }
+    ]
+  },
+  "reused_metric_component_premises": {
+    "logical_diagonal": {
+      "statement": "CryptoQUBO.aes_structural_inverse_cipher_logical_diagonal_bound_composed_generic_layer",
+      "source": {
+        "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20LogicalUnifiedEnergyDraftV2.lean",
+        "sha256": "a6bb2931d91caffe145175006c7b1f949069325031d981fcd8df3803a1c74689"
+      },
+      "lines": 998,
+      "bytes": 81391,
+      "terminals": {
+        "exact_comparison": {
+          "path": "reports/a01-p20-unified-energy-exact-palomarp20logicalunifiedenergydraftv2.json",
+          "sha256": "def4bfa29bb854842905cbffafb4a47e56a2d0d426afa7cd44c96e6bcda88c73"
+        },
+        "owning_kernel": {
+          "path": "reports/a01-p20-unified-energy-own-palomarp20logicalunifiedenergydraftv2.json",
+          "sha256": "8de8e1f7eb315f1a2dbb933688d0fa664978d44227b2dd259258617255a8038a"
+        },
+        "nanoda": {
+          "path": "reports/a01-p20-unified-energy-nanoda-palomarp20logicalunifiedenergydraftv2.json",
+          "sha256": "401f59deef8723b253bfa6cc9d56ce234e6c328eb387bbdee2568d18971d9b78"
+        }
+      },
+      "accepted_receipt": {
+        "path": "reports/a01-p20-unified-energy-results-v1.json",
+        "sha256": "3cbb3f3ee3f0d6eca4368316a131ed26e537754ee510c5834eac8aa4ee15152c"
+      }
+    },
+    "private_diagonal": {
+      "statement": "CryptoQUBO.aes_structural_inverse_cipher_private_diagonal_bound_composed_generic_layer",
+      "source": {
+        "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PrivateEnergyV7.lean",
+        "sha256": "eb56f28ce18467816067bc8dd16862e22ca6aa91291965755269c6a072f0009b"
+      },
+      "lines": 1000,
+      "bytes": 82808,
+      "terminals": {
+        "exact-private": {
+          "path": "reports/a01-p20-private-fit-exact-private-palomarp20privateenergyv7.json",
+          "sha256": "3e0bf56cc37aea0d5d3a8624aabfc5270a50e0b4c0d3b38480a25059b948bf2e"
+        },
+        "own": {
+          "path": "reports/a01-p20-private-fit-own-palomarp20privateenergyv7.json",
+          "sha256": "a6da8dffcc26f85f89ee27b23f569d40f0c26255dd75d69d61e50858637ce734"
+        },
+        "nanoda": {
+          "path": "reports/a01-p20-private-fit-nanoda-palomarp20privateenergyv7.json",
+          "sha256": "485bd0888bb996559e005e30bc834a7fe80f5d28ed7a7a00757a59a50a95a166"
+        }
+      },
+      "accepted_receipt": {
+        "path": "reports/a01-p20-private-fit-results-v1.json",
+        "sha256": "96e198cc7eb908293bb273b2ee5c93a9f0089a37e34f89bf1892034ec5e12cbb"
+      }
+    },
+    "ordered_pair": {
+      "statement": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_pair_bound_composed_generic_layer",
+      "source": {
+        "path": ".lake/planning/a01-p20-all-pair-standalone-v1/PalomarP20DirectFlatFamilyDraftV21.lean",
+        "sha256": "3625368a265d6f61f141fb605ebf72c3a3242700444acb50fe29fd088fabea52"
+      },
+      "lines": 1000,
+      "bytes": 84170,
+      "terminals": {
+        "exact": {
+          "path": "reports/a01-p20-round-byte-layout-exact-palomarp20directflatfamilydraftv21.json",
+          "sha256": "5baf9bfd582b88d554e986168fa1cba31dd43f2c161f9afb5eaeb4cc24af22e4"
+        },
+        "own": {
+          "path": "reports/a01-p20-round-byte-layout-own-palomarp20directflatfamilydraftv21.json",
+          "sha256": "246536d8c591d057a81522e67b816367b79ca5f067115cd3560b09800204e5e5"
+        },
+        "nanoda": {
+          "path": "reports/a01-p20-round-byte-layout-nanoda-palomarp20directflatfamilydraftv21.json",
+          "sha256": "c0acb1237f57fdf11a8b3465689fe18a54273f8feaead228139189e0092295a6"
+        }
+      },
+      "accepted_receipt": {
+        "path": "reports/a01-p20-round-byte-layout-results-v1.json",
+        "sha256": "ba7ecebbb14ee243397aab0cd8a5042b26caafcf938079edea2553f38c7997e2"
+      }
+    },
+    "positive_attainment": {
+      "statement": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_attained",
+      "source": {
+        "path": ".lake/planning/a01-p20-attainment-short-v1/PalomarP20AttainmentShortV4.lean",
+        "sha256": "06dd86e7719444f8aa75ddfed2e4efdd498720ccb064e0d75a413c85038e0d14"
+      },
+      "lines": 1000,
+      "bytes": 97404,
+      "terminals": {
+        "exact-v4": {
+          "path": "reports/a01-p20-attainment-short-exact-v4.json",
+          "sha256": "d8e77fa02a37d98429fe3fc2b27d3a85d434028b485771a6ee021ecba3194c08"
+        },
+        "own-v4": {
+          "path": "reports/a01-p20-attainment-short-own-v4.json",
+          "sha256": "60045e449639d2986963c6f28a62bd5d3709f4bbab319844daac0338873ea09a"
+        },
+        "nanoda-v4": {
+          "path": "reports/a01-p20-attainment-short-nanoda-v4.json",
+          "sha256": "d61a72c4607a4aa53c36bb40ed1690778cf6bdfd265d57ddb7ca451e908ef3e2"
+        }
+      },
+      "accepted_receipt": {
+        "path": "reports/a01-p20-attainment-short-results-v1.json",
+        "sha256": "328f2bf17361bcd5bad76ab6361e66fb92a7b9bc0843672fef2b2a503c593db3"
+      }
+    }
+  },
+  "older_local_validation_package": {
+    "path": "reports/a01-2402-older-validation-package-v1.json",
+    "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+  },
+  "projection_addition": {
+    "previous": {
+      "path": "reports/a01-2406-p13-xag-pair-capped-v1.json",
+      "sha256": "f03955ef9cedac2a1e72481de2f8442f32289b5d9da05cfb6841c8e5ca19dd8b"
+    },
+    "optional_alternative_configuration_instead_of_earlier_P20_composition": {
+      "path": "comparator-p20-principal-claims-v1.json",
+      "sha256": "b8d4f4b7d82a4f81f307d926596280d410164e30cff4b996e7e86fb5b074613c"
+    },
+    "source_paths": [
+      {
+        "path": "CryptoQUBO/Palomar/P20PrincipalClaimsChallenge.lean",
+        "sha256": "ef95bccc6f4cc998ee2c07202b4269f742c8386c8893e1e550233a5888c10aa5"
+      },
+      {
+        "path": "CryptoQUBO/Palomar/P20PrincipalClaimsSolution.lean",
+        "sha256": "e842ded07f18818dbaf5d3a7e6518a3589e9a1e0e965de14b50531703c589c53"
+      }
+    ],
+    "additional_lake_roots_required": false,
+    "retained_lake_targets": {
+      "path": "ci/manuscript-comparator-targets-v1.patch",
+      "sha256": "6d2e4c9ce330bb13a41042d4b4128f6559c66706230e670e32648614fd5b2b3b"
+    },
+    "retained_github_workflow": {
+      "path": "ci/manuscript-proofs-delivery-v2.yml",
+      "sha256": "1bfae445bdf88bb0663f44e0dd7b42f4e2455e962626929b7b79c6bfaa9cd2bf"
+    },
+    "public_sha": null,
+    "published": false
+  },
+  "local_capped_principal_proposition_packet_passed": true,
+  "principal_proof_placement_for_protected_acceptance": "Exact propositions and their bindings in Challenge. Unconditional proofs in Solution and the prior exact check. Protected acceptance of this arrangement remains open.",
+  "pinned_config": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "package_pins": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "reused_stock_fresh_statements": 247,
+  "new_stock_fresh_coverage": 0,
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "original_ids_closed": [],
+  "live_jobs": [],
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "closing_hash_guard": {
+    "schema": "stable-hash-scope/v5",
+    "hashes_computed": 1435,
+    "cache_hits": 15,
+    "bytes_hashed": 424734861,
+    "hash_seconds": 0.790999211370945,
+    "unique_resolved_paths": 1435,
+    "all_scope_end_fingerprints_match": true,
+    "persisted_cache_used": false,
+    "closing_guard_replacement": false,
+    "proof_credit": false,
+    "frozen_checks": "stable-hash-scope/v1",
+    "read_cache_advice": {
+      "kind": "POSIX_FADV_DONTNEED",
+      "first_digests_only": true,
+      "calls": 1435,
+      "bytes": 424734861
+    },
+    "resource_limits_changed": false,
+    "containment_resolution": "exact resolved alias from same guarded sha call",
+    "duplicate_digest_comparisons_skipped": false,
+    "stat_guards_deferred": false,
+    "frozen_sha_and_end_guards": "stable-hash-scope/v2",
+    "cached_hit_resolution": "Linux O_PATH + /proc/self/fd + fstat of same descriptor",
+    "descriptor_resolution_calls": 2885,
+    "first_digest_guards": "complete frozen stable-hash-scope/v4 sha and cache advice",
+    "full_end_guards": "complete frozen stable-hash-scope/v4 seal",
+    "per_request_alias_and_stat_guards": true,
+    "expected_digest_checks_unchanged": true,
+    "containment_check_code_unchanged": true,
+    "immutable_path_value_interning": true,
+    "path_value_cache_hits": 15,
+    "interned_absolute_path_values": 6,
+    "interned_resolved_path_values": 1435,
+    "actual_alias_resolution_memoized": false,
+    "actual_descriptor_stat_memoized": false
+  }
+}

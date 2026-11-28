@@ -1,0 +1,873 @@
+{
+  "format": "cryptoqubo.legacy-sat-pool-maxq2.v1",
+  "input_glob": "research_results/maxq2_tournament/p23_parent_grammar_legacy_20260815",
+  "candidate_count": 41,
+  "counts": {
+    "sat": 0,
+    "bounded_unsat": 17,
+    "unknown": 24
+  },
+  "records": [
+    {
+      "index": 0,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        11,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_0.json"
+    },
+    {
+      "index": 1,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_1.json"
+    },
+    {
+      "index": 2,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        11,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        3,
+        6,
+        12,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_2.json"
+    },
+    {
+      "index": 3,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        3,
+        4,
+        7,
+        8,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_3.json"
+    },
+    {
+      "index": 4,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_4.json"
+    },
+    {
+      "index": 5,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        7,
+        10,
+        1,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_5.json"
+    },
+    {
+      "index": 6,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        11,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_6.json"
+    },
+    {
+      "index": 7,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        10,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_7.json"
+    },
+    {
+      "index": 8,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        10,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        7,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_8.json"
+    },
+    {
+      "index": 9,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_9.json"
+    },
+    {
+      "index": 10,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        3,
+        6,
+        10,
+        22,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_10.json"
+    },
+    {
+      "index": 11,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        11,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        7,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_11.json"
+    },
+    {
+      "index": 12,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        7,
+        10,
+        1,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_12.json"
+    },
+    {
+      "index": 13,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_13.json"
+    },
+    {
+      "index": 14,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        8,
+        9,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_14.json"
+    },
+    {
+      "index": 15,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        7,
+        14,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_15.json"
+    },
+    {
+      "index": 16,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        3,
+        6,
+        10,
+        1,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_16.json"
+    },
+    {
+      "index": 17,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        11,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_17.json"
+    },
+    {
+      "index": 18,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_18.json"
+    },
+    {
+      "index": 19,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        3,
+        4,
+        8,
+        1,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_19.json"
+    },
+    {
+      "index": 20,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        6,
+        11,
+        1,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_20.json"
+    },
+    {
+      "index": 21,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        7,
+        17,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_21.json"
+    },
+    {
+      "index": 22,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        6,
+        10,
+        14,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        6,
+        10,
+        19
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_22.json"
+    },
+    {
+      "index": 23,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        6,
+        10,
+        1,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_23.json"
+    },
+    {
+      "index": 24,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        6,
+        8,
+        16,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_24.json"
+    },
+    {
+      "index": 25,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_25.json"
+    },
+    {
+      "index": 26,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        8,
+        1,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_26.json"
+    },
+    {
+      "index": 27,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        7,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_27.json"
+    },
+    {
+      "index": 28,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        6,
+        10,
+        1,
+        2
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_28.json"
+    },
+    {
+      "index": 29,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        6,
+        11,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_29.json"
+    },
+    {
+      "index": 30,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        7,
+        15,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_30.json"
+    },
+    {
+      "index": 31,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        6,
+        10,
+        18,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_31.json"
+    },
+    {
+      "index": 32,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_32.json"
+    },
+    {
+      "index": 33,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        3,
+        6,
+        10
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_33.json"
+    },
+    {
+      "index": 34,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        6,
+        10,
+        20,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_34.json"
+    },
+    {
+      "index": 35,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        7,
+        9,
+        1,
+        2
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_35.json"
+    },
+    {
+      "index": 36,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_36.json"
+    },
+    {
+      "index": 37,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        6,
+        10,
+        1,
+        2
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        7,
+        9
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_37.json"
+    },
+    {
+      "index": 38,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        3,
+        6,
+        10,
+        1,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_38.json"
+    },
+    {
+      "index": 39,
+      "status": "unknown",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        1
+      ],
+      "right_basis": [
+        1,
+        2,
+        4,
+        8,
+        8
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_39.json"
+    },
+    {
+      "index": 40,
+      "status": "bounded_unsat",
+      "return_code": 0,
+      "left_basis": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ],
+      "right_basis": [
+        1,
+        2,
+        5,
+        6,
+        16,
+        1
+      ],
+      "result": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_polish_20260815_round2/results/candidate_40.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PalomarP23Challenge",
+  "solution_module": "PalomarP23Solution",
+  "theorem_names": [
+    "CryptoQUBO.older_linear_conjunction_eval",
+    "CryptoQUBO.older_linear_conjunction_encodes",
+    "CryptoQUBO.older_linear_conjunction_coefficients",
+    "CryptoQUBO.older_all_arity_bounded_coefficient_family"
+  ],
+  "definition_names": [
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.Nonnegative",
+    "CryptoQUBO.sumFn",
+    "CryptoQUBO.natBit",
+    "CryptoQUBO.population",
+    "CryptoQUBO.conjunction",
+    "CryptoQUBO.olderLinearConjunctionQubo"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P09TargetStatesChallenge",
+  "solution_module": "CryptoQUBO.Palomar.P09TargetStatesSolution",
+  "theorem_names": [
+    "CryptoQUBO.md5_target_state_surjective",
+    "CryptoQUBO.sha1_target_state_surjective",
+    "CryptoQUBO.sha256_target_state_surjective",
+    "CryptoQUBO.quboBlockAuxIndex._proof_3",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.auxIndex._proof_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["Quot.sound", "propext"]
+}

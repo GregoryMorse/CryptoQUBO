@@ -45,6 +45,7 @@ plots = [
   "matplotlib",
 ]
 dev = [
+  "pytest",
   "python-sat",
   "pycosat",
   "ortools",
@@ -54,6 +55,7 @@ dev = [
   "matplotlib",
 ]
 all = [
+  "pytest",
   "python-sat",
   "pycosat",
   "ortools",
@@ -70,4 +72,8 @@ all = [
 ]
 
 [tool.setuptools]
-packages = ["sat_qubo"]
+packages = ["sat_qubo", "compiler"]
+
+[tool.setuptools.package-data]
+sat_qubo = ["data/*.json"]
+compiler = ["data/*.json", "data/*.npz", "data/*.txt"]

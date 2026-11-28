@@ -1,0 +1,18 @@
+{
+  "format": "cryptoqubo.dyadic-exact-elimination-audit.v1",
+  "verified": true,
+  "modulus": 1024,
+  "remaining_variables": 4,
+  "eliminated_variables": 20,
+  "exhaustive_reduced_rows": 16,
+  "minimum_energy": 0,
+  "zero_count": 16,
+  "canonical_recovery_semantics": 16,
+  "covered_catalog_semantics": 512,
+  "distinct_projected_catalog_witnesses": 16,
+  "maximum_projection_collision": 48,
+  "maximum_canonical_ties": 6,
+  "maximum_absolute_coefficient": 0,
+  "nnz": 0,
+  "interpretation": "direct QUBO with reverse local-field recovery; not a composable affine-radix leaf"
+}

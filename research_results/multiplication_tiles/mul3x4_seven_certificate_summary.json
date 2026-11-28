@@ -1,0 +1,35 @@
+{
+  "format": "cryptoqubo.mul3x4-seven-aux-certificate-summary.v1",
+  "relation": "unsigned-3-by-4-multiplication",
+  "status": "sat",
+  "compiler_api": "compiler.multiplication_qubo.three_by_four_seven_aux_qubo",
+  "source_certificate": "server:/home/morse/sat_qubo/research_results/multiplication_tiles/mul3x4_seven_alternating_shards/drop5.json",
+  "metrics": {
+    "semantic_variables": 14,
+    "auxiliary_variables": 7,
+    "total_variables": 21,
+    "maximum_absolute_coefficient": 318412,
+    "nonzero_coefficients": 217,
+    "distinct_valid_row_labels": 41,
+    "alternating_iterations": 105,
+    "alternating_elapsed_seconds": 2348.1288856975734,
+    "exactification_iterations": 12,
+    "exactification_cuts": 58307,
+    "verification": "exact exhaustive verification of all 2^21 lifted rows"
+  },
+  "campaign": {
+    "exact_nonlinear_quotients": 2,
+    "fixed_coordinate_deletions": "all eight infeasible",
+    "selected_omitted_coordinate": 5,
+    "projected_seed_distinct_labels": 39,
+    "final_distinct_labels": 41,
+    "unchanged_valid_row_labels": 81
+  },
+  "coordinate_structure": {
+    "weights_on_128_operand_pairs": [12, 32, 49, 51, 58, 32, 29],
+    "anf_degrees": [6, 6, 7, 7, 6, 3, 7],
+    "anf_monomials": [13, 23, 44, 11, 47, 6, 37],
+    "stable_coordinate": "z5 = b1 & majority(a0, not a1, not b0)",
+    "stable_across": ["3x3-four-aux", "3x4-eight-aux", "3x4-seven-aux"]
+  }
+}

@@ -1,0 +1,23 @@
+module
+public import CryptoQUBO.LinuxInverse34SourceCertificateData
+import all CryptoQUBO.LinuxInverse34SourceCertificateSortNode39
+import all CryptoQUBO.LinuxInverse34SourceCertificateSortNode40
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34SourceCertificateNode38Split : xagSparseSplit optimizedInverse34SourceCertificateNode38Input = (optimizedInverse34SourceCertificateNode39Input, optimizedInverse34SourceCertificateNode40Input) := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateNode38Proof : xagSparseSortFuel 2164 optimizedInverse34SourceCertificateNode38Input = optimizedInverse34SourceCertificateNode38Sorted := by
+  rewrite (transparency := .default) [xagSparseSortFuel, optimizedInverse34SourceCertificateNode38Split]
+  dsimp only
+  rewrite [optimizedInverse34SourceCertificateNode39Proof, optimizedInverse34SourceCertificateNode40Proof]
+  rfl
+
+#print axioms optimizedInverse34SourceCertificateNode38Split
+#print axioms optimizedInverse34SourceCertificateNode38Proof
+end CryptoQUBO

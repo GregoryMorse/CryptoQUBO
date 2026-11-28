@@ -1,0 +1,44 @@
+{
+  "relation": "unsigned 4-by-4 multiplication",
+  "schoolbook_auxiliaries": 15,
+  "single_column_minimum_product_witnesses": {
+    "column_1": 1,
+    "column_2": 2,
+    "column_3": 3,
+    "column_4": 2,
+    "column_5": 1,
+    "column_6": 0
+  },
+  "two_column_tiles": {
+    "columns_1_2": {
+      "minimum_product_witnesses": 4,
+      "outgoing_carry_bits": 2
+    },
+    "columns_3_4": {
+      "minimum_product_witnesses": 5,
+      "outgoing_carry_bits": 2,
+      "all_35_four_product_subsets": "exactly infeasible"
+    },
+    "columns_5_6": {
+      "minimum_product_witnesses": 2,
+      "outgoing_carry_bits": 0
+    }
+  },
+  "three_column_tiles": {
+    "columns_4_6": {
+      "minimum_product_witnesses": 5,
+      "all_15_four_product_subsets": "exactly infeasible"
+    },
+    "columns_1_3": {
+      "outgoing_carry_bits": 2,
+      "all_36_seven_product_subsets": "exactly infeasible in ordinary binary carry code",
+      "eight_product_status": "not tested because it gives the 15-auxiliary baseline"
+    }
+  },
+  "fourteen_auxiliary_equation": "2 outgoing carry bits + 7 entry products + 5 exit products",
+  "fourteen_auxiliary_raw_tile_status": "infeasible",
+  "fourteen_auxiliary_sparse_patch_status": {
+    "two_row_patches": "exactly UNSAT for seed product indices 0, 4, and 8 on the representative entry scaffold",
+    "four_row_patches": "open after 140 exact Farkas conflicts for seed product index 8"
+  }
+}

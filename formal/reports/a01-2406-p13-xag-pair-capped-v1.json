@@ -1,0 +1,386 @@
+{
+  "schema": "a01-p13-xag-pair-capped/v1",
+  "checkpoint": "A01 2406 / native2454",
+  "goal_status": "active",
+  "previous": {
+    "path": "plans/closure-rounds/A01_TURN2405_P13_XAG_COMPOSITION_v1.json",
+    "sha256": "0dd65edfe3f44f695a4be3d017edebac45621d97264ce752e5000eb5a71e922e"
+  },
+  "prior_complete_composition": {
+    "path": "reports/a01-2405-p13-xag-composition-v1.json",
+    "sha256": "a4880dffc447cbac3ab94eec0957ee6a4a885a891b2bb1342f0758096f62f7bc"
+  },
+  "original_pair_theorem": "CryptoQUBO.xag_output_qubo_encodes_pairs",
+  "compared_pair_theorem": "CryptoQUBO.xag_local_output_data_encodes",
+  "exact_compiler_layout_equality": "CryptoQUBO.xag_local_output_data_matches",
+  "exact_definitions": [
+    "CryptoQUBO.xagLocalOutputData",
+    "CryptoQUBO.xagEvaluation",
+    "CryptoQUBO.xagSupportParity",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.joinAssignment"
+  ],
+  "exact_project_values": 120,
+  "exact_supporting_proof_types": 19,
+  "challenge": {
+    "source": {
+      "path": "CryptoQUBO/Palomar/P13XagPairChallenge.lean",
+      "sha256": "368e532101e47e4a8dcbac740767175cb0efb64cf27b43b2293e047169db93cc"
+    },
+    "compile_input": {
+      "path": ".lake/planning/a01-p13-generic-pair-v1/CryptoQUBO/Palomar/P13XagPairChallenge.lean",
+      "sha256": "368e532101e47e4a8dcbac740767175cb0efb64cf27b43b2293e047169db93cc"
+    },
+    "lines": 1000,
+    "bytes": 54455,
+    "module": "CryptoQUBO.Palomar.P13XagPairChallenge",
+    "program_parts": [
+      {
+        "path": ".lake/planning/a01-p13-generic-pair-v1/CryptoQUBO/Palomar/P13XagPairChallenge.olean",
+        "sha256": "46f9cb4a5ad4ee47200ad099ed8e8ce2ee29fc0dc18ea388abc4c58e36c31d3e"
+      },
+      {
+        "path": ".lake/planning/a01-p13-generic-pair-v1/CryptoQUBO/Palomar/P13XagPairChallenge.olean.private",
+        "sha256": "0691c82d094937d2d65ec0e4098ec7100c9a05391c92a6e45d1c295705af04ee"
+      },
+      {
+        "path": ".lake/planning/a01-p13-generic-pair-v1/CryptoQUBO/Palomar/P13XagPairChallenge.olean.server",
+        "sha256": "33e2b28249de675ec3f46787556afabdebd674b4ce893c40bb78515e8b869c76"
+      }
+    ],
+    "axiom_audit_input": {
+      "path": ".lake/planning/a01-p13-generic-pair-v1/Audit.lean",
+      "sha256": "5737ac6bdda9489f96a3a16d314250128891b7681424477bd0b6454f4f867234"
+    },
+    "import_trace_input": {
+      "path": ".lake/planning/a01-p13-generic-pair-v1/Trace.lean",
+      "sha256": "4bc2836b65025b9503db8532b064c0b4f6e0650ed566e6e1c83f2a5da0533130"
+    },
+    "axioms": {
+      "CryptoQUBO.xag_local_output_data_encodes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CryptoQUBO.xagLocalOutputData": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CryptoQUBO.xagEvaluation": [],
+      "CryptoQUBO.xagSupportParity": [],
+      "CryptoQUBO.Quadratic.eval": [],
+      "CryptoQUBO.joinAssignment": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "external_imports": {
+      "Lean": 1850,
+      "LeanSearchClient": 4,
+      "Qq": 14,
+      "aesop": 132,
+      "batteries": 75,
+      "importGraph": 35,
+      "mathlib": 735,
+      "plausible": 13,
+      "proofwidgets": 10
+    },
+    "project_imports": [],
+    "export": {
+      "path": ".lake/planning/a01-p13-generic-pair-v1/challenge-v1.export",
+      "sha256": "5675254fb1cf4d081e4d64bf960cd2dd30e92f1b36d70b277d82ad53128d8779"
+    }
+  },
+  "reused_solution": {
+    "export": {
+      "path": ".lake/planning/a01-p13-generic-composition-v1/solution-v1.export",
+      "sha256": "26f770a83e1e868dadc3c2e7d77c05a22c11ff0b8548713a5d68d55da5ac3363"
+    },
+    "ordinary_kernel": {
+      "terminal": {
+        "path": "reports/a01-2405-p13-xag-own-solution-v1.json",
+        "sha256": "e9f2009c3f9c1c72882e0b06b2781cad632809557dac415e39aeee2e0d6592e8"
+      },
+      "log": {
+        "path": "reports/a01-2405-p13-xag-own-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0
+    },
+    "exact_source": {
+      "path": "CryptoQUBO/Palomar/P13XagCompositionSolution.lean",
+      "sha256": "b11d408a20b58ad822c56d8d18fe41eae0b1aad7089b6612da3c32e156ead8c4"
+    },
+    "actual_dependency_receipt": {
+      "path": "reports/a01-2405-p13-xag-composition-v1.json",
+      "sha256": "a4880dffc447cbac3ab94eec0957ee6a4a885a891b2bb1342f0758096f62f7bc"
+    }
+  },
+  "actual_terminals": {
+    "compile-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-compile-v1.json",
+        "sha256": "26b71187211988459d9ea854974e4b105d017758dc173ec14a9cdbe77fdf8c90"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-compile-v1.log",
+        "sha256": "d4d6f0ce11177f4a69f5868cf0e1b5fb6604dfe21db23e5c134f167569161e5f"
+      },
+      "actual_exit": 1
+    },
+    "compile-v2": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-compile-v2.json",
+        "sha256": "2bbd0810ccf51196a9bdc83b0616d5e642e86aa8a44af3e35faa296498a56772"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-compile-v2.log",
+        "sha256": "df49a47ff0dd99b9ffe504cb68822ccf81624e1062d274585bdc8f6ad5f18866"
+      },
+      "actual_exit": 1
+    },
+    "compile-v3": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-compile-v3.json",
+        "sha256": "53d2d57af9aaa944d55d167bce84cc389a55c3c507f2f3c5fa93e9e32d718e6f"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-compile-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0
+    },
+    "export-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-export-v1.json",
+        "sha256": "5742a888f1caa6049b8ed65e6706963b2e24df063115c9cf12135d12f216b4db"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-export-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0
+    },
+    "strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-strict-v1.json",
+        "sha256": "ab31ed008346a0c84a2901e8bd440cf943292ec8bcb6af7c9447bedaa3e176c3"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-strict-v1.log",
+        "sha256": "08cf9ec3b82bd924edef6a760f7db70d717ed65f412918b37f3a19d4e96fbda4"
+      },
+      "actual_exit": 0
+    },
+    "comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-comparator-v1.json",
+        "sha256": "c2ac55010d2595b5dde42012e085b4157ba2a433d5f4da41c6a6e01596323260"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0
+    },
+    "own-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-own-v1.json",
+        "sha256": "af4d8455c3b158be4a7714d5eee0dafe34a0ef1d5c00361eb9f8d1e919f1300b"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-own-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0
+    },
+    "audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-audit-v1.json",
+        "sha256": "6956252a96e1222910948e4b918d21293be160bc93a477ed5a379f6e7db899bc"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-audit-v1.log",
+        "sha256": "f1bb90b4f6db70c9c6973860802c3b60af900f948e0e0885362a1577725a674a"
+      },
+      "actual_exit": 0
+    },
+    "imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-imports-v1.json",
+        "sha256": "e6b0be8e26caf825f1570bb51d6552bee01d33fc14aa11ba01edfbb2be2dc691"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-imports-v1.log",
+        "sha256": "f94bd3c8db374b37541ffe6856f8aca5a34bc39124fe9aa5688d885184755983"
+      },
+      "actual_exit": 0
+    },
+    "source-targets-v1": {
+      "terminal": {
+        "path": "reports/a01-2406-p13-pair-source-targets-v1.json",
+        "sha256": "ad0fc15a2b5b883a2ad53c18cffa6f46216824b72b130a74b50fdcba8a49c04c"
+      },
+      "log": {
+        "path": "reports/a01-2406-p13-pair-source-targets-v1.log",
+        "sha256": "495e6be1608782d0f157e0ab122c901ced11ccbd05b2f571ddd093b6561ac5e8"
+      },
+      "actual_exit": 0
+    }
+  },
+  "local_capped_pair_packet": true,
+  "fixed_original": "CryptoQUBO.fixed_xag_output_encodes",
+  "fixed_exact_append_preflight_lines": 1112,
+  "fixed_capped_original_placement_pending": true,
+  "protected_original_placement_pending": [
+    "CryptoQUBO.xag_output_qubo_encodes_pairs",
+    "CryptoQUBO.fixed_xag_output_encodes"
+  ],
+  "older_validation_package": {
+    "path": "reports/a01-2402-older-validation-package-v1.json",
+    "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+  },
+  "staged_public_projection": {
+    "base": {
+      "path": "reports/a01-2401-older-binary-gate-count-v1.json",
+      "sha256": "5758870ce54d85fe502208af3774f663404e4bca27da0e42dce0480920346c0e"
+    },
+    "configuration_count": 49,
+    "comparator_source_module_count": 94,
+    "added_configuration": {
+      "path": "comparator-p13-xag-pair-v1.json",
+      "sha256": "705e4013e6a90b83ca207d23883a056bb8b624913eedce70d9f886c535533cfc"
+    },
+    "resolved_packet_and_support_sources": [
+      {
+        "path": "CryptoQUBO/Palomar/P13XagPairChallenge.lean",
+        "sha256": "368e532101e47e4a8dcbac740767175cb0efb64cf27b43b2293e047169db93cc"
+      },
+      {
+        "path": "CryptoQUBO/Palomar/P13XagCompositionSolution.lean",
+        "sha256": "b11d408a20b58ad822c56d8d18fe41eae0b1aad7089b6612da3c32e156ead8c4"
+      },
+      {
+        "path": "CryptoQUBO/Palomar/P13XagGatesSolution.lean",
+        "sha256": "8d2c88d31105ef9f6d22a9113da1d844b03f488aa7aef2083891cc6a96af3c35"
+      },
+      {
+        "path": "CryptoQUBO/Palomar/P13XagLayoutSolution.lean",
+        "sha256": "db2641622fb0c23257c0c3e8ee58d6d1ac913f9d107402611717dae53d796a56"
+      }
+    ],
+    "retained_lake_targets": {
+      "path": "ci/manuscript-comparator-targets-v1.patch",
+      "sha256": "6d2e4c9ce330bb13a41042d4b4128f6559c66706230e670e32648614fd5b2b3b"
+    },
+    "retained_github_workflow": {
+      "path": "ci/manuscript-proofs-delivery-v2.yml",
+      "sha256": "1bfae445bdf88bb0663f44e0dd7b42f4e2455e962626929b7b79c6bfaa9cd2bf"
+    },
+    "public_sha": null,
+    "published": false
+  },
+  "pinned_config": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "pinned_nine_package_heads": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "Lean_version": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "new_original_ids_closed": [],
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "live_jobs": [],
+  "closing_hash_guard": {
+    "schema": "stable-hash-scope/v5",
+    "hashes_computed": 67,
+    "cache_hits": 26,
+    "bytes_hashed": 85444004,
+    "hash_seconds": 0.19809835217893124,
+    "unique_resolved_paths": 67,
+    "all_scope_end_fingerprints_match": true,
+    "persisted_cache_used": false,
+    "closing_guard_replacement": false,
+    "proof_credit": false,
+    "frozen_checks": "stable-hash-scope/v1",
+    "read_cache_advice": {
+      "kind": "POSIX_FADV_DONTNEED",
+      "first_digests_only": true,
+      "calls": 67,
+      "bytes": 85444004
+    },
+    "resource_limits_changed": false,
+    "containment_resolution": "exact resolved alias from same guarded sha call",
+    "duplicate_digest_comparisons_skipped": false,
+    "stat_guards_deferred": false,
+    "frozen_sha_and_end_guards": "stable-hash-scope/v2",
+    "cached_hit_resolution": "Linux O_PATH + /proc/self/fd + fstat of same descriptor",
+    "descriptor_resolution_calls": 160,
+    "first_digest_guards": "complete frozen stable-hash-scope/v4 sha and cache advice",
+    "full_end_guards": "complete frozen stable-hash-scope/v4 seal",
+    "per_request_alias_and_stat_guards": true,
+    "expected_digest_checks_unchanged": true,
+    "containment_check_code_unchanged": true,
+    "immutable_path_value_interning": true,
+    "path_value_cache_hits": 26,
+    "interned_absolute_path_values": 6,
+    "interned_resolved_path_values": 67,
+    "actual_alias_resolution_memoized": false,
+    "actual_descriptor_stat_memoized": false
+  }
+}

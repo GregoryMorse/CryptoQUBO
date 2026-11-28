@@ -1,0 +1,151 @@
+{
+  "scope": "odd unit-product leaves modulo 2^r",
+  "proved": {
+    "linear_information_representation": {
+      "state_bits": "r-6",
+      "ideal_coordinate_count_in_displayed_decomposition": "3r-6",
+      "claim_scope": "radix information, not QUBO exposure"
+    },
+    "coefficient_two_support_compiler": {
+      "condition": "downward-connected inverse support of size S(r)",
+      "variables": "2*S(r)",
+      "nonzero_terms": "O(S(r))",
+      "primitive_max_abs_coefficient": 2
+    }
+  },
+  "exact_finite_obstructions": [
+    {
+      "route": "direct binary state graph",
+      "result": "not an ideal zero-auxiliary quadratic graph from r=8"
+    },
+    {
+      "route": "affine forward substitution",
+      "result": "state and forward-offset ANF degrees grow through the tested widths",
+      "artifact": "state-anf.json"
+    },
+    {
+      "route": "bounded-state natural low-to-high transducer",
+      "result": "1838 residual states required at horizon 18",
+      "artifact": "state-recurrence.json"
+    },
+    {
+      "route": "21-variable XOR-merged correction codebook",
+      "result": "exact rational quadratic-feature row-span obstruction",
+      "artifact": "r9-three-correction-exact-no-qubo.json"
+    },
+    {
+      "route": "direct unit-log range predicate",
+      "result": "generic AND counts 29,63,122,252 for factor widths 4,5,6,7",
+      "artifact": "unit-log-range-aig-m2-m7.json"
+    },
+    {
+      "route": "binary minimal-state AIG",
+      "result": "generic AND counts 17,46,106,211,372,666 for r=9 through 14",
+      "artifact": "residual-state-aig-r7-r14.json"
+    },
+    {
+      "route": "small direct affine-threshold macro library",
+      "result": "no quadratically exposed macro with four relevant inputs in the finite coefficient censuses",
+      "artifact": "quadratic-threshold-macro-census.json"
+    },
+    {
+      "route": "complete minimal affine state radices at r=9",
+      "result": "all 8 complete radices and all 32768 affine gauges per radix are ideal-QUBO infeasible",
+      "artifact": "affine-state-r9-exhaustion/"
+    },
+    {
+      "route": "equal-weight deterministic state merges",
+      "result": "r=11 parity merge has 56 exact span collisions; all 8 local gauges of the r=12 count merge fail the one-flip LP subsystem",
+      "artifact": "joint-state-exposure-ledger.json"
+    },
+    {
+      "route": "monomial APN/Sidon state radices at r=11",
+      "result": "all 11 Frobenius-inequivalent APN power classes are infeasible even with all 255 output parities, arbitrary mod-32 weights, and a full input affine shell",
+      "artifact": "apn-state-radix-r11-unrestricted.json",
+      "scope": "restricted APN-monomial projection family only"
+    },
+    {
+      "route": "per-difference Hall filter for ambiguous width-11 radices",
+      "result": "of 5984 unordered redundant triples, difference 64 leaves 3364 and difference 127 leaves 3136; the other 125 differences remove no further triples",
+      "artifact": "ambiguous-radix-hall-all-triples-r11.json",
+      "scope": "necessary for the stronger Sidon family, not for general QUBO feasibility"
+    },
+    {
+      "route": "binary-prefix affine-radix Sidon threshold at small widths",
+      "result": "every overhead-zero and overhead-one radix is exactly Sidon-UNSAT at r=9 and r=10",
+      "artifact": "sidon-small-width-ladder/",
+      "scope": "the Sidon property is stronger than ideal-QUBO feasibility; these are not QUBO-UNSAT certificates"
+    }
+  ],
+  "not_proved": [
+    "S(r)=O(r)",
+    "an Omega(r^2) circuit or coupler lower bound for the natural chart",
+    "nonexistence of a linear-size QUBO in another chart"
+  ],
+  "constructive_clues": [
+    {
+      "route": "all-odd ambiguous radix coordinates",
+      "result": "in a complete bounded ranking of the 3136 Hall-surviving triples, all 102 scores at most 185 used three odd extras; all-odd median 191 versus 205 otherwise",
+      "artifact": "sidon-radix-ranking/",
+      "caveat": "collision scores are stochastic upper bounds, not infeasibility certificates; oddness is an empirical predictor, not a proved necessity"
+    },
+    {
+      "route": "four all-odd redundant coordinates at r=11",
+      "result": "all 3876 unordered quadruples scanned; best observed plane-collision score 9 on two radices; exact repairs of their 31/29-input supports and support-plus-16 neighborhoods are UNSAT",
+      "artifact": "sidon-odd-quadruples/",
+      "caveat": "results concern the stronger Sidon property and do not prove QUBO infeasibility"
+    },
+    {
+      "route": "redundant joint state checks",
+      "result": "one input/state AND check exposes the r=8 natural state graph",
+      "artifact": "state-checksum-r8-c1.json",
+      "caveat": "first exact separator has max coefficient 8"
+    },
+    {
+      "route": "redundant joint state checks",
+      "result": "three input/state AND checks expose the r=9 natural state graph",
+      "artifact": "state-checksum-r9-c3.json",
+      "caveat": "first exact separator has max coefficient 30; count may follow a pairwise staircase"
+    },
+    {
+      "route": "general affine-cube moment-trade clauses",
+      "result": "withdrawn as unsound: arbitrary XOR translation does not preserve real Boolean quadratic-feature sums",
+      "artifact": "joint-state-exposure-ledger.json",
+      "caveat": "the verified r=9 majority QUBO has 216 XOR-zero selected planes; only exact LP/Farkas clauses are valid"
+    },
+    {
+      "route": "losslessly normalized joint nonlinear-state MILP",
+      "result": "the single-model representative-and-separator formulation exactly recovers the known r=8 two-majority and r=9 four-majority charts",
+      "artifact": "joint-milp-r8-majority-control.json; joint-milp-r9-majority-control.json",
+      "caveat": "the positive controls validate search scope; three direct width-11 overhead-four models timed out after 14,400 seconds without a positive-margin incumbent, which is unresolved rather than infeasible"
+    },
+    {
+      "route": "direct width-11 overhead-four joint MILP",
+      "result": "two score-nine standard-shell bases and one majority-derived affine shell timed out after 14,400 seconds with no positive-margin incumbent; node counts were 328, 214, and 206",
+      "artifact": "width11_joint_milp_20260807/",
+      "caveat": "timeouts with no incumbent are neither SAT certificates nor QUBO-UNSAT certificates"
+    },
+    {
+      "route": "one-coordinate lift of the verified r=11 aggregate-state tile",
+      "result": "after merging three equal weight-16 coordinates, bases (8,16,24,28,1,4,15,21,w) with w=2,6,10,14 reached pilot plane-collision scores 24,23,22,25",
+      "artifact": "majority-shell-overhead4-w*-pilot.json",
+      "caveat": "20,000-move stochastic pilots only; no score is an infeasibility certificate"
+    }
+  ],
+  "warning": "binom(r-6,2) is the number of available state-state quadratic features, not a required-coupler lower bound",
+  "search_scope_corrections": [
+    "the three survivors of the initial eight-radix Hall sample are not the complete survivor set; 3136 of 5984 unordered triples pass every local Hall test",
+    "UNSAT on the three sampled bases would be basis-specific, not an impossibility theorem for the affine-radix chart family",
+    "the three sampled redundant triples are odd multiples of (1,2,4), but their complete eight-coordinate bases are not scalar multiples because the normalized prefix is fixed",
+    "Sidon or plane-free sections are an optional stronger code family, not a necessary condition for a real-valued ideal QUBO",
+    "the earlier invalid-translate argument confused GF(2) algebraic degree with real multilinear degree and has been withdrawn",
+    "independently, a fixed radix basis or affine shell can exclude valid majority charts"
+  ],
+  "open_routes": [
+    "a genuinely joint multi-output radix tile with bounded local quadratic exposure",
+    "an existential ambiguous radix whose redundant representations remove deterministic graph obstructions",
+    "a non-online factored or divide-and-conquer inverse circuit whose linear maps also have linear wire complexity",
+    "a sparse multiplication-friendly finite-field code rather than bilinear rank alone",
+    "local constraints that imply inversion without materializing the binary state word"
+  ]
+}

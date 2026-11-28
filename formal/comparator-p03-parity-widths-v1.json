@@ -1,0 +1,7 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P03ParityWidthsChallenge",
+  "solution_module": "CryptoQUBO.CappedNormalForms",
+  "theorem_names": ["CryptoQUBO.capped_parity_widths_bounded"],
+  "definition_names": [],
+  "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"]
+}

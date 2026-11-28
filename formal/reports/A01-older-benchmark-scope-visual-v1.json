@@ -1,0 +1,49 @@
+{
+  "schema": "older-benchmark-erratum-visual-review/v1",
+  "render": {
+    "path": "reports/A01-older-benchmark-scope-render-v4.json",
+    "sha256": "41453b5a601598ba6ac0ac0b146f7679a6ea1bcb97791458a67d89a1aabaa4aa"
+  },
+  "prior": {
+    "path": "errata/older/booleanquboencoding_errata_summary_scope_v2.tex",
+    "sha256": "4adf0213ba06038c51ce5f940ab214aac5d6c31bb351ef2fce638e7575411f16"
+  },
+  "tex": {
+    "path": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.tex",
+    "sha256": "7ad46de2517f352bb8d1428f448b72ae22a511ae2272304611be45b839d98779"
+  },
+  "pdf": {
+    "path": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.pdf",
+    "sha256": "bc4e0c380f4e12237f72cbb703a220e87d129f1a61dd2515bc6b03314edc2bd4"
+  },
+  "visual_review_passed": true,
+  "page": 16,
+  "visual_findings": [
+    "Blue original strikes and blue replacements render legibly.",
+    "Bibliography URL has its own line and lies within the text block.",
+    "Prior pages 1–15 have identical extracted layout text; previous page 16 text is the exact prefix."
+  ],
+  "retained_warnings": [
+    "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+  ],
+  "previous_attempts": [
+    {
+      "path": "reports/A01-older-benchmark-scope-render-v1.json",
+      "sha256": "97634c8e689a99f64823df07bef87cc823fddbdd06ffa5fae16bc072dc75e567",
+      "actual_exit": 1,
+      "reason": "Draft source creation stopped before render."
+    },
+    {
+      "path": "reports/A01-older-benchmark-scope-render-v2.json",
+      "sha256": "ce08aa51594ad964972e9ed88c01363434003e4041f1e598cb660f7d7051a9b8",
+      "actual_exit": 1,
+      "reason": "Monospace URL font unavailable in pinned cache."
+    },
+    {
+      "path": "reports/A01-older-benchmark-scope-render-v3.json",
+      "sha256": "72cfe4f05d986adc7602b0f3d981d40bd27fb638a8831b804a5f9a22e3f9aa8a",
+      "actual_exit": 0,
+      "reason": "URL overfull in rendered draft."
+    }
+  ]
+}

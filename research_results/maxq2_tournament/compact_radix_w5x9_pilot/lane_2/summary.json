@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.p23-compact-maxq2-radix-hunt.v1",
+  "status": "bounded-search-no-sat",
+  "modulus": 23,
+  "target": 1,
+  "left_width": 5,
+  "right_width": 9,
+  "total_variables": 14,
+  "auxiliary_variables": 0,
+  "coefficient_bound": 2,
+  "processed_total": 2,
+  "processed_this_run": 2,
+  "status_counts": {
+    "guided_forest_unsat": 2
+  },
+  "elapsed_seconds": 43.50995189975947,
+  "certificate": null,
+  "timeouts_are_unknown": true
+}

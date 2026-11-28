@@ -1,0 +1,103 @@
+{
+  "format": "cryptoqubo.checksum-collective-cegar.v1",
+  "status": "master_infeasible",
+  "certificate": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_parity_r2.json",
+  "initial_probe": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_parity_r2_residual.json",
+  "runtime_seconds": 20.484697818756104,
+  "iterations_completed": 7,
+  "distinct_codebooks": 6,
+  "final_cut_bank_rows": 281,
+  "history": [
+    {
+      "iteration": 1,
+      "cut_bank_rows": 52,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.05171966552734375,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i1.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i1.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 53,
+      "new_dual_support_rows": 50,
+      "new_invalid_margin_rows": 50,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 2,
+      "cut_bank_rows": 102,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.28977108001708984,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i2.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i2.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 53,
+      "new_dual_support_rows": 50,
+      "new_invalid_margin_rows": 50,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 3,
+      "cut_bank_rows": 152,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.1778702735900879,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i3.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i3.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 51,
+      "new_dual_support_rows": 39,
+      "new_invalid_margin_rows": 39,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 4,
+      "cut_bank_rows": 191,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.7342994213104248,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i4.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i4.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 49,
+      "new_dual_support_rows": 38,
+      "new_invalid_margin_rows": 38,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 5,
+      "cut_bank_rows": 229,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.7151532173156738,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i5.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i5.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 50,
+      "new_dual_support_rows": 38,
+      "new_invalid_margin_rows": 38,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 6,
+      "cut_bank_rows": 267,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.7457053661346436,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i6.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_residual_i6.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 22,
+      "new_dual_support_rows": 14,
+      "new_invalid_margin_rows": 14,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 7,
+      "cut_bank_rows": 281,
+      "master_status": "infeasible",
+      "master_runtime_seconds": 0.12143325805664062,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_parity_r2_cegar_20260804/p41_q2_r2_master_i7.json"
+    }
+  ]
+}

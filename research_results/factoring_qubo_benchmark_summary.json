@@ -1,0 +1,119 @@
+[
+  {
+    "bits": 128,
+    "method": "gradeschool",
+    "blocksize": 1,
+    "status": "ok",
+    "variables": 4791,
+    "max_abs_coefficient": 1027,
+    "quadratic_terms": 147330,
+    "peak_rss_bytes": 97611776,
+    "witness_verified": true
+  },
+  {
+    "bits": 128,
+    "method": "karatsuba",
+    "blocksize": 1,
+    "basecase": 18,
+    "status": "ok",
+    "variables": 3813,
+    "max_abs_coefficient": 49550,
+    "quadratic_terms": 625935,
+    "peak_rss_bytes": 173666304,
+    "witness_verified": true
+  },
+  {
+    "bits": 128,
+    "method": "crt",
+    "fallback_blocksize": 1,
+    "status": "ok",
+    "variables": 2981,
+    "max_abs_coefficient": 1002,
+    "quadratic_terms": 98527,
+    "peak_rss_bytes": 164728832,
+    "witness_verified": true
+  },
+  {
+    "bits": 128,
+    "method": "crt_square",
+    "status": "ok",
+    "variables": 2893,
+    "max_abs_coefficient": 401367241705551337667328,
+    "quadratic_terms": 3903352,
+    "peak_rss_bytes": 929259520,
+    "witness_verified": true
+  },
+  {
+    "bits": 128,
+    "method": "montgomery",
+    "status": "memory_limit",
+    "memory_limit_bytes": 2147483648,
+    "peak_rss_bytes": 2188218368
+  },
+  {
+    "bits": 128,
+    "method": "difference_squares",
+    "status": "ok",
+    "variables": 2680,
+    "max_abs_coefficient": 358916879274238233942272,
+    "quadratic_terms": 3252700,
+    "peak_rss_bytes": 853581824,
+    "witness_verified": true
+  },
+  {
+    "bits": 512,
+    "method": "gradeschool",
+    "blocksize": 1,
+    "status": "ok",
+    "variables": 69205,
+    "max_abs_coefficient": 16387,
+    "quadratic_terms": 6814308,
+    "peak_rss_bytes": 1424424960,
+    "witness_verified": true
+  },
+  {
+    "bits": 512,
+    "method": "crt",
+    "fallback_blocksize": 4,
+    "status": "ok",
+    "variables": 10669,
+    "max_abs_coefficient": 1048592,
+    "quadratic_terms": 1251219,
+    "peak_rss_bytes": 463568896,
+    "witness_verified": true
+  },
+  {
+    "bits": 1024,
+    "method": "gradeschool",
+    "blocksize": 1,
+    "status": "memory_limit",
+    "memory_limit_bytes": 2684354560,
+    "peak_rss_bytes": 3116224512
+  },
+  {
+    "bits": 1024,
+    "method": "crt",
+    "fallback_blocksize": 1,
+    "status": "ok",
+    "variables": 41135,
+    "max_abs_coefficient": 16384,
+    "quadratic_terms": 7133148,
+    "peak_rss_bytes": 2048360448,
+    "witness_verified": true
+  },
+  {
+    "bits": 2048,
+    "method": "crt",
+    "fallback_blocksize": 32,
+    "status": "memory_limit",
+    "memory_limit_bytes": 3221225472,
+    "peak_rss_bytes": 3404914688,
+    "timeout_seconds": 600
+  },
+  {
+    "bits": 4096,
+    "method": "all",
+    "status": "not_run_preflight",
+    "reason": "2048-bit CRT exceeded 3 GiB and all non-CRT methods had worse calibrated growth"
+  }
+]

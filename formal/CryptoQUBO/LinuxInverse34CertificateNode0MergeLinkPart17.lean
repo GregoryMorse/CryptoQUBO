@@ -1,0 +1,124 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeData
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeOutputLinkData
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeLinkPart16
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof17 : optimizedInverse34CertificateNode0MergeOutput2176 = optimizedInverse34CertificateNode0MergeOutputChunks17 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput2176 = optimizedInverse34CertificateNode0SortedChunk17 ++ optimizedInverse34CertificateNode0MergeOutput2304 := optimizedInverse34CertificateNode0MergeOutputChunkLink17
+    _ = optimizedInverse34CertificateNode0SortedChunk17 ++ optimizedInverse34CertificateNode0MergeOutputChunks18 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk17 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof18
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks17 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof16 : optimizedInverse34CertificateNode0MergeOutput2048 = optimizedInverse34CertificateNode0MergeOutputChunks16 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput2048 = optimizedInverse34CertificateNode0SortedChunk16 ++ optimizedInverse34CertificateNode0MergeOutput2176 := optimizedInverse34CertificateNode0MergeOutputChunkLink16
+    _ = optimizedInverse34CertificateNode0SortedChunk16 ++ optimizedInverse34CertificateNode0MergeOutputChunks17 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk16 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof17
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks16 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof15 : optimizedInverse34CertificateNode0MergeOutput1920 = optimizedInverse34CertificateNode0MergeOutputChunks15 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1920 = optimizedInverse34CertificateNode0SortedChunk15 ++ optimizedInverse34CertificateNode0MergeOutput2048 := optimizedInverse34CertificateNode0MergeOutputChunkLink15
+    _ = optimizedInverse34CertificateNode0SortedChunk15 ++ optimizedInverse34CertificateNode0MergeOutputChunks16 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk15 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof16
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks15 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof14 : optimizedInverse34CertificateNode0MergeOutput1792 = optimizedInverse34CertificateNode0MergeOutputChunks14 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1792 = optimizedInverse34CertificateNode0SortedChunk14 ++ optimizedInverse34CertificateNode0MergeOutput1920 := optimizedInverse34CertificateNode0MergeOutputChunkLink14
+    _ = optimizedInverse34CertificateNode0SortedChunk14 ++ optimizedInverse34CertificateNode0MergeOutputChunks15 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk14 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof15
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks14 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof13 : optimizedInverse34CertificateNode0MergeOutput1664 = optimizedInverse34CertificateNode0MergeOutputChunks13 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1664 = optimizedInverse34CertificateNode0SortedChunk13 ++ optimizedInverse34CertificateNode0MergeOutput1792 := optimizedInverse34CertificateNode0MergeOutputChunkLink13
+    _ = optimizedInverse34CertificateNode0SortedChunk13 ++ optimizedInverse34CertificateNode0MergeOutputChunks14 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk13 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof14
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks13 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof12 : optimizedInverse34CertificateNode0MergeOutput1536 = optimizedInverse34CertificateNode0MergeOutputChunks12 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1536 = optimizedInverse34CertificateNode0SortedChunk12 ++ optimizedInverse34CertificateNode0MergeOutput1664 := optimizedInverse34CertificateNode0MergeOutputChunkLink12
+    _ = optimizedInverse34CertificateNode0SortedChunk12 ++ optimizedInverse34CertificateNode0MergeOutputChunks13 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk12 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof13
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks12 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof11 : optimizedInverse34CertificateNode0MergeOutput1408 = optimizedInverse34CertificateNode0MergeOutputChunks11 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1408 = optimizedInverse34CertificateNode0SortedChunk11 ++ optimizedInverse34CertificateNode0MergeOutput1536 := optimizedInverse34CertificateNode0MergeOutputChunkLink11
+    _ = optimizedInverse34CertificateNode0SortedChunk11 ++ optimizedInverse34CertificateNode0MergeOutputChunks12 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk11 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof12
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks11 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof10 : optimizedInverse34CertificateNode0MergeOutput1280 = optimizedInverse34CertificateNode0MergeOutputChunks10 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1280 = optimizedInverse34CertificateNode0SortedChunk10 ++ optimizedInverse34CertificateNode0MergeOutput1408 := optimizedInverse34CertificateNode0MergeOutputChunkLink10
+    _ = optimizedInverse34CertificateNode0SortedChunk10 ++ optimizedInverse34CertificateNode0MergeOutputChunks11 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk10 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof11
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks10 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof9 : optimizedInverse34CertificateNode0MergeOutput1152 = optimizedInverse34CertificateNode0MergeOutputChunks9 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1152 = optimizedInverse34CertificateNode0SortedChunk9 ++ optimizedInverse34CertificateNode0MergeOutput1280 := optimizedInverse34CertificateNode0MergeOutputChunkLink9
+    _ = optimizedInverse34CertificateNode0SortedChunk9 ++ optimizedInverse34CertificateNode0MergeOutputChunks10 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk9 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof10
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks9 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof8 : optimizedInverse34CertificateNode0MergeOutput1024 = optimizedInverse34CertificateNode0MergeOutputChunks8 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput1024 = optimizedInverse34CertificateNode0SortedChunk8 ++ optimizedInverse34CertificateNode0MergeOutput1152 := optimizedInverse34CertificateNode0MergeOutputChunkLink8
+    _ = optimizedInverse34CertificateNode0SortedChunk8 ++ optimizedInverse34CertificateNode0MergeOutputChunks9 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk8 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof9
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks8 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof7 : optimizedInverse34CertificateNode0MergeOutput896 = optimizedInverse34CertificateNode0MergeOutputChunks7 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput896 = optimizedInverse34CertificateNode0SortedChunk7 ++ optimizedInverse34CertificateNode0MergeOutput1024 := optimizedInverse34CertificateNode0MergeOutputChunkLink7
+    _ = optimizedInverse34CertificateNode0SortedChunk7 ++ optimizedInverse34CertificateNode0MergeOutputChunks8 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk7 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof8
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks7 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof6 : optimizedInverse34CertificateNode0MergeOutput768 = optimizedInverse34CertificateNode0MergeOutputChunks6 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput768 = optimizedInverse34CertificateNode0SortedChunk6 ++ optimizedInverse34CertificateNode0MergeOutput896 := optimizedInverse34CertificateNode0MergeOutputChunkLink6
+    _ = optimizedInverse34CertificateNode0SortedChunk6 ++ optimizedInverse34CertificateNode0MergeOutputChunks7 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk6 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof7
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks6 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof5 : optimizedInverse34CertificateNode0MergeOutput640 = optimizedInverse34CertificateNode0MergeOutputChunks5 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput640 = optimizedInverse34CertificateNode0SortedChunk5 ++ optimizedInverse34CertificateNode0MergeOutput768 := optimizedInverse34CertificateNode0MergeOutputChunkLink5
+    _ = optimizedInverse34CertificateNode0SortedChunk5 ++ optimizedInverse34CertificateNode0MergeOutputChunks6 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk5 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof6
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks5 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof4 : optimizedInverse34CertificateNode0MergeOutput512 = optimizedInverse34CertificateNode0MergeOutputChunks4 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput512 = optimizedInverse34CertificateNode0SortedChunk4 ++ optimizedInverse34CertificateNode0MergeOutput640 := optimizedInverse34CertificateNode0MergeOutputChunkLink4
+    _ = optimizedInverse34CertificateNode0SortedChunk4 ++ optimizedInverse34CertificateNode0MergeOutputChunks5 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk4 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof5
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks4 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof3 : optimizedInverse34CertificateNode0MergeOutput384 = optimizedInverse34CertificateNode0MergeOutputChunks3 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput384 = optimizedInverse34CertificateNode0SortedChunk3 ++ optimizedInverse34CertificateNode0MergeOutput512 := optimizedInverse34CertificateNode0MergeOutputChunkLink3
+    _ = optimizedInverse34CertificateNode0SortedChunk3 ++ optimizedInverse34CertificateNode0MergeOutputChunks4 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk3 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof4
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks3 := rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputTailProof2 : optimizedInverse34CertificateNode0MergeOutput256 = optimizedInverse34CertificateNode0MergeOutputChunks2 := by
+  calc
+    optimizedInverse34CertificateNode0MergeOutput256 = optimizedInverse34CertificateNode0SortedChunk2 ++ optimizedInverse34CertificateNode0MergeOutput384 := optimizedInverse34CertificateNode0MergeOutputChunkLink2
+    _ = optimizedInverse34CertificateNode0SortedChunk2 ++ optimizedInverse34CertificateNode0MergeOutputChunks3 := congrArg (fun xs => optimizedInverse34CertificateNode0SortedChunk2 ++ xs) optimizedInverse34CertificateNode0MergeOutputTailProof3
+    _ = optimizedInverse34CertificateNode0MergeOutputChunks2 := rfl
+
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof17
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof16
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof15
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof14
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof13
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof12
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof11
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof10
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof9
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof8
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof7
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof6
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof5
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof4
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof3
+#print axioms optimizedInverse34CertificateNode0MergeOutputTailProof2
+end CryptoQUBO

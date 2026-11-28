@@ -1,0 +1,27 @@
+{
+  "format": "cryptoqubo.mul2x3-q2-summary.v2",
+  "relation": "complete unsigned 2-by-3 multiplication graph",
+  "result": "q(2,3) = 2",
+  "certificate": "mul2x3_q2_drop1_cegar.json",
+  "metrics": {
+    "auxiliaries": 2,
+    "maximum_absolute_coefficient": 63,
+    "nonzero_coefficients": 68,
+    "verification": "exact exhaustive 2^12-row projected-zero check"
+  },
+  "discovery": {
+    "method": "SAT/Farkas multibit codebook CEGAR",
+    "elapsed_seconds": 2.797946285456419,
+    "exact_conflicts": 36,
+    "independent_exact_quotient_certificates": 3
+  },
+  "lower_bound": {
+    "certificate": "mul2x3_q1_trade_core.json",
+    "machine_certificate": "mul2x3_q1_lower_bound.json",
+    "method": "three odd one-bit octahedral trade equations on six valid rows XOR to 0=1",
+    "semantic_rows": 6,
+    "trade_equations": 3,
+    "verification": "exact GF(2) incidence cancellation; independently recovered by subset CEGAR"
+  },
+  "status": "exact optimum; the two-auxiliary production certificate is solver-free"
+}

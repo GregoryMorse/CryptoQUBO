@@ -35,6 +35,9 @@ The default install uses only:
 
 Gurobi is optional. If `gurobipy` is installed, the encoder can use it; otherwise
 the code falls back to SciPy's HiGHS MILP solver.
+PuLP-based helper routes try PuLP's Gurobi backend first and fall back to CBC.
+Direct `gurobipy` routes use the standard environment and expect any Gurobi
+license to be supplied externally in the usual way.
 
 ## Installation
 
@@ -61,7 +64,7 @@ If `QuboTests/` is present, validate the included reference corpus:
 python logic_crypto.py validate
 ```
 
-Expected result: all 12 reference instances report
+Expected result: all 12 historical fixed-output reference instances report
 `energy with correct message = 0`.
 
 This is the fastest reviewer check. It verifies that the included `.sol` files
@@ -77,11 +80,25 @@ python logic_crypto.py validate --reference-dir generated_qubos
 
 ## Regenerate Instances
 
-Generate all hash and AES instances into `generated_qubos/`:
+Generate all fixed-output and general symbolic-output hash/AES instances into
+`generated_qubos/`:
 
 ```bash
 python logic_crypto.py generate --kind all --out-dir generated_qubos
 ```
+
+Generate only one output mode with either:
+
+```bash
+python logic_crypto.py generate --kind all --output-mode fixed \
+  --out-dir generated_qubos
+python logic_crypto.py generate --kind all --output-mode general \
+  --out-dir generated_qubos
+```
+
+General filenames contain `-general`. Their headers expose the symbolic digest
+or ciphertext output indices; the included solution is one validating witness,
+not an output constraint.
 
 Generate only AES:
 
@@ -126,11 +143,12 @@ Byte-for-byte comparison is available:
 python logic_crypto.py compare --out-dir generated_qubos
 ```
 
-The generated instances may differ byte-for-byte from `QuboTests/` across solver
-stacks and Python versions because several equivalent QUBO encodings and XOR
-simplification orders can be selected. The important reproducibility check is
-that the generated `.sol` files validate at zero energy. The reference corpus is
-kept in `QuboTests/` for exact paper-instance validation.
+The integrated XOR basis search can produce a different but equivalent QUBO
+from the checked-in baseline. Solver choice alone does not explain such a
+difference: a controlled MD5 baseline run has the same size with Gurobi and
+SciPy/HiGHS. The semantic reproducibility check is that each generated `.sol`
+file validates at zero energy; `compare` additionally reports whether the
+serialized optimized instance is byte-for-byte identical to the baseline.
 
 ## Build the ZIP Artifact
 
@@ -154,5 +172,6 @@ python logic_crypto.py package-artifact \
   --no-reference
 ```
 
-Use `--include-generated` only if you also want to include local regenerated
-outputs from `generated_qubos/`.
+Use `--include-generated` to include local regenerated outputs. By default they
+are read from `generated_qubos/`; repeat `--generated-dir PATH` to merge
+several generated corpora, with later directories replacing duplicate names.

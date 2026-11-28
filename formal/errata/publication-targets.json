@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "author_instruction_date": "2026-10-06",
+  "policy": "errata/POLICY.md",
+  "older": {
+    "doi": "10.1145/3631908.3631929",
+    "publication_state": "published",
+    "delivery_kind": "standalone_errata",
+    "original_manuscript": "sources/icacs/booleanquboencoding.tex",
+    "errata_tex": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.tex",
+    "errata_pdf": "errata/older/booleanquboencoding_errata_benchmark_scope_v3.pdf",
+    "proof_crosswalk": "reports/OLDER_PAPER_CLOSURE.md",
+    "correction_manifest": "reports/A01-older-benchmark-scope-visual-v1.json",
+    "full_text_manuscript_updates_authorized": false,
+    "historical_corrected_full_text_role": "immutable proof evidence only",
+    "errata_tex_sha256": "7ad46de2517f352bb8d1428f448b72ae22a511ae2272304611be45b839d98779",
+    "errata_pdf_sha256": "bc4e0c380f4e12237f72cbb703a220e87d129f1a61dd2515bc6b03314edc2bd4",
+    "review_state": "Section 25 clarifies the plotted substitution/physical counts, observed solution quality and historical code citation. Prior 24 sections preserved. Final render exit 0 and page 16 visually checked. Existing bookmark warning retained. Historical experiment provenance and final validation boundaries are in reports/OLDER_PAPER_CLOSURE.md."
+  },
+  "current": {
+    "arxiv": "2409.07501",
+    "publication_state": "updatable_preprint",
+    "delivery_kind": "updated_manuscript",
+    "current_review_tex": "errata/current/anf_dnf_crypto_qubo_corrected_W19_v1.tex",
+    "current_review_pdf": "errata/current/anf_dnf_crypto_qubo_corrected_W19_v1.pdf",
+    "full_text_manuscript_updates_authorized": true,
+    "review_style": "minimal changes; replacements blue with old text blue and struck",
+    "current_review_tex_sha256": "5ff60279a5855e4c48c2a674dc0c98b2f84ceea00509988f72203e4eab6272b4",
+    "current_review_pdf_sha256": "ae9839e45b05d4c83790bce63fc2e08c8c284d7ee6a3b0f0424bb7deb142c0b4",
+    "proof_crosswalk": "reports/CURRENT_W19_COMPARISON_SCOPE_v1.md",
+    "correction_manifest": "errata/current/W19_SHA256_COMPARATOR_v1-edits.json",
+    "scope": "Complete corrected C-P018 normal-form pattern introduction and C-P020 parity optimum source: all finite dimensions including0, all real interval bounds through exact integer cuts and actual QUBO/canonical minimum, signed DNF/ANF compiler rows including empty/duplicate/aliased literals, printed Eq13/14 XOR actual QUBO with exact unit cost at all dimensions and canonical floor-log width, both parity phases and arbitrary real quadratic competitors with constants retained, exact unrestricted smaller-auxiliary impossibility certificate condition and actual bounded-zero-box counterexample. Two original reported Eq8 numerical and smaller-parity ILP searches retained as mandatory pending provenance children. No historical solver run, actual backend/refinement, global sparse or magnitude optimum, AES/public assembly/full-manuscript/Palomar completion. All prior corrections and copied bibliography retained; four minimal new correction sites. R10 adds corrected reported AES comparator scope and six kernel-checked arithmetic statements; C-P043 and C-P052 are accepted in their corrected scopes; distinct empirical provenance remains recorded separately. C-P045 adds a full corrected documentary definition/security-goal/application review;all three prior accepted SHA-background corrections are retained. No cryptographic-security or implementation proof is inferred. November16 controlling paper scope supersedes historical artifact/runtime mandatory wording. November17 bibliography v10 is editorial only; all mathematical text and prior accepted correction evidence preserved. C-P054 corrects the conclusion on measured SAT synthesis, bounded ILP refinement and prospective research. C-P009 corrects related-work attributions, three distinct encoding measures, and the exact logarithmic older-paper allocation comparison. C-P010 corrects the contribution paragraph on auxiliary necessity, composition, selected demonstrations and reported savings. C-P001 gives precise NP-hardness, literature attributions, adiabatic hypotheses and exact classical search, with the publisher-corrected Tabu Search entry. D03 records the limits of the reported ILP runs and incremental refinement performance. C-P040 links the full AES background paragraph to accepted field-circuit and parity-sharing proofs and primary source provenance. D04 documents the Table 3 benchmark conditions and exact symmetric coefficient convention. SHA-256 comparison distinguishes the prior Table 5 count 47808 from its Eq. (48) count 46080. Numerical claims use the published table comparison. Prior Table 3 caption and all numeric cells are carried forward.",
+    "bibliography": "errata/current/biblio_links_review_CP001_v2.bib",
+    "bibliography_sha256": "8334e831da4fca47ee21da1b534ad2f493e45af4da941a6b0652f73522204327",
+    "review_state": "Cumulative redline through D04 Table 3. Page 14 visually checked. 21 pages, identical bibliography and 19 inherited overfull-box widths."
+  },
+  "verification_scope": "Both full manuscripts remain in the active Lean verification goal.",
+  "public_ledger_changes": 0,
+  "whole_manuscripts_complete": false,
+  "supersedes_selection": "plans/publication-targets-before-R10-comparison.json",
+  "supersedes_selection_sha256": "ef70a83481a206fb40096a67b1ee4ba29ff9605c8fc4b9bcdd7d8bd281c39702",
+  "published": false,
+  "supersedes_selection_for_older_scope": {
+    "prior_publication_targets_sha256": "5dcd93b3fbb2d64ce0a2012d63e79d7723fcc7a3bd71613666793e98ca6ea96c",
+    "prior_older_selection": {
+      "doi": "10.1145/3631908.3631929",
+      "publication_state": "published",
+      "delivery_kind": "standalone_errata",
+      "original_manuscript": "sources/icacs/booleanquboencoding.tex",
+      "errata_tex": "errata/older/booleanquboencoding_errata_ksat_growth_v1.tex",
+      "errata_pdf": "errata/older/booleanquboencoding_errata_ksat_growth_v1.pdf",
+      "proof_crosswalk": "errata/older/KSAT_GROWTH_REVIEW_v1.md",
+      "correction_manifest": "errata/older/KSAT_GROWTH_CORRECTION_v1.json",
+      "full_text_manuscript_updates_authorized": false,
+      "historical_corrected_full_text_role": "immutable proof evidence only",
+      "errata_tex_sha256": "8529be1c1fadda3938270359516a9b9d1318d3198128352eff21b68d991672d4",
+      "errata_pdf_sha256": "c8d41dbcca047d627524e97f792060b61e375ff5fdcdae37973a0218d9e69427",
+      "review_state": "All18 prior standalone sections preserved byte-exactly. Section19 minimally qualifies asymptotic improvement as strict allocation improvement; actual cited count has same logarithmic order but unbounded additive savings, proved with exact bounds/all domains. All6 growth statements and7 comparison statements kernel/type/axiom/dependency accepted. Pinned cached render0,13pages, no overfull/undefined diagnostics, pages12/13 visually checked. Full original mixed parents, historical provenance and final relevant validation remain separate."
+    },
+    "correction_manifest": "errata/older/COEFFICIENT_GROWTH_CORRECTION_v1.json",
+    "scope": "Only older standalone selection advances; current/arXiv selection unchanged."
+  },
+  "supersedes_selection_for_current_bibliography_scope": {
+    "prior_selection": {
+      "path": "errata/publication-targets.json",
+      "sha256": "87cc324f538b21bd58e3bf4730764630e72edebe947f8162ae0f2b11f3689c6c"
+    },
+    "prior_current": {
+      "arxiv": "2409.07501",
+      "publication_state": "updatable_preprint",
+      "delivery_kind": "updated_manuscript",
+      "current_review_tex": "errata/current/anf_dnf_crypto_qubo_corrected_hash_definition_v8.tex",
+      "current_review_pdf": "errata/current/anf_dnf_crypto_qubo_corrected_hash_definition_v8.pdf",
+      "full_text_manuscript_updates_authorized": true,
+      "review_style": "minimal changes; replacements blue with old text blue and struck",
+      "current_review_tex_sha256": "ac87327a33e4e9e81ecb116fef7d8e665ef00f448a19d058bd2d70177ce7eb3d",
+      "current_review_pdf_sha256": "48d1023b7518f819ab567213b3437b7d44705292382762fefa50a46c334bdb88",
+      "proof_crosswalk": "errata/current/HASH_DEFINITION_v8_REVIEW.md",
+      "correction_manifest": "errata/current/HASH_DEFINITION_v8-reviewed.json",
+      "scope": "Complete corrected C-P018 normal-form pattern introduction and C-P020 parity optimum source: all finite dimensions including0, all real interval bounds through exact integer cuts and actual QUBO/canonical minimum, signed DNF/ANF compiler rows including empty/duplicate/aliased literals, printed Eq13/14 XOR actual QUBO with exact unit cost at all dimensions and canonical floor-log width, both parity phases and arbitrary real quadratic competitors with constants retained, exact unrestricted smaller-auxiliary impossibility certificate condition and actual bounded-zero-box counterexample. Two original reported Eq8 numerical and smaller-parity ILP searches retained as mandatory pending provenance children. No historical solver run, actual backend/refinement, global sparse or magnitude optimum, AES/public assembly/full-manuscript/Palomar completion. All prior corrections and copied bibliography retained; four minimal new correction sites. R10 adds corrected reported AES comparator scope and six kernel-checked arithmetic statements; complete original C-P043/C-P052 and empirical/hardware parents remain pending. C-P045 adds a full corrected documentary definition/security-goal/application review;all three prior accepted SHA-background corrections are retained. No cryptographic-security or implementation proof is inferred.",
+      "bibliography": "errata/current/biblio_synthesis_review.bib",
+      "bibliography_sha256": "511cec259a8ae16c21430a97afaf6cf27c866dc781cc470085b3f3acec1fa38e",
+      "review_state": "Two minimal new blue/struck hash-definition/application sentence repairs,all3 previous SHA-background edits;full original source-only C-P045 acceptance and local pages12/13/16--18 visual/URL-wrap review. Prior exact AES proof scope retained."
+    },
+    "correction_manifest": "errata/current/BIBLIOGRAPHY_LINKS_v10-reviewed.json",
+    "only_current_selection_changes": true
+  },
+  "supersedes_selection_for_current_comparison_scope": {
+    "selection_path": "errata/publication-targets.json",
+    "prior_selection_sha256": "947bd5edf9a0ba5921103beafea3c8a69b692e3ba2af3c167e4c60d26a2d63f8",
+    "previous_current_review_tex": {
+      "path": "errata/current/anf_dnf_crypto_qubo_corrected_TABLE3_v1.tex",
+      "sha256": "dd9529980560c4579cc73e7761a2d971c65074c87319cfcceb6395753447e85a"
+    },
+    "previous_current_review_pdf": {
+      "path": "errata/current/anf_dnf_crypto_qubo_corrected_TABLE3_v1.pdf",
+      "sha256": "0227ccac0b3fe45107ec34ad536d2ec905db914229e2ea83a61c6e51590cce9a"
+    }
+  }
+}

@@ -1,0 +1,220 @@
+--- a/formal/CryptoQUBO/Md5BlocksQubo.lean
++++ b/formal/CryptoQUBO/Md5BlocksQubo.lean
+@@ -31,6 +31,145 @@
+ termination_by blocks.length
+  decreasing_by simp_wf
+ 
++private theorem composeStateWitness {Wire State : Type} (decode : Wire → State)
++    (first out : State) (finish : State → State)
++    (left right : Wire → Prop) (available : ∃ w, decode w = first)
++    (leftSpec : ∀ w, left w ↔ decode w = first)
++    (rightSpec : ∀ w, right w ↔ out = finish (decode w)) :
++    (∃ w, left w ∧ right w) ↔ out = finish first := by
++  constructor
++  · rintro ⟨w, hl, hr⟩
++    exact ((rightSpec w).mp hr).trans (congrArg finish ((leftSpec w).mp hl))
++  · intro h
++    obtain ⟨w, hw⟩ := available
++    exact ⟨w, (leftSpec w).mpr hw,
++      (rightSpec w).mpr (h.trans (congrArg finish hw.symm))⟩
++
++private theorem hidePair {P : Nat} (head rest : CompiledConstraint (P+128))
++    (x : Assignment P) :
++    (md5BlocksHideState [head, rest]).relation x ↔
++      ∃ r : Assignment 128, head.relation (joinAssignment x r) ∧
++        rest.relation (joinAssignment x r) := by
++  simp only [md5BlocksHideState, List.forall_mem_cons]
++  constructor
++  · rintro ⟨r, hh, hr, _⟩
++    exact ⟨r, hh, hr⟩
++  · rintro ⟨r, hh, hr⟩
++    exact ⟨r, hh, hr, List.forall_mem_nil _⟩
++
++private abbrev readState {P : Nat} (x : Assignment P) (ports : Fin 4 → Fin 32 → Fin P) :=
++  md5RunRegisters x (ports 0) (ports 1) (ports 2) (ports 3)
++
++private abbrev readWitnessState (r : Assignment 128) : Md5Registers :=
++  readState r md5FourWordIndex
++
++private theorem witnessStateSurjective (state : Md5Registers) :
++    ∃ r : Assignment 128, readWitnessState r = state := by
++  let words : Fin 4 → Md5Word := Fin.cases state.a
++    (Fin.cases state.b (Fin.cases state.c (fun _ => state.d)))
++  refine ⟨md5FourWordBits words, ?_⟩
++  simp only [readWitnessState, md5RunRegisters, md5_four_word_bits_word]
++  rfl
++
++private theorem liftMessage {P : Nat} (x : Assignment P) (r : Assignment 128)
++    (msg : Fin 16 → Fin 32 → Fin P) :
++    md5RunMessage (joinAssignment x r) (fun j i => inputIndex P 128 (msg j i)) =
++      md5RunMessage x msg := by
++  funext j
++  simp only [md5RunMessage, joinAssignment_input]
++
++private theorem liftMessages {P : Nat} (x : Assignment P) (r : Assignment 128)
++    (tail : List (Fin 16 → Fin 32 → Fin P)) :
++    (tail.map (fun msg j i => inputIndex P 128 (msg j i))).map
++      (md5RunMessage (joinAssignment x r)) = tail.map (md5RunMessage x) := by
++  simp only [List.map_map, Function.comp_def, liftMessage]
++
++private theorem compressView (b6 : Bool) {P : Nat} (x : Assignment P)
++    (input : Fin 4 → Fin 32 → Fin P) (block : Fin 16 → Fin 32 → Fin P) (r : Assignment 128) :
++    (md5CompressConstraint b6 (fun j i => inputIndex P 128 (input j i))
++      (fun j i => inputIndex P 128 (block j i))
++      (fun j i => auxIndex P 128 (md5FourWordIndex j i))).relation (joinAssignment x r) ↔
++        readWitnessState r = md5RFCCompress (readState x input) (md5RunMessage x block) := by
++  have msg : md5RunMessage (joinAssignment x r) (fun j i => inputIndex P 128 (block j i)) =
++      md5RunMessage x block := by
++    funext j
++    simp only [md5RunMessage, joinAssignment_input]
++  change readState (joinAssignment x r) (fun j i => auxIndex P 128 (md5FourWordIndex j i)) =
++      md5RFCCompress (readState (joinAssignment x r) (fun j i => inputIndex P 128 (input j i)))
++        (md5RunMessage (joinAssignment x r) (fun j i => inputIndex P 128 (block j i))) ↔ _
++  simp only [md5RunRegisters, joinAssignment_input, joinAssignment_aux, msg, readWitnessState]
++
++private theorem tailView {P : Nat} (x : Assignment P) (out : Fin 4 → Fin 32 → Fin P)
++    (tail : List (Fin 16 → Fin 32 → Fin P)) (r : Assignment 128) :
++    (readState (joinAssignment x r) (fun j i => inputIndex P 128 (out j i)) =
++      ((tail.map (fun msg j i => inputIndex P 128 (msg j i))).map
++        (md5RunMessage (joinAssignment x r))).foldl md5RFCCompress
++          (readState (joinAssignment x r) (fun j i => auxIndex P 128 (md5FourWordIndex j i)))) ↔
++      readState x out = (tail.map (md5RunMessage x)).foldl md5RFCCompress (readWitnessState r) := by
++  simp only [liftMessages, md5RunRegisters, joinAssignment_input,
++    joinAssignment_aux, readWitnessState]
++
++private theorem liftedBlockInduction {Block : Nat → Type}
++    (lift : (p : Nat) → Block p → Block (p + 128))
++    (claim : (p : Nat) → List (Block p) → Prop)
++    (nilCase : ∀ p, claim p [])
++    (consCase : ∀ p (block : Block p) (tail : List (Block p)),
++      claim (p + 128) (tail.map (lift p)) → claim p (block :: tail))
++    (p : Nat) (blocks : List (Block p)) : claim p blocks := by
++  generalize hlen : blocks.length = count
++  induction count generalizing p blocks with
++  | zero =>
++    have he := List.eq_nil_of_length_eq_zero hlen
++    subst blocks
++    exact nilCase p
++  | succ count ih =>
++    cases blocks with
++    | nil => simp at hlen
++    | cons block tail =>
++      apply consCase p block tail
++      exact ih (p + 128) (tail.map (lift p)) (by
++        simpa only [List.length_map] using Nat.succ.inj hlen)
++
++private def chainClaim (b6 : Bool) (p : Nat) (blocks : List (Fin 16 → Fin 32 → Fin p)) : Prop :=
++  ∀ (input out : Fin 4 → Fin 32 → Fin p) (x : Assignment p),
++    (md5BlocksConstraint b6 blocks input out).relation x ↔
++      readState x out = (blocks.map (md5RunMessage x)).foldl md5RFCCompress (readState x input)
++
++private theorem chainNil (b6 : Bool) (p : Nat) : chainClaim b6 p [] := by
++  intro input out x
++  rw [md5BlocksConstraint]
++  exact md5_run_end_relation (input 0) (input 1) (input 2) (input 3)
++    (out 0) (out 1) (out 2) (out 3) x
++
++private theorem chainCons (b6 : Bool) {P : Nat} (block : Fin 16 → Fin 32 → Fin P)
++    (tail : List (Fin 16 → Fin 32 → Fin P))
++    (ih : chainClaim b6 (P+128) (tail.map (fun msg j i => inputIndex P 128 (msg j i)))) :
++    chainClaim b6 P (block :: tail) := by
++  intro input out x
++  let liftInput := fun j i => inputIndex P 128 (input j i)
++  let liftBlock := fun j i => inputIndex P 128 (block j i)
++  let liftOut := fun j i => inputIndex P 128 (out j i)
++  let fresh := fun j i => auxIndex P 128 (md5FourWordIndex j i)
++  let head := md5CompressConstraint b6 liftInput liftBlock fresh
++  let rest := md5BlocksConstraint b6 (tail.map (fun msg j i => inputIndex P 128 (msg j i))) fresh liftOut
++  let first := md5RFCCompress (readState x input) (md5RunMessage x block)
++  let finish := (tail.map (md5RunMessage x)).foldl md5RFCCompress
++  have hleft (r : Assignment 128) : head.relation (joinAssignment x r) ↔ readWitnessState r = first :=
++    compressView b6 x input block r
++  have hright (r : Assignment 128) : rest.relation (joinAssignment x r) ↔
++      readState x out = finish (readWitnessState r) :=
++    (ih fresh liftOut (joinAssignment x r)).trans (tailView x out tail r)
++  have hproject : (md5BlocksConstraint b6 (block :: tail) input out).relation x ↔
++      (md5BlocksHideState [head, rest]).relation x :=
++    by rw [md5BlocksConstraint]
++  change (md5BlocksConstraint b6 (block :: tail) input out).relation x ↔
++    readState x out = ((block :: tail).map (md5RunMessage x)).foldl md5RFCCompress (readState x input)
++  rw [List.map_cons, List.foldl_cons]
++  exact hproject.trans ((hidePair head rest x).trans
++    (composeStateWitness readWitnessState first (readState x out) finish
++      (fun r => head.relation (joinAssignment x r)) (fun r => rest.relation (joinAssignment x r))
++      (witnessStateSurjective first) hleft hright))
++
+ /-- Every internal state/local/carry witness is constructed jointly. The statement
+ covers every finite block list,initial state,output alias pattern and both layouts. -/
+ theorem md5_blocks_constraint_relation (b6 : Bool) {P : Nat}
+@@ -39,68 +178,9 @@
+     (md5BlocksConstraint b6 blocks input out).relation x ↔
+       md5RunRegisters x (out 0) (out 1) (out 2) (out 3) =
+         (blocks.map (md5RunMessage x)).foldl md5RFCCompress
+-          (md5RunRegisters x (input 0) (input 1) (input 2) (input 3)) := by
+-  cases blocks with
+-  | nil =>
+-    rw [md5BlocksConstraint]
+-    exact md5_run_end_relation (input 0) (input 1) (input 2) (input 3)
+-      (out 0) (out 1) (out 2) (out 3) x
+-  | cons block tail =>
+-    rw [md5BlocksConstraint]
+-    have ih : ∀ r : Assignment 128,
+-        (md5BlocksConstraint b6 (tail.map (fun msg j i => inputIndex P 128 (msg j i)))
+-          (fun j i => auxIndex P 128 (md5FourWordIndex j i))
+-          (fun j i => inputIndex P 128 (out j i))).relation (joinAssignment x r) ↔
+-        md5RunRegisters (joinAssignment x r)
+-          (fun i => inputIndex P 128 (out 0 i)) (fun i => inputIndex P 128 (out 1 i))
+-          (fun i => inputIndex P 128 (out 2 i)) (fun i => inputIndex P 128 (out 3 i)) =
+-        ((tail.map (fun msg j i => inputIndex P 128 (msg j i))).map
+-          (md5RunMessage (joinAssignment x r))).foldl md5RFCCompress
+-          (md5RunRegisters (joinAssignment x r)
+-            (fun i => auxIndex P 128 (md5FourWordIndex 0 i))
+-            (fun i => auxIndex P 128 (md5FourWordIndex 1 i))
+-            (fun i => auxIndex P 128 (md5FourWordIndex 2 i))
+-            (fun i => auxIndex P 128 (md5FourWordIndex 3 i))) := fun r =>
+-      md5_blocks_constraint_relation b6 _ _ _ (joinAssignment x r)
+-    have hmsg : ∀ (r : Assignment 128) (msg : Fin 16 → Fin 32 → Fin P),
+-        md5RunMessage (joinAssignment x r) (fun j i => inputIndex P 128 (msg j i)) =
+-          md5RunMessage x msg := by
+-      intro r msg
+-      funext j
+-      change hashFlatWord 32 (fun i => joinAssignment x r (inputIndex P 128 (msg j i))) =
+-        hashFlatWord 32 (fun i => x (msg j i))
+-      simp only [joinAssignment_input]
+-    have hmsgs : ∀ r : Assignment 128,
+-        (tail.map (fun msg j i => inputIndex P 128 (msg j i))).map
+-          (md5RunMessage (joinAssignment x r)) = tail.map (md5RunMessage x) := by
+-      intro r
+-      simp only [List.map_map, Function.comp_def, hmsg]
+-    simp only [md5BlocksHideState, List.forall_mem_cons, md5CompressConstraint, ih,
+-      hmsg, hmsgs, md5RunRegisters, joinAssignment_input, joinAssignment_aux,
+-      List.map_cons, List.foldl_cons]
+-    constructor
+-    · rintro ⟨r, hstep, htail, _⟩
+-      rw [hstep] at htail
+-      exact htail
+-    · intro h
+-      have witness : ∀ state : Md5Registers, ∃ r : Assignment 128,
+-          Md5Registers.mk (hashFlatWord 32 (fun i => r (md5FourWordIndex 0 i)))
+-            (hashFlatWord 32 (fun i => r (md5FourWordIndex 1 i)))
+-            (hashFlatWord 32 (fun i => r (md5FourWordIndex 2 i)))
+-            (hashFlatWord 32 (fun i => r (md5FourWordIndex 3 i))) = state := by
+-        intro state
+-        let words : Fin 4 → Md5Word := Fin.cases state.a
+-          (Fin.cases state.b (Fin.cases state.c (fun _ => state.d)))
+-        refine ⟨md5FourWordBits words, ?_⟩
+-        simp only [md5_four_word_bits_word]
+-        rfl
+-      obtain ⟨r, hr⟩ := witness (md5RFCCompress
+-        (md5RunRegisters x (input 0) (input 1) (input 2) (input 3)) (md5RunMessage x block))
+-      refine ⟨r, hr, ?_, List.forall_mem_nil _⟩
+-      rw [hr]
+-      exact h
+-termination_by blocks.length
+- decreasing_by simp_wf
++          (md5RunRegisters x (input 0) (input 1) (input 2) (input 3)) :=
++  liftedBlockInduction (fun p msg j i => inputIndex p 128 (msg j i))
++    (chainClaim b6) (chainNil b6) (fun _ => chainCons b6) P blocks input out x
+ 
+ /-- The actual block-chain polynomial has exactly the independent fold zero-set,
+ including the empty chain and all constructed internal witnesses. -/

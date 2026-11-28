@@ -1,0 +1,1310 @@
+{
+  "schema": "a01-older-circuit-assertion-composition/v1",
+  "checkpoint": "A01 2388 / native2436",
+  "goal_status": "active",
+  "previous_batch": {
+    "path": "reports/a01-2387-older-circuit-count-composition-v1.json",
+    "sha256": "45cabc81bee020e69c6ad8121c36cf91a9df3618d62d72f01bf2a9d645eecd19"
+  },
+  "previous_exact_older_checks": {
+    "path": "reports/a01-2384-older-circuit-count-and-assertion-drafts-v1.json",
+    "sha256": "7eb92ae8c2d6b9a5cf9e1db55a204dbf68619b5f58e979636d7ac965c2f3cd00"
+  },
+  "canonical_exact_rows": {
+    "CryptoQUBO.current_method_circuit_assertion_reconstruction": {
+      "name": "CryptoQUBO.current_method_circuit_assertion_reconstruction",
+      "outcome": "P03",
+      "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+      "exact_full_statement": "theorem current_method_circuit_assertion_reconstruction {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) (z : Assignment (n+k)) (s : Assignment (normalFormAuxiliaryCount .andGate .orGate (currentMethodCircuitAssertionRows c outputs target))) (zero : (normalFormQubo .andGate .orGate (currentMethodCircuitAssertionRows c outputs target)).eval (joinAssignment z s) = 0) : z = circuitEvaluation c (circuitInitialAssignment n k z) \u2227 \u2200 i, circuitEvaluation c (circuitInitialAssignment n k z) (outputs i) = target i",
+      "exact_accepted_type": {
+        "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+        "statement": "theorem current_method_circuit_assertion_reconstruction {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) (z : Assignment (n+k)) (s : Assignment (normalFormAuxiliaryCount .andGate .orGate (currentMethodCircuitAssertionRows c outputs target))) (zero : (normalFormQubo .andGate .orGate (currentMethodCircuitAssertionRows c outputs target)).eval (joinAssignment z s) = 0) : z = circuitEvaluation c (circuitInitialAssignment n k z) \u2227 \u2200 i, circuitEvaluation c (circuitInitialAssignment n k z) (outputs i) = target i"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "current_source": {
+        "path": "CryptoQUBO/CurrentCircuitTseitinQubo.lean",
+        "sha256": "2b80c84e248d6ee807a88c746181cb3aef10b04c5ea80bdd784d335188e3288c"
+      },
+      "owner_lexical_context": "module\npublic import CryptoQUBO.CurrentCircuitMethodSource\npublic import CryptoQUBO.NormalForms\n@[expose] public section\nset_option autoImplicit false\nset_option Elab.async false\nnamespace CryptoQUBO\n\n/-- Actual finite gate-clause traversal followed by the requested output units.\nOutputs may repeat, including with contradictory target values. -/\ndef currentMethodCircuitAssertionClauses {n k m : Nat} (c : BooleanCircuit n k)\n    (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) :\n    List (List (IndexedClauseLiteral (n+k))) :=\n  currentMethodCircuitClauses c ++ List.ofFn (fun i => [\u27e8outputs i, !(target i)\u27e9])\n\ndef currentMethodCircuitAssertionRows {n k m : Nat} (c : BooleanCircuit n k)\n    (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) :\n    Fin (currentMethodCircuitAssertionClauses c outputs target).length \u2192\n      List (IndexedClauseLiteral (n+k)) :=\n  (currentMethodCircuitAssertionClauses c outputs target).get\n\n",
+      "new_kernel_or_parent_credit": false,
+      "accepted_parent_evidence": [
+        {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        }
+      ]
+    },
+    "CryptoQUBO.current_method_circuit_assertion_qubo_encodes": {
+      "name": "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "outcome": "P03",
+      "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+      "exact_full_statement": "theorem current_method_circuit_assertion_qubo_encodes {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) : Encodes (fun (x : Assignment n) (a : Assignment (currentMethodCircuitAssertionAuxiliaryCount c outputs target)) => (currentMethodCircuitAssertionQubo c outputs target).eval (joinAssignment x a)) (fun x => \u2200 i, circuitEvaluation c x (outputs i) = target i)",
+      "exact_accepted_type": {
+        "owner": "CryptoQUBO.CurrentCircuitTseitinQubo",
+        "statement": "theorem current_method_circuit_assertion_qubo_encodes {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) : Encodes (fun (x : Assignment n) (a : Assignment (currentMethodCircuitAssertionAuxiliaryCount c outputs target)) => (currentMethodCircuitAssertionQubo c outputs target).eval (joinAssignment x a)) (fun x => \u2200 i, circuitEvaluation c x (outputs i) = target i)"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "current_source": {
+        "path": "CryptoQUBO/CurrentCircuitTseitinQubo.lean",
+        "sha256": "2b80c84e248d6ee807a88c746181cb3aef10b04c5ea80bdd784d335188e3288c"
+      },
+      "owner_lexical_context": "module\npublic import CryptoQUBO.CurrentCircuitMethodSource\npublic import CryptoQUBO.NormalForms\n@[expose] public section\nset_option autoImplicit false\nset_option Elab.async false\nnamespace CryptoQUBO\n\n/-- Actual finite gate-clause traversal followed by the requested output units.\nOutputs may repeat, including with contradictory target values. -/\ndef currentMethodCircuitAssertionClauses {n k m : Nat} (c : BooleanCircuit n k)\n    (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) :\n    List (List (IndexedClauseLiteral (n+k))) :=\n  currentMethodCircuitClauses c ++ List.ofFn (fun i => [\u27e8outputs i, !(target i)\u27e9])\n\ndef currentMethodCircuitAssertionRows {n k m : Nat} (c : BooleanCircuit n k)\n    (outputs : Fin m \u2192 Fin (n+k)) (target : Assignment m) :\n    Fin (currentMethodCircuitAssertionClauses c outputs target).length \u2192\n      List (IndexedClauseLiteral (n+k)) :=\n  (currentMethodCircuitAssertionClauses c outputs target).get\n\n",
+      "new_kernel_or_parent_credit": false,
+      "accepted_parent_evidence": [
+        {
+          "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+          "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+        }
+      ]
+    }
+  },
+  "packets": {
+    "support": {
+      "packet_sources": {
+        "Challenge": {
+          "path": "PalomarOlderAssertionSupportComponentsChallenge.lean",
+          "sha256": "ed0259cdcee9e84aea2fdca506aa1cfd276b1e15e9cb6a1878407f2ab924b1c9"
+        },
+        "Solution": {
+          "path": "PalomarOlderAssertionSupportComponentsSolution.lean",
+          "sha256": "9665a32b5e0fd72cafc86eced725c47df51d25e15dbccf2906cd49eae33dc1b5"
+        },
+        "configuration": {
+          "path": "comparator-older-assertion-support-components-v1.json",
+          "sha256": "c7c3bf00e4c23ce4552be78ac4faba793243f707b2ba859994e7061835ab762d"
+        }
+      },
+      "cap_compliant_local_packet": true,
+      "challenge_physical_lines": 843,
+      "challenge_bytes": 37059,
+      "exact_compared_theorems": [
+        "CryptoQUBO.flip_input_encodes",
+        "CryptoQUBO.pullback_primary_encodes",
+        "CryptoQUBO.constraint_family_encodes",
+        "CryptoQUBO.existential_primary_encodes",
+        "CryptoQUBO.all_paired_conjunction_encodes"
+      ],
+      "exact_compared_definitions": [
+        "CryptoQUBO.Assignment",
+        "CryptoQUBO.bit",
+        "CryptoQUBO.Quadratic.eval",
+        "CryptoQUBO.joinAssignment",
+        "CryptoQUBO.inputIndex",
+        "CryptoQUBO.auxIndex",
+        "CryptoQUBO.termsCompile",
+        "CryptoQUBO.quadraticTermList",
+        "CryptoQUBO.reindexTerms",
+        "CryptoQUBO.flipInputQubo",
+        "CryptoQUBO.pullbackPrimaryWires",
+        "CryptoQUBO.pullbackPrimaryQubo",
+        "CryptoQUBO.constraintFamilyAuxiliaryCount",
+        "CryptoQUBO.constraintFamilyTerms",
+        "CryptoQUBO.constraintFamilyQubo",
+        "CryptoQUBO.existentialPrimaryQubo",
+        "CryptoQUBO.reassociatePrimaryWires",
+        "CryptoQUBO.conjunction",
+        "CryptoQUBO.allPairedConjunctionQubo",
+        "CryptoQUBO.Quadratic",
+        "CryptoQUBO.CompiledConstraint",
+        "CryptoQUBO.Encodes"
+      ],
+      "exact_project_values": 64,
+      "exact_supporting_proof_types": 13,
+      "challenge_axioms": {
+        "CryptoQUBO.flip_input_encodes": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.pullback_primary_encodes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraint_family_encodes": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.existential_primary_encodes": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.all_paired_conjunction_encodes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.Assignment": [],
+        "CryptoQUBO.bit": [],
+        "CryptoQUBO.Quadratic.eval": [],
+        "CryptoQUBO.joinAssignment": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.inputIndex": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.auxIndex": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.termsCompile": [],
+        "CryptoQUBO.quadraticTermList": [],
+        "CryptoQUBO.reindexTerms": [],
+        "CryptoQUBO.flipInputQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.pullbackPrimaryWires": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.pullbackPrimaryQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraintFamilyAuxiliaryCount": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraintFamilyTerms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraintFamilyQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.existentialPrimaryQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.reassociatePrimaryWires": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.conjunction": [
+          "propext"
+        ],
+        "CryptoQUBO.allPairedConjunctionQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.Quadratic": [],
+        "CryptoQUBO.CompiledConstraint": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.Encodes": []
+      },
+      "reassembled_solution_axioms": null,
+      "actual_challenge_imports": {
+        "Lean": 1850,
+        "LeanSearchClient": 4,
+        "Qq": 14,
+        "aesop": 132,
+        "batteries": 75,
+        "importGraph": 35,
+        "mathlib": 692,
+        "plausible": 13,
+        "proofwidgets": 10
+      },
+      "exports": {
+        "Challenge": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/ChallengeV2.export",
+          "sha256": "060274d6b1a52df1d079ed028fcbfe5b9db72c481d3d35235470a57b9b5b768a"
+        },
+        "Solution": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/Solution.export",
+          "sha256": "8c9511b14ffdbb50a5dc3b9f7c0b014c24e20aa6411cfc3c3f198d5efa6341ea"
+        },
+        "strict_round_solution_path": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/SolutionV2.export",
+          "sha256": "8c9511b14ffdbb50a5dc3b9f7c0b014c24e20aa6411cfc3c3f198d5efa6341ea"
+        }
+      },
+      "local_artifacts": [
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsChallenge.olean",
+          "sha256": "63b77cfbb8ee2021ee23ed08ecc0d0ae5662608c7b224b88787b93c0dd1de3f1"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsChallenge.olean.private",
+          "sha256": "7ca7f4b50a8173926bf6c93c047f960424848b41e9452107b99ce625da95c794"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsChallenge.olean.server",
+          "sha256": "6721e64565aedc2e8cea98d833bb98ed0524c149df410387af1a93e918b091f1"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsChallenge.ir",
+          "sha256": "2c93112538dce3a23fc78a99084df55a06ffb7a5aa73738cfe2c008f4f54296c"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsChallenge.ir.sig",
+          "sha256": "81f618a22a1f0b848b9c23c1462ec8db7aa98f9a443a0b61f099026a01828717"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsSolution.olean",
+          "sha256": "689b6deec86ad7b3d186467eb53401554630f09d0f4d7de595971395a42bb27c"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsSolution.olean.private",
+          "sha256": "d535228c0a312163ef1e8714ddd70bc36ee38a52ad2d705d4cc54e4cdb7ce862"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsSolution.olean.server",
+          "sha256": "9b99182f23fb7e5f309fe3dc4f55cc3c660af47e4a6b78ef1a41ec8791a33f89"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsSolution.ir",
+          "sha256": "8655f22c63bf631b6cef313e471bf9b9b30b7ba8a193fe9395da2b2ac31601ed"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/PalomarOlderAssertionSupportComponentsSolution.ir.sig",
+          "sha256": "2501e14dfc1e5fdb4251bb90b7d1edd467121c309abbacf9e475d6150653eeda"
+        }
+      ],
+      "local_check_terminals": {
+        "challenge-v3": {
+          "path": "reports/a01-2388-older-assertion-support-challenge-v3.json",
+          "sha256": "26939aa5cb3e5e219a19ffed022eab5fbbca8fedf0b111e57abcf0db1ffd4998"
+        },
+        "solution-v1": {
+          "path": "reports/a01-2388-older-assertion-support-solution-v1.json",
+          "sha256": "baf8f51f5b1af5dd30a19b93a6655028ce2b690b60c51a205cac06f5364ae677"
+        },
+        "export-challenge-v2": {
+          "path": "reports/a01-2388-older-assertion-support-export-challenge-v2.json",
+          "sha256": "6b029d1174fb708c95fd55fe07509e25e1a9488be031c29a6f309e19e824b45f"
+        },
+        "export-solution-v1": {
+          "path": "reports/a01-2388-older-assertion-support-export-solution-v1.json",
+          "sha256": "7c500fe1a2dfabe1935af69afe1079d67bebea14a8168818d043056eab521ab5"
+        },
+        "compare-v2": {
+          "path": "reports/a01-2388-older-assertion-support-compare-v2.json",
+          "sha256": "45e71f290618a03a542bab2cd370109c73309c3ab09e5a626e8a0ece642c0cf0"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2388-older-assertion-support-comparator-v1.json",
+          "sha256": "5c1827d9fa962548cd453b31316ad707cafd79d5087cdaf7f2b1b5529abc8cd8"
+        },
+        "own-challenge-v1": {
+          "path": "reports/a01-2388-older-assertion-support-own-challenge-v1.json",
+          "sha256": "734783acc6be409c9ca1d2f96ee42eab0e5a48bc51ebabd2b0acfa768fd2256c"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2388-older-assertion-support-audit-v1.json",
+          "sha256": "6ce1f539b62cc9c457635e694feb49591d614b940e7edac52b6123f4fc1a4322"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2388-older-assertion-support-imports-v1.json",
+          "sha256": "ae74f89d5b3e904c4e86df6ef286bde0965dfafc7082ae24f3156c196d139267"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/theorems.txt",
+          "sha256": "35c1cdc3f07cdaa42655f3cfb006734d70301fa8f6ee5f3a3524597501f6cff7",
+          "exact_text": "CryptoQUBO.flip_input_encodes\nCryptoQUBO.pullback_primary_encodes\nCryptoQUBO.constraint_family_encodes\nCryptoQUBO.existential_primary_encodes\nCryptoQUBO.all_paired_conjunction_encodes\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/definitions.txt",
+          "sha256": "ae9e438c6da1fdacf47ff40e9adb667bd897bfcf5c4fce95e7c729fbe74d5636",
+          "exact_text": "CryptoQUBO.Assignment\nCryptoQUBO.bit\nCryptoQUBO.Quadratic.eval\nCryptoQUBO.joinAssignment\nCryptoQUBO.inputIndex\nCryptoQUBO.auxIndex\nCryptoQUBO.termsCompile\nCryptoQUBO.quadraticTermList\nCryptoQUBO.reindexTerms\nCryptoQUBO.flipInputQubo\nCryptoQUBO.pullbackPrimaryWires\nCryptoQUBO.pullbackPrimaryQubo\nCryptoQUBO.constraintFamilyAuxiliaryCount\nCryptoQUBO.constraintFamilyTerms\nCryptoQUBO.constraintFamilyQubo\nCryptoQUBO.existentialPrimaryQubo\nCryptoQUBO.reassociatePrimaryWires\nCryptoQUBO.conjunction\nCryptoQUBO.allPairedConjunctionQubo\nCryptoQUBO.Quadratic\nCryptoQUBO.CompiledConstraint\nCryptoQUBO.Encodes\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/Audit.lean",
+          "sha256": "23fede9896d15fa153d80694c7bc43bb0ab7fece734dfae8f5f631822e0763d1",
+          "exact_text": "module\nimport PalomarOlderAssertionSupportComponentsChallenge\n\n#print axioms CryptoQUBO.flip_input_encodes\n#print axioms CryptoQUBO.pullback_primary_encodes\n#print axioms CryptoQUBO.constraint_family_encodes\n#print axioms CryptoQUBO.existential_primary_encodes\n#print axioms CryptoQUBO.all_paired_conjunction_encodes\n#print axioms CryptoQUBO.Assignment\n#print axioms CryptoQUBO.bit\n#print axioms CryptoQUBO.Quadratic.eval\n#print axioms CryptoQUBO.joinAssignment\n#print axioms CryptoQUBO.inputIndex\n#print axioms CryptoQUBO.auxIndex\n#print axioms CryptoQUBO.termsCompile\n#print axioms CryptoQUBO.quadraticTermList\n#print axioms CryptoQUBO.reindexTerms\n#print axioms CryptoQUBO.flipInputQubo\n#print axioms CryptoQUBO.pullbackPrimaryWires\n#print axioms CryptoQUBO.pullbackPrimaryQubo\n#print axioms CryptoQUBO.constraintFamilyAuxiliaryCount\n#print axioms CryptoQUBO.constraintFamilyTerms\n#print axioms CryptoQUBO.constraintFamilyQubo\n#print axioms CryptoQUBO.existentialPrimaryQubo\n#print axioms CryptoQUBO.reassociatePrimaryWires\n#print axioms CryptoQUBO.conjunction\n#print axioms CryptoQUBO.allPairedConjunctionQubo\n#print axioms CryptoQUBO.Quadratic\n#print axioms CryptoQUBO.CompiledConstraint\n#print axioms CryptoQUBO.Encodes\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/support/Trace.lean",
+          "sha256": "681554f56124652203ca395b96d2707b55b562c4075d25570282b9a36334e2fc",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderAssertionSupportComponentsChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        }
+      ]
+    },
+    "assertion": {
+      "packet_sources": {
+        "Challenge": {
+          "path": "PalomarOlderCircuitAssertionComponentsChallenge.lean",
+          "sha256": "9f54c4ad9fce0867db4cb47ff3b1a1747881891fe57e03ef3fea5414872b169f"
+        },
+        "Solution": {
+          "path": "PalomarOlderCircuitAssertionComponentsSolution.lean",
+          "sha256": "cbdb426457aae686aea7941fb6dfc0d3c5bc307f713b8a032441121124dc498d"
+        },
+        "configuration": {
+          "path": "comparator-older-circuit-assertion-components-v1.json",
+          "sha256": "cfefe02730522ffc4fe6f179fe99b88b263bb846c0ab2b612d6f0998d66f27bb"
+        }
+      },
+      "cap_compliant_local_packet": true,
+      "challenge_physical_lines": 985,
+      "challenge_bytes": 44897,
+      "exact_compared_theorems": [
+        "CryptoQUBO.current_method_circuit_assertion_reconstruction_with",
+        "CryptoQUBO.current_method_circuit_assertion_qubo_encodes_with"
+      ],
+      "exact_compared_definitions": [
+        "CryptoQUBO.Assignment",
+        "CryptoQUBO.bit",
+        "CryptoQUBO.Quadratic.eval",
+        "CryptoQUBO.joinAssignment",
+        "CryptoQUBO.inputIndex",
+        "CryptoQUBO.auxIndex",
+        "CryptoQUBO.circuitEvaluation",
+        "CryptoQUBO.circuitInitialAssignment",
+        "CryptoQUBO.CircuitRelation",
+        "CryptoQUBO.currentMethodCircuitAssertionRows",
+        "CryptoQUBO.currentMethodCircuitAssertionClauses",
+        "CryptoQUBO.pullbackPrimaryWires",
+        "CryptoQUBO.pullbackPrimaryQubo",
+        "CryptoQUBO.flipInputQubo",
+        "CryptoQUBO.constraintFamilyAuxiliaryCount",
+        "CryptoQUBO.constraintFamilyQubo",
+        "CryptoQUBO.existentialPrimaryQubo",
+        "CryptoQUBO.orOutputQubo",
+        "CryptoQUBO.allPairedConjunctionQubo",
+        "CryptoQUBO.normalFormRowMap",
+        "CryptoQUBO.normalFormRowFlags",
+        "CryptoQUBO.AssertionFlipCertificate",
+        "CryptoQUBO.AssertionPullbackCertificate",
+        "CryptoQUBO.AssertionFamilyCertificate",
+        "CryptoQUBO.AssertionProjectionCertificate",
+        "CryptoQUBO.AssertionOuterCertificate",
+        "CryptoQUBO.AssertionRowCertificate",
+        "CryptoQUBO.assertionPullbackWith",
+        "CryptoQUBO.assertionFlipWith",
+        "CryptoQUBO.assertionOrGateWith",
+        "CryptoQUBO.assertionAndWith",
+        "CryptoQUBO.assertionRowWith",
+        "CryptoQUBO.assertionOuterWith",
+        "CryptoQUBO.assertionConstraintsWith",
+        "CryptoQUBO.assertionTraceAuxiliaryCountWith",
+        "CryptoQUBO.assertionTraceQuboWith",
+        "CryptoQUBO.currentMethodCircuitAssertionAuxiliaryCountWith",
+        "CryptoQUBO.currentMethodCircuitAssertionQuboWith",
+        "CryptoQUBO.Encodes",
+        "CryptoQUBO.Quadratic",
+        "CryptoQUBO.CompiledConstraint",
+        "CryptoQUBO.CircuitGate",
+        "CryptoQUBO.BooleanCircuit",
+        "CryptoQUBO.IndexedClauseLiteral",
+        "CryptoQUBO.BooleanGateKind"
+      ],
+      "exact_project_values": 178,
+      "exact_supporting_proof_types": 18,
+      "challenge_axioms": {
+        "CryptoQUBO.current_method_circuit_assertion_reconstruction_with": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.current_method_circuit_assertion_qubo_encodes_with": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.Assignment": [],
+        "CryptoQUBO.bit": [],
+        "CryptoQUBO.Quadratic.eval": [],
+        "CryptoQUBO.joinAssignment": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.inputIndex": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.auxIndex": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.circuitEvaluation": [
+          "propext"
+        ],
+        "CryptoQUBO.circuitInitialAssignment": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.CircuitRelation": [
+          "propext"
+        ],
+        "CryptoQUBO.currentMethodCircuitAssertionRows": [
+          "propext"
+        ],
+        "CryptoQUBO.currentMethodCircuitAssertionClauses": [
+          "propext"
+        ],
+        "CryptoQUBO.pullbackPrimaryWires": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.pullbackPrimaryQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.flipInputQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraintFamilyAuxiliaryCount": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.constraintFamilyQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.existentialPrimaryQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.orOutputQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.allPairedConjunctionQubo": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.normalFormRowMap": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.normalFormRowFlags": [
+          "propext"
+        ],
+        "CryptoQUBO.AssertionFlipCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.AssertionPullbackCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.AssertionFamilyCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.AssertionProjectionCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.AssertionOuterCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.AssertionRowCertificate": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionPullbackWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionFlipWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionOrGateWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionAndWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionRowWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionOuterWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionConstraintsWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionTraceAuxiliaryCountWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.assertionTraceQuboWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.currentMethodCircuitAssertionAuxiliaryCountWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.currentMethodCircuitAssertionQuboWith": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.Encodes": [],
+        "CryptoQUBO.Quadratic": [],
+        "CryptoQUBO.CompiledConstraint": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.CircuitGate": [],
+        "CryptoQUBO.BooleanCircuit": [],
+        "CryptoQUBO.IndexedClauseLiteral": [],
+        "CryptoQUBO.BooleanGateKind": []
+      },
+      "reassembled_solution_axioms": {
+        "CryptoQUBO.current_method_circuit_assertion_reconstruction_reassembled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CryptoQUBO.current_method_circuit_assertion_qubo_encodes_reassembled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "actual_challenge_imports": {
+        "Lean": 1850,
+        "LeanSearchClient": 4,
+        "Qq": 14,
+        "aesop": 132,
+        "batteries": 75,
+        "importGraph": 35,
+        "mathlib": 692,
+        "plausible": 13,
+        "proofwidgets": 10
+      },
+      "exports": {
+        "Challenge": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/ChallengeV2.export",
+          "sha256": "671533b3570fa0d02c1a10f7ab4b888c010e4be42553ecdaf7cf24c0b0fedaea"
+        },
+        "Solution": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/Solution.export",
+          "sha256": "e9ff3e32334b7ab7ff6c69465a63b561b503f4c55ebf1d7d628369b5ca4bd51e"
+        },
+        "strict_round_solution_path": {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/SolutionV2.export",
+          "sha256": "e9ff3e32334b7ab7ff6c69465a63b561b503f4c55ebf1d7d628369b5ca4bd51e"
+        }
+      },
+      "local_artifacts": [
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsChallenge.olean",
+          "sha256": "ca716dd4e9f5330a99d1dcd8afa88bdd3b89c9bec35e80feed8fcc17bdb83a22"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsChallenge.olean.private",
+          "sha256": "347b1328d284e60ef61001b693ae6df78ae8970167efcb87291acfcc349b7f98"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsChallenge.olean.server",
+          "sha256": "46649eab2c30b9057626ced9a8bcc51552c2619170d17f17841ee9cc338a8d7a"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsChallenge.ir",
+          "sha256": "d05bdc63c981e767584d7428874010416975e51ae6ad8f2e7cd563de81b7fb74"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsChallenge.ir.sig",
+          "sha256": "0158e53564aa98b862ee5f93fb00ce3da50815f26fcea2d4c93bc28711d0a8d0"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsSolution.olean",
+          "sha256": "c044dfb762f7fd72153e89cb1cc825ac4e6c433d046fb2878b1720eb8d8e429a"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsSolution.olean.private",
+          "sha256": "4fe79a69cdde5a49dff333ee5ae852091c74bff84967e575f5f4582d4e8ecc31"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsSolution.olean.server",
+          "sha256": "b164fdaebdcd3c19d93f07d84937dcc6bdb5deecc9e937462e07a346e212577f"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsSolution.ir",
+          "sha256": "d3e9e15fcf24ff1e542ee0aaf7f1fb88c1d96dd62c976c7156fc48ea936ea965"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/PalomarOlderCircuitAssertionComponentsSolution.ir.sig",
+          "sha256": "a980c96bda6cedb3f31c3adac5ba3f41a7f97640534837a5a9db368c7ae71d47"
+        }
+      ],
+      "local_check_terminals": {
+        "challenge-v3": {
+          "path": "reports/a01-2388-older-assertion-assertion-challenge-v3.json",
+          "sha256": "36effe35c5dc9693b89e02614983772556b534e947f2f5f476cc3d468c07e9af"
+        },
+        "solution-v2": {
+          "path": "reports/a01-2388-older-assertion-assertion-solution-v2.json",
+          "sha256": "e9fbb6e395d01b8139243b627af02c5dd98db4662e3fc4e14d226bb70d1b7780"
+        },
+        "export-challenge-v2": {
+          "path": "reports/a01-2388-older-assertion-assertion-export-challenge-v2.json",
+          "sha256": "fef5c8c5c9e99caa15a1546ee04897cb38ee30410217cc3d2e3489df429005ba"
+        },
+        "export-solution-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-export-solution-v1.json",
+          "sha256": "936846e9b0d0029a74f0b4565363899ed06b5929b9e27df47f2364cf3d08cc4d"
+        },
+        "compare-v2": {
+          "path": "reports/a01-2388-older-assertion-assertion-compare-v2.json",
+          "sha256": "45a9685785a538657cc93a178b455c01627f2f7ca57beef80006cef43ccc6433"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-comparator-v1.json",
+          "sha256": "3bddf3709965be0f2d77a24dd755e27b6515a646cccfa0113eb417dc75f16b36"
+        },
+        "own-challenge-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-own-challenge-v1.json",
+          "sha256": "b594db5c8dc9372e716c28febde307b2afa0612feb46e0b8a0d1689a566b5ecf"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-audit-v1.json",
+          "sha256": "2a4ecdef6b3c2cd141f6e8ff8b4d22536224af0b833aa88757856c35304c4e9e"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-imports-v1.json",
+          "sha256": "c5f0ef4ee0a52a2f039bb4355bc4019e19f5d4b1d9fdddae4698604cd3bef94f"
+        },
+        "own-solution-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-own-solution-v1.json",
+          "sha256": "54df04378e320ab4d108ac6ea8d5677b04e7a88ee24a1b944609b045267c9d57"
+        },
+        "audit-solution-v1": {
+          "path": "reports/a01-2388-older-assertion-assertion-audit-solution-v1.json",
+          "sha256": "bcc14e670bd1025c37e32a553636c8de5b6ca64de76e86117888bd7da0131de8"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/theorems.txt",
+          "sha256": "09b0f0964a912f856c706e9bd3b4c23b9647cde15bd158eefbc365fb425fc87a",
+          "exact_text": "CryptoQUBO.current_method_circuit_assertion_reconstruction_with\nCryptoQUBO.current_method_circuit_assertion_qubo_encodes_with\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/definitions.txt",
+          "sha256": "1cd15c2bab5f8fcc63db45a3626468b9c05efacc2d05b28c79649e3997d3b4a7",
+          "exact_text": "CryptoQUBO.Assignment\nCryptoQUBO.bit\nCryptoQUBO.Quadratic.eval\nCryptoQUBO.joinAssignment\nCryptoQUBO.inputIndex\nCryptoQUBO.auxIndex\nCryptoQUBO.circuitEvaluation\nCryptoQUBO.circuitInitialAssignment\nCryptoQUBO.CircuitRelation\nCryptoQUBO.currentMethodCircuitAssertionRows\nCryptoQUBO.currentMethodCircuitAssertionClauses\nCryptoQUBO.pullbackPrimaryWires\nCryptoQUBO.pullbackPrimaryQubo\nCryptoQUBO.flipInputQubo\nCryptoQUBO.constraintFamilyAuxiliaryCount\nCryptoQUBO.constraintFamilyQubo\nCryptoQUBO.existentialPrimaryQubo\nCryptoQUBO.orOutputQubo\nCryptoQUBO.allPairedConjunctionQubo\nCryptoQUBO.normalFormRowMap\nCryptoQUBO.normalFormRowFlags\nCryptoQUBO.AssertionFlipCertificate\nCryptoQUBO.AssertionPullbackCertificate\nCryptoQUBO.AssertionFamilyCertificate\nCryptoQUBO.AssertionProjectionCertificate\nCryptoQUBO.AssertionOuterCertificate\nCryptoQUBO.AssertionRowCertificate\nCryptoQUBO.assertionPullbackWith\nCryptoQUBO.assertionFlipWith\nCryptoQUBO.assertionOrGateWith\nCryptoQUBO.assertionAndWith\nCryptoQUBO.assertionRowWith\nCryptoQUBO.assertionOuterWith\nCryptoQUBO.assertionConstraintsWith\nCryptoQUBO.assertionTraceAuxiliaryCountWith\nCryptoQUBO.assertionTraceQuboWith\nCryptoQUBO.currentMethodCircuitAssertionAuxiliaryCountWith\nCryptoQUBO.currentMethodCircuitAssertionQuboWith\nCryptoQUBO.Encodes\nCryptoQUBO.Quadratic\nCryptoQUBO.CompiledConstraint\nCryptoQUBO.CircuitGate\nCryptoQUBO.BooleanCircuit\nCryptoQUBO.IndexedClauseLiteral\nCryptoQUBO.BooleanGateKind\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/Audit.lean",
+          "sha256": "b744402906dd1d41c5eb4c7ee20780dc67d1355481c55b50b53be1479d1fe7c2",
+          "exact_text": "module\nimport PalomarOlderCircuitAssertionComponentsChallenge\n\n#print axioms CryptoQUBO.current_method_circuit_assertion_reconstruction_with\n#print axioms CryptoQUBO.current_method_circuit_assertion_qubo_encodes_with\n#print axioms CryptoQUBO.Assignment\n#print axioms CryptoQUBO.bit\n#print axioms CryptoQUBO.Quadratic.eval\n#print axioms CryptoQUBO.joinAssignment\n#print axioms CryptoQUBO.inputIndex\n#print axioms CryptoQUBO.auxIndex\n#print axioms CryptoQUBO.circuitEvaluation\n#print axioms CryptoQUBO.circuitInitialAssignment\n#print axioms CryptoQUBO.CircuitRelation\n#print axioms CryptoQUBO.currentMethodCircuitAssertionRows\n#print axioms CryptoQUBO.currentMethodCircuitAssertionClauses\n#print axioms CryptoQUBO.pullbackPrimaryWires\n#print axioms CryptoQUBO.pullbackPrimaryQubo\n#print axioms CryptoQUBO.flipInputQubo\n#print axioms CryptoQUBO.constraintFamilyAuxiliaryCount\n#print axioms CryptoQUBO.constraintFamilyQubo\n#print axioms CryptoQUBO.existentialPrimaryQubo\n#print axioms CryptoQUBO.orOutputQubo\n#print axioms CryptoQUBO.allPairedConjunctionQubo\n#print axioms CryptoQUBO.normalFormRowMap\n#print axioms CryptoQUBO.normalFormRowFlags\n#print axioms CryptoQUBO.AssertionFlipCertificate\n#print axioms CryptoQUBO.AssertionPullbackCertificate\n#print axioms CryptoQUBO.AssertionFamilyCertificate\n#print axioms CryptoQUBO.AssertionProjectionCertificate\n#print axioms CryptoQUBO.AssertionOuterCertificate\n#print axioms CryptoQUBO.AssertionRowCertificate\n#print axioms CryptoQUBO.assertionPullbackWith\n#print axioms CryptoQUBO.assertionFlipWith\n#print axioms CryptoQUBO.assertionOrGateWith\n#print axioms CryptoQUBO.assertionAndWith\n#print axioms CryptoQUBO.assertionRowWith\n#print axioms CryptoQUBO.assertionOuterWith\n#print axioms CryptoQUBO.assertionConstraintsWith\n#print axioms CryptoQUBO.assertionTraceAuxiliaryCountWith\n#print axioms CryptoQUBO.assertionTraceQuboWith\n#print axioms CryptoQUBO.currentMethodCircuitAssertionAuxiliaryCountWith\n#print axioms CryptoQUBO.currentMethodCircuitAssertionQuboWith\n#print axioms CryptoQUBO.Encodes\n#print axioms CryptoQUBO.Quadratic\n#print axioms CryptoQUBO.CompiledConstraint\n#print axioms CryptoQUBO.CircuitGate\n#print axioms CryptoQUBO.BooleanCircuit\n#print axioms CryptoQUBO.IndexedClauseLiteral\n#print axioms CryptoQUBO.BooleanGateKind\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/Trace.lean",
+          "sha256": "c11b896a19706d609ba30f361a54a62b516438d4c5a3b8180bacea2fa4f0d11e",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderCircuitAssertionComponentsChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-assertion-components-v1/assertion/AuditSolution.lean",
+          "sha256": "69646b33111141485ad13f0a8cc34f806a58bb3a922384f596455bd35dacaccb",
+          "exact_text": "module\nimport PalomarOlderCircuitAssertionComponentsSolution\n\n#print axioms CryptoQUBO.current_method_circuit_assertion_reconstruction_reassembled\n#print axioms CryptoQUBO.current_method_circuit_assertion_qubo_encodes_reassembled\n\nnamespace CryptoQUBO\nexample : @current_method_circuit_assertion_reconstruction_reassembled = @current_method_circuit_assertion_reconstruction := rfl\nexample : @current_method_circuit_assertion_qubo_encodes_reassembled = @current_method_circuit_assertion_qubo_encodes := rfl\n\nexample : AssertionFlipCertificate := flip_input_encodes\nexample : AssertionPullbackCertificate := pullback_primary_encodes\nexample : AssertionOuterCertificate := all_paired_conjunction_encodes\nexample : AssertionRowCertificate := or_output_encodes_assignments\nexample : AssertionFamilyCertificate := constraint_family_encodes\nexample : AssertionProjectionCertificate := existential_primary_encodes\n\nexample {n k : Nat} (rows : Fin k \u2192 List (IndexedClauseLiteral n)) :\n    assertionConstraintsWith flip_input_encodes pullback_primary_encodes\n      all_paired_conjunction_encodes or_output_encodes_assignments rows =\n    normalFormConstraints .andGate .orGate rows := rfl\n\nexample {n k : Nat} (rows : Fin k \u2192 List (IndexedClauseLiteral n)) :\n    assertionTraceQuboWith flip_input_encodes pullback_primary_encodes\n      all_paired_conjunction_encodes or_output_encodes_assignments rows =\n    normalFormQubo .andGate .orGate rows := rfl\n\nexample {n k m : Nat} (c : BooleanCircuit n k) (outputs : Fin m \u2192 Fin (n+k))\n    (target : Assignment m) :\n    currentMethodCircuitAssertionQuboWith flip_input_encodes pullback_primary_encodes\n      all_paired_conjunction_encodes or_output_encodes_assignments c outputs target =\n    currentMethodCircuitAssertionQubo c outputs target := rfl\n\nend CryptoQUBO\n"
+        }
+      ]
+    }
+  },
+  "reused_exact_or_certificate": {
+    "Challenge": {
+      "path": "PalomarCircuitOrAndCertificatesChallenge.lean",
+      "sha256": "d1cd2a718455e6a923579bb6904b40802535f1263dfdb33c1a2ece1449dbc3a5"
+    },
+    "Solution": {
+      "path": "PalomarCircuitOrAndCertificatesSolution.lean",
+      "sha256": "7f2c8421ca5eb4533d13bc3a1388c54834a8e81a53b792306b861b6faa482bc0"
+    },
+    "configuration": {
+      "path": "comparator-older-circuit-or-and-components-v1.json",
+      "sha256": "42c354522e756daa31c61b4fc8d254b526167773b19ef7c4f252f9d7828aec44"
+    }
+  },
+  "protected_composition_local_exact_names": [
+    "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+    "CryptoQUBO.current_method_circuit_assertion_reconstruction",
+    "CryptoQUBO.older_binary_circuit_auxiliary_count",
+    "CryptoQUBO.older_binary_circuit_total_variables",
+    "CryptoQUBO.older_binary_gate_auxiliary_count",
+    "CryptoQUBO.older_covering_source_signed_contract"
+  ],
+  "remaining_without_cap_compliant_composition": [],
+  "direct_cap_compliant_older_selected_count": 56,
+  "local_cap_compliant_direct_or_composed_older_count": 62,
+  "local_exact_and_both_kernels_including_oversized": 62,
+  "older_selected_stock_fresh_count": 62,
+  "two_paper_selected_stock_fresh_count": 247,
+  "current_aes_targets": {
+    "P07": [
+      "CryptoQUBO.paper_inverse34_cipher_merged_metrics",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_global_nonnegative",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_real_symmetric_maximum"
+    ],
+    "P20": [
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer"
+    ]
+  },
+  "original_ids_closed": [],
+  "new_stock_fresh_coverage": 0,
+  "failed_terminals": {
+    "assertion-challenge-v1": 1,
+    "assertion-compare-v1": 1,
+    "assertion-solution-v1": 1,
+    "support-challenge-v1": 1,
+    "support-compare-v1": 1
+  },
+  "terminals": {
+    "assertion-audit-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-audit-solution-v1.json",
+        "sha256": "bcc14e670bd1025c37e32a553636c8de5b6ca64de76e86117888bd7da0131de8"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-audit-solution-v1.log",
+        "sha256": "4777aace9287a3bcd53ae25b77148dccf9115e11cefc418b252f41a91e6fe461"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 1.8169920146465302,
+      "sampled_tool_bytes_max": 1470373888,
+      "termination_reason": null
+    },
+    "assertion-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-audit-v1.json",
+        "sha256": "2a4ecdef6b3c2cd141f6e8ff8b4d22536224af0b833aa88757856c35304c4e9e"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-audit-v1.log",
+        "sha256": "cc68737fd381c3ea808839109e80f5c5b11950ff927e746cf033f926e6ee2d6e"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.6265882924199104,
+      "sampled_tool_bytes_max": 1597120512,
+      "termination_reason": null
+    },
+    "assertion-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v1.json",
+        "sha256": "4749109cd2587de4ebe2978026bb611400d97d31188498907899c4d2da02f0c8"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v1.log",
+        "sha256": "ed1244307753001bfbb91e78ccbab5206b4885d1f5fd6db8bf37b0bff162fee7"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 5.932569207623601,
+      "sampled_tool_bytes_max": 1553838080,
+      "termination_reason": null
+    },
+    "assertion-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v2.json",
+        "sha256": "5ee7008e1aee333288dc0bb3716c9b507633abd9daa9aaa02df8ce4a2c54e9ce"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.334050692617893,
+      "sampled_tool_bytes_max": 1558585344,
+      "termination_reason": null
+    },
+    "assertion-challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v3.json",
+        "sha256": "36effe35c5dc9693b89e02614983772556b534e947f2f5f476cc3d468c07e9af"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-challenge-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.542020356282592,
+      "sampled_tool_bytes_max": 1626198016,
+      "termination_reason": null
+    },
+    "assertion-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-comparator-v1.json",
+        "sha256": "3bddf3709965be0f2d77a24dd755e27b6515a646cccfa0113eb417dc75f16b36"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.2200460582971573,
+      "sampled_tool_bytes_max": 1360285696,
+      "termination_reason": null
+    },
+    "assertion-compare-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-compare-v1.json",
+        "sha256": "657e1bc7490337342758c0f9b49bd707b81166901828f086b8fec16ccc84ca12"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-compare-v1.log",
+        "sha256": "e4cae9eed62cc7a3dc8653150a0371a78df9864c01fc773e48904b4d32cdcc6b"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.4184039551764727,
+      "sampled_tool_bytes_max": 1459933184,
+      "termination_reason": null
+    },
+    "assertion-compare-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-compare-v2.json",
+        "sha256": "45a9685785a538657cc93a178b455c01627f2f7ca57beef80006cef43ccc6433"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-compare-v2.log",
+        "sha256": "3c9e9ad1feef77661a866d2dcb615fbe921258a9f1aad51406aab18564108e7f"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.615962363779545,
+      "sampled_tool_bytes_max": 1499430912,
+      "termination_reason": null
+    },
+    "assertion-diagnostic-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-diagnostic-v1.json",
+        "sha256": "ce7b7a85d12931d857fe45265bff46cc86f398d8e6188dc8e5921794e477c538"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-diagnostic-v1.log",
+        "sha256": "4b952353e9e11510f8f6a46de44627ad893b9fc1d8df5c266229aee3bfaefb2a"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.420491708442569,
+      "sampled_tool_bytes_max": 1462022144,
+      "termination_reason": null
+    },
+    "assertion-export-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-challenge-v1.json",
+        "sha256": "3cda7b326bce6fdc5326778c45cdc4dbeb40fad435b86449904a53c803bcfb47"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.117271300405264,
+      "sampled_tool_bytes_max": 1801994240,
+      "termination_reason": null
+    },
+    "assertion-export-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-challenge-v2.json",
+        "sha256": "fef5c8c5c9e99caa15a1546ee04897cb38ee30410217cc3d2e3489df429005ba"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.2202539704740047,
+      "sampled_tool_bytes_max": 1835450368,
+      "termination_reason": null
+    },
+    "assertion-export-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-solution-v1.json",
+        "sha256": "936846e9b0d0029a74f0b4565363899ed06b5929b9e27df47f2364cf3d08cc4d"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-export-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.720903294160962,
+      "sampled_tool_bytes_max": 1751859200,
+      "termination_reason": null
+    },
+    "assertion-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-imports-v1.json",
+        "sha256": "c5f0ef4ee0a52a2f039bb4355bc4019e19f5d4b1d9fdddae4698604cd3bef94f"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-imports-v1.log",
+        "sha256": "80ab1950557b1c07835b6f44d82fa9ae62259cc6d81f0dea54f05a758c4f77ca"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.63027667440474,
+      "sampled_tool_bytes_max": 2377617408,
+      "termination_reason": null
+    },
+    "assertion-own-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-own-challenge-v1.json",
+        "sha256": "b594db5c8dc9372e716c28febde307b2afa0612feb46e0b8a0d1689a566b5ecf"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-own-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.741095440462232,
+      "sampled_tool_bytes_max": 1549000704,
+      "termination_reason": null
+    },
+    "assertion-own-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-own-solution-v1.json",
+        "sha256": "54df04378e320ab4d108ac6ea8d5677b04e7a88ee24a1b944609b045267c9d57"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-own-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 8.84512010216713,
+      "sampled_tool_bytes_max": 1485271040,
+      "termination_reason": null
+    },
+    "assertion-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-solution-v1.json",
+        "sha256": "e01bb7bee70ce1c025989911cabfa96c134355553073c86e1553f4f64a992fcf"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-solution-v1.log",
+        "sha256": "bb13da497f82937920ba085f708b616460a6da7dcab61bc01e234c7f14afee97"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 1.914745505899191,
+      "sampled_tool_bytes_max": 1417551872,
+      "termination_reason": null
+    },
+    "assertion-solution-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-assertion-solution-v2.json",
+        "sha256": "e9fbb6e395d01b8139243b627af02c5dd98db4662e3fc4e14d226bb70d1b7780"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-assertion-solution-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.1238074377179146,
+      "sampled_tool_bytes_max": 1450807296,
+      "termination_reason": null
+    },
+    "support-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-audit-v1.json",
+        "sha256": "6ce1f539b62cc9c457635e694feb49591d614b940e7edac52b6123f4fc1a4322"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-audit-v1.log",
+        "sha256": "f92a9c7479c1d0a2b56c93633eac61d6dc24fd54645e61b5db9c14826a681eea"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.7157184556126595,
+      "sampled_tool_bytes_max": 1609613312,
+      "termination_reason": null
+    },
+    "support-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v1.json",
+        "sha256": "2f10a5810eeeb3d8733afdee8a0024e39cdcccf2907f75786bca41c6ad98bae9"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v1.log",
+        "sha256": "3a0a74676d778a1100d32bc4857f64ad0ae95d8a15b54b943e2a9cc454299479"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 6.155237412080169,
+      "sampled_tool_bytes_max": 1551175680,
+      "termination_reason": null
+    },
+    "support-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v2.json",
+        "sha256": "7ede9203044660266e1fd4da77ee8e52c9ca032c320a4d9027efcc541c4815f1"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 5.734594490379095,
+      "sampled_tool_bytes_max": 1565462528,
+      "termination_reason": null
+    },
+    "support-challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v3.json",
+        "sha256": "26939aa5cb3e5e219a19ffed022eab5fbbca8fedf0b111e57abcf0db1ffd4998"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-challenge-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.028855353593826,
+      "sampled_tool_bytes_max": 1683841024,
+      "termination_reason": null
+    },
+    "support-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-comparator-v1.json",
+        "sha256": "5c1827d9fa962548cd453b31316ad707cafd79d5087cdaf7f2b1b5529abc8cd8"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.415826980024576,
+      "sampled_tool_bytes_max": 1357774848,
+      "termination_reason": null
+    },
+    "support-compare-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-compare-v1.json",
+        "sha256": "c7582593e1a43287c45bab33600c637c25356c88f3629b492cd96fef5a1c0dac"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-compare-v1.log",
+        "sha256": "b507e71b865e31b0e14841433194f2581812b205681f9f7000019a8673b04774"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.313890175893903,
+      "sampled_tool_bytes_max": 1443033088,
+      "termination_reason": null
+    },
+    "support-compare-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-compare-v2.json",
+        "sha256": "45e71f290618a03a542bab2cd370109c73309c3ab09e5a626e8a0ece642c0cf0"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-compare-v2.log",
+        "sha256": "5d41c44adb264466e2f658d7a4d38456b2e5a7f33a6cf655ae28b80dedea59e0"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.419763160869479,
+      "sampled_tool_bytes_max": 1475710976,
+      "termination_reason": null
+    },
+    "support-diagnostic-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-diagnostic-v1.json",
+        "sha256": "9a576786d85ec9f2ae36f632aaa55674cb02584c0e49cf73db2f63785d5a714d"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-diagnostic-v1.log",
+        "sha256": "515182d006186094fc90b1ef003b7a0406ad1f885fee707f889c7c3e38cdd95b"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.4153441190719604,
+      "sampled_tool_bytes_max": 1463234560,
+      "termination_reason": null
+    },
+    "support-export-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-export-challenge-v1.json",
+        "sha256": "05698d2b225157106ba28ae0a4b0712279fc3d3edb7e6dfbd81e67cff7096e14"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-export-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.3172166105359793,
+      "sampled_tool_bytes_max": 1787023360,
+      "termination_reason": null
+    },
+    "support-export-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-export-challenge-v2.json",
+        "sha256": "6b029d1174fb708c95fd55fe07509e25e1a9488be031c29a6f309e19e824b45f"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-export-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.3190118484199047,
+      "sampled_tool_bytes_max": 1820454912,
+      "termination_reason": null
+    },
+    "support-export-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-export-solution-v1.json",
+        "sha256": "7c500fe1a2dfabe1935af69afe1079d67bebea14a8168818d043056eab521ab5"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-export-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.3247960321605206,
+      "sampled_tool_bytes_max": 1718906880,
+      "termination_reason": null
+    },
+    "support-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-imports-v1.json",
+        "sha256": "ae74f89d5b3e904c4e86df6ef286bde0965dfafc7082ae24f3156c196d139267"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-imports-v1.log",
+        "sha256": "1b3b966d7784fc8baa4bd976ea809eefb32a4d4637204554f5ad93bcd531832d"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.6376237235963345,
+      "sampled_tool_bytes_max": 2372354048,
+      "termination_reason": null
+    },
+    "support-own-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-own-challenge-v1.json",
+        "sha256": "734783acc6be409c9ca1d2f96ee42eab0e5a48bc51ebabd2b0acfa768fd2256c"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-own-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.940655319020152,
+      "sampled_tool_bytes_max": 1549697024,
+      "termination_reason": null
+    },
+    "support-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2388-older-assertion-support-solution-v1.json",
+        "sha256": "baf8f51f5b1af5dd30a19b93a6655028ce2b690b60c51a205cac06f5364ae677"
+      },
+      "log": {
+        "path": "reports/a01-2388-older-assertion-support-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 1.7167598586529493,
+      "sampled_tool_bytes_max": 1416052736,
+      "termination_reason": null
+    }
+  },
+  "reused_exact_comparator_source": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "pinned_config": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "installed_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "ledger_statuses": {
+    "lean_verified": 6751,
+    "source_verified": 60,
+    "pending": 35,
+    "claim_disputed": 1,
+    "proof_written": 0
+  },
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "staged_ci_receipt": {
+    "path": "reports/A01-staged-selected-paper-ci-local-v1.json",
+    "sha256": "9c2fb1e2a65ecdcab73aed01acc5d31d78e3c430fff5880f77750fbe8be25874"
+  },
+  "metadata": {
+    "path": "formalization.yaml",
+    "sha256": "d82f02c54a7bfe4186eac94a1ef8e08c6bdd770095adee34154fd937be77b827"
+  },
+  "public_snapshot_inputs": {
+    "path": "plans/PUBLIC_SNAPSHOT_INPUTS_20261126.md",
+    "sha256": "0d967b35a86b15f302d2f5268b430080014ac1fa2cf8f08e3af3f512c6515348"
+  },
+  "live_jobs": [],
+  "public_snapshot_committed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "next": "All 62 older selections have local exact and both-kernel evidence. Use 56 direct cap-compliant checks and the six cap-compliant compositions at final assembly. Reuse the staged public and CI inputs. First close the smallest missing independent current-paper check, the inverse34 QUBO global nonnegativity signature. Separate the exact selected byte certificates from the cipher proof. Reuse the checked Forward0/Forward4 evidence and match the inverse byte and full cipher construction before granting Comparator credit. Then finish the remaining P07/P20 targets in order of effort. Preserve the 1,127-line AES draft and actual prior terminals. Final GitHub CI and integrated Palomar require the same eligible public SHA."
+}

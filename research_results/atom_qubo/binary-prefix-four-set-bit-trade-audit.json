@@ -1,0 +1,814 @@
+{
+  "audits": [
+    {
+      "bits": 5,
+      "crosscheck": {
+        "predicted_False_trade_sat_False": 2,
+        "predicted_True_trade_sat_True": 3
+      },
+      "cutoff_count": 5,
+      "rows": [
+        {
+          "binary": "01111",
+          "bottom_three_consecutive": true,
+          "cutoff": 15,
+          "gaussian_equations": 11,
+          "hyperedge_count": 10,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "binary": "10111",
+          "bottom_three_consecutive": true,
+          "cutoff": 23,
+          "gaussian_equations": 20,
+          "hyperedge_count": 19,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "binary": "11011",
+          "bottom_three_consecutive": false,
+          "cutoff": 27,
+          "gaussian_equations": 76,
+          "hyperedge_count": 75,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "11101",
+          "bottom_three_consecutive": false,
+          "cutoff": 29,
+          "gaussian_equations": 91,
+          "hyperedge_count": 90,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "11110",
+          "bottom_three_consecutive": true,
+          "cutoff": 30,
+          "gaussian_equations": 81,
+          "hyperedge_count": 80,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 6,
+      "crosscheck": {
+        "predicted_False_trade_sat_False": 9,
+        "predicted_True_trade_sat_True": 6
+      },
+      "cutoff_count": 15,
+      "rows": [
+        {
+          "binary": "001111",
+          "bottom_three_consecutive": true,
+          "cutoff": 15,
+          "gaussian_equations": 11,
+          "hyperedge_count": 10,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "binary": "010111",
+          "bottom_three_consecutive": true,
+          "cutoff": 23,
+          "gaussian_equations": 20,
+          "hyperedge_count": 19,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "binary": "011011",
+          "bottom_three_consecutive": false,
+          "cutoff": 27,
+          "gaussian_equations": 76,
+          "hyperedge_count": 75,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "011101",
+          "bottom_three_consecutive": false,
+          "cutoff": 29,
+          "gaussian_equations": 91,
+          "hyperedge_count": 90,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "011110",
+          "bottom_three_consecutive": true,
+          "cutoff": 30,
+          "gaussian_equations": 81,
+          "hyperedge_count": 80,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "100111",
+          "bottom_three_consecutive": true,
+          "cutoff": 39,
+          "gaussian_equations": 38,
+          "hyperedge_count": 37,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "binary": "101011",
+          "bottom_three_consecutive": false,
+          "cutoff": 43,
+          "gaussian_equations": 149,
+          "hyperedge_count": 148,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "101101",
+          "bottom_three_consecutive": false,
+          "cutoff": 45,
+          "gaussian_equations": 174,
+          "hyperedge_count": 173,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "101110",
+          "bottom_three_consecutive": true,
+          "cutoff": 46,
+          "gaussian_equations": 153,
+          "hyperedge_count": 152,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "110011",
+          "bottom_three_consecutive": false,
+          "cutoff": 51,
+          "gaussian_equations": 412,
+          "hyperedge_count": 411,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "110101",
+          "bottom_three_consecutive": false,
+          "cutoff": 53,
+          "gaussian_equations": 570,
+          "hyperedge_count": 569,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "110110",
+          "bottom_three_consecutive": false,
+          "cutoff": 54,
+          "gaussian_equations": 601,
+          "hyperedge_count": 600,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "111001",
+          "bottom_three_consecutive": false,
+          "cutoff": 57,
+          "gaussian_equations": 671,
+          "hyperedge_count": 670,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "111010",
+          "bottom_three_consecutive": false,
+          "cutoff": 58,
+          "gaussian_equations": 721,
+          "hyperedge_count": 720,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "111100",
+          "bottom_three_consecutive": true,
+          "cutoff": 60,
+          "gaussian_equations": 641,
+          "hyperedge_count": 640,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "bits": 7,
+      "crosscheck": {
+        "predicted_False_trade_sat_False": 25,
+        "predicted_True_trade_sat_True": 10
+      },
+      "cutoff_count": 35,
+      "rows": [
+        {
+          "binary": "0001111",
+          "bottom_three_consecutive": true,
+          "cutoff": 15,
+          "gaussian_equations": 11,
+          "hyperedge_count": 10,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "binary": "0010111",
+          "bottom_three_consecutive": true,
+          "cutoff": 23,
+          "gaussian_equations": 20,
+          "hyperedge_count": 19,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "binary": "0011011",
+          "bottom_three_consecutive": false,
+          "cutoff": 27,
+          "gaussian_equations": 76,
+          "hyperedge_count": 75,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "0011101",
+          "bottom_three_consecutive": false,
+          "cutoff": 29,
+          "gaussian_equations": 91,
+          "hyperedge_count": 90,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "0011110",
+          "bottom_three_consecutive": true,
+          "cutoff": 30,
+          "gaussian_equations": 81,
+          "hyperedge_count": 80,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary": "0100111",
+          "bottom_three_consecutive": true,
+          "cutoff": 39,
+          "gaussian_equations": 38,
+          "hyperedge_count": 37,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "binary": "0101011",
+          "bottom_three_consecutive": false,
+          "cutoff": 43,
+          "gaussian_equations": 149,
+          "hyperedge_count": 148,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "0101101",
+          "bottom_three_consecutive": false,
+          "cutoff": 45,
+          "gaussian_equations": 174,
+          "hyperedge_count": 173,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "0101110",
+          "bottom_three_consecutive": true,
+          "cutoff": 46,
+          "gaussian_equations": 153,
+          "hyperedge_count": 152,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "binary": "0110011",
+          "bottom_three_consecutive": false,
+          "cutoff": 51,
+          "gaussian_equations": 412,
+          "hyperedge_count": 411,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "0110101",
+          "bottom_three_consecutive": false,
+          "cutoff": 53,
+          "gaussian_equations": 570,
+          "hyperedge_count": 569,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "0110110",
+          "bottom_three_consecutive": false,
+          "cutoff": 54,
+          "gaussian_equations": 601,
+          "hyperedge_count": 600,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "0111001",
+          "bottom_three_consecutive": false,
+          "cutoff": 57,
+          "gaussian_equations": 671,
+          "hyperedge_count": 670,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "0111010",
+          "bottom_three_consecutive": false,
+          "cutoff": 58,
+          "gaussian_equations": 721,
+          "hyperedge_count": 720,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "0111100",
+          "bottom_three_consecutive": true,
+          "cutoff": 60,
+          "gaussian_equations": 641,
+          "hyperedge_count": 640,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary": "1000111",
+          "bottom_three_consecutive": true,
+          "cutoff": 71,
+          "gaussian_equations": 74,
+          "hyperedge_count": 73,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "binary": "1001011",
+          "bottom_three_consecutive": false,
+          "cutoff": 75,
+          "gaussian_equations": 295,
+          "hyperedge_count": 294,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "binary": "1001101",
+          "bottom_three_consecutive": false,
+          "cutoff": 77,
+          "gaussian_equations": 340,
+          "hyperedge_count": 339,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "binary": "1001110",
+          "bottom_three_consecutive": true,
+          "cutoff": 78,
+          "gaussian_equations": 297,
+          "hyperedge_count": 296,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "binary": "1010011",
+          "bottom_three_consecutive": false,
+          "cutoff": 83,
+          "gaussian_equations": 819,
+          "hyperedge_count": 818,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1010101",
+          "bottom_three_consecutive": false,
+          "cutoff": 85,
+          "gaussian_equations": 1125,
+          "hyperedge_count": 1124,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1010110",
+          "bottom_three_consecutive": false,
+          "cutoff": 86,
+          "gaussian_equations": 1185,
+          "hyperedge_count": 1184,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1011001",
+          "bottom_three_consecutive": false,
+          "cutoff": 89,
+          "gaussian_equations": 1304,
+          "hyperedge_count": 1303,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1011010",
+          "bottom_three_consecutive": false,
+          "cutoff": 90,
+          "gaussian_equations": 1385,
+          "hyperedge_count": 1384,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1011100",
+          "bottom_three_consecutive": true,
+          "cutoff": 92,
+          "gaussian_equations": 1217,
+          "hyperedge_count": 1216,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            2,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "binary": "1100011",
+          "bottom_three_consecutive": false,
+          "cutoff": 99,
+          "gaussian_equations": 1990,
+          "hyperedge_count": 1989,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1100101",
+          "bottom_three_consecutive": false,
+          "cutoff": 101,
+          "gaussian_equations": 2946,
+          "hyperedge_count": 2945,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1100110",
+          "bottom_three_consecutive": false,
+          "cutoff": 102,
+          "gaussian_equations": 3289,
+          "hyperedge_count": 3288,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1101001",
+          "bottom_three_consecutive": false,
+          "cutoff": 105,
+          "gaussian_equations": 4204,
+          "hyperedge_count": 4203,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1101010",
+          "bottom_three_consecutive": false,
+          "cutoff": 106,
+          "gaussian_equations": 4553,
+          "hyperedge_count": 4552,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1101100",
+          "bottom_three_consecutive": false,
+          "cutoff": 108,
+          "gaussian_equations": 4801,
+          "hyperedge_count": 4800,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1110001",
+          "bottom_three_consecutive": false,
+          "cutoff": 113,
+          "gaussian_equations": 4891,
+          "hyperedge_count": 4890,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            0,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1110010",
+          "bottom_three_consecutive": false,
+          "cutoff": 114,
+          "gaussian_equations": 5361,
+          "hyperedge_count": 5360,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            1,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1110100",
+          "bottom_three_consecutive": false,
+          "cutoff": 116,
+          "gaussian_equations": 5761,
+          "hyperedge_count": 5760,
+          "one_auxiliary_trade_status": "unsat",
+          "set_bit_positions_lsb_first": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "binary": "1111000",
+          "bottom_three_consecutive": true,
+          "cutoff": 120,
+          "gaussian_equations": 5121,
+          "hyperedge_count": 5120,
+          "one_auxiliary_trade_status": "sat",
+          "set_bit_positions_lsb_first": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 14.945154762999664,
+  "maximum_bits": 7,
+  "minimum_bits": 5,
+  "rule": "one auxiliary is trade-feasible iff the three least-significant set-bit positions are consecutive",
+  "schema": "binary-prefix-four-set-bit-trade-audit-v1",
+  "total_crosscheck": {
+    "predicted_False_trade_sat_False": 36,
+    "predicted_True_trade_sat_True": 19
+  },
+  "warning": "SAT at the trade layer is only a candidate unless accompanied by a QUBO. Here every predicted-SAT case has the closed-form sparse-run construction; every UNSAT case is a sound one-auxiliary lower bound."
+}

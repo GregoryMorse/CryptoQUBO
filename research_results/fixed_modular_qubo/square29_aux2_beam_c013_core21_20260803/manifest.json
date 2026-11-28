@@ -1,0 +1,19 @@
+{
+  "relation": "modular-square-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/square29_aux2_beam_c013_core20_20260803/branch04-add26.json",
+  "source_closure": 21,
+  "candidates": 8,
+  "completed": [
+    {
+      "branch": 2,
+      "operand": 18,
+      "gap": 107.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 22,
+      "closure_fibers": 22,
+      "iterations": 549,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_aux2_beam_c013_core21_20260803/branch02-add18.json"
+    }
+  ]
+}

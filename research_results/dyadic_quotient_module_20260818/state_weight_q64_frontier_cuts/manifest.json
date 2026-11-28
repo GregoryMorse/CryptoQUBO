@@ -1,0 +1,109 @@
+{
+  "format": "cryptoqubo.dyadic-state-weight-frontier.v1",
+  "selected": [
+    {
+      "index": 0,
+      "state_weights": [
+        64,
+        128,
+        320,
+        448,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.3907368370564654,
+      "cut_artifact": "candidate_0.json"
+    },
+    {
+      "index": 1,
+      "state_weights": [
+        64,
+        64,
+        320,
+        384,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.4301223689690232,
+      "cut_artifact": "candidate_1.json"
+    },
+    {
+      "index": 2,
+      "state_weights": [
+        64,
+        128,
+        320,
+        384,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.432854464976117,
+      "cut_artifact": "candidate_2.json"
+    },
+    {
+      "index": 3,
+      "state_weights": [
+        64,
+        128,
+        384,
+        384,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.5269087980268523,
+      "cut_artifact": "candidate_3.json"
+    },
+    {
+      "index": 4,
+      "state_weights": [
+        128,
+        192,
+        384,
+        384,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.54917531600222,
+      "cut_artifact": "candidate_4.json"
+    },
+    {
+      "index": 5,
+      "state_weights": [
+        64,
+        128,
+        320,
+        320,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.561731367954053,
+      "cut_artifact": "candidate_5.json"
+    },
+    {
+      "index": 6,
+      "state_weights": [
+        64,
+        192,
+        384,
+        384,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.697156666079536,
+      "cut_artifact": "candidate_6.json"
+    },
+    {
+      "index": 7,
+      "state_weights": [
+        256,
+        320,
+        320,
+        320,
+        512
+      ],
+      "minimum_core_size": 4,
+      "screen_seconds": 3.70028078998439,
+      "cut_artifact": "candidate_7.json"
+    }
+  ]
+}

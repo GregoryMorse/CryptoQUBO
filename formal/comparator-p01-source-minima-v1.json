@@ -1,0 +1,22 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P01SourceMinimaChallenge",
+  "solution_module": "CryptoQUBO.Palomar.P01SourceMinimaSolution",
+  "theorem_names": [
+    "CryptoQUBO.current_cnf_maxsat_source_realizes_cost_with",
+    "CryptoQUBO.current_cnf_maxsat_source_global_minimum_with",
+    "CryptoQUBO.cnfMaxSatPreparedEnergy._proof_2",
+    "CryptoQUBO.pesNamedDictionaryAddKeys._proof_1",
+    "CryptoQUBO.cnfProducerMaximum._proof_3",
+    "CryptoQUBO.cnfMaxSatSourceInputIndex._proof_1",
+    "CryptoQUBO.pesSortedPhysicalNames._proof_1",
+    "CryptoQUBO.cnfMaxSatSourceAuxIndex._proof_1",
+    "CryptoQUBO.pesFreshAuxLabels._proof_1",
+    "CryptoQUBO.cnfMaxSatSourcePackets._proof_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

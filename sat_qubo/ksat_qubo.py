@@ -5,6 +5,213 @@ def clause_sort_key(clause):
 def normalize_cnf(cnf):
   return sorted({frozenset(clause) for clause in cnf}, key=clause_sort_key)
 
+def _xor_row_proxy(support):
+  weight = len(support)
+  auxiliaries = 0 if weight <= 1 else (weight - 1).bit_length() - 1
+  return (
+    auxiliaries,
+    weight * (weight + 1) // 2 + weight * auxiliaries,
+    weight,
+  )
+
+def _project_affine_outputs(rows, temporary_groups):
+  """Existentially eliminate temporary affine outputs by sparse GF(2) pivots."""
+  row_data = {
+    index: [set(support), parity, preferred]
+    for index, (support, parity, preferred) in enumerate(rows)
+  }
+  incidence = {}
+  for row_index, (support, _parity, _preferred) in row_data.items():
+    for variable in support:
+      incidence.setdefault(variable, set()).add(row_index)
+
+  def eliminate(variable):
+    incident = tuple(incidence.get(variable, ()))
+    if not incident:
+      return
+    if len(incident) < 2:
+      raise AssertionError(("unconstrained affine output", variable))
+    pivot = min(
+      incident,
+      key=lambda candidate: (
+        tuple(sum(values) for values in zip(*(
+          _xor_row_proxy(
+            row_data[row_index][0] ^ row_data[candidate][0]
+          )
+          for row_index in incident
+          if row_index != candidate
+        ))),
+        _xor_row_proxy(row_data[candidate][0]),
+        candidate,
+      ),
+    )
+    pivot_support, pivot_parity, _pivot_preferred = row_data[pivot]
+    for member in tuple(pivot_support):
+      incidence[member].remove(pivot)
+    del row_data[pivot]
+    for row_index in incident:
+      if row_index == pivot:
+        continue
+      support, parity, preferred = row_data[row_index]
+      for member in tuple(support):
+        incidence[member].remove(row_index)
+      support.symmetric_difference_update(pivot_support)
+      parity ^= pivot_parity
+      if preferred not in support:
+        preferred = None
+      row_data[row_index] = [support, parity, preferred]
+      for member in support:
+        incidence.setdefault(member, set()).add(row_index)
+    incidence.pop(variable, None)
+
+  # Minimum-degree elimination across all S-box groups avoids catastrophic
+  # fill-in when a MixColumns row touches outputs from four different boxes.
+  remaining = {variable for group in temporary_groups for variable in group}
+  while remaining:
+    variable = min(
+      remaining,
+      key=lambda candidate: (
+        len(incidence.get(candidate, ())),
+        repr(candidate),
+      ),
+    )
+    eliminate(variable)
+    remaining.remove(variable)
+
+  unique = {}
+  for support, parity, preferred in row_data.values():
+    if not support:
+      if parity:
+        raise ValueError("affine output projection produced an inconsistency")
+      continue
+    key = frozenset(support)
+    if key in unique:
+      if unique[key][0] != parity:
+        raise ValueError("affine output projection produced opposite rows")
+      continue
+    unique[key] = (parity, preferred)
+  return [
+    (set(support), parity, preferred)
+    for support, (parity, preferred) in unique.items()
+  ]
+
+def expand_affine_output_bases(qubomaps, protected=()):
+  """Expand tagged affine systems and project internal output wires."""
+  protected = set(protected)
+  referenced = set()
+  for outputs, relation in qubomaps:
+    if relation[0] == AFFINEOUTPUTBASIS:
+      continue
+    if relation[0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR):
+      referenced.update(relation[1][1])
+  temporary_groups = []
+  expanded = []
+  for outputs, relation in qubomaps:
+    if relation[0] != AFFINEOUTPUTBASIS:
+      expanded.append((outputs, relation))
+      continue
+    specification, inputs = relation[1]
+    source_masks, source_constants, equation_basis = specification
+    if not (
+      len(outputs)
+      == len(source_masks)
+      == len(source_constants)
+      == len(equation_basis)
+    ):
+      raise ValueError("malformed affine output-basis relation")
+    source_count = len(source_masks)
+    projectable = tuple(
+      output
+      for output in outputs
+      if output in referenced and output not in protected
+    )
+    if projectable:
+      if len(projectable) != len(outputs):
+        raise ValueError("an affine output group is only partially internal")
+      temporary_groups.append(projectable)
+    selected_masks = []
+    for row_mask, preferred_pivot in equation_basis:
+      if row_mask <= 0 or row_mask >= (1 << source_count):
+        raise ValueError("affine output-basis row mask is out of range")
+      selected_masks.append(row_mask)
+      input_mask = 0
+      parity = 0
+      support = []
+      for source_index in range(source_count):
+        if not row_mask & (1 << source_index):
+          continue
+        support.append(outputs[source_index])
+        input_mask ^= source_masks[source_index]
+        parity ^= source_constants[source_index]
+      support.extend(
+        inputs[position]
+        for position in range(len(inputs))
+        if input_mask & (1 << position)
+      )
+      if preferred_pivot is not None:
+        if not row_mask & (1 << preferred_pivot):
+          raise ValueError("preferred affine output pivot is absent from its row")
+        output = outputs[preferred_pivot]
+      else:
+        output = support[0]
+      row_inputs = tuple(variable for variable in support if variable != output)
+      expanded.append((
+        (output,),
+        (
+          MULTIXNOR if parity else MULTIXOR,
+          ((), row_inputs),
+        ),
+      ))
+    # Full GF(2) rank is required for equivalence to the direct output system.
+    basis = {}
+    for original in selected_masks:
+      value = original
+      while value:
+        pivot = value.bit_length() - 1
+        if pivot in basis:
+          value ^= basis[pivot]
+        else:
+          basis[pivot] = value
+          break
+    if len(basis) != source_count:
+      raise ValueError("affine output equation basis is singular")
+  non_xor = [
+    relation
+    for relation in expanded
+    if relation[1][0] not in (MULTIXOR, MULTIXNOR)
+  ]
+  xor_rows = [
+    (
+      set(relation[0]) | set(relation[1][1][1]),
+      relation[1][0] == MULTIXNOR,
+      relation[0][0],
+    )
+    for relation in expanded
+    if relation[1][0] in (MULTIXOR, MULTIXNOR)
+  ]
+  if temporary_groups:
+    xor_rows = _project_affine_outputs(xor_rows, temporary_groups)
+  projected = []
+  for support, parity, preferred in xor_rows:
+    output = preferred if preferred in support else min(
+      support,
+      key=lambda value: (type(value).__name__, repr(value)),
+    )
+    projected.append((
+      (output,),
+      (
+        MULTIXNOR if parity else MULTIXOR,
+        (
+          (),
+          tuple(sorted(
+            support - {output},
+            key=lambda value: (type(value).__name__, repr(value)),
+          )),
+        ),
+      ),
+    ))
+  return non_xor + projected
+
 def max_three_sat_qubo(clauses, key, varidx, idx, varmap, bqm, const, submap, nusslein=False):
   import numpy as np
   clauses = normalize_cnf(clauses)
@@ -393,11 +600,68 @@ def find_covering_clause_groups(cnf, formmaps):
       clausegroups.append(clausegroup)
   """
   return clausegroups
-def max_ksat_to_qubo(cnf, varmap, nusslein=False, formmaps=None, qubomaps=(), nf_limit=None):
+def max_ksat_to_qubo(
+  cnf,
+  varmap,
+  nusslein=False,
+  formmaps=None,
+  qubomaps=(),
+  nf_limit=None,
+  xor_iterations=100_000,
+  xor_seed=0,
+  xor_fixed_point=True,
+):
   cnf = normalize_cnf(cnf)
-  bqm, const, idx, varidx = {}, 0, 0, max(max({abs(y) for x in cnf for y in x}), max(varmap))
+  protected = {
+    varmap[abs(literal)]
+    for clause in cnf
+    for literal in clause
+    if abs(literal) in varmap
+  }
+  qubomaps = expand_affine_output_bases(qubomaps, protected)
+  bqm, const, idx, varidx = {}, 0, 0, max(
+    max((abs(y) for x in cnf for y in x), default=0),
+    max(varmap, default=0),
+  )
   submap = {}
-  qubomaps = simplify_xor_system(qubomaps)
+  qubomaps = simplify_xor_system(
+    qubomaps,
+    optimize=False,
+    fixed_point=xor_fixed_point,
+  )
+  xor_qubomaps = [
+    qubomap for qubomap in qubomaps
+    if qubomap[1][0] in (MULTIXOR, MULTIXNOR)
+  ]
+  if len(xor_qubomaps) > 1 and xor_iterations > 0:
+    non_xor_qubomaps = [
+      qubomap for qubomap in qubomaps
+      if qubomap[1][0] == QUBOLOGICMARKER
+    ]
+    background_bqm, _, _, _ = max_ksat_to_qubo(
+      cnf,
+      varmap.copy(),
+      nusslein,
+      formmaps,
+      non_xor_qubomaps,
+      nf_limit,
+      xor_iterations=0,
+      xor_seed=xor_seed,
+    )
+    optimized_xor_qubomaps = iter(simplify_xor_system(
+      xor_qubomaps,
+      background_bqm=background_bqm,
+      iterations=xor_iterations,
+      seed=xor_seed,
+      fixed_point=False,
+      partition_limit=nf_limit,
+    ))
+    qubomaps = [
+      next(optimized_xor_qubomaps)
+      if qubomap[1][0] in (MULTIXOR, MULTIXNOR)
+      else qubomap
+      for qubomap in qubomaps
+    ]
   for qubomap in qubomaps:
     if qubomap[1][0] == QUBOLOGICMARKER:
       vs = qubomap[0]
@@ -487,13 +751,22 @@ def max_three_sat_to_qubo(cnf, varmap, nusslein=False):
   import itertools
   global all_ternary_qubo
   cnf = normalize_cnf(cnf)
-  if not nusslein and 'all_ternary_qubo' not in globals():
+  has_ternary = any(len(clause) == 3 for clause in cnf)
+  if (
+    has_ternary
+    and not nusslein
+    and 'all_ternary_qubo' not in globals()
+  ):
     all_ternary_qubo = get_all_ternary_qubo_encoding()
   num_vars, num_clauses = len({abs(y) for x in cnf for y in x}), len(cnf)
   num_two_sat_clauses = sum(1 for clause in cnf if len(clause) == 2)
   clause_groups = find_two_sat_in_three(cnf)
   clause_groups3 = find_three_sat_common_two(cnf, clause_groups)
-  encodings, best = all_ternary_qubo
+  encodings, best = (
+    all_ternary_qubo
+    if has_ternary and not nusslein
+    else (None, None)
+  )
   #print("Vars:", num_vars, "Clauses:", num_clauses, "2-Var Clauses:", num_two_sat_clauses,
   #      "3-Var Consumed by 2-Var", len(clause_groups), "3-Var with Common 2-Var Clause Groups:", len(clause_groups3))
   #print(sum(len(x) for _, x in clause_groups))
@@ -693,6 +966,7 @@ def get_qubo_formula_library(): #coeffs, subfuncs
     return {TERNARYSELECTION: ([-2, -2, -1,  5,  3,  1, -2,  2, -4, -2,  4,  6,  2, -4, -2,  2], [nary_func_to_num(lambda a,b,c,d: a+b+c+1-d in {1}, 4)]),
             MAJORITY: ([ 0,  0,  0,  3,  1,  1, -2,  1, -2, -2,  0], []),
             XORCIMPLY: ([ -7,  -8,  -5,  -7,   4,   2,   4,   3,   4,   2,   6,   8,   4, 6, -10,  11], [nary_func_to_num(lambda a,b,c,d: ~b & (a+c+d==1), 4)]),
-            MODINV_GF2_4: ([32, -13, 31, 73, 0, -3, 0, -17, 21, -49, -32, 65, 10, -59, -38, -13, -19, 26, 4, -9, 2, 26, -58, -12, 38, 18, -59, -8, 0, -20, 14, -27, 0, -6, 0, 54, 0, 32, 0, -72, 59, 10, 59, 75, -28, 28], [nary_func_to_num(lambda a,b,c,d,e,f,g,h: (1-a)&(1-b)&(1-g)&(1-h)&((1-c)&(1-d)&(1-e)&(1-f)|c&d&e&(1-f)|(1-c)&d&(1-e)&f), 8)]),
+            #MODINV_GF2_4: ([32, -13, 31, 73, 0, -3, 0, -17, 21, -49, -32, 65, 10, -59, -38, -13, -19, 26, 4, -9, 2, 26, -58, -12, 38, 18, -59, -8, 0, -20, 14, -27, 0, -6, 0, 54, 0, 32, 0, -72, 59, 10, 59, 75, -28, 28], [nary_func_to_num(lambda a,b,c,d,e,f,g,h: (1-a)&(1-b)&(1-g)&(1-h)&((1-c)&(1-d)&(1-e)&(1-f)|c&d&e&(1-f)|(1-c)&d&(1-e)&f), 8)]),
+            MODINV_GF2_4: ([-3, -9, 36, 35, -7, -3, 32, -3, 35, -26, -22, 38, 8, -38, -3, -12, -14, 21, 3, -27, 2, 17, -38, -17, 16, 0, -31, -7, 9, -6, 19, -19, 3, -5, 1, 5, 38, 38, -16, -34, 38, 9, 38, 38, -10, 10], [nary_func_to_num(lambda a, b, c, d, e, f, g, h: (1-a) & (1-b) & (1-g) & (1-h) & ((1-c) & (1-d) & (1-e) & (1-f) | c & d & e & (1-f) | (1-c) & d & (1-e) & f), 8,)]),
             MUL_GF2_2: ([4, 0, 0, 0, 3, 17, -4, 0, -3, -4, 6, 1, 4, 2, -7, 0, -2, -10, 2, -5, -4, 8, -7, 11, -7, -8, 0, -15, 13, 5, 9, 10, -18, 11, 11, -17, 0], [nary_func_to_num(lambda a,b,c,d,e,f: (1-a)&b&(1-c)&d&e&(1-f)|a&(1-b)&(1-c)&d&e&f|a&b&(1-c)&d&(1-e)&f, 6), nary_func_to_num(lambda a,b,c,d,e,f: a&(1-b)&c&(1-d)&(1-e)&f|a&(1-b)&(1-c)&d&e&f|a&(1-b)&(1-c)&(1-d)&(1-e)&(1-f)|a&b&(1-c)&d&(1-e)&f, 6)])}
 qubo_formula_lib = get_qubo_formula_library()

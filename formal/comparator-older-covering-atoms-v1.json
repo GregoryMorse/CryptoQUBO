@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PalomarOlderCoveringAtomsChallenge",
+  "solution_module": "PalomarOlderCoveringAtomsSolution",
+  "theorem_names": [
+    "CryptoQUBO.older_covering_source_atom_eq_decompose"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.OlderCoveringSourceState",
+    "CryptoQUBO.olderCoveringSourceStep",
+    "CryptoQUBO.olderCoveringSourceRun",
+    "CryptoQUBO.olderCoveringSourceInitial",
+    "CryptoQUBO.olderCoveringSourceWeights",
+    "CryptoQUBO.olderCoveringSourceSet",
+    "CryptoQUBO.olderCoveringSourceAssignment",
+    "CryptoQUBO.olderCoveringSourceCountDomain",
+    "CryptoQUBO.olderCoveringSourceAtom",
+    "CryptoQUBO.olderCoveringSourceDecompose"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

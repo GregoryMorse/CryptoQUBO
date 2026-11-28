@@ -1,0 +1,50 @@
+{
+  "challenge_module": "PaperCoefficientConventionsChallengeV1",
+  "solution_module": "PaperCoefficientConventionsSolutionV1",
+  "theorem_names": [
+    "CryptoQUBO.current_intro_literal_positive",
+    "CryptoQUBO.current_intro_literal_negative",
+    "CryptoQUBO.quadAdd_eval",
+    "CryptoQUBO.termCompile_correct",
+    "CryptoQUBO.termsCompile_correct",
+    "CryptoQUBO.complement_terms_eval",
+    "CryptoQUBO.flip_input_qubo_eval",
+    "CryptoQUBO.manuscript_dense_qubo_eq1",
+    "CryptoQUBO.manuscript_general_pattern_eq6"
+  ],
+  "definition_names": [
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.sumFn",
+    "CryptoQUBO.quadZero",
+    "CryptoQUBO.quadAdd",
+    "CryptoQUBO.quadConstant",
+    "CryptoQUBO.quadLinear",
+    "CryptoQUBO.quadPair",
+    "CryptoQUBO.termEval",
+    "CryptoQUBO.termCompile",
+    "CryptoQUBO.termsEval",
+    "CryptoQUBO.termsCompile",
+    "CryptoQUBO.quadraticTermList",
+    "CryptoQUBO.complementTerm",
+    "CryptoQUBO.complementTerms",
+    "CryptoQUBO.inputIndex",
+    "CryptoQUBO.auxIndex",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.clauseLiteralAssignment",
+    "CryptoQUBO.flipInputQubo",
+    "CryptoQUBO.manuscriptLinearTerms",
+    "CryptoQUBO.manuscriptProductTerms",
+    "CryptoQUBO.manuscriptDenseQubo",
+    "CryptoQUBO.manuscriptGeneralPatternEnergy",
+    "CryptoQUBO.manuscriptGeneralPatternTerms",
+    "CryptoQUBO.manuscriptGeneralPatternQubo",
+    "CryptoQUBO.currentIntroLiteralValue"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PalomarP16SubstitutionCountsChallenge",
+  "solution_module": "CryptoQUBO.OlderSubstitutionUse",
+  "theorem_names": [
+    "CryptoQUBO.older_substitution_table_variable_count",
+    "CryptoQUBO.older_substitution_table_assignment_count"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.OlderSubstitutionTableIndex"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,69 @@
+{
+  "jobs": 8,
+  "results": [
+    {
+      "job": "square-n29-a1-alt",
+      "status": "timeout",
+      "iterations": 7926,
+      "clauses": 7926,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "square-n37-a1-top",
+      "status": "timeout",
+      "iterations": 3671,
+      "clauses": 3671,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "n128-k2-a1-binary",
+      "status": "timeout",
+      "iterations": 560,
+      "clauses": 560,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "p71-a0-full-core",
+      "status": "timeout",
+      "iterations": 118,
+      "clauses": 118,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "square-n29-a2-alt",
+      "status": "timeout",
+      "iterations": 3726,
+      "clauses": 3726,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "p71-a0-shrunk-core",
+      "status": "timeout",
+      "iterations": 117,
+      "clauses": 117,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "n81-k3-a0-redundant",
+      "status": "timeout",
+      "iterations": 66,
+      "clauses": 66,
+      "coefficients": 0,
+      "returncode": 0
+    },
+    {
+      "job": "n81-k9-a2-binary",
+      "status": "timeout",
+      "iterations": 224,
+      "clauses": 224,
+      "coefficients": 0,
+      "returncode": 0
+    }
+  ]
+}

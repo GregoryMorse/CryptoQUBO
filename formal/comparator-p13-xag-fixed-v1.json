@@ -1,0 +1,24 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P13XagFixedChallenge",
+  "solution_module": "CryptoQUBO.Palomar.P13XagFixedSolution",
+  "theorem_names": [
+    "CryptoQUBO.xag_fixed_output_claim_exact",
+    "CryptoQUBO.xag_fixed_output_from_pairs"
+  ],
+  "definition_names": [
+    "CryptoQUBO.xagLocalOutputData",
+    "CryptoQUBO.xagEvaluation",
+    "CryptoQUBO.xagSupportParity",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.fixedLocalXagOutputData",
+    "CryptoQUBO.xagFixedOutputClaim",
+    "CryptoQUBO.restrictPrimaryQubo"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

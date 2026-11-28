@@ -1,0 +1,93 @@
+{
+  "format": "cryptoqubo.minimum-width-basis-quality-frontier.v1",
+  "priority": [
+    "total_variables",
+    "maxQ",
+    "nnz",
+    "L1"
+  ],
+  "relations": [
+    {
+      "modulus": 23,
+      "target": 1,
+      "operand_width": 5,
+      "total_variables": 10,
+      "symmetry": "unordered operand-basis pairs",
+      "bounds": [
+        {
+          "bound": 1,
+          "pair_count": 1035,
+          "processed": 1035,
+          "sat": 0,
+          "fully_decided": true,
+          "classification": "unsat",
+          "status_counts": {
+            "bounded_unsat": 5,
+            "relaxation_survivor": 0,
+            "relaxation_timeout": 0,
+            "relaxation_unsat": 1030,
+            "sat": 0,
+            "survivor": 0,
+            "timeout": 0
+          }
+        },
+        {
+          "bound": 2,
+          "pair_count": 1035,
+          "processed": 1035,
+          "sat": 0,
+          "fully_decided": true,
+          "classification": "unsat",
+          "status_counts": {
+            "bounded_unsat": 90,
+            "relaxation_survivor": 0,
+            "relaxation_timeout": 0,
+            "relaxation_unsat": 945,
+            "sat": 0,
+            "survivor": 0,
+            "timeout": 0
+          }
+        },
+        {
+          "bound": 3,
+          "pair_count": 1035,
+          "processed": 1035,
+          "sat": 0,
+          "fully_decided": true,
+          "classification": "unsat",
+          "status_counts": {
+            "bounded_unsat": 192,
+            "relaxation_survivor": 0,
+            "relaxation_timeout": 0,
+            "relaxation_unsat": 843,
+            "sat": 0,
+            "survivor": 0,
+            "timeout": 0
+          }
+        },
+        {
+          "bound": 4,
+          "pair_count": 1035,
+          "processed": 1035,
+          "sat": 1,
+          "fully_decided": false,
+          "classification": "sat",
+          "status_counts": {
+            "bounded_unsat": 311,
+            "relaxation_unsat": 722,
+            "sat": 1,
+            "timeout": 1
+          }
+        }
+      ],
+      "proved_unsat_through": 3,
+      "maxQ_lower_bound": 4,
+      "observed_sat_upper_bound": 4,
+      "optimal_maxQ": 4,
+      "maxQ_global_optimal": true,
+      "optimal_bound_sat_pairs": 1,
+      "fully_lex_polished_optimal_bound_pairs": 0,
+      "global_lex_optimal": false
+    }
+  ]
+}

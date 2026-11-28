@@ -1,0 +1,29 @@
+{
+  "format": "cryptoqubo.maxq2-logic-benders.v1",
+  "status": "sat",
+  "modulus": 17,
+  "target": 1,
+  "left_width": 5,
+  "right_width": 5,
+  "total_variables": 10,
+  "auxiliary_variables": 0,
+  "coefficient_bound": 2,
+  "constant": 2,
+  "fixed_zero_support_size": 16,
+  "required_unit_semantics": 16,
+  "zero_support_matching_enforced": true,
+  "symmetry_breaking": false,
+  "iis_cuts_enabled": true,
+  "warm_cache_requested": true,
+  "warm_start_applied": true,
+  "prior_iterations": 0,
+  "new_iterations": 1,
+  "total_iterations": 1,
+  "label_status_counts": {
+    "sat": 1
+  },
+  "unique_support_cuts": 0,
+  "elapsed_seconds": 0.043748100055381656,
+  "timeouts_are_not_cut": true,
+  "cut_theorem": "At fixed support size K, sum(z[r] for r in rejected Z)<=K-1 excludes exactly that zero-set geometry; coefficient realizations with a different support remain feasible."
+}

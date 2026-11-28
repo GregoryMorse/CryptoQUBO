@@ -1,0 +1,8 @@
+{
+  "format": "cryptoqubo.p23-maxq2-full-quotient-shard.v1",
+  "scope": "complete canonical width-5 pair quotient",
+  "full_pair_count": 269412,
+  "shard_count": 44,
+  "shard_index": 18,
+  "shard_pair_count": 6123
+}

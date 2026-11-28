@@ -1,0 +1,12 @@
+{
+  "status": "not_found",
+  "modulus": 23,
+  "release_size": 2,
+  "covered_fibers": 20,
+  "tested": 3,
+  "exact_unsat": 3,
+  "timeout": 0,
+  "shard_count": 52,
+  "shard_index": 48,
+  "elapsed_seconds": 10.577999051000006
+}

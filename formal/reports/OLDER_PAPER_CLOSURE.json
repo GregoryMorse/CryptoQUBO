@@ -1,0 +1,1230 @@
+{
+  "schema": "older-paper-current-closure-account/v1",
+  "priority": {
+    "path": "plans/OLDER_PAPER_FIRST_20261117.md",
+    "sha256": "7135e54e03fefda8f81a64647f70ccb490c3aa2c9b0cfe02ec08e3032547e200"
+  },
+  "controlling_policy": {
+    "path": "plans/PAPER_SCOPE_20261116.md",
+    "sha256": "639df7a2ac31b631a88430d45133503651c754e3012ac99d138e73e4aea41e8f"
+  },
+  "completion_scope": {
+    "path": "plans/PAPER_COMPLETION_SCOPE.json",
+    "sha256": "b5fc51e82b3481d201d514c08345beae75d59cbce6ead7747c9ab5c44cf9aa16"
+  },
+  "existing_mapping": {
+    "path": "plans/PAPER_SCOPE_CLOSURE_20261109_v2.json",
+    "sha256": "af73e114f3e51229d6cc39a427f1d6212d3701cc4ca6862c26093401444c7852"
+  },
+  "batch": {
+    "original_ids_closed": [
+      "O-M307",
+      "O-P047",
+      "O-P050",
+      "O-P054",
+      "O-P055"
+    ],
+    "receipt": {
+      "path": "reports/accepted-older-benchmark-scope-closeout-v1.json",
+      "sha256": "f31063ba6a6cb186d271ba5cb0e25a58f920a959d7b8de8c979777bc1ae068b6"
+    },
+    "whole_ledger_conservation": {
+      "path": "reports/A01-older-benchmark-scope-closeout-v2-conservation.json",
+      "sha256": "d0307739e8ca2fa7f55d89f8cbbe84393c2d761005ce8d0083590857bbda6ec7"
+    },
+    "actual_account_terminal": {
+      "path": "reports/A01-older-benchmark-scope-closeout-v2-account.json",
+      "sha256": "345d74d73c8e2fc3786ff776c9a6fbdd17a285d1774817f97b4a3101f3a2c5f3"
+    },
+    "errata_review": {
+      "path": "reports/A01-older-benchmark-scope-visual-v1.json",
+      "sha256": "1c86f9806619b57b020089169e9e518e2efe03761abccf5801368ff8ebf28e29"
+    },
+    "retained_attempts": [
+      {
+        "path": "reports/A01-older-benchmark-scope-closeout-v1-account.json",
+        "sha256": "9cc182d399aa6853b291f557b853372c0d4dbdf4f8aac4239b401a68ef58f068"
+      },
+      {
+        "path": "reports/A01-older-benchmark-scope-render-v1.json",
+        "sha256": "97634c8e689a99f64823df07bef87cc823fddbdd06ffa5fae16bc072dc75e567",
+        "actual_exit": 1,
+        "reason": "Draft source creation stopped before render."
+      },
+      {
+        "path": "reports/A01-older-benchmark-scope-render-v2.json",
+        "sha256": "ce08aa51594ad964972e9ed88c01363434003e4041f1e598cb660f7d7051a9b8",
+        "actual_exit": 1,
+        "reason": "Monospace URL font unavailable in pinned cache."
+      },
+      {
+        "path": "reports/A01-older-benchmark-scope-render-v3.json",
+        "sha256": "72cfe4f05d986adc7602b0f3d981d40bd27fb638a8831b804a5f9a22e3f9aa8a",
+        "actual_exit": 0,
+        "reason": "URL overfull in rendered draft."
+      }
+    ],
+    "original_pending_parent_credit": 5,
+    "new_owning_kernel_checks": 0,
+    "new_proof_jobs": 0
+  },
+  "counts": {
+    "lean_verified": 868,
+    "source_verified": 46,
+    "pending": 4
+  },
+  "all_older_required_scope_complete": false,
+  "remaining_original_ids": [
+    "OLD-W08",
+    "OLD-W09",
+    "O-FLOAT10",
+    "O-FLOAT11"
+  ],
+  "remaining_groups": {
+    "historical_pending_ids": [
+      "OLD-W08",
+      "OLD-W09",
+      "O-FLOAT10",
+      "O-FLOAT11"
+    ],
+    "required_final_validation_pending": true
+  },
+  "remaining_rows": [
+    {
+      "id": "OLD-W08",
+      "locator": "Whole manuscript / implementation / submission",
+      "historical_status": "pending",
+      "kind": "theorem",
+      "existing_mathematical_outcomes": [],
+      "documentary_groups": [
+        {
+          "group": "D02",
+          "v1_subclaim_pointer": "/parents/20/subclaims/0"
+        }
+      ],
+      "required_paper_part_status": "resolved_in_current_scope",
+      "optional_runtime_status": "excluded;historical evidence/status preserved",
+      "evidence_and_limit": "Required benchmark documentation is covered by O-P047/O-P050/O-P053/O-P054, O-M401–O-M411 and the two figure provenance entries. Historical seeds, input identifiers, raw outcomes and original run-to-figure linkage remain unconfirmed."
+    },
+    {
+      "id": "OLD-W09",
+      "locator": "Whole manuscript / implementation / submission",
+      "historical_status": "pending",
+      "kind": "theorem",
+      "existing_mathematical_outcomes": [
+        "P02",
+        "P03",
+        "P16",
+        "P17",
+        "P18",
+        "P21"
+      ],
+      "documentary_groups": [
+        {
+          "group": "D01",
+          "v1_subclaim_pointer": "/parents/21/subclaims/1"
+        }
+      ],
+      "required_paper_part_status": "resolved_in_current_scope",
+      "optional_runtime_status": "excluded;historical evidence/status preserved",
+      "evidence_and_limit": "All 59 prose units are accepted in corrected paper scope, with the abstract/conclusion and older theorem families linked in the JSON. The historical aggregate retains its pending status and broad acceptance wording. Attribution, empirical limits and the older final checks are explicit."
+    },
+    {
+      "id": "O-FLOAT10",
+      "locator": "booleanquboencoding.tex:490",
+      "historical_status": "pending",
+      "kind": "empirical",
+      "existing_mathematical_outcomes": [],
+      "documentary_groups": [
+        {
+          "group": "D02",
+          "v1_subclaim_pointer": "/parents/90/subclaims/0"
+        }
+      ],
+      "required_paper_part_status": "resolved_in_current_scope",
+      "optional_runtime_status": "excluded;historical evidence/status preserved",
+      "evidence_and_limit": "Figure 2 required caption and reported observations are covered by O-P047. Exact old plot support-count convention, arrays, seeds and version linkage remain unconfirmed."
+    },
+    {
+      "id": "O-FLOAT11",
+      "locator": "booleanquboencoding.tex:500",
+      "historical_status": "pending",
+      "kind": "empirical",
+      "existing_mathematical_outcomes": [],
+      "documentary_groups": [
+        {
+          "group": "D02",
+          "v1_subclaim_pointer": "/parents/91/subclaims/0"
+        }
+      ],
+      "required_paper_part_status": "resolved_in_current_scope",
+      "optional_runtime_status": "excluded;historical evidence/status preserved",
+      "evidence_and_limit": "Figure 3 required caption and reported observations are covered by O-P050, O-P053 and O-P054. Historical run IDs, embeddings, solver versions and raw per-point means remain unconfirmed."
+    }
+  ],
+  "already_accepted_older_families": [
+    {
+      "id": "OLD-W01",
+      "status": "source_verified"
+    },
+    {
+      "id": "OLD-W02",
+      "status": "lean_verified"
+    },
+    {
+      "id": "OLD-W03",
+      "status": "lean_verified"
+    },
+    {
+      "id": "OLD-W04",
+      "status": "lean_verified"
+    },
+    {
+      "id": "OLD-W05",
+      "status": "lean_verified"
+    },
+    {
+      "id": "OLD-W06",
+      "status": "lean_verified"
+    },
+    {
+      "id": "OLD-W07",
+      "status": "lean_verified"
+    }
+  ],
+  "current_accepted_evidence_selectors": {
+    "P01_existing_weighted_emitter_six_native_kernels": {
+      "path": "reports/A01-P01-native-proof-results-v1.json",
+      "sha256": "3d6e6c74bb81fa9b430a250c645446e5d1df860d9fd1101f215b3564c55df688"
+    },
+    "P02_existing_proof_six_native_kernels": {
+      "path": "reports/A01-P02-native-proof-results-v1.json",
+      "sha256": "8d9280c6a218bcb85ece3e143a9eedb7b22ae85549afe03e452b5ae9528ea59d"
+    },
+    "P03_required_final_root_selection": {
+      "path": "plans/PAPER_FINAL_ROOTS_P03_CP049_20261117_v1.json",
+      "sha256": "008b712821492a2e6df0b7edd7c2e4024c652627ebac7931d34ec31ceefa4508"
+    },
+    "P21_selected_parent_and_47_clause_map": {
+      "selected_root_packet": {
+        "path": "plans/PAPER_FINAL_ROOTS_CAPTION_CUBIC_20261117_v1.json",
+        "sha256": "7183bc3ae1460c428ab9a3aad9046dc2675b1a39c385cfa3d15e00937c30b3a4"
+      },
+      "existing_clause_map": {
+        "path": "plans/PAPER_MATH_P21_FULL_CAPTION_47_CLAUSE_INDEPENDENT_MAP_20261117_v1.json",
+        "sha256": "67842335bcac4916cf4794c63d65bc9c860ea3ee7aa1a28599bd930bbd805d23"
+      },
+      "new_full_parent_Comparator_acceptance": false
+    },
+    "P22_selected_full_signed_cubic_roots": {
+      "selected_root_packet": {
+        "path": "plans/PAPER_FINAL_ROOTS_CAPTION_CUBIC_20261117_v1.json",
+        "sha256": "7183bc3ae1460c428ab9a3aad9046dc2675b1a39c385cfa3d15e00937c30b3a4"
+      },
+      "existing_independent_fragment": {
+        "path": "reports/A01-p22-independent-fragment-v1.json",
+        "sha256": "8ea34e97b0cda68d81518523f7b384f000f353d536ba17536f0a2a87fca408d8"
+      },
+      "new_independent_acceptance": false
+    }
+  },
+  "historical_v2_missing_labels_not_reopened_as_theorems": true,
+  "precise_math_obstruction": null,
+  "excluded_work_not_Lean_verified": true,
+  "AES_deferred": {
+    "path": "plans/DEFERRED_AES_A011854_20261117_v1.json",
+    "sha256": "cb7bea76dde3d2eadf47cf1c35f46611cd336d65f274149da6121422855572a2"
+  },
+  "full_two_paper_goal_status": "active",
+  "live_jobs": [],
+  "next_tasks": [
+    "Confirm human formalization attribution and the responsible maintainer and identify an eligible authorized public SHA.",
+    "Retain the successful selected GitHub CI evidence artifact on that SHA.",
+    "Bind protected source, exact Comparator and kernel results for 57 direct and five composed older placements to that SHA."
+  ],
+  "previous_account": {
+    "path": "reports/OLDER_PAPER_CLOSURE.json",
+    "sha256": "1d2785be967b1b89a651d6d8442561f272fdfa45099308dcfad1eb3bdc317726"
+  },
+  "previous_report": {
+    "path": "reports/OLDER_PAPER_CLOSURE.md",
+    "sha256": "e94980aabd77b380beb2ba61ecd0cbae1eb25a2d99def6acc63fc8904f79a4b0"
+  },
+  "previous_original_closeout_batch": {
+    "original_ids_closed": [
+      "O-P037",
+      "O-P038",
+      "O-P042"
+    ],
+    "original_pending_parent_credit": 3,
+    "new_mathematical_statements": 0,
+    "new_generator_definitions": 0,
+    "new_owning_kernel_checks": 0,
+    "new_proof_jobs": 0,
+    "exact_reused_statement_roles": 26,
+    "actual_math_modules": 49,
+    "historical_absent_artifact_parts": 20,
+    "math_acceptance": {
+      "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+      "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+    },
+    "math_conservation": {
+      "path": "reports/A01-older-counting-originals-closeout-v1-complete-conservation.json",
+      "sha256": "a83cfa2f22589732eda7643c6f907c354442228585e27d2f6616264acea6e48f"
+    },
+    "actual_math_terminal": {
+      "path": "reports/A01-older-counting-originals-closeout-v1-accept-v5.json",
+      "sha256": "f7b91dfa6fc94f9b1b58914645c3edcd5590b763b0cfca2c4ad665525733fc48"
+    },
+    "failed_accounting_terminals": [
+      {
+        "path": "reports/A01-older-counting-originals-closeout-v1-accept.json",
+        "sha256": "703f8f5ca0cba2c674dd224c6170d208ee019885de21a5755ea569f0fce4b43a"
+      },
+      {
+        "path": "reports/A01-older-counting-originals-closeout-v1-accept-v3.json",
+        "sha256": "57c6c20e88f935966e7ebc2e3c07c9120a02728447cf835601b0faf2d147a5d4"
+      },
+      {
+        "path": "reports/A01-older-counting-originals-closeout-v1-accept-v4.json",
+        "sha256": "c154d13e48115a56becbebcaf7f8289a9a17c37e3c26f9986ee2c0743af50bf0"
+      }
+    ],
+    "clause_map": {
+      "path": "reports/OLDER_COUNTING_ORIGINAL_CLAUSE_MAP_v1.json",
+      "sha256": "45b28e586c94f6abbb432ea8dc49a1977e50eb531827da2873dc53fef4074680"
+    },
+    "standalone_correction": {
+      "path": "errata/older/booleanquboencoding_errata_counting_closeout_v1.tex",
+      "sha256": "b1085b8adad43856873a0183ddf3f5c9834c6b7d4ffce5fbc701c4b3dbd08f80"
+    },
+    "historical_ILP_execution_verified": false,
+    "empirical_3_to_1024_outputs_verified": false,
+    "literal_runtime_verified": false,
+    "whole_formula_global_auxiliary_optimum": false
+  },
+  "accepted_OP049_full_original": {
+    "path": "reports/A01-OP049-full-original-closeout-v1-validated.json",
+    "sha256": "678fe226918839fdb01fa1b532d96a9e389afc5cc12ce7c0d6729e6c8002ca44"
+  },
+  "accepted_OP025_full_original": {
+    "path": "reports/A01-OP025-full-original-closeout-v1-validated.json",
+    "sha256": "8fc64fb6cd8219be35255aa9b09fd4c18e47062968a2cb0c5e5aad19e1c14151"
+  },
+  "accepted_OP026_full_original": {
+    "path": "reports/A01-OP026-full-original-closeout-v1-validated.json",
+    "sha256": "0aec87a20cc044a9a77e990a6070f4ec4e3767ae8155e480e03d7a1bdea2b85d"
+  },
+  "accepted_OP034_full_original": {
+    "path": "reports/A01-OP034-full-original-closeout-v1-validated.json",
+    "sha256": "f7425b44c4da178a54e8d4db2a5804ea50da48ee32db3a18f3d5a5f28fb270e3"
+  },
+  "accepted_OP032_full_original": {
+    "path": "reports/A01-OP032-full-original-closeout-v1-validated.json",
+    "sha256": "74ac95df10b4698a123cc4ce7e058c391d5f131da0a31877437e34918fd6cbbe"
+  },
+  "accepted_OP036_full_original": {
+    "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+    "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+  },
+  "accepted_older_counting_full_originals": {
+    "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+    "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+  },
+  "accepted_older_summary_full_originals": {
+    "path": "reports/A01-older-summary-originals-closeout-v1-validated.json",
+    "sha256": "ff84d57b671388f228a4b8c3865a937ce6aa72c72460b1ec9e69d13e63bf7feb"
+  },
+  "checkpoint": "A01 1866 / native1914",
+  "global_counts": {
+    "lean_verified": 6739,
+    "source_verified": 58,
+    "pending": 49,
+    "claim_disputed": 1
+  },
+  "required_prose_and_older_family_coverage": {
+    "O-P001": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:153",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-author29-v3.json",
+        "sha256": "9a7365b905884a3e4baad2ffc7f012b0bb155349df8db6729deb2c6295915333"
+      }
+    },
+    "O-P002": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:161",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P003": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:172",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P004": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:189",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P005": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:194",
+      "accepted_receipt": {
+        "path": "reports/A01-older-summary-originals-closeout-v1-validated.json",
+        "sha256": "ff84d57b671388f228a4b8c3865a937ce6aa72c72460b1ec9e69d13e63bf7feb"
+      }
+    },
+    "O-P006": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:202",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P007": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:227",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P008": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:235",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P009": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:244",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P010": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:246",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P011": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:248",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-documentary-review-author29-v12.json",
+        "sha256": "034ab77367d6ccd369a1663729c9f0418f9c566dd3710f8f9deffd49635b22a5"
+      }
+    },
+    "O-P012": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:250",
+      "accepted_receipt": {
+        "path": "reports/A01-older-introduction-full-original-validated.json",
+        "sha256": "b78f05c8583194f4637440ed033a4a9ef3f6e7ede378b7833ee90bdcad522ace"
+      }
+    },
+    "O-P013": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:253",
+      "accepted_receipt": {
+        "path": "reports/A01-older-nomenclature-claim-reuse-v1-validated.json",
+        "sha256": "223e855176c1a5dba7703028371d318c453d5dc04b1853e1d2348746b42a4b4f"
+      }
+    },
+    "O-P014": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:255",
+      "accepted_receipt": {
+        "path": "reports/A01-older-nomenclature-claim-reuse-v1-validated.json",
+        "sha256": "223e855176c1a5dba7703028371d318c453d5dc04b1853e1d2348746b42a4b4f"
+      }
+    },
+    "O-P015": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:275",
+      "accepted_receipt": {
+        "path": "reports/A01-definition-claim-reuse-v2-validated.json",
+        "sha256": "d79b9376d5b01873b783e286627bd564d4b4d7430d7a654689566040dfc084d4"
+      }
+    },
+    "O-P016": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:277",
+      "accepted_receipt": {
+        "path": "reports/A01-older-real-substitution-full-original-reuse-v15-validated.json",
+        "sha256": "c4a99ebb261d1c088b33c9a30ec40117ffc9f9d9934780a4160fc00c93fad51d"
+      }
+    },
+    "O-P017": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:279",
+      "accepted_receipt": {
+        "path": "reports/A01-definition-claim-reuse-v2-validated.json",
+        "sha256": "d79b9376d5b01873b783e286627bd564d4b4d7430d7a654689566040dfc084d4"
+      }
+    },
+    "O-P018": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:281",
+      "accepted_receipt": {
+        "path": "reports/A01-older-background-parent-full-original-reuse-v15-validated.json",
+        "sha256": "8b53e44578a122a61d2121214aeb9495ca846bcf6f61b720743de8e0aabd8eb4"
+      }
+    },
+    "O-P019": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:286",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P020": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:288",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-author29-v3.json",
+        "sha256": "9a7365b905884a3e4baad2ffc7f012b0bb155349df8db6729deb2c6295915333"
+      }
+    },
+    "O-P021": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:290",
+      "accepted_receipt": {
+        "path": "reports/A01-OP021-full-original-reuse-v22-validated.json",
+        "sha256": "9d5580c86132f7a6d86f67f34ea2285cb952ce50c487c87c52de05f1c4be67e5"
+      }
+    },
+    "O-P022": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:292",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-synthesis-features-claims.json",
+        "sha256": "8579dce945c54b2b5f04fcdee7ecaacbb6a445a4b4799615118905d06d8e3c15"
+      }
+    },
+    "O-P023": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:294",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-synthesis-alternatives-claims.json",
+        "sha256": "401efa4d5d45bbf30a7e6ddbe7e75c660778dcebeb53f17385936e361aaaa5fc"
+      }
+    },
+    "O-P024": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:296",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-zero-auxiliary-search-claims.json",
+        "sha256": "80c2c8b3e713e9f5d9524c1b662721bcaf23f9dcafe066af710bccb20fbfec4f"
+      }
+    },
+    "O-P025": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:298",
+      "accepted_receipt": {
+        "path": "reports/A01-OP025-full-original-closeout-v1-validated.json",
+        "sha256": "8fc64fb6cd8219be35255aa9b09fd4c18e47062968a2cb0c5e5aad19e1c14151"
+      }
+    },
+    "O-P026": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:300",
+      "accepted_receipt": {
+        "path": "reports/A01-OP026-full-original-closeout-v1-validated.json",
+        "sha256": "0aec87a20cc044a9a77e990a6070f4ec4e3767ae8155e480e03d7a1bdea2b85d"
+      }
+    },
+    "O-P027": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:302",
+      "accepted_receipt": {
+        "path": "reports/A01-older-figure-nimply-originals-v2-validated.json",
+        "sha256": "9136b876f5b500c1262066d2df2d8f27b8b473e92581bfeac5c72cbb107f29ab"
+      }
+    },
+    "O-P028": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:314",
+      "accepted_receipt": {
+        "path": "reports/A01-OP028-full-original-reuse-v24-validated.json",
+        "sha256": "de08f3de92c9b7ca6b36d7272319c8368df3df30c2dc37794d86731bd0f48e1e"
+      }
+    },
+    "O-P029": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:316",
+      "accepted_receipt": {
+        "path": "reports/A01-older-sparse-perspectives-full-original-reuse-v2-validated.json",
+        "sha256": "8b19e0a08c39375700763ce7fb6d5fa08f7f40626de52ee3150981b8fd5eb66f"
+      }
+    },
+    "O-P030": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:318",
+      "accepted_receipt": {
+        "path": "reports/A01-older-prior-paper-comparison-full-original-reuse-v11-validated.json",
+        "sha256": "464bda5d55cff5e97cd6a09c4d69f70fab76a35762a612fe79a06719f936cc0f"
+      }
+    },
+    "O-P031": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:320",
+      "accepted_receipt": {
+        "path": "reports/A01-older-optimal-table-parent-full-original-reuse-v11-validated.json",
+        "sha256": "a3d6c559aead036ed60874e8624ae8d5361a4fa1fa4797d95aa9f49c6ab54fdc"
+      }
+    },
+    "O-P032": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:336",
+      "accepted_receipt": {
+        "path": "reports/A01-OP032-full-original-closeout-v1-validated.json",
+        "sha256": "74ac95df10b4698a123cc4ce7e058c391d5f131da0a31877437e34918fd6cbbe"
+      }
+    },
+    "O-P033": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:338",
+      "accepted_receipt": {
+        "path": "reports/A01-older-figure-nimply-originals-v2-validated.json",
+        "sha256": "9136b876f5b500c1262066d2df2d8f27b8b473e92581bfeac5c72cbb107f29ab"
+      }
+    },
+    "O-P034": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:354",
+      "accepted_receipt": {
+        "path": "reports/A01-OP034-full-original-closeout-v1-validated.json",
+        "sha256": "f7425b44c4da178a54e8d4db2a5804ea50da48ee32db3a18f3d5a5f28fb270e3"
+      }
+    },
+    "O-P035": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:370",
+      "accepted_receipt": {
+        "path": "reports/A01-older-p035-full-original-reuse-v20-validated.json",
+        "sha256": "2a5a40d11cc3970fab165e66b32e5374c5f74006f5d7bc82c71a518fcfb8bc11"
+      }
+    },
+    "O-P036": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:408",
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      }
+    },
+    "O-P037": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:410",
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      }
+    },
+    "O-P038": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:412",
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      }
+    },
+    "O-P039": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:414",
+      "accepted_receipt": {
+        "path": "reports/A01-older-count-capacity-full-original-validated.json",
+        "sha256": "7bced41f4ea697f1f09882f40744817e1553b878248c1a1ded1cc75f215ca900"
+      }
+    },
+    "O-P040": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:416",
+      "accepted_receipt": {
+        "path": "reports/A01-older-covering-source-atoms-full-original-reuse-v11-validated.json",
+        "sha256": "e2c4389e2558769e78ee0a4a9b1a5eb38542bfc9927ef3353de0752e9f0cd372"
+      }
+    },
+    "O-P041": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:418",
+      "accepted_receipt": {
+        "path": "reports/A01-older-covering-source-exclusive-full-original-reuse-v11-validated.json",
+        "sha256": "8a1adce2ce484541acab37be07ad1bafd6622a972886d02a82d0e05e154e1278"
+      }
+    },
+    "O-P042": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:420",
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      }
+    },
+    "O-P043": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:423",
+      "accepted_receipt": {
+        "path": "reports/A01-older-covering-full-original-reuse-v11-validated.json",
+        "sha256": "1105d9b748297129ca7c714a5a48cad5c5d08eb6dd26e1c666e9d26cde9d87fa"
+      }
+    },
+    "O-P044": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:450",
+      "lean_symbols": [
+        "CryptoQUBO.olderKSat04_auxiliary_count",
+        "CryptoQUBO.olderKSat04_coefficient_metrics",
+        "CryptoQUBO.olderKSat04_encodes",
+        "CryptoQUBO.olderKSat04_population_certificate",
+        "CryptoQUBO.olderKSat04_published_witness",
+        "CryptoQUBO.olderKSat04_realizes_cost",
+        "CryptoQUBO.olderKSat05_auxiliary_count",
+        "CryptoQUBO.olderKSat05_coefficient_metrics",
+        "CryptoQUBO.olderKSat05_encodes",
+        "CryptoQUBO.olderKSat05_population_certificate",
+        "CryptoQUBO.olderKSat05_published_witness",
+        "CryptoQUBO.olderKSat05_realizes_cost",
+        "CryptoQUBO.olderKSat06_auxiliary_count",
+        "CryptoQUBO.olderKSat06_coefficient_metrics",
+        "CryptoQUBO.olderKSat06_encodes",
+        "CryptoQUBO.olderKSat06_population_certificate",
+        "CryptoQUBO.olderKSat06_published_witness",
+        "CryptoQUBO.olderKSat06_realizes_cost",
+        "CryptoQUBO.olderKSat07_auxiliary_count",
+        "CryptoQUBO.olderKSat07_coefficient_metrics",
+        "CryptoQUBO.olderKSat07_encodes",
+        "CryptoQUBO.olderKSat07_population_certificate",
+        "CryptoQUBO.olderKSat07_published_witness",
+        "CryptoQUBO.olderKSat07_realizes_cost",
+        "CryptoQUBO.olderKSat08_auxiliary_count",
+        "CryptoQUBO.olderKSat08_coefficient_metrics",
+        "CryptoQUBO.olderKSat08_encodes",
+        "CryptoQUBO.olderKSat08_population_certificate",
+        "CryptoQUBO.olderKSat08_published_witness",
+        "CryptoQUBO.olderKSat08_realizes_cost",
+        "CryptoQUBO.olderKSat09_auxiliary_count",
+        "CryptoQUBO.olderKSat09_coefficient_metrics",
+        "CryptoQUBO.olderKSat09_encodes",
+        "CryptoQUBO.olderKSat09_population_certificate",
+        "CryptoQUBO.olderKSat09_published_witness",
+        "CryptoQUBO.olderKSat09_realizes_cost",
+        "CryptoQUBO.olderKSat10_auxiliary_count",
+        "CryptoQUBO.olderKSat10_coefficient_metrics",
+        "CryptoQUBO.olderKSat10_encodes",
+        "CryptoQUBO.olderKSat10_population_certificate",
+        "CryptoQUBO.olderKSat10_published_witness",
+        "CryptoQUBO.olderKSat10_realizes_cost",
+        "CryptoQUBO.olderKSat15_auxiliary_count",
+        "CryptoQUBO.olderKSat15_coefficient_metrics",
+        "CryptoQUBO.olderKSat15_encodes",
+        "CryptoQUBO.olderKSat15_population_certificate",
+        "CryptoQUBO.olderKSat15_published_witness",
+        "CryptoQUBO.olderKSat15_realizes_cost",
+        "CryptoQUBO.olderKSat16_auxiliary_count",
+        "CryptoQUBO.olderKSat16_coefficient_metrics",
+        "CryptoQUBO.olderKSat16_encodes",
+        "CryptoQUBO.olderKSat16_population_certificate",
+        "CryptoQUBO.olderKSat16_published_witness",
+        "CryptoQUBO.olderKSat16_realizes_cost",
+        "CryptoQUBO.older_k_sat_qubo_population",
+        "CryptoQUBO.real_encodes_int_iff",
+        "CryptoQUBO.real_integer_quadratic_matrix_energy",
+        "CryptoQUBO.real_realizes_cost_int_iff"
+      ]
+    },
+    "O-P045": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:466",
+      "lean_symbols": [
+        "CryptoQUBO.olderFourSat01_coefficient_metrics",
+        "CryptoQUBO.olderFourSat01_corrected_encodes",
+        "CryptoQUBO.olderFourSat01_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat01_corrected_signed_template",
+        "CryptoQUBO.olderFourSat01_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat01_corrected_witness",
+        "CryptoQUBO.olderFourSat02_coefficient_metrics",
+        "CryptoQUBO.olderFourSat02_corrected_encodes",
+        "CryptoQUBO.olderFourSat02_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat02_corrected_signed_template",
+        "CryptoQUBO.olderFourSat02_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat02_corrected_witness",
+        "CryptoQUBO.olderFourSat03_coefficient_metrics",
+        "CryptoQUBO.olderFourSat03_corrected_encodes",
+        "CryptoQUBO.olderFourSat03_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat03_corrected_signed_template",
+        "CryptoQUBO.olderFourSat03_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat03_corrected_witness",
+        "CryptoQUBO.olderFourSat04_coefficient_metrics",
+        "CryptoQUBO.olderFourSat04_corrected_encodes",
+        "CryptoQUBO.olderFourSat04_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat04_corrected_signed_template",
+        "CryptoQUBO.olderFourSat04_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat04_corrected_witness",
+        "CryptoQUBO.olderFourSat05_coefficient_metrics",
+        "CryptoQUBO.olderFourSat05_corrected_encodes",
+        "CryptoQUBO.olderFourSat05_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat05_corrected_signed_template",
+        "CryptoQUBO.olderFourSat05_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat05_corrected_witness",
+        "CryptoQUBO.real_encodes_int_iff",
+        "CryptoQUBO.real_integer_quadratic_matrix_energy",
+        "CryptoQUBO.real_realizes_cost_int_iff"
+      ]
+    },
+    "O-P046": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:479",
+      "accepted_receipt": {
+        "path": "reports/A01-older-cubic-table-full-original-validated.json",
+        "sha256": "83497e7689711aedbff7234967fca5a80bfe9b6642fa93b849d26b8266364286"
+      }
+    },
+    "O-P047": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:490",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-benchmark-scope-closeout-v1.json",
+        "sha256": "f31063ba6a6cb186d271ba5cb0e25a58f920a959d7b8de8c979777bc1ae068b6"
+      }
+    },
+    "O-P048": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:496",
+      "lean_symbols": [
+        "CryptoQUBO.olderFourSat01_coefficient_metrics",
+        "CryptoQUBO.olderFourSat01_corrected_encodes",
+        "CryptoQUBO.olderFourSat01_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat01_corrected_signed_template",
+        "CryptoQUBO.olderFourSat01_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat01_corrected_witness",
+        "CryptoQUBO.olderFourSat02_coefficient_metrics",
+        "CryptoQUBO.olderFourSat02_corrected_encodes",
+        "CryptoQUBO.olderFourSat02_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat02_corrected_signed_template",
+        "CryptoQUBO.olderFourSat02_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat02_corrected_witness",
+        "CryptoQUBO.olderFourSat03_coefficient_metrics",
+        "CryptoQUBO.olderFourSat03_corrected_encodes",
+        "CryptoQUBO.olderFourSat03_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat03_corrected_signed_template",
+        "CryptoQUBO.olderFourSat03_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat03_corrected_witness",
+        "CryptoQUBO.olderFourSat04_coefficient_metrics",
+        "CryptoQUBO.olderFourSat04_corrected_encodes",
+        "CryptoQUBO.olderFourSat04_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat04_corrected_signed_template",
+        "CryptoQUBO.olderFourSat04_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat04_corrected_witness",
+        "CryptoQUBO.olderFourSat05_coefficient_metrics",
+        "CryptoQUBO.olderFourSat05_corrected_encodes",
+        "CryptoQUBO.olderFourSat05_corrected_literal_correct",
+        "CryptoQUBO.olderFourSat05_corrected_signed_template",
+        "CryptoQUBO.olderFourSat05_corrected_unit_cost",
+        "CryptoQUBO.olderFourSat05_corrected_witness",
+        "CryptoQUBO.older_count_assignment_bit",
+        "CryptoQUBO.older_count_assignment_iff",
+        "CryptoQUBO.older_iscount_iff",
+        "CryptoQUBO.older_iscount_restrict",
+        "CryptoQUBO.older_iscount_sum_iff",
+        "CryptoQUBO.older_printed_count_range",
+        "CryptoQUBO.older_printed_signed_literal",
+        "CryptoQUBO.older_signed_arbitrary_relation",
+        "CryptoQUBO.older_signed_count_witness_eval",
+        "CryptoQUBO.older_signed_iscount_sum_iff",
+        "CryptoQUBO.real_encodes_int_iff",
+        "CryptoQUBO.real_integer_quadratic_matrix_energy",
+        "CryptoQUBO.real_realizes_cost_int_iff"
+      ]
+    },
+    "O-P049": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:498",
+      "accepted_receipt": {
+        "path": "reports/A01-OP049-full-original-closeout-v1-validated.json",
+        "sha256": "678fe226918839fdb01fa1b532d96a9e389afc5cc12ce7c0d6729e6c8002ca44"
+      }
+    },
+    "O-P050": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:500",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-benchmark-scope-closeout-v1.json",
+        "sha256": "f31063ba6a6cb186d271ba5cb0e25a58f920a959d7b8de8c979777bc1ae068b6"
+      }
+    },
+    "O-P051": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:506",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-coefficient-documentary-closeout-v1.json",
+        "sha256": "2ab91bcce9a4b8907016ee97395ee2d7bd53402a6b4e9e546022739506a9c878"
+      }
+    },
+    "O-P052": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:509",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P053": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:511",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-benchmark-documentary-closeout-v1.json",
+        "sha256": "fad55253fc0f6212f0181c899a2a1601d93018adbe479d65db1535a06db9d024"
+      }
+    },
+    "O-P054": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:514",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-benchmark-scope-closeout-v1.json",
+        "sha256": "f31063ba6a6cb186d271ba5cb0e25a58f920a959d7b8de8c979777bc1ae068b6"
+      }
+    },
+    "O-P055": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:516",
+      "accepted_receipt": {
+        "path": "reports/accepted-older-benchmark-scope-closeout-v1.json",
+        "sha256": "f31063ba6a6cb186d271ba5cb0e25a58f920a959d7b8de8c979777bc1ae068b6"
+      }
+    },
+    "O-P056": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:518",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "O-P057": {
+      "status": "lean_verified",
+      "locator": "booleanquboencoding.tex:520",
+      "accepted_receipt": {
+        "path": "reports/A01-older-summary-originals-closeout-v1-validated.json",
+        "sha256": "ff84d57b671388f228a4b8c3865a937ce6aa72c72460b1ec9e69d13e63bf7feb"
+      }
+    },
+    "O-P058": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:529",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-author29-v2.json",
+        "sha256": "bac71c971f6f4449ba2a8631b673b419001db60176dcda19db1478740734ab9f"
+      }
+    },
+    "O-P059": {
+      "status": "source_verified",
+      "locator": "booleanquboencoding.tex:536",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-editorial-review-R09-v1.json",
+        "sha256": "5065f0930a63dfba0408df2539c42dd0af5da947febfe280a5ae7e8b2f3f7d62"
+      }
+    },
+    "OLD-W01": {
+      "status": "source_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-manuscript-documentary-review-author29-v9.json",
+        "sha256": "64d3f4f87b95b6924b35f0b0b87b962b86b91fc6100a8de2e3e995590aaf7fb8"
+      }
+    },
+    "OLD-W02": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/A01-OLD-W02-full-original-reuse-v29b-validated.json",
+        "sha256": "6a796b610af35c9012471b8f47cbcf3f846900d8a07b8a1aec5f870ae0521571"
+      }
+    },
+    "OLD-W03": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-signed-clauses-claims.json",
+        "sha256": "ed85b1cb1e736e1142746337cbf53c40c4b12ad798cb58ee086190657c115f5d"
+      }
+    },
+    "OLD-W04": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-grouped-claims.json",
+        "sha256": "5544804b36752157e5db42079fbff75392fdce0dfb4a40646af0fe7a341c1569"
+      }
+    },
+    "OLD-W05": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-greedy-claims.json",
+        "sha256": "116843c0f75aa78c74fdc3fb192192d68998ee8acb892a67157737849b72b024"
+      }
+    },
+    "OLD-W06": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-ksat-claims.json",
+        "sha256": "1fa43f0a217425984dbf9281645353efe0c5c6c666aaca49d75f235bf865fdd5"
+      }
+    },
+    "OLD-W07": {
+      "status": "lean_verified",
+      "locator": "Whole manuscript / implementation / submission",
+      "accepted_receipt": {
+        "path": "reports/accepted-cubic-truth-claims.json",
+        "sha256": "b425bdfa670495b32e576a31b6c6f4452b4118576f1c01947eddbe2341e6d91a"
+      }
+    }
+  },
+  "historical_pending_scope": {
+    "OLD-W08": {
+      "original_row": {
+        "id": "OLD-W08",
+        "manuscript": "OLD",
+        "locator": "Whole manuscript / implementation / submission",
+        "claim": "Benchmark tables and figures: artifacts, seeds, parameters and provenance",
+        "kind": "theorem",
+        "mandatory": true,
+        "status": "pending",
+        "lean_symbols": [],
+        "depends_on": [
+          "SHARED-W01",
+          "SHARED-W02"
+        ],
+        "notes": "",
+        "acceptance": "Kernel-check the exact stated claim, with all hypotheses, offsets, finite Boolean auxiliary domains, boundaries and witness quantifiers. Lower bounds need checked impossibility certificates."
+      },
+      "required_part": "documented_in_paper_scope",
+      "historical_status": "pending",
+      "evidence_and_limit": "Required benchmark documentation is covered by O-P047/O-P050/O-P053/O-P054, O-M401–O-M411 and the two figure provenance entries. Historical seeds, input identifiers, raw outcomes and original run-to-figure linkage remain unconfirmed."
+    },
+    "OLD-W09": {
+      "original_row": {
+        "id": "OLD-W09",
+        "manuscript": "OLD",
+        "locator": "Whole manuscript / implementation / submission",
+        "claim": "Every prose, abstract, conclusion and external-background assertion",
+        "kind": "theorem",
+        "mandatory": true,
+        "status": "pending",
+        "lean_symbols": [],
+        "depends_on": [
+          "SHARED-W01",
+          "SHARED-W02"
+        ],
+        "notes": "",
+        "acceptance": "Kernel-check the exact stated claim, with all hypotheses, offsets, finite Boolean auxiliary domains, boundaries and witness quantifiers. Lower bounds need checked impossibility certificates."
+      },
+      "required_part": "documented_in_paper_scope",
+      "historical_status": "pending",
+      "evidence_and_limit": "All 59 prose units are accepted in corrected paper scope, with the abstract/conclusion and older theorem families linked in the JSON. The historical aggregate retains its pending status and broad acceptance wording. Attribution, empirical limits and the older final checks are explicit."
+    },
+    "O-FLOAT10": {
+      "original_row": {
+        "id": "O-FLOAT10",
+        "manuscript": "OLD",
+        "locator": "booleanquboencoding.tex:490",
+        "claim": "Verify every table/figure/algorithm claim, including exact benchmark provenance.",
+        "kind": "empirical",
+        "mandatory": true,
+        "status": "pending",
+        "lean_symbols": [],
+        "depends_on": [],
+        "notes": "[!htb]\n\\includegraphics[scale=0.9]{qubosatqubits.eps}\n\\caption{Comparison of number of variables, non-zero couplings in QUBO Encoding}\n\\label{fig:satquboqubits}\n",
+        "acceptance": "Kernel-check the exact stated claim, with all hypotheses, offsets, finite Boolean auxiliary domains, boundaries and witness quantifiers. Lower bounds need checked impossibility certificates."
+      },
+      "required_part": "documented_in_paper_scope",
+      "historical_status": "pending",
+      "evidence_and_limit": "Figure 2 required caption and reported observations are covered by O-P047. Exact old plot support-count convention, arrays, seeds and version linkage remain unconfirmed."
+    },
+    "O-FLOAT11": {
+      "original_row": {
+        "id": "O-FLOAT11",
+        "manuscript": "OLD",
+        "locator": "booleanquboencoding.tex:500",
+        "claim": "Verify every table/figure/algorithm claim, including exact benchmark provenance.",
+        "kind": "empirical",
+        "mandatory": true,
+        "status": "pending",
+        "lean_symbols": [],
+        "depends_on": [],
+        "notes": "[!htb]\n\\includegraphics[scale=0.9]{qubosatexp.eps}\n\\caption{Number of physical qubits required on D-Wave QA and comparison of results from QBSolv and QA for selected sizes}\n\\label{fig:satquboexp}\n",
+        "acceptance": "Kernel-check the exact stated claim, with all hypotheses, offsets, finite Boolean auxiliary domains, boundaries and witness quantifiers. Lower bounds need checked impossibility certificates."
+      },
+      "required_part": "documented_in_paper_scope",
+      "historical_status": "pending",
+      "evidence_and_limit": "Figure 3 required caption and reported observations are covered by O-P050, O-P053 and O-P054. Historical run IDs, embeddings, solver versions and raw per-point means remain unconfirmed."
+    }
+  },
+  "required_older_math_and_documentary_clause_accounting_closed": true,
+  "final_validation_pending": true,
+  "independent_older_acceptance_claimed": false,
+  "previous_summary_original_closeout_batch": {
+    "original_ids_closed": [
+      "O-P005",
+      "O-M007",
+      "O-P057"
+    ],
+    "original_pending_parent_credit": 3,
+    "new_mathematical_statements": 0,
+    "new_owning_kernel_checks": 0,
+    "new_proof_jobs": 0,
+    "exact_reused_statement_roles": 17,
+    "actual_math_modules": 55,
+    "historical_absent_parts": 25,
+    "math_acceptance": {
+      "path": "reports/A01-older-summary-originals-closeout-v1-validated.json",
+      "sha256": "ff84d57b671388f228a4b8c3865a937ce6aa72c72460b1ec9e69d13e63bf7feb"
+    },
+    "math_conservation": {
+      "path": "reports/A01-older-summary-originals-closeout-v1-complete-conservation.json",
+      "sha256": "10ef4e81a2e7e99c98616b53f9c57dc2562643460bab9c764d28a0d6971b7444"
+    },
+    "actual_math_terminal": {
+      "path": "reports/A01-older-summary-originals-closeout-v1-accept.json",
+      "sha256": "c1ec6daacd68b468077abb2210e92b26a4194b7014436d4eff387ebc09aa6ea4"
+    },
+    "clause_map": {
+      "path": "reports/OLDER_SUMMARY_ORIGINAL_CLAUSE_MAP_v1.json",
+      "sha256": "7fa0a3190169b64abb64a01879564b6a1071b6fdf9ce7d9fc8fba8b1d46123bc"
+    },
+    "standalone_correction": {
+      "path": "errata/older/booleanquboencoding_errata_summary_scope_v2.tex",
+      "sha256": "4adf0213ba06038c51ce5f940ab214aac5d6c31bb351ef2fce638e7575411f16"
+    },
+    "historical_ILP_execution_verified": false,
+    "empirical_small_case_optimality_verified": false,
+    "literal_runtime_verified": false,
+    "unrestricted_cubic_metric_optimum_verified": false,
+    "global_greedy_grouping_optimum_verified": false
+  },
+  "latest_final_statement_selection": {
+    "checkpoint": "A01 1867 / native1915",
+    "integration": {
+      "path": "reports/A01-older-closeout-final-roots-v1-integrated.json",
+      "sha256": "9782c2f61054ea093e7b537354ca811cf8db9469c48300eaa3e9edf61b44e473"
+    },
+    "actual_terminal": {
+      "path": "reports/A01-older-closeout-final-roots-v1-integrate-v2.json",
+      "sha256": "8c5b4b3e2837ac6bc6220a56af4315b5c7b371533d3a320cee5dbd7e9bd699b8"
+    },
+    "earlier_failed_terminals": [
+      {
+        "path": "reports/A01-older-closeout-final-roots-v1.json",
+        "sha256": "a3441d09f2ef6c5e17b3a72865e6ac0aa49e45566d48484ba9a4c3feb352ad77"
+      },
+      {
+        "path": "reports/A01-older-closeout-final-roots-v1-integrate.json",
+        "sha256": "b947a51a726104e4f960a2daa850088004ed9a9814804a88eb820cc912b8c0f2"
+      }
+    ],
+    "selected_older_packet": {
+      "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+      "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+    },
+    "updated_union": {
+      "path": "plans/PAPER_SELECTED_FINAL_ROOT_UNION_20261117_v7.json",
+      "sha256": "33db68cfdbd4fdba06ec2c56da8ae30f49d6eb3981745d72c514e29fbaa88c73"
+    },
+    "manifest": {
+      "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v57.json",
+      "sha256": "d85f102646bea8de412116ee1aecb7eef77857ae4d8ffb7853e07c7c944a560c"
+    },
+    "required_part_status": "exact_statements_selected_final_validation_open",
+    "original_rows_closed_in_selection": []
+  },
+  "latest_scoped_fresh_validation": {
+    "checkpoint": "A01 1969 / native2017",
+    "older_closeout_statement_count": 62,
+    "older_closeout_passed_scoped_fresh": 62,
+    "older_closeout_remaining_scoped_fresh": [],
+    "scope_result": {
+      "path": "reports/A01-p21-full-caption-init-results-v1.json",
+      "sha256": "a9c6235f4c9800e24689691b72a936a163b4de79503c6aa9f05e0906552f57d4"
+    },
+    "statement_manifest": {
+      "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v156.json",
+      "sha256": "c515a93775c19855587e473f229d944e40dfd380915bc4bf1f7790e5b9ed4d66"
+    },
+    "remaining_delivery": {
+      "GitHub_validation": true,
+      "independent_Palomar_package_validation": true
+    },
+    "current_both_ledger_counts": {
+      "lean_verified": 6751,
+      "source_verified": 60,
+      "pending": 35,
+      "claim_disputed": 1
+    },
+    "current_both_ledger_hashes": {
+      "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+      "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+    },
+    "shared_P21_full_corrected_caption_passed_scoped_fresh": true
+  },
+  "current_protected_delivery": {
+    "checkpoint": "A01 2445 / native2493",
+    "exact_validation_package": {
+      "path": "reports/a01-2402-older-validation-package-v1.json",
+      "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+    },
+    "exact_selection": {
+      "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+      "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+    },
+    "configuration_count": 26,
+    "locally_validated_selected_statements": 62,
+    "local_exact_direct": 57,
+    "local_exact_composed": 5,
+    "direct_binary_gate_arity": "CryptoQUBO.older_binary_circuit_clause_arity",
+    "pending_full_protected_compositions": [
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction",
+      "CryptoQUBO.older_binary_circuit_auxiliary_count",
+      "CryptoQUBO.older_binary_circuit_total_variables",
+      "CryptoQUBO.older_covering_source_signed_contract"
+    ],
+    "required_mathematical_or_documentary_clauses_open": [],
+    "historical_pending_ids": [
+      "O-FLOAT10",
+      "O-FLOAT11",
+      "OLD-W08",
+      "OLD-W09"
+    ],
+    "historical_limits_block_protected_delivery": false,
+    "human_attribution_and_responsible_maintainer_confirmed": false,
+    "authorized_public_SHA": null,
+    "selected_GitHub_result_at_public_SHA": null,
+    "protected_Palomar_results_at_public_SHA": [],
+    "actual_completion_gates_remaining": [
+      "confirmed human attribution and maintainer",
+      "eligible authorized public commit",
+      "successful selected GitHub CI evidence on that commit",
+      "protected acceptance of all 62 placements on that commit"
+    ]
+  }
+}

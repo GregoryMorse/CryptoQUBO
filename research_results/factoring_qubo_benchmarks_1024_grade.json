@@ -1,0 +1,13 @@
+[
+  {
+    "bits": 1024,
+    "method": "gradeschool",
+    "left_bits": 512,
+    "right_bits": 512,
+    "target_sha256": "77b9844e6fa3f2b4737252e6be2baaa581eb477af7b19cd1338227cd111e34cf",
+    "status": "memory_limit",
+    "peak_rss_bytes": 3116224512,
+    "wall_seconds": 131.82023239997216,
+    "error": "worker exceeded 2.50 GiB"
+  }
+]

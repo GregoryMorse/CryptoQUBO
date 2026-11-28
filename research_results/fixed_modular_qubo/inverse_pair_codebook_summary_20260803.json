@@ -1,0 +1,71 @@
+{
+  "format": "cryptoqubo.inverse-pair-codebook-summary.v1",
+  "date": "2026-08-03",
+  "audit": "inverse_pair_codebook_audit_20260803.json",
+  "primes": [29, 31, 37, 41, 43, 47],
+  "shared_affine_or_quadratic_coordinate_rules": 0,
+  "maximum_cyclic_linear_complexity": {
+    "29": 16,
+    "31": 17,
+    "37": 19,
+    "41": 21,
+    "43": 22,
+    "47": 24
+  },
+  "coordinates_with_proper_cyclic_period": {
+    "29": 0,
+    "31": 1,
+    "37": 0,
+    "41": 0,
+    "43": 0,
+    "47": 0
+  },
+  "selected_map_swap_fraction": {
+    "29": 0.17857142857142858,
+    "31": 0.06666666666666667,
+    "37": 0.6666666666666666,
+    "41": 0.0,
+    "43": 0.14285714285714285,
+    "47": 0.17391304347826086
+  },
+  "selected_map_antipodal_fraction": {
+    "29": 0.0,
+    "31": 0.06666666666666667,
+    "37": 1.0,
+    "41": 1.0,
+    "43": 1.0,
+    "47": 1.0
+  },
+  "extended_antipodal_selection": {
+    "primes": [37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79],
+    "fraction": 1.0,
+    "duplicate_fiber_primes_requiring_existential_selection": [53, 59, 61, 73]
+  },
+  "antipodal_reconstruction": {
+    "artifact": "prime_complement_reconstruction_20260803/manifest.json",
+    "status_counts": {"timeout": 4},
+    "iterations": {"37": 165, "41": 334, "43": 65, "47": 65},
+    "structural_clauses": {"37": 81, "41": 273, "43": 25, "47": 40},
+    "farkas_or_heuristic_clauses": {"37": 84, "41": 61, "43": 40, "47": 25}
+  },
+  "affine_cyclic_shift_ladders": {
+    "37": {"left_coordinates": [3, 4, 5], "offsets": [0, 35, 34], "step": 35},
+    "41": {"left_coordinates": [3, 4, 5], "offsets": [0, 14, 28], "step": 14},
+    "47": {"left_coordinates": [3, 4, 5, 6], "offsets": [0, 28, 10, 38], "step": 28}
+  },
+  "extended_affine_cyclic_audit": {
+    "artifact": "inverse_pair_codebook_audit_p37_p79_20260803.json",
+    "primes_with_no_nontrivial_coordinate_class": [53, 67, 73, 79],
+    "primes_with_only_pairwise_coincidences": [61, 71],
+    "other": "p59 has one class containing two left coordinates and one right coordinate; it does not define a length-three left shift recurrence."
+  },
+  "p73_half_size_six_continuation": {
+    "artifact": "midband_maxleading_full_20260803/p73_ml3.json",
+    "status": "timeout",
+    "iterations": 632,
+    "structural_clauses": 614,
+    "residual_heuristic_clauses": 18,
+    "balanced_coordinate_flip_h6": 26
+  },
+  "conclusion": "The only uniform algebraic law found is antipodal complement symmetry. It is not sufficient to reconstruct known leaves. Shift-ladder structure occurs at p37, p41, and p47 but disappears in the larger catalog; the tested maps are not a common affine/quadratic, character, recurrence, autocorrelation, or affine-cyclic coordinate code."
+}

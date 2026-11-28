@@ -1,0 +1,95 @@
+{
+  "format": "cryptoqubo.p23-maxq2-repeated-radix-sector.v1",
+  "modulus": 23,
+  "target": 1,
+  "widths": [
+    5,
+    5
+  ],
+  "auxiliary_variables": 0,
+  "coefficient_bound": 2,
+  "all_width5_classes": 156,
+  "repeated_weight_classes": 8,
+  "repeated_classes": [
+    [
+      1,
+      1,
+      3,
+      6,
+      11
+    ],
+    [
+      1,
+      1,
+      3,
+      6,
+      12
+    ],
+    [
+      1,
+      1,
+      3,
+      11,
+      17
+    ],
+    [
+      1,
+      1,
+      3,
+      12,
+      17
+    ],
+    [
+      1,
+      1,
+      6,
+      11,
+      20
+    ],
+    [
+      1,
+      1,
+      6,
+      12,
+      20
+    ],
+    [
+      1,
+      1,
+      11,
+      17,
+      20
+    ],
+    [
+      1,
+      1,
+      12,
+      17,
+      20
+    ]
+  ],
+  "sector": "either",
+  "exact_quotient_pairs": 26840,
+  "full_sector_quotient_pairs": 26840,
+  "shard_count": 4,
+  "shard_index": 0,
+  "shard_quotient_pairs": 6850,
+  "processed_unique": 6850,
+  "coverage_fraction": 1.0,
+  "status_counts": {
+    "bounded_unsat": 520,
+    "relaxation_unsat": 6330
+  },
+  "exact_decisions": 6850,
+  "unknown": 0,
+  "verified_sat": 0,
+  "session_seconds": 348.96632039989345,
+  "session_processed": 6850,
+  "timeouts_are_unknown": true,
+  "ordering_is_not_pruning": true,
+  "sound_quotient": [
+    "coordinate permutations within each side",
+    "paired unit scaling (L,R)->(tL,t^-1R)",
+    "whole-side swap"
+  ]
+}

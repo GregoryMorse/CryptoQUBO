@@ -334,8 +334,8 @@ elif BOOL_SYS == PYEDA:
 elif BOOL_SYS == WFF:
   NOT, ALWAYSFALSE, ALWAYSTRUE, ALWAYSLEFT, ALWAYSNOTLEFT, ALWAYSRIGHT, ALWAYSNOTRIGHT = 0, 1, 2, 3, 4, 5, 6 #trivial boolean operators
   AND, NAND, OR, NOR, NIMPLY, IMPLY, CNIMPLY, CIMPLY, XNOR, XOR = 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 #non-trivial boolean operators
-  LOGICMARKER, QUBOLOGICMARKER, MULTIAND, MULTIOR, MULTIXOR, MULTIXNOR = 17, 18, 19, 20, 21, 22 #multi-input only on AND (NIMPLY/CNIMPLY), OR (IMPLY/CIMPLY) and XOR (XNOR) due to associativity and symmetry
-  NARYFUNC, NARYCOUNTFUNC, SUMFUNC, TERNARYSELECTION, MAJORITY, XORCIMPLY, MODINV_GF2_4, MUL_GF2_2 = 0, 1, 2, 3, 4, 5, 6, 7
+  LOGICMARKER, QUBOLOGICMARKER, MULTIAND, MULTIOR, MULTIXOR, MULTIXNOR, AFFINEOUTPUTBASIS = 17, 18, 19, 20, 21, 22, 23 #multi-input only on AND (NIMPLY/CNIMPLY), OR (IMPLY/CIMPLY) and XOR (XNOR) due to associativity and symmetry
+  NARYFUNC, NARYCOUNTFUNC, SUMFUNC, TERNARYSELECTION, MAJORITY, XORCIMPLY, MODINV_GF2_4, MUL_GF2_2, TRUTHTABLE = 0, 1, 2, 3, 4, 5, 6, 7, 8
   def dont_care(x): return 0 if x is None else x
   def nary_func_to_num(f, n):
     import itertools    
@@ -348,6 +348,115 @@ elif BOOL_SYS == WFF:
   def qubologicmarker(coeffs, subfuncs, vs, outfuncs, altoutfuncs):
     if False in vs or True in vs: return [f(*vs) for f in altoutfuncs]
     return [[QUBOLOGICMARKER, idx, (tuple(coeffs), tuple(subfuncs), tuple(outfuncs)), vs] for idx in range(len(outfuncs))]
+  def affine_output_basis(vs, source_masks, source_constants, equation_basis):
+    """Return jointly constrained affine outputs without expanding a cyclic DAG.
+
+    ``source_masks[j]`` and ``source_constants[j]`` define direct output bit
+    ``j`` as an affine function of ``vs``.  ``equation_basis`` is an
+    invertible set of ``(source_row_mask, preferred_pivot)`` combinations.
+    The WFF-to-QUBO boundary expands the marker into the selected equivalent
+    parity equations before the global XOR-basis optimizer runs.
+    """
+    source_masks = tuple(int(mask) for mask in source_masks)
+    source_constants = tuple(int(bit) for bit in source_constants)
+    equation_basis = tuple(
+      (int(mask), None if pivot is None else int(pivot))
+      for mask, pivot in equation_basis
+    )
+    if len(source_masks) != len(source_constants):
+      raise ValueError("affine output masks and constants must have equal length")
+    if len(equation_basis) != len(source_masks):
+      raise ValueError("an affine output basis must contain one row per output")
+    if all(value is True or value is False for value in vs):
+      return [
+        bool(source_constants[index] ^ sum(
+          int(vs[position])
+          for position in range(len(vs))
+          if source_masks[index] & (1 << position)
+        ) % 2)
+        for index in range(len(source_masks))
+      ]
+    # Flatten affine WFF inputs before the tokenizer gives intermediate XORs
+    # physical output symbols.  This is the support-set representation used by
+    # the offline optimizer and preserves cross-equation cancellation.
+    def freeze(value):
+      # A QUBO marker output is atomic to the surrounding affine map.  Its
+      # relation carries large coefficient and auxiliary truth-table payloads;
+      # recursively copying those payloads into a key once per output made
+      # full AES compiler-core construction consume many gigabytes.  Repeated
+      # uses retain the same WFF object within this local flattening pass.
+      if (
+          isinstance(value, list)
+          and len(value) == 4
+          and value[0] == QUBOLOGICMARKER
+      ):
+        return (QUBOLOGICMARKER, id(value))
+      if isinstance(value, (list, tuple)):
+        return tuple(freeze(item) for item in value)
+      return value
+    atoms = {}
+    input_supports = []
+    input_constants = []
+    for value in vs:
+      support = {}
+      constant = 0
+      pending = [value]
+      while pending:
+        term = pending.pop()
+        if term is False:
+          continue
+        if term is True:
+          constant ^= 1
+          continue
+        if len(term) == 2 and term[0] == NOT:
+          constant ^= 1
+          pending.append(term[1])
+          continue
+        if len(term) == 3 and term[1] in (XOR, XNOR):
+          if term[1] == XNOR:
+            constant ^= 1
+          pending.extend((term[0], term[2]))
+          continue
+        if len(term) == 4 and term[0] in (MULTIXOR, MULTIXNOR):
+          if term[0] == MULTIXNOR:
+            constant ^= 1
+          pending.extend(term[3])
+          continue
+        key = freeze(term)
+        if key in support:
+          del support[key]
+        else:
+          support[key] = term
+          atoms.setdefault(key, term)
+      input_supports.append(set(support))
+      input_constants.append(constant)
+    atom_keys = tuple(atoms)
+    atom_positions = {key: position for position, key in enumerate(atom_keys)}
+    flattened_masks = []
+    flattened_constants = []
+    for source_mask, source_constant in zip(
+        source_masks,
+        source_constants,
+    ):
+      support = set()
+      constant = source_constant
+      for input_index in range(len(vs)):
+        if not source_mask & (1 << input_index):
+          continue
+        support.symmetric_difference_update(input_supports[input_index])
+        constant ^= input_constants[input_index]
+      flattened_masks.append(sum(
+        1 << atom_positions[key] for key in support
+      ))
+      flattened_constants.append(constant)
+    vs = [atoms[key] for key in atom_keys]
+    source_masks = tuple(flattened_masks)
+    source_constants = tuple(flattened_constants)
+    specification = (source_masks, source_constants, equation_basis)
+    return [
+      [AFFINEOUTPUTBASIS, index, specification, vs]
+      for index in range(len(source_masks))
+    ]
   def logicmarker(naryfuncs, vs):
     #print([nary_func_to_num(x, 0) for x in [lambda: 0, lambda: 1]],
     #  [nary_func_to_num(x, 1) for x in [lambda a: 0, lambda a: 1-a, lambda a: a, lambda a: 1]],

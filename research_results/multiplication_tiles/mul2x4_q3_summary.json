@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.mul2x4-q3-summary.v1",
+  "relation": "complete unsigned 2-by-4 multiplication graph",
+  "result": "q(2,4) <= 3",
+  "certificate": "mul2x4_q3_cegar.json",
+  "metrics": {
+    "auxiliaries": 3,
+    "maximum_absolute_coefficient": 185,
+    "nonzero_coefficients": 103,
+    "verification": "exact exhaustive 2^15-row projected-zero check"
+  },
+  "discovery": {
+    "method": "SAT/Farkas multibit codebook CEGAR",
+    "elapsed_seconds": 591.3856434337795,
+    "exact_conflicts": 891,
+    "changed_labels_from_seed_quotient": 4
+  },
+  "status": "installed as a solver-free production certificate; no matching three-auxiliary lower bound is claimed"
+}

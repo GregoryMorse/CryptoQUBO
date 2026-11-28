@@ -1,0 +1,158 @@
+{
+  "schema": "current-paper-local-result/v1",
+  "checkpoint": {
+    "continuation": 2447,
+    "native": 2495
+  },
+  "source_commit": "68ba66eeb081eb552c317854076d279e565a65db",
+  "controlling_policy": {
+    "path": "plans/CURRENT_PAPER_LOCAL_CLOSURE_20261126.md",
+    "sha256": "e7edcd1e805ebf2a3ce38f91488ef767c78917407d7d80a3eea2acab51b28a6e"
+  },
+  "scope": {
+    "path": "plans/PAPER_COMPLETION_SCOPE_20261126_LOCAL.json",
+    "sha256": "537749eb6b17408d175076f7f6dc71a520e91e9ccea8e083ddfd172870c85239"
+  },
+  "corrected_manuscript": {
+    "current_review_tex": {
+      "path": "errata/current/anf_dnf_crypto_qubo_corrected_W19_v1.tex",
+      "sha256": "5ff60279a5855e4c48c2a674dc0c98b2f84ceea00509988f72203e4eab6272b4"
+    },
+    "current_review_pdf": {
+      "path": "errata/current/anf_dnf_crypto_qubo_corrected_W19_v1.pdf",
+      "sha256": "ae9839e45b05d4c83790bce63fc2e08c8c284d7ee6a3b0f0424bb7deb142c0b4"
+    },
+    "bibliography": {
+      "path": "errata/current/biblio_links_review_CP001_v2.bib",
+      "sha256": "8334e831da4fca47ee21da1b534ad2f493e45af4da941a6b0652f73522204327"
+    }
+  },
+  "paper_mathematics_correspondence": {
+    "path": "plans/PAPER_MATH_DELIVERY_CROSSWALK_20261116_v4.json",
+    "sha256": "761d747c8b8f8d6db1beee814273a358908cfe3e34c97162e90e6ad6c955e660"
+  },
+  "exact_AES_correspondence": {
+    "path": "reports/a01-2447-current-paper-local-aes-correspondence-v1.json",
+    "sha256": "b526b6988fcd335c9af0505bf9359568305e63272ae987324af26aa7a801d706"
+  },
+  "selected_statement_manifest": {
+    "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json",
+    "sha256": "82db2ee5c26e87a21dd1047ac9f180722981404594685f17a07108e776ad9c53"
+  },
+  "guarded_local_fresh_result": {
+    "path": "reports/a01-p07-p20-inverse34-metrics-results-v1.json",
+    "sha256": "58bceaef541288dab57101df8b7ef7b1173b27b084c0e8105149daa4edb0847d"
+  },
+  "selected_root_union": {
+    "path": "plans/PAPER_SELECTED_FINAL_ROOT_UNION_20261117_v16.json",
+    "sha256": "37476273a222011c25f2715f73ea12355653364170436a8cc15c1571dabd067c"
+  },
+  "selected_contract_statement_counts": {
+    "P01": 6,
+    "P02": 9,
+    "P03": 5,
+    "P04": 9,
+    "P05": 3,
+    "P06": 16,
+    "P07": 20,
+    "P08": 3,
+    "P09": 14,
+    "P10": 3,
+    "P11": 5,
+    "P12": 2,
+    "P13": 6,
+    "P14": 4,
+    "P15": 9,
+    "P16": 10,
+    "P17": 3,
+    "P18": 7,
+    "P19": 0,
+    "P20": 7,
+    "P21": 1,
+    "P22": 12,
+    "P23": 4,
+    "P24": 2
+  },
+  "matching_selected_fresh_count": 247,
+  "matching_guarded_terminal_log_pairs": 33,
+  "matching_active_proof_owner_source_digests": 91,
+  "older_local_validation_package": {
+    "path": "reports/a01-2402-older-validation-package-v1.json",
+    "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+  },
+  "older_selections_preserved": 62,
+  "other_selections": 185,
+  "current_documentary_limits_and_exact_scope": {
+    "D03": {
+      "path": "reports/CURRENT_D03_HISTORICAL_ILP_PROVENANCE_v1.json",
+      "sha256": "a63a6658bf56049409387d8d225be716deacc868883a90c0b57298fa84a6318e"
+    },
+    "D04": {
+      "path": "reports/CURRENT_D04_TABLE3_PROVENANCE_v1.json",
+      "sha256": "4c87f4143a703fa55c9b11bb3802690df784d7d4a5ec940d921925a62da00041"
+    },
+    "W19": {
+      "path": "reports/CURRENT_W19_COMPARISON_SCOPE_v1.json",
+      "sha256": "a05436ed8f1a7c7d6e18febd85fa72f437e097a455cae28bf192f44ddda22bd4"
+    },
+    "SHARED-W09/P21": {
+      "path": "reports/SHARED_W09_P21_PAPER_SCOPE_v1.json",
+      "sha256": "c2b157d9fdfdb2308e418bddd53be3d2a72ed98a71b5e57a8ba4d11056384bdb"
+    },
+    "P21_exact_47_clause_map": {
+      "path": "plans/PAPER_MATH_P21_FULL_CAPTION_47_CLAUSE_INDEPENDENT_MAP_20261117_v1.json",
+      "sha256": "67842335bcac4916cf4794c63d65bc9c860ea3ee7aa1a28599bd930bbd805d23"
+    },
+    "current_correction_manifest": {
+      "path": "errata/current/W19_SHA256_COMPARATOR_v1-edits.json",
+      "sha256": "c95daa2d2f0950eb0aa46e2c87477bc17aafbdda127f5a0cf24d7a49e55dfc0c"
+    }
+  },
+  "pinned_Lean_release": "leanprover/lean4:v4.35.0-rc3",
+  "pinned_Lean_commit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+  "pinned_nine_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "local_result": "assembled_from_matching_exact_machine_evidence_at_required_paper_scope",
+  "remaining_local_mathematics_or_machine_checks_identified": [],
+  "preserved_historical_flags": {
+    "full_release_final_fresh_passed": false,
+    "historical_broader_coverage": false
+  },
+  "skipped_validation": [
+    "CI",
+    "human verification",
+    "public release",
+    "protected registry acceptance"
+  ],
+  "new_proof_or_checker_jobs": 0,
+  "live_jobs": [],
+  "original_ids_closed": [],
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "retained_aes_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "goal_status": "active"
+}

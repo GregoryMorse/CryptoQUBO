@@ -1,0 +1,24 @@
+[
+  {
+    "bits": 512,
+    "method": "crt",
+    "left_bits": 256,
+    "right_bits": 256,
+    "target_sha256": "37b4d766b01f6cc75f95263e38c02fd63767d830ff0916f1e70d3f39497287ce",
+    "status": "ok",
+    "peak_rss_bytes": 463568896,
+    "wall_seconds": 27.021174699999392,
+    "variables": 10669,
+    "input_variables": 504,
+    "auxiliary_variables": 10165,
+    "linear_terms": 10656,
+    "quadratic_terms": 1251219,
+    "terms": 1261875,
+    "max_abs_coefficient": 1048592,
+    "substitution_index": 9095,
+    "constant": 2395772,
+    "build_seconds": 25.256316300015897,
+    "witness_check_seconds": 0.7436076999874786,
+    "witness_verified": true
+  }
+]

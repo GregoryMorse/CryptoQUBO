@@ -1,0 +1,46 @@
+{
+  "backend": "one modular power plus linear Mahler lift-state scan",
+  "records": [
+    {
+      "width": 128,
+      "lift_steps": 127,
+      "seconds": 0.0004737999988719821,
+      "peak_traced_bytes": 12156,
+      "lucas_one_steps": 16,
+      "verified_sample_steps": 7
+    },
+    {
+      "width": 256,
+      "lift_steps": 255,
+      "seconds": 0.0008202000753954053,
+      "peak_traced_bytes": 13364,
+      "lucas_one_steps": 0,
+      "verified_sample_steps": 7
+    },
+    {
+      "width": 1024,
+      "lift_steps": 1023,
+      "seconds": 0.0054354999447241426,
+      "peak_traced_bytes": 72508,
+      "lucas_one_steps": 31,
+      "verified_sample_steps": 7
+    },
+    {
+      "width": 2048,
+      "lift_steps": 2047,
+      "seconds": 0.020713899983093143,
+      "peak_traced_bytes": 108676,
+      "lucas_one_steps": 15,
+      "verified_sample_steps": 7
+    },
+    {
+      "width": 4096,
+      "lift_steps": 4095,
+      "seconds": 0.1209082999266684,
+      "peak_traced_bytes": 217404,
+      "lucas_one_steps": 8,
+      "verified_sample_steps": 7
+    }
+  ],
+  "scope": "semantic recurrence generation only; compact ideal-QUBO state recurrence remains to be certified"
+}

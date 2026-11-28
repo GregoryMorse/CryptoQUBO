@@ -1,0 +1,31 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049Md5RotationChallenge",
+  "solution_module": "CryptoQUBO.Palomar.CP049Md5RotationSolution",
+  "theorem_names": [
+    "CryptoQUBO.md5_rotation_seed_encodes",
+    "CryptoQUBO.md5_rotation_unary_constraint_exact",
+    "CryptoQUBO.md5_rotation_word_layout",
+    "CryptoQUBO.md5_rotation_constraints_relation",
+    "CryptoQUBO.md5_rotation_constraints_exact",
+    "CryptoQUBO.familyLeftWires._proof_2",
+    "CryptoQUBO.familyTailWires._proof_2",
+    "CryptoQUBO.familyTailWires._proof_4",
+    "CryptoQUBO.hashRotateBitIndex._proof_2",
+    "CryptoQUBO.hashRotateBitIndex._proof_4",
+    "CryptoQUBO.joinAssignment._proof_2",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.pullbackPrimaryWires._proof_2",
+    "CryptoQUBO.md5RotationUnaryConstraint._proof_1"
+  ],
+  "definition_names": [
+    "CryptoQUBO.circuitEqualityConstraint",
+    "CryptoQUBO.md5RotationConstraints",
+    "CryptoQUBO.md5RotationWordConstraint"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

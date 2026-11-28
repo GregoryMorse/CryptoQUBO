@@ -1,0 +1,12 @@
+# CryptoQUBO fixed-modulus QUBO catalog (generated; do not edit)
+# Source of truth: qubo_mod_n_eq_k_compact_bounded.json
+# entries=8 fixed_product=8 square=0
+# fixed: n k L/R radix; square: n square X/Y radix
+n=23 k=1 L=(1,6,12,1,1,1,1) R=(1,2,3,6,11) vars=12 aux=1 max|Q|=2
+n=25 k=1 L=(1,6,12,1,1,1,1,2) R=(1,2,3,6,11,2) vars=14 aux=0 max|Q|=8
+n=27 k=1 L=(1,6,12,1,1,1,1,4) R=(1,2,3,6,11,4) vars=14 aux=0 max|Q|=4
+n=29 k=1 L=(1,6,12,1,1,1,1,4,2) R=(1,2,3,6,11,4,2) vars=16 aux=0 max|Q|=71
+n=31 k=1 L=(1,6,12,1,1,1,1,4,4) R=(1,2,3,6,11,4,4) vars=16 aux=0 max|Q|=512
+n=47 k=1 L=(1,6,12,1,1,1,1,4,2,18) R=(1,2,3,6,11,4,2,18) vars=18 aux=0 max|Q|=134
+n=53 k=1 L=(1,6,12,1,1,1,1,4,2,18,6) R=(1,2,3,6,11,4,2,18,6) vars=20 aux=0 max|Q|=37
+n=59 k=1 L=(1,6,12,1,1,1,1,4,2,18,12) R=(1,2,3,6,11,4,2,18,12) vars=20 aux=0 max|Q|=480

@@ -1,0 +1,44 @@
+{
+  "metric": "total_variables",
+  "memory_limit_bytes": 2147483648,
+  "blocksize": 1,
+  "witness_verified_for_every_numeric_result": true,
+  "bits": [
+    64,
+    128,
+    256
+  ],
+  "methods": {
+    "difference_squares": [858, 2680, null],
+    "crt_square": [930, 2893, null],
+    "crt": [1247, 2981, 7726],
+    "karatsuba": [1223, 3813, 11676],
+    "toom2": [1577, 4573, 13275],
+    "toom3_cook": [1930, 4932, 13573],
+    "toom3_gmp": [1877, 5195, 14913],
+    "toom4_cook": [2900, 6348, 15330],
+    "toom4": [2412, 5873, 15618],
+    "gradeschool": [1320, 4791, 17988],
+    "montgomery": [1971, null, null]
+  },
+  "limited_methods": {
+    "difference_squares": [256],
+    "crt_square": [256],
+    "montgomery": [128, 256]
+  },
+  "empirical_exponent_64_to_256": {
+    "gradeschool": 1.8842124772,
+    "karatsuba": 1.6275249035,
+    "toom2": 1.5367286479,
+    "toom3_gmp": 1.4950349769,
+    "toom3_cook": 1.4070334390,
+    "toom4": 1.3474539526,
+    "toom4_cook": 1.2011164458,
+    "crt": 1.3156301062
+  },
+  "raw_results": [
+    "factoring_qubo_benchmarks_64_full.json",
+    "factoring_qubo_benchmarks_128_full.json",
+    "factoring_qubo_benchmarks_256_full.json"
+  ]
+}

@@ -1,0 +1,93 @@
+module
+public import CryptoQUBO.LinuxInverse34SourceCertificateData
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34SourceCertificateMapChunk0 : (optimizedInverse34SourceTermsChunk00).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk0 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk1 : (optimizedInverse34SourceTermsChunk01).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk1 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk2 : (optimizedInverse34SourceTermsChunk02).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk2 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk3 : (optimizedInverse34SourceTermsChunk03).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk3 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk4 : (optimizedInverse34SourceTermsChunk04).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk4 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk5 : (optimizedInverse34SourceTermsChunk05).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk5 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk6 : (optimizedInverse34SourceTermsChunk06).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk6 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk7 : (optimizedInverse34SourceTermsChunk07).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk7 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk8 : (optimizedInverse34SourceTermsChunk08).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk8 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk9 : (optimizedInverse34SourceTermsChunk09).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk9 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk10 : (optimizedInverse34SourceTermsChunk10).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk10 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk11 : (optimizedInverse34SourceTermsChunk11).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk11 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk12 : (optimizedInverse34SourceTermsChunk12).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk12 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk13 : (optimizedInverse34SourceTermsChunk13).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk13 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk14 : (optimizedInverse34SourceTermsChunk14).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk14 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk15 : (optimizedInverse34SourceTermsChunk15).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk15 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapChunk16 : (optimizedInverse34SourceTermsChunk16).map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0InputChunk16 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateMapProof : optimizedInverse34SourceTerms.map xagSparseOfTerm = optimizedInverse34SourceCertificateNode0Input := by
+  unfold optimizedInverse34SourceTerms optimizedInverse34SourceCertificateNode0Input
+  simp only [List.map_append]
+  rewrite [optimizedInverse34SourceCertificateMapChunk0, optimizedInverse34SourceCertificateMapChunk1, optimizedInverse34SourceCertificateMapChunk2, optimizedInverse34SourceCertificateMapChunk3, optimizedInverse34SourceCertificateMapChunk4, optimizedInverse34SourceCertificateMapChunk5, optimizedInverse34SourceCertificateMapChunk6, optimizedInverse34SourceCertificateMapChunk7, optimizedInverse34SourceCertificateMapChunk8, optimizedInverse34SourceCertificateMapChunk9, optimizedInverse34SourceCertificateMapChunk10, optimizedInverse34SourceCertificateMapChunk11, optimizedInverse34SourceCertificateMapChunk12, optimizedInverse34SourceCertificateMapChunk13, optimizedInverse34SourceCertificateMapChunk14, optimizedInverse34SourceCertificateMapChunk15, optimizedInverse34SourceCertificateMapChunk16]
+  rfl
+
+private theorem optimizedInverse34SourceCertificateLengthProof : optimizedInverse34SourceCertificateNode0Input.length = 2168 := by
+  rfl
+
+private theorem optimizedInverse34SourceCertificateRunsProof : xagSparseMergeRuns optimizedInverse34SourceCertificateNode0Sorted = optimizedInverse34CertificateCanonical := by
+  rfl
+
+#print axioms optimizedInverse34SourceCertificateMapChunk0
+#print axioms optimizedInverse34SourceCertificateMapChunk1
+#print axioms optimizedInverse34SourceCertificateMapChunk2
+#print axioms optimizedInverse34SourceCertificateMapChunk3
+#print axioms optimizedInverse34SourceCertificateMapChunk4
+#print axioms optimizedInverse34SourceCertificateMapChunk5
+#print axioms optimizedInverse34SourceCertificateMapChunk6
+#print axioms optimizedInverse34SourceCertificateMapChunk7
+#print axioms optimizedInverse34SourceCertificateMapChunk8
+#print axioms optimizedInverse34SourceCertificateMapChunk9
+#print axioms optimizedInverse34SourceCertificateMapChunk10
+#print axioms optimizedInverse34SourceCertificateMapChunk11
+#print axioms optimizedInverse34SourceCertificateMapChunk12
+#print axioms optimizedInverse34SourceCertificateMapChunk13
+#print axioms optimizedInverse34SourceCertificateMapChunk14
+#print axioms optimizedInverse34SourceCertificateMapChunk15
+#print axioms optimizedInverse34SourceCertificateMapChunk16
+#print axioms optimizedInverse34SourceCertificateMapProof
+#print axioms optimizedInverse34SourceCertificateLengthProof
+#print axioms optimizedInverse34SourceCertificateRunsProof
+end CryptoQUBO

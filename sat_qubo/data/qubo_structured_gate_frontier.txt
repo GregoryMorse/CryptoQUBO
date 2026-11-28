@@ -1,0 +1,66 @@
+# Structured Boolean gate QUBO frontier (generated)
+# direct: globally exact zero-private-aux optimum; cap entries use the best verified technology cell
+n=2 family=and K=(2,) | direct=Q=2,nnz=5; Q<=2:aux=0,Q=2,proven=1; Q<=4:aux=0,Q=2,proven=1; Q<=8:aux=0,Q=2,proven=1; Q<=16:aux=0,Q=2,proven=1
+n=2 family=or K=(1, 2) | direct=Q=2,nnz=5; Q<=2:aux=0,Q=2,proven=1; Q<=4:aux=0,Q=2,proven=1; Q<=8:aux=0,Q=2,proven=1; Q<=16:aux=0,Q=2,proven=1
+n=2 family=xor K=(1,) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=4,proven=1; Q<=8:aux=1,Q=4,proven=1; Q<=16:aux=1,Q=4,proven=1
+n=2 family=xnor K=(0, 2) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=4,proven=1; Q<=8:aux=1,Q=4,proven=1; Q<=16:aux=1,Q=4,proven=1
+n=2 family=minority K=(0,) | direct=Q=2,nnz=5; Q<=2:aux=0,Q=2,proven=1; Q<=4:aux=0,Q=2,proven=1; Q<=8:aux=0,Q=2,proven=1; Q<=16:aux=0,Q=2,proven=1
+n=3 family=and K=(3,) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=3 family=or K=(1, 2, 3) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=3 family=xor K=(1, 3) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=4,proven=1; Q<=8:aux=1,Q=4,proven=1; Q<=16:aux=1,Q=4,proven=1
+n=3 family=xnor K=(0, 2) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=4,proven=1; Q<=8:aux=1,Q=4,proven=1; Q<=16:aux=1,Q=4,proven=1
+n=3 family=majority K=(2, 3) | direct=Q=2,nnz=9; Q<=2:aux=0,Q=2,proven=1; Q<=4:aux=0,Q=2,proven=1; Q<=8:aux=0,Q=2,proven=1; Q<=16:aux=0,Q=2,proven=1
+n=3 family=minority K=(0, 1) | direct=Q=2,nnz=9; Q<=2:aux=0,Q=2,proven=1; Q<=4:aux=0,Q=2,proven=1; Q<=8:aux=0,Q=2,proven=1; Q<=16:aux=0,Q=2,proven=1
+n=3 family=exact_middle K=(1,) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=2,Q=3,proven=1; Q<=8:aux=2,Q=3,proven=1; Q<=16:aux=2,Q=3,proven=1
+n=3 family=nontrivial_range K=(1, 2) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=3 family=popcount_mod3_0 K=(0, 3) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=4 family=and K=(4,) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=4 family=or K=(1, 2, 3, 4) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=4 family=xor K=(1, 3) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=2,Q=4,proven=1; Q<=8:aux=2,Q=4,proven=1; Q<=16:aux=2,Q=4,proven=1
+n=4 family=xnor K=(0, 2, 4) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=2,Q=4,proven=1; Q<=8:aux=2,Q=4,proven=1; Q<=16:aux=2,Q=4,proven=1
+n=4 family=majority K=(2, 3, 4) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=4 family=minority K=(0, 1) | direct=unsat; Q<=2:aux=1,Q=2,proven=1; Q<=4:aux=1,Q=2,proven=1; Q<=8:aux=1,Q=2,proven=1; Q<=16:aux=1,Q=2,proven=1
+n=4 family=exact_middle K=(2,) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=2,Q=3,proven=1; Q<=8:aux=2,Q=3,proven=1; Q<=16:aux=2,Q=3,proven=1
+n=4 family=nontrivial_range K=(1, 2, 3) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=3,Q=2,proven=1; Q<=8:aux=3,Q=2,proven=1; Q<=16:aux=3,Q=2,proven=1
+n=4 family=popcount_mod3_0 K=(0, 3) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=3,Q=3,proven=1; Q<=8:aux=3,Q=3,proven=1; Q<=16:aux=3,Q=3,proven=1
+n=4 family=popcount_mod3_1 K=(1, 4) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=3,Q=3,proven=1; Q<=8:aux=3,Q=3,proven=1; Q<=16:aux=3,Q=3,proven=1
+n=5 family=and K=(5,) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=5 family=or K=(1, 2, 3, 4, 5) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=5 family=xor K=(1, 3, 5) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=2,Q=4,proven=1; Q<=8:aux=2,Q=4,proven=1; Q<=16:aux=2,Q=4,proven=1
+n=5 family=xnor K=(0, 2, 4) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=2,Q=4,proven=1; Q<=8:aux=2,Q=4,proven=1; Q<=16:aux=2,Q=4,proven=1
+n=5 family=majority K=(3, 4, 5) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=3,proven=1; Q<=8:aux=1,Q=3,proven=1; Q<=16:aux=1,Q=3,proven=1
+n=5 family=minority K=(0, 1, 2) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=1,Q=3,proven=1; Q<=8:aux=1,Q=3,proven=1; Q<=16:aux=1,Q=3,proven=1
+n=5 family=exact_middle K=(2,) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=3,Q=3,proven=1; Q<=8:aux=3,Q=3,proven=1; Q<=16:aux=3,Q=3,proven=1
+n=5 family=nontrivial_range K=(1, 2, 3, 4) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=3,Q=2,proven=1; Q<=8:aux=3,Q=2,proven=1; Q<=16:aux=3,Q=2,proven=1
+n=5 family=popcount_mod3_0 K=(0, 3) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=3,Q=3,proven=1; Q<=8:aux=3,Q=3,proven=1; Q<=16:aux=3,Q=3,proven=1
+n=5 family=popcount_mod3_1 K=(1, 4) | direct=unsat; Q<=2:aux=5,Q=2,proven=0; Q<=4:aux=4,Q=3,proven=1; Q<=8:aux=4,Q=3,proven=1; Q<=16:aux=4,Q=3,proven=1
+n=6 family=and K=(6,) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=2,Q=3,proven=1; Q<=8:aux=2,Q=3,proven=1; Q<=16:aux=2,Q=3,proven=1
+n=6 family=or K=(1, 2, 3, 4, 5, 6) | direct=unsat; Q<=2:aux=3,Q=2,proven=1; Q<=4:aux=2,Q=3,proven=1; Q<=8:aux=2,Q=3,proven=1; Q<=16:aux=2,Q=3,proven=1
+n=6 family=xor K=(1, 3, 5) | direct=unsat; Q<=2:aux=6,Q=2,proven=0; Q<=4:aux=4,Q=4,proven=0; Q<=8:aux=3,Q=8,proven=0; Q<=16:aux=2,Q=16,proven=0
+n=6 family=xnor K=(0, 2, 4, 6) | direct=unsat; Q<=2:aux=6,Q=2,proven=0; Q<=4:aux=4,Q=4,proven=0; Q<=8:aux=3,Q=8,proven=0; Q<=16:aux=2,Q=16,proven=0
+n=6 family=majority K=(3, 4, 5, 6) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=6 family=minority K=(0, 1, 2) | direct=unsat; Q<=2:aux=2,Q=2,proven=1; Q<=4:aux=2,Q=2,proven=1; Q<=8:aux=2,Q=2,proven=1; Q<=16:aux=2,Q=2,proven=1
+n=6 family=exact_middle K=(3,) | direct=unsat; Q<=2:aux=5,Q=2,proven=0; Q<=4:aux=3,Q=4,proven=1; Q<=8:aux=3,Q=4,proven=1; Q<=16:aux=3,Q=4,proven=1
+n=6 family=nontrivial_range K=(1, 2, 3, 4, 5) | direct=unsat; Q<=2:aux=4,Q=2,proven=1; Q<=4:aux=4,Q=2,proven=1; Q<=8:aux=4,Q=2,proven=1; Q<=16:aux=4,Q=2,proven=1
+n=6 family=popcount_mod3_0 K=(0, 3, 6) | direct=unsat; Q<=2:aux=18,Q=2,proven=0; Q<=4:aux=4,Q=4,proven=0; Q<=8:aux=4,Q=4,proven=0; Q<=16:aux=4,Q=4,proven=0
+n=6 family=popcount_mod3_1 K=(1, 4) | direct=unsat; Q<=2:aux=6,Q=2,proven=0; Q<=4:aux=4,Q=4,proven=0; Q<=8:aux=4,Q=4,proven=0; Q<=16:aux=4,Q=4,proven=0
+n=7 family=and K=(7,) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=3,proven=0; Q<=8:aux=7,Q=3,proven=0; Q<=16:aux=7,Q=3,proven=0
+n=7 family=or K=(1, 2, 3, 4, 5, 6, 7) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=2,proven=0; Q<=8:aux=7,Q=2,proven=0; Q<=16:aux=7,Q=2,proven=0
+n=7 family=xor K=(1, 3, 5, 7) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=4,proven=0; Q<=8:aux=3,Q=8,proven=0; Q<=16:aux=2,Q=16,proven=0
+n=7 family=xnor K=(0, 2, 4, 6) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=4,proven=0; Q<=8:aux=3,Q=8,proven=0; Q<=16:aux=2,Q=16,proven=0
+n=7 family=majority K=(4, 5, 6, 7) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=3,proven=0; Q<=8:aux=7,Q=3,proven=0; Q<=16:aux=7,Q=3,proven=0
+n=7 family=minority K=(0, 1, 2, 3) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=3,proven=0; Q<=8:aux=7,Q=3,proven=0; Q<=16:aux=7,Q=3,proven=0
+n=7 family=exact_middle K=(3,) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=3,proven=0; Q<=8:aux=7,Q=3,proven=0; Q<=16:aux=7,Q=3,proven=0
+n=7 family=nontrivial_range K=(1, 2, 3, 4, 5, 6) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=3,proven=0; Q<=8:aux=7,Q=3,proven=0; Q<=16:aux=7,Q=3,proven=0
+n=7 family=popcount_mod3_0 K=(0, 3, 6) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=4,proven=0; Q<=8:aux=7,Q=4,proven=0; Q<=16:aux=7,Q=4,proven=0
+n=7 family=popcount_mod3_1 K=(1, 4, 7) | direct=unsat; Q<=2:aux=21,Q=2,proven=0; Q<=4:aux=7,Q=4,proven=0; Q<=8:aux=7,Q=4,proven=0; Q<=16:aux=7,Q=4,proven=0
+n=8 family=and K=(8,) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=3,proven=0; Q<=8:aux=8,Q=3,proven=0; Q<=16:aux=8,Q=3,proven=0
+n=8 family=or K=(1, 2, 3, 4, 5, 6, 7, 8) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=2,proven=0; Q<=8:aux=8,Q=2,proven=0; Q<=16:aux=8,Q=2,proven=0
+n=8 family=xor K=(1, 3, 5, 7) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=4,proven=0; Q<=8:aux=4,Q=8,proven=0; Q<=16:aux=3,Q=16,proven=0
+n=8 family=xnor K=(0, 2, 4, 6, 8) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=4,proven=0; Q<=8:aux=4,Q=8,proven=0; Q<=16:aux=3,Q=16,proven=0
+n=8 family=majority K=(4, 5, 6, 7, 8) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=3,proven=0; Q<=8:aux=8,Q=3,proven=0; Q<=16:aux=8,Q=3,proven=0
+n=8 family=minority K=(0, 1, 2, 3) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=3,proven=0; Q<=8:aux=8,Q=3,proven=0; Q<=16:aux=8,Q=3,proven=0
+n=8 family=exact_middle K=(4,) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=3,proven=0; Q<=8:aux=8,Q=3,proven=0; Q<=16:aux=8,Q=3,proven=0
+n=8 family=nontrivial_range K=(1, 2, 3, 4, 5, 6, 7) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=3,proven=0; Q<=8:aux=8,Q=3,proven=0; Q<=16:aux=8,Q=3,proven=0
+n=8 family=popcount_mod3_0 K=(0, 3, 6) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=4,proven=0; Q<=8:aux=8,Q=4,proven=0; Q<=16:aux=8,Q=4,proven=0
+n=8 family=popcount_mod3_1 K=(1, 4, 7) | direct=unsat; Q<=2:aux=24,Q=2,proven=0; Q<=4:aux=8,Q=4,proven=0; Q<=8:aux=8,Q=4,proven=0; Q<=16:aux=8,Q=4,proven=0

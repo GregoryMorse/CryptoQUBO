@@ -1,0 +1,37 @@
+{
+  "schema": "W19-SHA256-comparator-exact-redline/v1",
+  "prior_tex": {
+    "path": "errata/current/anf_dnf_crypto_qubo_corrected_TABLE3_v1.tex",
+    "sha256": "dd9529980560c4579cc73e7761a2d971c65074c87319cfcceb6395753447e85a"
+  },
+  "corrected_tex": {
+    "path": "errata/current/anf_dnf_crypto_qubo_corrected_W19_v1.tex",
+    "sha256": "5ff60279a5855e4c48c2a674dc0c98b2f84ceea00509988f72203e4eab6272b4"
+  },
+  "primary_source": {
+    "path": "sources/primary-comparators-R10/algorithms-15-00033.pdf",
+    "sha256": "48d37c974602e5218d6fdb549f1167e1a80673462cd4cee8e5de693b7b26d4ee"
+  },
+  "source_locators": [
+    "section 3.3, Eq. (48) count",
+    "Table 5, SHA-256 column"
+  ],
+  "exact_ordered_changes": [
+    {
+      "locator": "S1.p10 comparator description",
+      "before": "The reported $B=6$ SHA-256 count is below the cited linear-system count.",
+      "after": "The reported $B=6$ SHA-256 count is below the cited table total."
+    },
+    {
+      "locator": "S4.SS2.p4 comparator source and convention",
+      "before": "Table~5 of Ref.~\\cite{a15020033} reports $47808$ for SHA-256. The counts are reported under their respective encoding conventions.",
+      "after": "Ref.~\\cite{a15020033} gives $47808$ in Table~5 and $46080$ for Eq.~(48) in Sec.~3.3. This comparison uses the table total."
+    },
+    {
+      "locator": "S5.p2 comparator description",
+      "before": "The reported $B=6$ SHA-256 count is smaller than the cited linear-system count.",
+      "after": "The reported $B=6$ SHA-256 count is smaller than the cited table total."
+    }
+  ],
+  "table3_values_changed": false
+}

@@ -1,0 +1,75 @@
+{
+  "format": "cryptoqubo.checksum-collective-cegar.v1",
+  "status": "master_infeasible",
+  "certificate": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_parity_20260804.json",
+  "initial_probe": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_parity_residual_20260804.json",
+  "runtime_seconds": 6.487121820449829,
+  "iterations_completed": 5,
+  "distinct_codebooks": 4,
+  "final_cut_bank_rows": 243,
+  "history": [
+    {
+      "iteration": 1,
+      "cut_bank_rows": 53,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.16817641258239746,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_master_i1.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_residual_i1.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 53,
+      "new_dual_support_rows": 51,
+      "new_invalid_margin_rows": 50,
+      "new_valid_nonnegative_rows": 1,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 2,
+      "cut_bank_rows": 104,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.3382284641265869,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_master_i2.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_residual_i2.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 53,
+      "new_dual_support_rows": 47,
+      "new_invalid_margin_rows": 47,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 3,
+      "cut_bank_rows": 151,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.37424564361572266,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_master_i3.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_residual_i3.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 55,
+      "new_dual_support_rows": 45,
+      "new_invalid_margin_rows": 45,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 4,
+      "cut_bank_rows": 196,
+      "master_status": "sat",
+      "master_runtime_seconds": 0.6856696605682373,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_master_i4.json",
+      "residual": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_residual_i4.json",
+      "sample_margin": -0.0,
+      "dual_support_rows": 54,
+      "new_dual_support_rows": 47,
+      "new_invalid_margin_rows": 47,
+      "new_valid_nonnegative_rows": 0,
+      "single_row_span_collisions": 0
+    },
+    {
+      "iteration": 5,
+      "cut_bank_rows": 243,
+      "master_status": "infeasible",
+      "master_runtime_seconds": 0.374439001083374,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_collective_cegar_20260804/p41_q2_master_i5.json"
+    }
+  ]
+}

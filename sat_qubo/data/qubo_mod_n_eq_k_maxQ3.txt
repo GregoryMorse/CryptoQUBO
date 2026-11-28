@@ -1,0 +1,24 @@
+# Verified atomic unit leaves, aux=0, literal max|Q|<=3 (generated)
+# Separate coefficient-capped tradeoff table; main vars-first catalog unchanged.
+n=2 k=1 L=(1,) R=(1,) vars=2 aux=0 max|Q|=1 nnz=2 L1=2 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=3 k=1 L=(1, 2) R=(1, 2) vars=4 aux=0 max|Q|=1 nnz=5 L1=5 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=4 k=1 L=(1, 3) R=(1, 3) vars=4 aux=0 max|Q|=1 nnz=5 L1=5 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=5 k=1 L=(1, 1, 3) R=(1, 1, 3) vars=6 aux=0 max|Q|=1 nnz=13 L1=13 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=7 k=1 L=(1, 2, 4) R=(1, 2, 4) vars=6 aux=0 max|Q|=2 nnz=10 L1=13 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=8 k=1 L=(1, 2, 5) R=(1, 3, 4) vars=6 aux=0 max|Q|=1 nnz=15 L1=15 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=9 k=1 L=(1, 4, 7) R=(2, 5, 8) vars=6 aux=0 max|Q|=2 nnz=10 L1=14 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=11 k=1 L=(1, 1, 3, 6) R=(1, 1, 3, 6) vars=8 aux=0 max|Q|=2 nnz=20 L1=28 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=13 k=1 L=(1, 2, 4, 6) R=(1, 2, 4, 6) vars=8 aux=0 max|Q|=2 nnz=24 L1=34 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=16 k=1 L=(1, 2, 5, 8) R=(1, 8, 11, 12) vars=8 aux=0 max|Q|=2 nnz=12 L1=14 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=17 k=1 L=(1, 1, 3, 4, 8) R=(1, 1, 3, 4, 8) vars=10 aux=0 max|Q|=2 nnz=38 L1=56 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=19 k=1 L=(1, 1, 3, 4, 10) R=(1, 2, 2, 6, 8) vars=10 aux=0 max|Q|=2 nnz=42 L1=62 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=23 k=1 L=(1, 8, 10, 18, 17, 16, 8, 13) R=(3, 1, 5, 21, 17, 10, 9) vars=15 aux=0 max|Q|=2 nnz=70 L1=103 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k_maxQ2.json
+n=27 k=1 L=(26, 1, 24, 3, 18, 9) R=(26, 1, 24, 3, 18, 9) vars=12 aux=0 max|Q|=2 nnz=40 L1=62 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k_maxQ2.json
+n=32 k=1 L=(1, 2, 4, 8, 16) R=(8, 9, 10, 12, 16) vars=10 aux=0 max|Q|=2 nnz=13 L1=18 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=64 k=1 L=(1, 2, 4, 8, 16, 32) R=(8, 12, 16, 19, 22, 32) vars=12 aux=0 max|Q|=2 nnz=17 L1=23 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=81 k=1 L=(49, 79, 78, 78, 9, 9, 27, 27) R=(23, 47, 12, 12, 18, 18, 54, 54, 63, 54, 27, 27, 54) vars=21 aux=0 max|Q|=2 nnz=56 L1=87 status=best-registered-verified source=solver-free:direct_power_three_affine_unit_product_qubo_q2(4,wrapper_ready=True)+exact-two-port-adapter
+n=128 k=1 L=(1, 2, 4, 8, 16, 32, 64, 64) R=(42, 52, 56, 16, 32, 64, 29) vars=15 aux=0 max|Q|=2 nnz=27 L1=39 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=256 k=1 L=(163, 86, 204, 200, 240, 224, 192, 128, 64, 128) R=(11, 254, 4, 248, 16, 32, 64, 128) vars=18 aux=0 max|Q|=2 nnz=36 L1=54 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=512 k=1 L=(1, 170, 204, 56, 240, 480, 448, 384, 256, 256, 384, 448, 256) R=(1, 2, 4, 8, 16, 32, 64, 128, 256) vars=22 aux=0 max|Q|=3 nnz=51 L1=84 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=1024 k=1 L=(853, 682, 820, 456, 784, 32, 64, 896, 768, 512, 256, 384, 512, 768, 64, 512) R=(3, 1022, 4, 8, 16, 32, 64, 128, 256, 512) vars=26 aux=0 max|Q|=3 nnz=75 L1=112 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json
+n=2048 k=1 L=(1, 682, 1228, 1592, 240, 992, 1984, 1920, 1792, 1536, 1024, 448, 384, 256, 1536, 1024, 1280, 1024, 512, 1024) R=(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024) vars=31 aux=0 max|Q|=3 nnz=93 L1=150 status=best-registered-verified source=verified-catalog:qubo_mod_n_eq_k.json

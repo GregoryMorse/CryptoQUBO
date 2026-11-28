@@ -1,0 +1,33 @@
+{
+  "format": "cryptoqubo.catalog-template-transfer.v1",
+  "target_modulus": 23,
+  "records": [
+    {
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_transfer_20260815_wide/p23_from_p128_candidate_0.json",
+      "source_modulus": 128,
+      "left_width": 8,
+      "right_width": 7,
+      "zero_support": 64,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 29.153333552996628
+    },
+    {
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_transfer_20260815_wide/p23_from_p256_candidate_0.json",
+      "source_modulus": 256,
+      "left_width": 10,
+      "right_width": 8,
+      "zero_support": 128,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 165.40404562899494
+    }
+  ],
+  "sat": false
+}

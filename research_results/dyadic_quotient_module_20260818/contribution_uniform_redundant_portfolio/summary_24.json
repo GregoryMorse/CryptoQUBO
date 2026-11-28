@@ -1,0 +1,11 @@
+{
+  "format": "cryptoqubo.dyadic-uniform-redundant-shard.v1",
+  "shard_index": 24,
+  "shard_count": 32,
+  "candidate_count": 672,
+  "tested": 21,
+  "sat": 0,
+  "infeasible": 0,
+  "unknown": 21,
+  "elapsed_seconds": 338.07925023301505
+}

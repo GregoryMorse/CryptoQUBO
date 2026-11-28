@@ -1,0 +1,267 @@
+{
+  "format": "cryptoqubo.parity-companion-q2-cell-census.v1",
+  "scope": "complete unordered pairs of 3-input Boolean companion functions, both parity phases, modulo safe input permutations",
+  "physical_variables": 6,
+  "coefficient_bound": 2,
+  "unordered_companion_pairs_per_phase": 32896,
+  "safe_pair_classes_per_phase": 6616,
+  "total_exact_jobs": 13232,
+  "sat_classes": 5,
+  "unsat_classes": 13227,
+  "unknown_classes": 0,
+  "sat_records": [
+    {
+      "companion_codes": [
+        142,
+        142
+      ],
+      "parity_complement": false,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0006349370232783258,
+      "nodes": 0.0,
+      "coefficient_vector": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        -2,
+        2,
+        -2,
+        -2,
+        -2,
+        2,
+        -2,
+        -2,
+        -2,
+        2,
+        2,
+        -2,
+        -2,
+        0
+      ],
+      "nnz": 20,
+      "L1": 36,
+      "safe_orbit_members": [
+        [
+          142,
+          142
+        ],
+        [
+          178,
+          178
+        ],
+        [
+          212,
+          212
+        ]
+      ],
+      "safe_orbit_size": 3
+    },
+    {
+      "companion_codes": [
+        142,
+        178
+      ],
+      "parity_complement": false,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007299490389414132,
+      "nodes": 0.0,
+      "coefficient_vector": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        2,
+        -2,
+        -2,
+        -2,
+        0,
+        -2,
+        2,
+        0,
+        2,
+        -2,
+        -2,
+        -2,
+        0
+      ],
+      "nnz": 16,
+      "L1": 28,
+      "safe_orbit_members": [
+        [
+          142,
+          178
+        ],
+        [
+          142,
+          212
+        ],
+        [
+          178,
+          212
+        ]
+      ],
+      "safe_orbit_size": 3
+    },
+    {
+      "companion_codes": [
+        142,
+        232
+      ],
+      "parity_complement": false,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007953380118124187,
+      "nodes": 0.0,
+      "coefficient_vector": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        -2,
+        -2,
+        0,
+        0,
+        -2,
+        -2,
+        -2,
+        2,
+        -2,
+        -2,
+        2,
+        0
+      ],
+      "nnz": 16,
+      "L1": 28,
+      "safe_orbit_members": [
+        [
+          142,
+          232
+        ],
+        [
+          178,
+          232
+        ],
+        [
+          212,
+          232
+        ]
+      ],
+      "safe_orbit_size": 3
+    },
+    {
+      "companion_codes": [
+        232,
+        232
+      ],
+      "parity_complement": false,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0006560180336236954,
+      "nodes": 0.0,
+      "coefficient_vector": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        -2,
+        -2,
+        -2,
+        2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        -2,
+        2,
+        2,
+        0
+      ],
+      "nnz": 20,
+      "L1": 36,
+      "safe_orbit_members": [
+        [
+          232,
+          232
+        ]
+      ],
+      "safe_orbit_size": 1
+    },
+    {
+      "companion_codes": [
+        43,
+        212
+      ],
+      "parity_complement": true,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0013096749898977578,
+      "nodes": 0.0,
+      "coefficient_vector": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -2,
+        -2,
+        2,
+        -2,
+        2,
+        2,
+        -2,
+        2,
+        -2,
+        -2,
+        2,
+        -2,
+        -2,
+        2,
+        2
+      ],
+      "nnz": 22,
+      "L1": 38,
+      "safe_orbit_members": [
+        [
+          43,
+          212
+        ],
+        [
+          77,
+          178
+        ],
+        [
+          113,
+          142
+        ]
+      ],
+      "safe_orbit_size": 3
+    }
+  ],
+  "full_shards": "research_results\\circuit_synthesis\\parity_companion_q2_cells"
+}

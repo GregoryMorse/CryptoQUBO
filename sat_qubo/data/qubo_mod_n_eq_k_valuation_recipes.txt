@@ -1,0 +1,21 @@
+# On-demand dyadic valuation recipes; overlapping affine ports, not disjoint radix entries.
+# These are NON-UNIT targets. They do not establish a linear unit-inverse compiler.
+# No expanded coefficient vectors are cached. maxQ excludes the energy constant.
+n=64 k=2 shared_vars=11 aux=0 maxQ=2 quadratic=14 degree=10 4maxh=4 4maxJ=2 parent=2^5 t=1 proof=components+full_cube routing=affine_branch polarity=maxQ2
+n=64 k=4 shared_vars=15 aux=0 maxQ=3 quadratic=23 degree=9 4maxh=4 4maxJ=2 parent=2^4 t=2 proof=components+full_cube routing=affine_branch
+n=128 k=2 shared_vars=13 aux=0 maxQ=2 quadratic=17 degree=12 4maxh=5 4maxJ=2 parent=2^6 t=1 proof=components+full_cube routing=affine_branch polarity=maxQ2
+n=128 k=4 shared_vars=18 aux=0 maxQ=3 quadratic=29 degree=11 4maxh=5 4maxJ=2 parent=2^5 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=256 k=2 shared_vars=16 aux=0 maxQ=2 quadratic=26 degree=14 4maxh=6 4maxJ=2 parent=2^7 t=1 proof=components+full_cube routing=affine_branch polarity=maxQ2
+n=256 k=4 shared_vars=21 aux=0 maxQ=3 quadratic=35 degree=13 4maxh=6 4maxJ=2 parent=2^6 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=512 k=2 shared_vars=20 aux=0 maxQ=2 quadratic=37 degree=18 4maxh=6 4maxJ=2 parent=2^8 t=1 proof=components+all_semantic_witnesses routing=affine_branch polarity=maxQ2
+n=1024 k=2 shared_vars=25 aux=0 maxQ=2 quadratic=51 degree=22 4maxh=8 4maxJ=2 parent=2^9 t=1 proof=components+all_semantic_witnesses routing=affine_branch polarity=maxQ2
+n=512 k=4 shared_vars=26 aux=0 maxQ=3 quadratic=50 degree=17 4maxh=7 4maxJ=2 parent=2^7 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=1024 k=4 shared_vars=32 aux=0 maxQ=3 quadratic=67 degree=21 4maxh=9 4maxJ=2 parent=2^8 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=2048 k=2 shared_vars=31 aux=0 maxQ=2 quadratic=67 degree=28 4maxh=9 4maxJ=2 parent=2^10 t=1 proof=components+all_semantic_witnesses routing=affine_branch polarity=maxQ2
+n=2048 k=4 shared_vars=40 aux=0 maxQ=3 quadratic=90 degree=27 4maxh=11 4maxJ=2 parent=2^9 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=4096 k=2 shared_vars=38 aux=0 maxQ=2 quadratic=91 degree=34 4maxh=8 4maxJ=2 parent=2^11 t=1 proof=components+all_semantic_witnesses routing=affine_branch polarity=maxQ2
+n=4096 k=4 shared_vars=49 aux=0 maxQ=3 quadratic=115 degree=33 4maxh=14 4maxJ=2 parent=2^10 t=2 proof=components+all_semantic_witnesses routing=affine_branch
+n=8192 k=2 shared_vars=46 aux=0 maxQ=6 quadratic=165 degree=42 4maxh=20 4maxJ=6 parent=2^12 t=1 proof=components+all_semantic_witnesses routing=affine_branch
+n=16384 k=2 shared_vars=57 aux=0 maxQ=18 quadratic=334 degree=54 4maxh=26 4maxJ=18 parent=2^13 t=1 proof=components+all_semantic_witnesses routing=affine_branch
+n=32768 k=2 shared_vars=68 aux=0 maxQ=6 quadratic=222 degree=62 4maxh=30 4maxJ=6 parent=2^14 t=1 proof=components+all_semantic_witnesses routing=affine_branch
+n=65536 k=2 shared_vars=81 aux=0 maxQ=8 quadratic=358 degree=74 4maxh=36 4maxJ=8 parent=2^15 t=1 proof=components+all_semantic_witnesses routing=affine_branch

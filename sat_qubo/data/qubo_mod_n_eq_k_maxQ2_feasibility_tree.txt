@@ -1,0 +1,90 @@
+# CryptoQUBO modular feasibility master tree (generated; do not edit)
+# source=research_results\composite_modular_qubo_archive\qubo_mod_n_eq_k_maxQ2_feasibility_tree.full.json
+# grammar=recorded-source-grammar frontier=42 nodes=62 edges=6 unresolved_edges=0
+# Minimum-width frontier only; exact radix symmetries and inferior duplicate certificates are quotiented.
+# IMPORTANT: chart counts are observed verified certificate orbits, not exhaustive feasible populations.
+# lineage=root or linked-generated is established by retained SAT edges; unlinked-verified-certificate is valid but NOT tree-generated.
+# modulus summaries
+n=2 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=2 bestmaxQ=1
+n=3 observed-charts=3 radix-orbits=3 q2charts=3 bestvars=4 bestmaxQ=1
+n=4 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=4 bestmaxQ=2
+n=5 observed-charts=11 radix-orbits=11 q2charts=11 bestvars=6 bestmaxQ=1
+n=7 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=6 bestmaxQ=2
+n=8 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=6 bestmaxQ=2
+n=9 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=6 bestmaxQ=2
+n=11 observed-charts=4 radix-orbits=4 q2charts=4 bestvars=8 bestmaxQ=2
+n=13 observed-charts=2 radix-orbits=2 q2charts=2 bestvars=8 bestmaxQ=2
+n=16 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=8 bestmaxQ=2
+n=17 observed-charts=33 radix-orbits=33 q2charts=33 bestvars=10 bestmaxQ=2
+n=19 observed-charts=2 radix-orbits=2 q2charts=2 bestvars=10 bestmaxQ=2
+n=23 missing
+n=25 missing
+n=27 missing
+n=29 missing
+n=31 missing
+n=32 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=10 bestmaxQ=2
+n=37 missing
+n=41 missing
+# verified nodes: n id lineage parent vars maxQ L R
+n=2 id=74f75bdc93f4e06ab18f parent=root lineage=root vars=2 maxQ=1 L=(1,) R=(1,)
+n=3 id=20fb2d395f9af3fda377 parent=catalog-supplement lineage=unlinked-verified-certificate vars=4 maxQ=1 L=(1, 2) R=(1, 1)
+n=3 id=5197d057e91113623826 parent=catalog-supplement lineage=linked-generated vars=4 maxQ=2 L=(1, 1) R=(1, 1)
+n=3 id=bfb2049f77e5b4b20d89 parent=catalog-supplement lineage=unlinked-verified-certificate vars=4 maxQ=1 L=(1, 2) R=(1, 2)
+n=4 id=efce3eef4573a46e3eb7 parent=catalog-supplement lineage=linked-generated vars=4 maxQ=2 L=(1, 2) R=(1, 2)
+n=5 id=0124b125a6d0666dddb7 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 3) R=(1, 2, 4)
+n=5 id=12ca433ff99900d14c37 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=1 L=(1, 1, 3) R=(1, 1, 3)
+n=5 id=30268d733d71c3a7fc5b parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=5 id=357d0247754ebbfeb2ab parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 2) R=(1, 2, 4)
+n=5 id=3fab7ce96a10cab681b9 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 2) R=(1, 2, 3)
+n=5 id=5e57509859027531f384 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 2) R=(1, 2, 3)
+n=5 id=720cf75c96184a29c9c5 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 3) R=(1, 2, 3)
+n=5 id=758f5df8e8554f3c92cb parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 3) R=(1, 2, 3)
+n=5 id=8b61cdcedcd4a91b1007 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 3) R=(1, 2, 2)
+n=5 id=9a28613907ab31ccc703 parent=catalog-supplement lineage=linked-generated vars=6 maxQ=2 L=(1, 1, 2) R=(1, 1, 2)
+n=5 id=ea8b06ca4bd986bddbf6 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 2) R=(1, 1, 2)
+n=7 id=8ef61a8f9087c3ec2236 parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=8 id=31fdb675e84000d6cad7 parent=catalog-supplement lineage=linked-generated vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=9 id=77df60f05fccf37bc7df parent=catalog-supplement lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 4, 7) R=(2, 5, 8)
+n=11 id=6e366887d8bff1fe40b8 parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 4) R=(1, 2, 4, 4)
+n=11 id=9202a64351929f97112a parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 2, 6) R=(1, 2, 3, 5)
+n=11 id=989cb169830410ae9813 parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 1, 3, 6) R=(1, 1, 3, 6)
+n=11 id=b0ad2874e527a7dfe303 parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 3, 5) R=(1, 2, 4, 4)
+n=13 id=1ad280c19a9b8f850abe parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 6) R=(1, 2, 4, 6)
+n=13 id=1f0e262165a53be5ca16 parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 3, 7) R=(1, 2, 3, 7)
+n=16 id=60d948ef4f43189c7d75 parent=catalog-supplement lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 5, 8) R=(1, 8, 11, 12)
+n=17 id=0860e273efb413359c55 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 6, 6) R=(1, 2, 2, 6, 6)
+n=17 id=0ca179822afe13f1a758 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 2, 2, 4, 8)
+n=17 id=170e84b13023f0b3fc9c parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 5, 7) R=(1, 2, 2, 6, 6)
+n=17 id=25c00bd25e134f7c8ce3 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 2, 2, 6, 6)
+n=17 id=278d64c384590bd1007b parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 6, 6) R=(1, 2, 3, 4, 7)
+n=17 id=29f905802b0f2d9d6296 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 1, 3, 5, 7)
+n=17 id=3595fbf2106e06c2c894 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 5, 7) R=(1, 2, 4, 4, 6)
+n=17 id=3628d39e827f7598525c parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 1, 3, 4, 8)
+n=17 id=40b2615b00100a4da3b4 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 3, 9) R=(1, 2, 4, 5, 5)
+n=17 id=42dd58729fef4f9f566f parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 6, 6) R=(1, 2, 2, 5, 7)
+n=17 id=435aae28ac9d8014e1c3 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 4, 9) R=(1, 2, 2, 6, 6)
+n=17 id=45e3d6a24d8c2e839db3 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 3, 9) R=(1, 1, 3, 4, 8)
+n=17 id=55a2ace8263b886aff6a parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 2, 3, 3, 8)
+n=17 id=5935f700762507e48e6d parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 1, 3, 4, 8)
+n=17 id=5d046a71ce8b6235f941 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 3, 9) R=(1, 1, 3, 5, 7)
+n=17 id=71b4764e3c5b94c23bb4 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 4, 8) R=(1, 2, 3, 5, 6)
+n=17 id=7a50e979f14e49de72ef parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 3, 5, 6) R=(1, 2, 3, 5, 6)
+n=17 id=7ff99000f4ed5f292156 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 5, 7) R=(1, 2, 2, 5, 7)
+n=17 id=8495444b8aeeca02ce7d parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 3, 9) R=(1, 2, 3, 5, 6)
+n=17 id=92c28a965438172baded parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 4, 8) R=(1, 2, 2, 4, 8)
+n=17 id=9ab54e11e632d610f940 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 4, 8) R=(1, 2, 3, 4, 7)
+n=17 id=9dca2d980283613a6502 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 1, 2, 5, 8)
+n=17 id=9e682d3ae0163c34df3f parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 2, 2, 4, 8)
+n=17 id=9f4df43e3fb4f2c64ddc parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 6, 6) R=(1, 2, 2, 6, 6)
+n=17 id=a9ae6cb1648b3ea07163 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 6, 6) R=(1, 2, 4, 4, 6)
+n=17 id=adee35135f247077cb59 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 2, 2, 6, 6)
+n=17 id=b5bb9611229a480a8a00 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 5, 7) R=(1, 2, 2, 6, 6)
+n=17 id=b7c4a560d1dc5c0e3b74 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 2, 3, 3, 8)
+n=17 id=c54388ad0953efe97634 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 3, 5, 6) R=(1, 2, 4, 5, 5)
+n=17 id=ce0b53c1c9bc4564eb4f parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 2, 2, 5, 7)
+n=17 id=d334ac9435ecc8ba7e6c parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 4, 9) R=(1, 2, 2, 4, 8)
+n=17 id=f3535493713fe05a3f4f parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 4, 9) R=(1, 1, 3, 5, 7)
+n=17 id=90773d36053940ab452b parent=fb9aaece2802823ae32d lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 5, 7) R=(1, 1, 3, 5, 7)
+n=19 id=45bb431b65a1fedf5275 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 6, 8) R=(1, 2, 2, 6, 8)
+n=19 id=b39e015b8c713625332a parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 10) R=(1, 2, 2, 6, 8)
+n=32 id=99f0cadf14f1def036e9 parent=catalog-supplement lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 4, 8, 16) R=(8, 9, 10, 12, 16)

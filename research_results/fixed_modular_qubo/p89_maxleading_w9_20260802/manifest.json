@@ -1,0 +1,150 @@
+{
+  "format": "cryptoqubo.maxleading-prime-core-probe.v1",
+  "modulus": 89,
+  "width": 9,
+  "leading_ones": 5,
+  "family_size": 6,
+  "active_lefts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "operand_swap_symmetry": true,
+  "completed": [
+    {
+      "candidate": 0,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        11,
+        22,
+        45
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 24449,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate000.json"
+    },
+    {
+      "candidate": 1,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        11,
+        23,
+        44
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 4934,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate001.json"
+    },
+    {
+      "candidate": 2,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        12,
+        21,
+        45
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 296,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate002.json"
+    },
+    {
+      "candidate": 3,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        12,
+        22,
+        44
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 23714,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate003.json"
+    },
+    {
+      "candidate": 4,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        12,
+        23,
+        43
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 413980,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate004.json"
+    },
+    {
+      "candidate": 5,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        6,
+        12,
+        24,
+        42
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 21,
+      "maximum_absolute_coefficient": 2981,
+      "checkpoint": "research_results/fixed_modular_qubo/p89_maxleading_w9_20260802/candidate005.json"
+    }
+  ]
+}
