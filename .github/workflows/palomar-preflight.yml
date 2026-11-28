@@ -1,41 +1,21 @@
 name: Palomar mechanical preflight
 on:
+  workflow_dispatch:
   push:
-    branches: [lean-formalization]
+    branches: [palomar-consolidated]
     paths:
       - 'formal/**'
       - '.github/workflows/palomar-preflight.yml'
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  older-counting:
+  papers:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
-      request_id: oldcount0001
+      request_id: papersmain01
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"formal","comparator_config_path":"formal/comparator-older-counting-v1.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
-  inverse34-layout:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
-      request_id: p07layout001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"formal","comparator_config_path":"formal/comparator-p07-inverse34-layout-components-v1.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
-  merged-coefficients:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
-      request_id: p20coeff0001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"formal","comparator_config_path":"formal/comparator-p20-principal-claims-v1.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
+      options: '{"project_path":"formal","comparator_config_path":"formal/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

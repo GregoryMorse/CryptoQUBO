@@ -1,5 +1,9 @@
 # CryptoQUBO formal verification
 
+## Palomar submission
+
+The single [Comparator configuration](comparator.json) selects the headline claims from both papers. [Submission scope](docs/PALOMAR_SUBMISSION.md) explains exactly what it checks. The earlier per-claim configurations remain available in the [previous release](https://github.com/GregoryMorse/CryptoQUBO/tree/936e70884cdf50a184c9f0f0092ea6330f1746eb/formal).
+
 Prove the mathematics and conceptual algorithms of both manuscripts in Lean and
 prepare their substantive results for independent Palomar review. The controlling
 [paper scope](plans/PAPER_SCOPE_20261116.md) excludes independent verification of
