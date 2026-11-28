@@ -1,0 +1,8 @@
+# Complete max-Q2 exposed parity-companion census
+# exact-jobs=13232 sat=5 unsat=13227 unknown=0
+# parity-complement companion-codes orbit nnz L1 coefficients
+parity-complement=0 companions=(142, 142) orbit=3 nnz=20 L1=36 Q=(0, 1, 1, 1, 1, 2, 2, 2, -2, 2, -2, -2, -2, 2, -2, -2, -2, 2, 2, -2, -2, 0)
+parity-complement=0 companions=(142, 178) orbit=3 nnz=16 L1=28 Q=(0, 1, 1, 1, 1, 2, 2, 0, 0, 2, -2, -2, -2, 0, -2, 2, 0, 2, -2, -2, -2, 0)
+parity-complement=0 companions=(142, 232) orbit=3 nnz=16 L1=28 Q=(0, 1, 1, 1, 1, 2, 2, 2, 0, 0, -2, -2, 0, 0, -2, -2, -2, 2, -2, -2, 2, 0)
+parity-complement=0 companions=(232, 232) orbit=1 nnz=20 L1=36 Q=(0, 1, 1, 1, 1, 2, 2, 2, 2, -2, -2, -2, 2, -2, -2, -2, -2, -2, -2, 2, 2, 0)
+parity-complement=1 companions=(43, 212) orbit=3 nnz=22 L1=38 Q=(2, 1, 1, 1, 1, -1, -1, -2, -2, 2, -2, 2, 2, -2, 2, -2, -2, 2, -2, -2, 2, 2)

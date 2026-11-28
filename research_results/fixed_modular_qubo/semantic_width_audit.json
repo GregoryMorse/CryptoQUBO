@@ -1,0 +1,2670 @@
+{
+  "format": "cryptoqubo.semantic-radix-width-audit.v1",
+  "note": "Bounds are necessary information bounds for zero-offset subset-sum radices, not existence proofs for affine-cube covers or QUBOs.",
+  "rows": [
+    {
+      "modulus": 2,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        2,
+        2
+      ],
+      "current_widths": [
+        1,
+        1
+      ],
+      "subset_sum_lower_widths": [
+        1,
+        1
+      ],
+      "radix_variables": 2,
+      "auxiliary_bits": 0,
+      "total_variables": 2,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 2,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        2,
+        2
+      ],
+      "current_widths": [
+        1,
+        1
+      ],
+      "subset_sum_lower_widths": [
+        1,
+        1
+      ],
+      "radix_variables": 2,
+      "auxiliary_bits": 0,
+      "total_variables": 2,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 2,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        1,
+        1
+      ],
+      "current_widths": [
+        1,
+        1
+      ],
+      "subset_sum_lower_widths": [
+        1,
+        1
+      ],
+      "radix_variables": 2,
+      "auxiliary_bits": 0,
+      "total_variables": 2,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 3,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        3,
+        2
+      ],
+      "current_widths": [
+        2,
+        1
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        1
+      ],
+      "radix_variables": 3,
+      "auxiliary_bits": 0,
+      "total_variables": 3,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 3,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        3,
+        3
+      ],
+      "current_widths": [
+        2,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        2
+      ],
+      "radix_variables": 4,
+      "auxiliary_bits": 0,
+      "total_variables": 4,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 3,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        2,
+        2
+      ],
+      "current_widths": [
+        2,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        2
+      ],
+      "radix_variables": 4,
+      "auxiliary_bits": 0,
+      "total_variables": 4,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 4,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        4,
+        2
+      ],
+      "current_widths": [
+        2,
+        1
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        1
+      ],
+      "radix_variables": 3,
+      "auxiliary_bits": 0,
+      "total_variables": 3,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 4,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        4,
+        4
+      ],
+      "current_widths": [
+        2,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        2
+      ],
+      "radix_variables": 4,
+      "auxiliary_bits": 0,
+      "total_variables": 4,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 4,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        2,
+        2
+      ],
+      "current_widths": [
+        2,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        2
+      ],
+      "radix_variables": 4,
+      "auxiliary_bits": 0,
+      "total_variables": 4,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 4,
+      "target": 2,
+      "square": false,
+      "relation": "k=2",
+      "support_sizes": [
+        3,
+        3
+      ],
+      "current_widths": [
+        2,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        2,
+        2
+      ],
+      "radix_variables": 4,
+      "auxiliary_bits": 0,
+      "total_variables": 4,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 5,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        5,
+        3
+      ],
+      "current_widths": [
+        3,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        2
+      ],
+      "radix_variables": 5,
+      "auxiliary_bits": 0,
+      "total_variables": 5,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 5,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        5,
+        5
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 5,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        4,
+        4
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 6,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        6,
+        4
+      ],
+      "current_widths": [
+        3,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        2
+      ],
+      "radix_variables": 5,
+      "auxiliary_bits": 0,
+      "total_variables": 5,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 7,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        7,
+        4
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        2
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 7,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        7,
+        7
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 7,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        6,
+        6
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 8,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        8,
+        3
+      ],
+      "current_widths": [
+        3,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        2
+      ],
+      "radix_variables": 5,
+      "auxiliary_bits": 0,
+      "total_variables": 5,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 8,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        8,
+        8
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 8,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        4,
+        4
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 8,
+      "target": 2,
+      "square": false,
+      "relation": "k=2",
+      "support_sizes": [
+        6,
+        6
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 8,
+      "target": 4,
+      "square": false,
+      "relation": "k=4",
+      "support_sizes": [
+        7,
+        7
+      ],
+      "current_widths": [
+        3,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 9,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        9,
+        4
+      ],
+      "current_widths": [
+        4,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        2
+      ],
+      "radix_variables": 7,
+      "auxiliary_bits": 0,
+      "total_variables": 7,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 3
+    },
+    {
+      "modulus": 9,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        9,
+        9
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 9,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        6,
+        6
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        3,
+        3
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 9,
+      "target": 3,
+      "square": false,
+      "relation": "k=3",
+      "support_sizes": [
+        8,
+        8
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 10,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        10,
+        6
+      ],
+      "current_widths": [
+        4,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        3
+      ],
+      "radix_variables": 7,
+      "auxiliary_bits": 0,
+      "total_variables": 7,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 6
+    },
+    {
+      "modulus": 11,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        11,
+        6
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        3
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 3
+    },
+    {
+      "modulus": 11,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        11,
+        11
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 11,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        10,
+        10
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 12,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        12,
+        4
+      ],
+      "current_widths": [
+        4,
+        2
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        2
+      ],
+      "radix_variables": 6,
+      "auxiliary_bits": 0,
+      "total_variables": 6,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 13,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        13,
+        7
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        3
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 15
+    },
+    {
+      "modulus": 13,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        13,
+        13
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 13,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        12,
+        12
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 15,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        15,
+        6
+      ],
+      "current_widths": [
+        5,
+        3
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        3
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 3
+    },
+    {
+      "modulus": 15,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        15,
+        15
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 15,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        8,
+        8
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 5
+    },
+    {
+      "modulus": 15,
+      "target": 3,
+      "square": false,
+      "relation": "k=3",
+      "support_sizes": [
+        12,
+        12
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 3
+    },
+    {
+      "modulus": 15,
+      "target": 5,
+      "square": false,
+      "relation": "k=5",
+      "support_sizes": [
+        10,
+        10
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 9
+    },
+    {
+      "modulus": 16,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        16,
+        4
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        2
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 16,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        16,
+        16
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 16,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        8,
+        8
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 16,
+      "target": 2,
+      "square": false,
+      "relation": "k=2",
+      "support_sizes": [
+        12,
+        12
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 16,
+      "target": 4,
+      "square": false,
+      "relation": "k=4",
+      "support_sizes": [
+        14,
+        14
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 16,
+      "target": 8,
+      "square": false,
+      "relation": "k=8",
+      "support_sizes": [
+        15,
+        15
+      ],
+      "current_widths": [
+        4,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        4,
+        4
+      ],
+      "radix_variables": 8,
+      "auxiliary_bits": 0,
+      "total_variables": 8,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 17,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        17,
+        9
+      ],
+      "current_widths": [
+        5,
+        4
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        4
+      ],
+      "radix_variables": 9,
+      "auxiliary_bits": 0,
+      "total_variables": 9,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 38
+    },
+    {
+      "modulus": 17,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        17,
+        17
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 17,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        16,
+        16
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 19,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        19,
+        10
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        4
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 35
+    },
+    {
+      "modulus": 19,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        19,
+        19
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 19,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        18,
+        18
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 23,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        23,
+        12
+      ],
+      "current_widths": [
+        6,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        4
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 17
+    },
+    {
+      "modulus": 23,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        23,
+        23
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 23,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        22,
+        22
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 25,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        25,
+        11
+      ],
+      "current_widths": [
+        6,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        4
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 9
+    },
+    {
+      "modulus": 25,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        25,
+        25
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 25,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        20,
+        20
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 10
+    },
+    {
+      "modulus": 25,
+      "target": 5,
+      "square": false,
+      "relation": "k=5",
+      "support_sizes": [
+        24,
+        24
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 27,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        27,
+        11
+      ],
+      "current_widths": [
+        6,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        4
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 13
+    },
+    {
+      "modulus": 27,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        27,
+        27
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 27,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        18,
+        18
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 7
+    },
+    {
+      "modulus": 27,
+      "target": 3,
+      "square": false,
+      "relation": "k=3",
+      "support_sizes": [
+        24,
+        24
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 27,
+      "target": 9,
+      "square": false,
+      "relation": "k=9",
+      "support_sizes": [
+        26,
+        26
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 29,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        29,
+        29
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 29,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        28,
+        28
+      ],
+      "current_widths": [
+        5,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 8
+    },
+    {
+      "modulus": 31,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        31,
+        31
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 31,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        30,
+        30
+      ],
+      "current_widths": [
+        5,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 18
+    },
+    {
+      "modulus": 32,
+      "target": -1,
+      "square": true,
+      "relation": "square",
+      "support_sizes": [
+        32,
+        7
+      ],
+      "current_widths": [
+        6,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        3
+      ],
+      "radix_variables": 11,
+      "auxiliary_bits": 0,
+      "total_variables": 11,
+      "radix_gap": 3,
+      "total_gap": 3,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 32,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        32,
+        32
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 32,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        16,
+        16
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 32,
+      "target": 2,
+      "square": false,
+      "relation": "k=2",
+      "support_sizes": [
+        24,
+        24
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 6
+    },
+    {
+      "modulus": 32,
+      "target": 4,
+      "square": false,
+      "relation": "k=4",
+      "support_sizes": [
+        28,
+        28
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 7
+    },
+    {
+      "modulus": 32,
+      "target": 8,
+      "square": false,
+      "relation": "k=8",
+      "support_sizes": [
+        30,
+        30
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 32,
+      "target": 16,
+      "square": false,
+      "relation": "k=16",
+      "support_sizes": [
+        31,
+        31
+      ],
+      "current_widths": [
+        5,
+        5
+      ],
+      "subset_sum_lower_widths": [
+        5,
+        5
+      ],
+      "radix_variables": 10,
+      "auxiliary_bits": 0,
+      "total_variables": 10,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 37,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        37,
+        37
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 37,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        36,
+        36
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 23
+    },
+    {
+      "modulus": 41,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        41,
+        41
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 41,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        40,
+        40
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 61
+    },
+    {
+      "modulus": 43,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        43,
+        43
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 43,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        42,
+        42
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 107
+    },
+    {
+      "modulus": 47,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        47,
+        47
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 47,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        46,
+        46
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 16
+    },
+    {
+      "modulus": 49,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        49,
+        49
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 49,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        42,
+        42
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 39
+    },
+    {
+      "modulus": 49,
+      "target": 7,
+      "square": false,
+      "relation": "k=7",
+      "support_sizes": [
+        48,
+        48
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 4
+    },
+    {
+      "modulus": 53,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        53,
+        53
+      ],
+      "current_widths": [
+        8,
+        8
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 16,
+      "auxiliary_bits": 0,
+      "total_variables": 16,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 53,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        52,
+        52
+      ],
+      "current_widths": [
+        8,
+        8
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 16,
+      "auxiliary_bits": 0,
+      "total_variables": 16,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 360
+    },
+    {
+      "modulus": 59,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        59,
+        59
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 59,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        58,
+        58
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 758
+    },
+    {
+      "modulus": 61,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        61,
+        61
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 61,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        60,
+        60
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 1045
+    },
+    {
+      "modulus": 64,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        64,
+        64
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 64,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        32,
+        32
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 64,
+      "target": 2,
+      "square": false,
+      "relation": "k=2",
+      "support_sizes": [
+        48,
+        48
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 8
+    },
+    {
+      "modulus": 64,
+      "target": 4,
+      "square": false,
+      "relation": "k=4",
+      "support_sizes": [
+        56,
+        56
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 64
+    },
+    {
+      "modulus": 64,
+      "target": 8,
+      "square": false,
+      "relation": "k=8",
+      "support_sizes": [
+        60,
+        60
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 13
+    },
+    {
+      "modulus": 64,
+      "target": 16,
+      "square": false,
+      "relation": "k=16",
+      "support_sizes": [
+        62,
+        62
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 10
+    },
+    {
+      "modulus": 64,
+      "target": 32,
+      "square": false,
+      "relation": "k=32",
+      "support_sizes": [
+        63,
+        63
+      ],
+      "current_widths": [
+        6,
+        6
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 12,
+      "auxiliary_bits": 0,
+      "total_variables": 12,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 67,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        67,
+        67
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 67,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        66,
+        66
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 173
+    },
+    {
+      "modulus": 71,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        71,
+        71
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 71,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        70,
+        70
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 4,
+      "total_gap": 4,
+      "max_abs_coefficient": 11641
+    },
+    {
+      "modulus": 73,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        73,
+        73
+      ],
+      "current_widths": [
+        10,
+        10
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 20,
+      "auxiliary_bits": 0,
+      "total_variables": 20,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 73,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        72,
+        72
+      ],
+      "current_widths": [
+        10,
+        10
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 20,
+      "auxiliary_bits": 0,
+      "total_variables": 20,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 136497
+    },
+    {
+      "modulus": 79,
+      "target": 0,
+      "square": false,
+      "relation": "k=0",
+      "support_sizes": [
+        79,
+        79
+      ],
+      "current_widths": [
+        10,
+        10
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 20,
+      "auxiliary_bits": 0,
+      "total_variables": 20,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 1
+    },
+    {
+      "modulus": 79,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        78,
+        78
+      ],
+      "current_widths": [
+        10,
+        10
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 20,
+      "auxiliary_bits": 0,
+      "total_variables": 20,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 155737
+    },
+    {
+      "modulus": 81,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        54,
+        54
+      ],
+      "current_widths": [
+        9,
+        9
+      ],
+      "subset_sum_lower_widths": [
+        6,
+        6
+      ],
+      "radix_variables": 18,
+      "auxiliary_bits": 0,
+      "total_variables": 18,
+      "radix_gap": 6,
+      "total_gap": 6,
+      "max_abs_coefficient": 751
+    },
+    {
+      "modulus": 81,
+      "target": 27,
+      "square": false,
+      "relation": "k=27",
+      "support_sizes": [
+        80,
+        80
+      ],
+      "current_widths": [
+        8,
+        8
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 16,
+      "auxiliary_bits": 0,
+      "total_variables": 16,
+      "radix_gap": 2,
+      "total_gap": 2,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 128,
+      "target": 1,
+      "square": false,
+      "relation": "k=1",
+      "support_sizes": [
+        64,
+        64
+      ],
+      "current_widths": [
+        8,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 15,
+      "auxiliary_bits": 0,
+      "total_variables": 15,
+      "radix_gap": 1,
+      "total_gap": 1,
+      "max_abs_coefficient": 2
+    },
+    {
+      "modulus": 128,
+      "target": 32,
+      "square": false,
+      "relation": "k=32",
+      "support_sizes": [
+        126,
+        126
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 3,
+      "total_variables": 17,
+      "radix_gap": 0,
+      "total_gap": 3,
+      "max_abs_coefficient": 15
+    },
+    {
+      "modulus": 128,
+      "target": 64,
+      "square": false,
+      "relation": "k=64",
+      "support_sizes": [
+        127,
+        127
+      ],
+      "current_widths": [
+        7,
+        7
+      ],
+      "subset_sum_lower_widths": [
+        7,
+        7
+      ],
+      "radix_variables": 14,
+      "auxiliary_bits": 0,
+      "total_variables": 14,
+      "radix_gap": 0,
+      "total_gap": 0,
+      "max_abs_coefficient": 2
+    }
+  ]
+}

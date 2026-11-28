@@ -1,0 +1,24 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.P12ReverseColumnNonnegativeChallenge",
+  "solution_module": "CryptoQUBO.AesMixReverseColumnQubo",
+  "theorem_names": [
+    "CryptoQUBO.aes_mixcolumn_reverse_column_qubo_global_nonnegative"
+  ],
+  "definition_names": [
+    "CryptoQUBO.aesMixReverseColumnQubo",
+    "CryptoQUBO.aesMixReverseColumnWires",
+    "CryptoQUBO.aesMixForwardColumnQubo",
+    "CryptoQUBO.aesMixForwardPaddedInput",
+    "CryptoQUBO.quboBlockWires",
+    "CryptoQUBO.quboBlockAuxIndex",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.quadraticTermList",
+    "CryptoQUBO.boundedAffine"
+  ],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "enable_nanoda": true
+}

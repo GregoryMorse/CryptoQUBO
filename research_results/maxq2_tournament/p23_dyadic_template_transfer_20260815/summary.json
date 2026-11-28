@@ -1,0 +1,20 @@
+{
+  "format": "cryptoqubo.catalog-template-transfer.v1",
+  "target_modulus": 23,
+  "records": [
+    {
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_transfer_20260815/p23_from_p64_candidate_0.json",
+      "source_modulus": 64,
+      "left_width": 6,
+      "right_width": 6,
+      "zero_support": 32,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.795636211987585
+    }
+  ],
+  "sat": false
+}

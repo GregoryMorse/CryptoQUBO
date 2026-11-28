@@ -1,0 +1,17 @@
+{
+  "format": "cryptoqubo.p23-maxq2-full-quotient-shard.v1",
+  "scope": "complete canonical width-5 pair quotient",
+  "full_pair_count": 269412,
+  "shard_count": 44,
+  "shard_index": 5,
+  "shard_pair_count": 6123,
+  "checkpoint_records": 6123,
+  "session_processed": 6123,
+  "status_counts": {
+    "bounded_unsat": 470,
+    "relaxation_unsat": 5653
+  },
+  "elapsed_seconds": 512.067094988,
+  "stopped_on_verified_sat": false,
+  "complete": true
+}

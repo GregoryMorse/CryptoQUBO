@@ -1,0 +1,127 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateData
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+def optimizedInverse34CertificateConsolidateInputChunks57 : List (XagSparseTerm 141) :=
+  []
+def optimizedInverse34CertificateConsolidateInputChunks56 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk56 ++ optimizedInverse34CertificateConsolidateInputChunks57
+def optimizedInverse34CertificateConsolidateInputChunks55 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk55 ++ optimizedInverse34CertificateConsolidateInputChunks56
+def optimizedInverse34CertificateConsolidateInputChunks54 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk54 ++ optimizedInverse34CertificateConsolidateInputChunks55
+def optimizedInverse34CertificateConsolidateInputChunks53 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk53 ++ optimizedInverse34CertificateConsolidateInputChunks54
+def optimizedInverse34CertificateConsolidateInputChunks52 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk52 ++ optimizedInverse34CertificateConsolidateInputChunks53
+def optimizedInverse34CertificateConsolidateInputChunks51 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk51 ++ optimizedInverse34CertificateConsolidateInputChunks52
+def optimizedInverse34CertificateConsolidateInputChunks50 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk50 ++ optimizedInverse34CertificateConsolidateInputChunks51
+def optimizedInverse34CertificateConsolidateInputChunks49 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk49 ++ optimizedInverse34CertificateConsolidateInputChunks50
+def optimizedInverse34CertificateConsolidateInputChunks48 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk48 ++ optimizedInverse34CertificateConsolidateInputChunks49
+def optimizedInverse34CertificateConsolidateInputChunks47 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk47 ++ optimizedInverse34CertificateConsolidateInputChunks48
+def optimizedInverse34CertificateConsolidateInputChunks46 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk46 ++ optimizedInverse34CertificateConsolidateInputChunks47
+def optimizedInverse34CertificateConsolidateInputChunks45 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk45 ++ optimizedInverse34CertificateConsolidateInputChunks46
+def optimizedInverse34CertificateConsolidateInputChunks44 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk44 ++ optimizedInverse34CertificateConsolidateInputChunks45
+def optimizedInverse34CertificateConsolidateInputChunks43 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk43 ++ optimizedInverse34CertificateConsolidateInputChunks44
+def optimizedInverse34CertificateConsolidateInputChunks42 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk42 ++ optimizedInverse34CertificateConsolidateInputChunks43
+def optimizedInverse34CertificateConsolidateInputChunks41 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk41 ++ optimizedInverse34CertificateConsolidateInputChunks42
+def optimizedInverse34CertificateConsolidateInputChunks40 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk40 ++ optimizedInverse34CertificateConsolidateInputChunks41
+def optimizedInverse34CertificateConsolidateInputChunks39 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk39 ++ optimizedInverse34CertificateConsolidateInputChunks40
+def optimizedInverse34CertificateConsolidateInputChunks38 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk38 ++ optimizedInverse34CertificateConsolidateInputChunks39
+def optimizedInverse34CertificateConsolidateInputChunks37 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk37 ++ optimizedInverse34CertificateConsolidateInputChunks38
+def optimizedInverse34CertificateConsolidateInputChunks36 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk36 ++ optimizedInverse34CertificateConsolidateInputChunks37
+def optimizedInverse34CertificateConsolidateInputChunks35 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk35 ++ optimizedInverse34CertificateConsolidateInputChunks36
+def optimizedInverse34CertificateConsolidateInputChunks34 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk34 ++ optimizedInverse34CertificateConsolidateInputChunks35
+def optimizedInverse34CertificateConsolidateInputChunks33 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk33 ++ optimizedInverse34CertificateConsolidateInputChunks34
+def optimizedInverse34CertificateConsolidateInputChunks32 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk32 ++ optimizedInverse34CertificateConsolidateInputChunks33
+def optimizedInverse34CertificateConsolidateInputChunks31 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk31 ++ optimizedInverse34CertificateConsolidateInputChunks32
+def optimizedInverse34CertificateConsolidateInputChunks30 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk30 ++ optimizedInverse34CertificateConsolidateInputChunks31
+def optimizedInverse34CertificateConsolidateInputChunks29 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk29 ++ optimizedInverse34CertificateConsolidateInputChunks30
+def optimizedInverse34CertificateConsolidateInputChunks28 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk28 ++ optimizedInverse34CertificateConsolidateInputChunks29
+def optimizedInverse34CertificateConsolidateInputChunks27 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk27 ++ optimizedInverse34CertificateConsolidateInputChunks28
+def optimizedInverse34CertificateConsolidateInputChunks26 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk26 ++ optimizedInverse34CertificateConsolidateInputChunks27
+def optimizedInverse34CertificateConsolidateInputChunks25 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk25 ++ optimizedInverse34CertificateConsolidateInputChunks26
+def optimizedInverse34CertificateConsolidateInputChunks24 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk24 ++ optimizedInverse34CertificateConsolidateInputChunks25
+def optimizedInverse34CertificateConsolidateInputChunks23 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk23 ++ optimizedInverse34CertificateConsolidateInputChunks24
+def optimizedInverse34CertificateConsolidateInputChunks22 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk22 ++ optimizedInverse34CertificateConsolidateInputChunks23
+def optimizedInverse34CertificateConsolidateInputChunks21 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk21 ++ optimizedInverse34CertificateConsolidateInputChunks22
+def optimizedInverse34CertificateConsolidateInputChunks20 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk20 ++ optimizedInverse34CertificateConsolidateInputChunks21
+def optimizedInverse34CertificateConsolidateInputChunks19 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk19 ++ optimizedInverse34CertificateConsolidateInputChunks20
+def optimizedInverse34CertificateConsolidateInputChunks18 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk18 ++ optimizedInverse34CertificateConsolidateInputChunks19
+def optimizedInverse34CertificateConsolidateInputChunks17 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk17 ++ optimizedInverse34CertificateConsolidateInputChunks18
+def optimizedInverse34CertificateConsolidateInputChunks16 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk16 ++ optimizedInverse34CertificateConsolidateInputChunks17
+def optimizedInverse34CertificateConsolidateInputChunks15 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk15 ++ optimizedInverse34CertificateConsolidateInputChunks16
+def optimizedInverse34CertificateConsolidateInputChunks14 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk14 ++ optimizedInverse34CertificateConsolidateInputChunks15
+def optimizedInverse34CertificateConsolidateInputChunks13 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk13 ++ optimizedInverse34CertificateConsolidateInputChunks14
+def optimizedInverse34CertificateConsolidateInputChunks12 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk12 ++ optimizedInverse34CertificateConsolidateInputChunks13
+def optimizedInverse34CertificateConsolidateInputChunks11 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk11 ++ optimizedInverse34CertificateConsolidateInputChunks12
+def optimizedInverse34CertificateConsolidateInputChunks10 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk10 ++ optimizedInverse34CertificateConsolidateInputChunks11
+def optimizedInverse34CertificateConsolidateInputChunks9 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk9 ++ optimizedInverse34CertificateConsolidateInputChunks10
+def optimizedInverse34CertificateConsolidateInputChunks8 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk8 ++ optimizedInverse34CertificateConsolidateInputChunks9
+def optimizedInverse34CertificateConsolidateInputChunks7 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk7 ++ optimizedInverse34CertificateConsolidateInputChunks8
+def optimizedInverse34CertificateConsolidateInputChunks6 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk6 ++ optimizedInverse34CertificateConsolidateInputChunks7
+def optimizedInverse34CertificateConsolidateInputChunks5 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk5 ++ optimizedInverse34CertificateConsolidateInputChunks6
+def optimizedInverse34CertificateConsolidateInputChunks4 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk4 ++ optimizedInverse34CertificateConsolidateInputChunks5
+def optimizedInverse34CertificateConsolidateInputChunks3 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk3 ++ optimizedInverse34CertificateConsolidateInputChunks4
+def optimizedInverse34CertificateConsolidateInputChunks2 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk2 ++ optimizedInverse34CertificateConsolidateInputChunks3
+def optimizedInverse34CertificateConsolidateInputChunks1 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk1 ++ optimizedInverse34CertificateConsolidateInputChunks2
+def optimizedInverse34CertificateConsolidateInputChunks0 : List (XagSparseTerm 141) :=
+  optimizedInverse34CertificateNode0SortedChunk0 ++ optimizedInverse34CertificateConsolidateInputChunks1
+
+end CryptoQUBO

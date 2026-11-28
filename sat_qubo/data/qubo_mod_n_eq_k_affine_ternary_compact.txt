@@ -1,0 +1,3 @@
+# Finite compact ANY-trit-alias unit leaves, offsets essential, no all-width claim
+n=81 k=1 Lo=55 L=(79, 3, 78, 9, 72, 27, 27) Ro=28 R=(34, 42, 12, 72, 63, 54, 54, 45, 27, 27) vars=17 aux=0 max|Q|=5 nnz=48 L1=114 edges=31 maxdegree=8 maxh=0.0 maxJ=1.25
+n=243 k=1 Lo=124 L=(241, 3, 3, 9, 9, 27, 27, 81, 81) Ro=130 R=(34, 123, 231, 153, 99, 216, 216, 162, 162, 207, 108, 54, 81, 81) vars=23 aux=0 max|Q|=12 nnz=86 L1=277 edges=64 maxdegree=11 maxh=0.0 maxJ=2.25

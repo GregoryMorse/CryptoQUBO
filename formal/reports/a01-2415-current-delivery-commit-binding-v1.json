@@ -1,0 +1,86 @@
+{
+  "schema": "a01-current-delivery-commit-binding/v1",
+  "checkpoint": "A01 2415 / native2463",
+  "goal_status": "active",
+  "recovery_basis_commit": "f13eaeb1ca4749535862b77e94536f5354c06b9c",
+  "GitHub_action_installed_on_recovery_basis": false,
+  "selected_delivery_evidence": {
+    "selected_statements": 247,
+    "selected_owners": 91,
+    "stock_terminal_pairs": 33
+  },
+  "delivery_lakefile_sha256": "2e0534596be42842ca622292e8fbf4f2ff5b2b42d45bfb9f64c04d610d9d954e",
+  "configuration_count": 55,
+  "comparator_source_count": 107,
+  "P13_support_source_count": 2,
+  "all_selected_configuration_and_source_paths_are_regular": true,
+  "prior_Lake_resolution_terminals_reused": [
+    {
+      "path": "reports/a01-2397-delivery-lake-lookup-v1.json",
+      "sha256": "c103e05daf1a14a4ee6fc2c146193a678fab4413108dbcf29c7087fcab97dcae"
+    },
+    {
+      "path": "reports/a01-2412-delivery-projection-targets-v2.json",
+      "sha256": "5e1543982ab65cd68457e61bdb2771b94097686a4cf3e06e5dc8aef5c15b6e81"
+    }
+  ],
+  "older_local_package": {
+    "path": "reports/a01-2402-older-validation-package-v1.json",
+    "sha256": "a1791c979f2f1cde6973dde8ce601c18287990f0282ff7604cc46195122f0df5"
+  },
+  "older_exact_counts": {
+    "selected": 62,
+    "direct": 57,
+    "composed": 5
+  },
+  "P07_full_export_terminal_bindings": {
+    "path": "reports/a01-2414-p07-unconditional-readouts-kernels-v1.json",
+    "sha256": "d65bd1466cedb59ff209b132ab506f30053985074c3708c949acd4374d2bebf7"
+  },
+  "committed_snapshot_readme": {
+    "path": "README.md",
+    "sha256": "92e266f3c27d823a2563b5a1d754eaa3f9277224c472f7cd068775f1458408b3"
+  },
+  "projection": {
+    "path": "reports/a01-2412-principal-delivery-projection-v1.json",
+    "sha256": "c9243e4a41a7e6978673e1cac06ba187e33f4fb824090fa43b6dc65132fb4ed1"
+  },
+  "workflow_template": {
+    "path": "ci/manuscript-proofs-delivery-v2.yml",
+    "sha256": "1bfae445bdf88bb0663f44e0dd7b42f4e2455e962626929b7b79c6bfaa9cd2bf"
+  },
+  "committed_file_count_read": 354,
+  "CI_readme": {
+    "path": "ci/README.txt",
+    "sha256": "82a8e10eacfb6fd66d77cc962da2da99224932358809fad70590081952989faf"
+  },
+  "local_inspection_exits": {
+    "initial_saved_lookup_record_schema": 1,
+    "corrected_committed_read_and_existing_adapter": 0
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "public_SHA": null,
+  "GitHub_validation_passed": false,
+  "protected_placement_accepted": false,
+  "Palomar_complete": false,
+  "new_proof_jobs": 0,
+  "original_ids_closed": [],
+  "live_jobs": []
+}

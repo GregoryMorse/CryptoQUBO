@@ -1,0 +1,13 @@
+[
+  {
+    "bits": 2048,
+    "method": "crt",
+    "left_bits": 1024,
+    "right_bits": 1024,
+    "target_sha256": "cb2d2594dc9cfeb105e86d499602810caeb550bb6725e2971c278424db9cf36e",
+    "status": "memory_limit",
+    "peak_rss_bytes": 3404914688,
+    "wall_seconds": 408.0751401000889,
+    "error": "worker exceeded 3.00 GiB"
+  }
+]

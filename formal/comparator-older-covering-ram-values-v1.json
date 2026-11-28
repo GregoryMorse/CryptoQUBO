@@ -1,0 +1,29 @@
+{
+  "challenge_module": "PalomarOlderCoveringRamValuesChallenge",
+  "solution_module": "PalomarOlderCoveringRamValuesSolution",
+  "theorem_names": [
+    "CryptoQUBO.covering_ram_program_value",
+    "CryptoQUBO.covering_ram_program_returned_sets",
+    "CryptoQUBO.covering_ram_program_total_budget",
+    "CryptoQUBO.covering_ram_program_runtime"
+  ],
+  "definition_names": [
+    "CryptoQUBO.coveringRamProgram",
+    "CryptoQUBO.coveringRamSourceChoices",
+    "CryptoQUBO.olderCoveringSourceWeights",
+    "CryptoQUBO.olderCoveringSourceB",
+    "CryptoQUBO.olderCoveringSourceCounts",
+    "CryptoQUBO.olderCoveringSourceSs",
+    "CryptoQUBO.olderCoveringSourceSm",
+    "CryptoQUBO.olderCoveringSourceSc",
+    "CryptoQUBO.olderCoveringCachedScanChoice",
+    "CryptoQUBO.olderCoveringSourceSet",
+    "CryptoQUBO.olderCoveringCachedArithmeticBudget"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

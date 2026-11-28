@@ -1,0 +1,17 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeData
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeOutputLinkData
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeOutputPrefixData
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeLinkPart26
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0MergeOutputAlias : optimizedInverse34CertificateNode0MergeOutputChunks0 = optimizedInverse34CertificateNode0Sorted := by
+  exact optimizedInverse34CertificateNode0MergeOutputAssocProof0.trans optimizedInverse34CertificateNode0MergeOutputPrefixAlias
+
+#print axioms optimizedInverse34CertificateNode0MergeOutputAlias
+end CryptoQUBO

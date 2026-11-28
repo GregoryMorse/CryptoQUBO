@@ -1,0 +1,18 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateConsolidateInputData
+public import CryptoQUBO.LinuxInverse34CertificateConsolidateBlocksData
+public import CryptoQUBO.LinuxInverse34CertificateConsolidateOutputData
+import all CryptoQUBO.LinuxInverse34CertificateConsolidateLinkPart19
+import all CryptoQUBO.LinuxInverse34CertificateConsolidateProofPart7
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateRunsProof : xagSparseMergeRuns optimizedInverse34CertificateNode0Sorted = optimizedInverse34CertificateCanonical := by
+  exact (congrArg xagSparseMergeRuns optimizedInverse34CertificateConsolidateInputWhole).trans (optimizedInverse34CertificateConsolidateSuffixProof0.trans optimizedInverse34CertificateConsolidateOutputWhole.symm)
+
+#print axioms optimizedInverse34CertificateRunsProof
+end CryptoQUBO

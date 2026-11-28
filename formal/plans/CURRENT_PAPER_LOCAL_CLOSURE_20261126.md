@@ -1,0 +1,12 @@
+# Current paper first, with local verification
+
+Author instruction, 26 November 2026. This supersedes older sequencing and release gates in previous handoffs and scope plans. Complete the current paper's mathematical formalization and local machine verification, moving from easier open tasks to the hardest. The older-paper substantive account and its 62 locally validated selections are retained.
+
+CI and human verification are skipped. Local proof closure does not require a public repository, public SHA, human attribution confirmation or maintainer approval. Keep any actual attribution and provenance accurate. Public registration and deployment are separate from the present closure. Preserve historical ledger rows and validation receipts. Never report skipped checks as passed.
+
+1. Use the existing accepted new-paper statements and corrections. Complete the easiest genuine gaps using saved exact evidence, then the shortest remaining exact type, allowed axiom, dependency and kernel checks. Use saved independent machine comparison receipts where their statements and input hashes match. If all the smaller items are already checked, say so in the handoff and move to the remaining exact target.
+2. Keep one brief list of remaining in-scope claims or checks, ordered by effort. For each finished batch name the exact target, receipt and remaining gap. Reuse the 247 local fresh results. Skip repeated proofs, broad audits, new accounting frameworks and historical provenance rows whose required scope is already documented.
+3. Finish genuinely missing hard current-paper mathematics last. Prefer the existing full accepted Lean proofs and directly checked exact-type or definitional comparison of any alternate statements. Standalone public Challenge formatting, the Palomar public submission size limit and release-only export packaging are not gates for local paper completion. Preserve the AES draft. Use existing checked building blocks and maintain the full theorem hypotheses. Any still-required local independent check is scoped to the exact principal statements and actual imports.
+4. Assemble the local current-paper result with the scope and observed limitations. Count only closed mathematical claims and executed local machine checks. Leave external publication, protected public registry verification, CI and human review outside this pass.
+
+The existing native proof session should continue. Keep the current resource settings, normal checkpoint hook and manual retrieval.

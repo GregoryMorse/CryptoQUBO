@@ -1,0 +1,32 @@
+{
+  "format": "cryptoqubo.maxq2-logic-benders.v1",
+  "status": "master_unknown",
+  "modulus": 23,
+  "target": 1,
+  "left_width": 5,
+  "right_width": 6,
+  "total_variables": 11,
+  "auxiliary_variables": 0,
+  "coefficient_bound": 2,
+  "constant": 1,
+  "fixed_zero_support_size": 24,
+  "required_unit_semantics": 22,
+  "zero_support_matching_enforced": false,
+  "hamming_one_endpoint_conflicts_enforced": true,
+  "exact_semantic_component_slack": 2,
+  "symmetry_breaking": true,
+  "iis_cuts_enabled": true,
+  "warm_cache_requested": false,
+  "warm_start_applied": false,
+  "prior_iterations": 0,
+  "new_iterations": 0,
+  "total_iterations": 0,
+  "label_status_counts": {},
+  "unique_support_cuts": 0,
+  "elapsed_seconds": 300.01385190011933,
+  "timeouts_are_not_cut": true,
+  "cut_theorems": [
+    "At fixed support size K, sum(z[r] for r in rejected Z)<=K-1 excludes exactly that zero-set geometry; coefficient realizations with a different support remain feasible.",
+    "If a labeling IIS contains no semantic-coverage constraint, its witnessed zero edges are monotone: every support containing them retains the infeasible subsystem, so sum(z[r] for r in core)<=|core|-1."
+  ]
+}

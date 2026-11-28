@@ -1,0 +1,109 @@
+{
+  "basis": "CryptoQUBO AES tower-field basis",
+  "modinv_gf2_4": {
+    "semantic_variables": 8,
+    "auxiliaries": 1,
+    "auxiliary_count_status": "globally minimal",
+    "zero_auxiliary_trade_hyperedges": 4,
+    "lifted_rows_exhaustively_verified": 512,
+    "maximum_absolute_coefficient": 38,
+    "previous_maximum_absolute_coefficient": 75,
+    "status": "sat"
+  },
+  "modinv_gf2_8": {
+    "semantic_variables": 16,
+    "rigorous_auxiliary_lower_bound": 1,
+    "rigorous_auxiliary_upper_bound": 63,
+    "upper_bound_source": "solver-free exact tower compilation with affine XOR-wire elimination",
+    "upper_bound_details": {
+      "total_variables": 79,
+      "atom_output_wires": 22,
+      "atom_hidden_witnesses": 19,
+      "parity_quotient_bits": 22,
+      "eliminated_internal_xor_wires": 10,
+      "nonzero_terms": 799,
+      "maximum_absolute_coefficient": 191056,
+      "generator": "scripts/generate_modinv_gf2_8_circuit_qubo.py"
+    },
+    "direct_six_auxiliary_status": "unknown",
+    "zero_auxiliary_status": "unsat-by-exact-octahedral-trade",
+    "octahedral_trade_hyperedges": 78,
+    "one_auxiliary_trade_status": "sat-by-GF(2)-Gaussian-elimination",
+    "one_auxiliary_qubo_status": "unknown",
+    "structured_32_auxiliary_search": {
+      "scaffold_functions": 31,
+      "free_truth_columns": 1,
+      "local_exact_farkas_clauses": 42,
+      "typical_clause_width": "47--49",
+      "status": "unknown",
+      "note": "The 12 tower-state functions, the 31 tower-plus-hidden-gadget functions, and the fixed 31-plus-trade-ANF family are locally LP-infeasible. The one free repair bit remains under resumable SAT/Farkas search."
+    },
+    "quadratic_anf_trade_candidate": {
+      "degree_one_status": "unsat",
+      "degree_two_status": "sat",
+      "quadratic_monomials": 21,
+      "selected_witness_rank": 154,
+      "coefficient_dimension": 154,
+      "qubo_status": "impossible-for-this-fixed-auxiliary",
+      "proof": "full exact quadratic-moment rank forces the zero polynomial"
+    },
+    "gaussian_trade_candidate": {
+      "selected_witness_rank": 153,
+      "coefficient_dimension": 154,
+      "unique_normal_nonzero_coefficients": 2,
+      "normal_has_mixed_signs": true,
+      "qubo_status": "impossible-for-this-fixed-auxiliary"
+    },
+    "rank_D_minus_1_gaussian_search": {
+      "time_limit_seconds": 240,
+      "iterations": 46,
+      "rank": 153,
+      "sign_clauses": 46,
+      "rank_clauses": 0,
+      "growth_clauses": 0,
+      "status": "unknown",
+      "note": "Every visited trade coloring had a unique rational normal; both orientations failed exact global sign/separation verification."
+    },
+    "first_two_auxiliary_trade_candidate": {
+      "selected_witness_rank": 138,
+      "coefficient_dimension": 172,
+      "normal_cone_dimension": 34,
+      "local_atom_usable_after_fixed-label_filter": 3212,
+      "local_atom_status": "catalog-unsat",
+      "qubo_status": "unknown",
+      "note": "Catalogue UNSAT is relative to the local certified atom family and is not a global lower bound."
+    },
+    "lazy_atom_calibration": {
+      "time_limit_seconds": 180,
+      "sat_iterations": 18603,
+      "atom_count": 41378,
+      "last_compatibility_batch_clauses": 163237,
+      "status": "unknown",
+      "note": "The bounded search returned unknown. The first wrapper then used the stale field name iterations instead of sat_iterations, so this summary preserves only the metrics already emitted by the exact search."
+    },
+    "two_auxiliary_lazy_atom_calibration": {
+      "requested_time_limit_seconds": 240,
+      "elapsed_seconds": 270.08571372200004,
+      "sat_iterations": 19638,
+      "atom_count": 53004,
+      "coverage_clauses": 256,
+      "compatibility_clauses": 5853641,
+      "status": "unknown",
+      "note": "The limit is checked between complete exact compatibility batches; the final batch ran past the nominal wall-clock limit."
+    },
+    "six_auxiliary_finite_field_rank_search": {
+      "best_rational_rank": 221,
+      "coefficient_dimension": 254,
+      "gf3_nullity": 33,
+      "support_two_alias_descendant_ranks": [219, 218],
+      "support_two_alias_timed_out_branches": 1,
+      "literal_alias_repair_rank": 221,
+      "bulk_semantic_alias_face_rank": 221,
+      "bulk_semantic_alias_shortest_null_support": 2,
+      "bulk_semantic_alias_remaining_support_two_identity": "z5 = z1*z5",
+      "bulk_all_coordinate_alias_status": "timeout-after-150-seconds",
+      "status": "unknown",
+      "note": "One explicit row repair destroyed its target two-term alias, but SAT replaced it with six new support-two identities. Bulk semantic-coordinate separation retained rank 221 while reducing the support-two nullspace to one auxiliary absorption. Compiling all auxiliary absorptions raised the SAT model to 235,257 variables and timed out."
+    }
+  }
+}

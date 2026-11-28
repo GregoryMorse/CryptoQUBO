@@ -1,0 +1,11 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049CarryChallenge",
+  "solution_module": "CryptoQUBO.ManuscriptModularAdditionComplete",
+  "theorem_names": [
+    "CryptoQUBO.current_eq48_two_bit_carry_range",
+    "CryptoQUBO.current_eq48_two_bit_carry_covers",
+    "CryptoQUBO.corrected_eq48_full_modular_zero_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["Classical.choice", "Quot.sound", "propext"]
+}

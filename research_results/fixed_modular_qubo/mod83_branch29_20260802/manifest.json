@@ -1,0 +1,96 @@
+{
+  "relation": "modular-product-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/mod83_core_closure29.json",
+  "source_closure": 29,
+  "candidates": 8,
+  "completed": [
+    {
+      "branch": 0,
+      "left": 52,
+      "gap": 74885.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 3,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch00-add52.json"
+    },
+    {
+      "branch": 1,
+      "left": 29,
+      "gap": 75823.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch01-add29.json"
+    },
+    {
+      "branch": 2,
+      "left": 45,
+      "gap": 76826.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch02-add45.json"
+    },
+    {
+      "branch": 3,
+      "left": 13,
+      "gap": 111324.0,
+      "returncode": 0,
+      "status": "timeout",
+      "active_fibers": 30,
+      "closure_fibers": 0,
+      "iterations": 8,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch03-add13.json"
+    },
+    {
+      "branch": 4,
+      "left": 15,
+      "gap": 148697.0,
+      "returncode": 0,
+      "status": "timeout",
+      "active_fibers": 30,
+      "closure_fibers": 0,
+      "iterations": 8,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch04-add15.json"
+    },
+    {
+      "branch": 5,
+      "left": 41,
+      "gap": 168025.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 5,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch05-add41.json"
+    },
+    {
+      "branch": 6,
+      "left": 59,
+      "gap": 1669499.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 5,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch06-add59.json"
+    },
+    {
+      "branch": 7,
+      "left": 57,
+      "gap": 1672407.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 6,
+      "checkpoint": "research_results/fixed_modular_qubo/mod83_branch29_20260802/branch07-add57.json"
+    }
+  ]
+}

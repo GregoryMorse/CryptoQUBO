@@ -1,0 +1,32 @@
+# Exact reusable QUBO gadgets (generated; do not edit)
+# id physical/interface+witness maxQ fields/couplers nnz gap relation
+id=pin_zero vars=1=1+0 max|Q|=1 max|h|=1 max|J|=0 couplers=0 nnz=1 gap=1 fixed-relation-minQ=1 zeros=1 relation=x=0
+  H=1*x
+id=pin_one vars=1=1+0 max|Q|=1 max|h|=1 max|J|=0 couplers=0 nnz=2 gap=1 fixed-relation-minQ=1 zeros=1 relation=x=1
+  H=1 -1*x
+id=equality vars=2=2+0 max|Q|=2 max|h|=1 max|J|=2 couplers=1 nnz=3 gap=1 fixed-relation-minQ=2 zeros=2 relation=x=y
+  H=1*x +1*y -2*x*y
+id=not vars=2=2+0 max|Q|=2 max|h|=1 max|J|=2 couplers=1 nnz=4 gap=1 fixed-relation-minQ=2 zeros=2 relation=y=1-x
+  H=1 -1*x -1*y +2*x*y
+id=and_direct vars=3=3+0 max|Q|=3 max|h|=3 max|J|=2 couplers=3 nnz=4 gap=1 fixed-relation-minQ=3 zeros=4 relation=z=x*y
+  H=3*z +1*x*y -2*x*z -2*y*z
+id=and_one_input_complement_q2 vars=3=3+0 max|Q|=2 max|h|=1 max|J|=2 couplers=3 nnz=5 gap=1 fixed-relation-minQ=2 zeros=4 relation=z=(1-a)*b
+  H=1*b +1*z -1*a*b +2*a*z -2*b*z
+id=and_duplicate_q2 vars=4=3+1 max|Q|=2 max|h|=2 max|J|=1 couplers=6 nnz=8 gap=1 fixed-relation-minQ=2 zeros=4 relation=z=w=x*y
+  H=2*z +2*w +1*x*y -1*x*z -1*x*w -1*y*z -1*y*w -1*z*w
+id=and_complemented_dual_q1 vars=4=3+1 max|Q|=1 max|h|=1 max|J|=1 couplers=6 nnz=8 gap=1 fixed-relation-minQ=1 zeros=4 relation=z=(1-a)*(1-b), w=1-z
+  H=1 -1*z +1*a*b +1*a*z -1*a*w +1*b*z -1*b*w +1*z*w
+id=majority_direct vars=4=4+0 max|Q|=3 max|h|=3 max|J|=2 couplers=6 nnz=7 gap=1 fixed-relation-minQ=3 zeros=8 relation=m=majority(a,b,c)
+  H=3*m +1*a*b +1*a*c +1*b*c -2*a*m -2*b*m -2*c*m
+id=majority_one_input_complement_q2 vars=4=4+0 max|Q|=2 max|h|=1 max|J|=2 couplers=6 nnz=9 gap=1 fixed-relation-minQ=2 zeros=8 relation=m=majority(1-a,b,c)
+  H=1*b +1*c +1*m -1*a*b -1*a*c +2*a*m +1*b*c -2*b*m -2*c*m
+id=majority_duplicate_q2 vars=5=4+1 max|Q|=2 max|h|=2 max|J|=1 couplers=10 nnz=12 gap=1 fixed-relation-minQ=2 zeros=8 relation=m=w=majority(a,b,c)
+  H=2*m +2*w +1*a*b +1*a*c +1*b*c -1*a*m -1*a*w -1*b*m -1*b*w -1*c*m -1*c*w -1*m*w
+id=full_adder_direct vars=5=5+0 max|Q|=4 max|h|=4 max|J|=4 couplers=10 nnz=15 gap=1 fixed-relation-minQ=4 zeros=8 relation=a+b+c=s+2*t
+  H=1*a +1*b +1*c +1*s +4*t +2*a*b +2*a*c -2*a*s -4*a*t +2*b*c -2*b*s -4*b*t -2*c*s -4*c*t +4*s*t
+id=full_adder_duplicate_carry_q2 vars=6=6+0 max|Q|=2 max|h|=2 max|J|=2 couplers=14 nnz=20 gap=1 fixed-relation-minQ=2 zeros=8 relation=a+b+c=s+2*t, u=t
+  H=1*a +1*b +1*c +1*s +2*t +2*u +2*a*b +2*a*c -2*a*s -2*a*t -2*a*u +2*b*c -2*b*s -2*b*t -2*b*u -2*c*s -2*c*t -2*c*u +2*s*t +2*s*u
+id=product_full_adder_direct vars=6=6+0 max|Q|=10 max|h|=10 max|J|=8 couplers=15 nnz=19 gap=1 fixed-relation-minQ=10 zeros=16 relation=p+q+a*b=s+2*c
+  H=1*p +1*q +3*s +10*c +4*p*q +2*p*a +2*p*b -4*p*s -8*p*c +2*q*a +2*q*b -4*q*s -8*q*c +1*a*b -2*a*s -4*a*c -2*b*s -4*b*c +8*s*c
+id=product_full_adder_q2 vars=9=6+3 max|Q|=2 max|h|=2 max|J|=2 couplers=22 nnz=29 gap=1 zeros=16 relation=p+q+a*b=s+2*c, z=w=a*b, u=c
+  H=1*p +1*q +1*s +2*c +2*z +2*w +2*u +2*p*q -2*p*s -2*p*c -2*q*s -2*q*c +1*a*b +2*s*c +1*p*z +1*q*z -1*a*z -1*b*z -1*s*z +1*p*w +1*q*w -1*a*w -1*b*w -1*s*w -2*c*w -2*p*u -2*q*u +2*s*u -2*z*u

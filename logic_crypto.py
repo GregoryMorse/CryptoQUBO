@@ -36,6 +36,7 @@ from sat_qubo.aes_qubo import (
 )
 import sat_qubo.cnf_tools as cnf_tools
 from sat_qubo.cnf_tools import (
+    AFFINEOUTPUTBASIS,
     QUBOLOGICMARKER,
     MULTIXNOR,
     MULTIXOR,
@@ -53,6 +54,7 @@ from sat_qubo.hash_qubo import (
     MD5_hashinfo,
     SHA1_hashinfo,
     SHA256_hashinfo,
+    get_hash_instance_qubo,
 )
 import sat_qubo.ksat_qubo as ksat_qubo
 from sat_qubo.ksat_qubo import bqm_to_qubo_file, max_ksat_to_qubo, qubo_submap_to_sol
@@ -79,6 +81,7 @@ AES_KEY_MATERIAL = bytes.fromhex(
 class HashTarget:
     hashinfo: tuple
     smallcoeffs: bool = False
+    fixed_digest: bool = True
 
     @property
     def hashname(self) -> str:
@@ -86,14 +89,34 @@ class HashTarget:
 
     @property
     def stem(self) -> str:
-        suffix = "-smallcoeffs" if self.smallcoeffs else ""
+        qualifiers = []
+        if not self.fixed_digest:
+            qualifiers.append("general")
+        if self.smallcoeffs:
+            qualifiers.append("smallcoeffs")
+        suffix = "".join(f"-{qualifier}" for qualifier in qualifiers)
         return f"{self.hashname}{suffix}-pw-{PASSWORD.hex()}"
+
+    @property
+    def output_mode(self) -> str:
+        return "fixed" if self.fixed_digest else "general"
+
+    @property
+    def addition_block_size(self) -> int:
+        return 1 if self.smallcoeffs else 6
+
+    @property
+    def nf_limit(self) -> int | None:
+        # Table 3's low-coefficient construction uses B=1 and partitions
+        # k-SAT/ANF forms into at most 13 terms.
+        return 13 if self.smallcoeffs else None
 
 
 @dataclass(frozen=True)
 class AESTarget:
     keysize: int
     is_enc: bool
+    fixed_output: bool = True
 
     @property
     def mode(self) -> str:
@@ -105,7 +128,22 @@ class AESTarget:
 
     @property
     def stem(self) -> str:
-        return f"AES{self.keysize}-{self.mode}-{AES_MESSAGE.hex()}-{self.key.hex()}"
+        qualifier = "" if self.fixed_output else "-general"
+        return (
+            f"AES{self.keysize}-{self.mode}{qualifier}-"
+            f"{AES_MESSAGE.hex()}-{self.key.hex()}"
+        )
+
+    @property
+    def output_mode(self) -> str:
+        return "fixed" if self.fixed_output else "general"
+
+    @property
+    def use_output_hints(self) -> bool:
+        # AES-256 encryption has two equivalent traversal orders with different
+        # sparse-basis outcomes.  Witness polarities improve variables, terms,
+        # and coefficient magnitude without constraining the symbolic output.
+        return not self.fixed_output and self.keysize == 256 and self.is_enc
 
 
 @dataclass(frozen=True)
@@ -117,17 +155,16 @@ class GeneratedInstance:
     stats: dict[str, int | float | str]
 
 
-HASH_TARGETS = (
-    HashTarget(MD5_hashinfo),
-    HashTarget(SHA1_hashinfo),
-    HashTarget(SHA256_hashinfo),
-    HashTarget(MD5_hashinfo, smallcoeffs=True),
-    HashTarget(SHA1_hashinfo, smallcoeffs=True),
-    HashTarget(SHA256_hashinfo, smallcoeffs=True),
+HASH_TARGETS = tuple(
+    HashTarget(hashinfo, smallcoeffs=smallcoeffs, fixed_digest=fixed_digest)
+    for fixed_digest in (True, False)
+    for smallcoeffs in (False, True)
+    for hashinfo in (MD5_hashinfo, SHA1_hashinfo, SHA256_hashinfo)
 )
 
 AES_TARGETS = tuple(
-    AESTarget(keysize, is_enc)
+    AESTarget(keysize, is_enc, fixed_output)
+    for fixed_output in (True, False)
     for keysize in (128, 192, 256)
     for is_enc in (True, False)
 )
@@ -139,6 +176,7 @@ ARTIFACT_MODULES = (
     "ksat_qubo.py",
     "aes_qubo.py",
     "hash_qubo.py",
+    "xor_basis.py",
 )
 
 
@@ -307,41 +345,45 @@ def write_instance(
 
 
 def build_hash_target(target: HashTarget, out_dir: Path) -> GeneratedInstance:
-    hashlen, hashfunc, hashname, oraclefunc = target.hashinfo
+    _hashlen, _hashfunc, hashname, oraclefunc = target.hashinfo
     message_bits = var_to_bits("m", 64 * 8)
-    result_bits = var_to_bits("r", hashlen * 8)
-    h = hashfunc(message_bits, merkledamgard=False)
-    wff = multi_input_reduce(all_(binary_apply(equal_, h, result_bits)))
-    cnf, varmap, submap, formmaps = wff_to_cnf(wff)
-
-    qubomaps = [
-        x
-        for x in submap
-        if len(x[1]) == 2 and x[1][0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR)
-    ]
-    bqm, const, _varmapq, submapq = max_ksat_to_qubo(
-        {frozenset(x) for x in cnf},
-        {varmap[x]: x for x in varmap},
-        False,
-        formmaps,
-        qubomaps,
-        nf_limit=3 if target.smallcoeffs else None,
+    digest = oraclefunc(bytearray(PASSWORD))
+    digest_bits = bits_from_bytes(bytes.fromhex(digest))
+    (
+        cnf,
+        varmap,
+        submap,
+        _formmaps,
+        bqm,
+        const,
+        _varmapq,
+        submapq,
+        result_bits,
+    ) = get_hash_instance_qubo(
+        target.hashinfo,
+        message_bits,
+        merkledamgard=False,
+        hashbits=digest_bits if target.fixed_digest else None,
+        hashhints=None if target.fixed_digest else digest_bits,
+        smallcoeffs=target.smallcoeffs,
+        block_size=target.addition_block_size,
+        nf_limit=target.nf_limit,
     )
 
     block = padded_hash_block(hashname)
-    digest = oraclefunc(bytearray(PASSWORD))
     solmap = {
         x[0]: y
         for x, y in zip(message_bits, bits_from_bytes(block))
         if x not in (True, False)
     }
-    solmap.update(
-        {
-            x[0]: y
-            for x, y in zip(result_bits, bits_from_bytes(bytes.fromhex(digest)))
-            if x not in (True, False)
-        }
-    )
+    if not target.fixed_digest:
+        solmap.update(
+            {
+                x[0]: y
+                for x, y in zip(result_bits, digest_bits)
+                if x not in (True, False)
+            }
+        )
     solmap = wff_submap_to_sol(solmap, submap)
     assert check_sat(
         cnf, {varmap[x] if solmap[x] else -varmap[x] for x in solmap if x in varmap}
@@ -349,8 +391,17 @@ def build_hash_target(target: HashTarget, out_dir: Path) -> GeneratedInstance:
     solmap = qubo_submap_to_sol(solmap, submapq)
 
     variable_map = ordered_variable_map(bqm)
+    if target.fixed_digest:
+        construction = (
+            f"{hashname}(Password)=={digest} Password {len(PASSWORD)} characters"
+        )
+    else:
+        construction = (
+            f"General {hashname} circuit with symbolic digest; "
+            f"witness {hashname}({PASSWORD.decode('ascii')})=={digest}"
+        )
     comments = [
-        f"{hashname}(Password)=={digest} Password {len(PASSWORD)} characters",
+        construction,
         f"Password Solution: {PASSWORD.decode('ascii')}",
         f"MIN problem, Optimal Energy: {-const}",
         "Message Indices: "
@@ -359,25 +410,62 @@ def build_hash_target(target: HashTarget, out_dir: Path) -> GeneratedInstance:
         + f"bits_to_integer({bit_value_expression(message_bits, variable_map)}).to_bytes({len(PASSWORD)}, 'little')",
         "def bits_to_integer(b): return sum(int(x)*(1<<i) for i, x in enumerate(b))",
     ]
+    if not target.fixed_digest:
+        comments[5:5] = [
+            "Digest Indices: "
+            + ", ".join(str(variable_map[x[0]]) for x in result_bits),
+            "Digest Values: "
+            + f"bits_to_integer({bit_value_expression(result_bits, variable_map)}).to_bytes({_hashlen}, 'little')",
+        ]
     extra_stats = cnf_stats(cnf, varmap)
     extra_stats.update(
         {
             "family": "hash",
             "algorithm": hashname,
+            "output_mode": target.output_mode,
             "smallcoeffs": int(target.smallcoeffs),
-            "qubo_markers": len(qubomaps),
+            "qubo_markers": sum(
+                1
+                for x in submap
+                if len(x[1]) == 2
+                and x[1][0]
+                in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR, AFFINEOUTPUTBASIS)
+            ),
             "qubo_substitutions": len(submapq),
         }
     )
     return write_instance(bqm, const, solmap, comments, target.stem, out_dir, extra_stats)
 
 
-def build_aes_target(target: AESTarget, out_dir: Path) -> GeneratedInstance:
+def build_aes_target(
+    target: AESTarget,
+    out_dir: Path,
+    sbox_mode: str | None = None,
+    xor_iterations: int | None = None,
+    xor_seed: int | None = None,
+) -> GeneratedInstance:
     require_crypto_aes()
     key = target.key
     oracle = aes_encrypt(AES_MESSAGE, key) if target.is_enc else aes_decrypt(AES_MESSAGE, key)
-    bqm, const, cnf, varmap, submap, submapq, key_bits, data_bits, result_bits = aes_qubo(
-        target.keysize, target.is_enc
+    oracle_bits = bits_from_bytes(oracle)
+    (
+        bqm,
+        const,
+        cnf,
+        varmap,
+        submap,
+        submapq,
+        key_bits,
+        data_bits,
+        result_bits,
+    ) = aes_qubo(
+        target.keysize,
+        target.is_enc,
+        rescmp=oracle_bits if target.fixed_output else None,
+        reshints=oracle_bits if target.use_output_hints else None,
+        sbox_mode=sbox_mode,
+        xor_iterations=xor_iterations,
+        xor_seed=xor_seed,
     )
 
     solmap = {
@@ -392,13 +480,14 @@ def build_aes_target(target: AESTarget, out_dir: Path) -> GeneratedInstance:
             if x not in (True, False)
         }
     )
-    solmap.update(
-        {
-            x[0]: y
-            for x, y in zip(result_bits, bits_from_bytes(oracle))
-            if x not in (True, False)
-        }
-    )
+    if not target.fixed_output:
+        solmap.update(
+            {
+                x[0]: y
+                for x, y in zip(result_bits, oracle_bits)
+                if x not in (True, False)
+            }
+        )
     solmap = wff_submap_to_sol(solmap, submap)
     assert check_sat(
         cnf, {varmap[x] if solmap[x] else -varmap[x] for x in solmap if x in varmap}
@@ -406,8 +495,17 @@ def build_aes_target(target: AESTarget, out_dir: Path) -> GeneratedInstance:
     solmap = qubo_submap_to_sol(solmap, submapq)
 
     variable_map = ordered_variable_map(bqm)
+    if target.fixed_output:
+        construction = (
+            f"AES{target.keysize}({AES_MESSAGE!r}, key)=={oracle.hex()}"
+        )
+    else:
+        construction = (
+            f"General AES{target.keysize} {target.mode} circuit with symbolic output; "
+            f"witness output={oracle.hex()}"
+        )
     comments = [
-        f"AES{target.keysize}({AES_MESSAGE!r}, key)=={oracle.hex()}",
+        construction,
         f"Key Solution: {key.decode('ascii')}",
         f"MIN problem, Optimal Energy: {-const}",
         "Message Indices: "
@@ -417,12 +515,21 @@ def build_aes_target(target: AESTarget, out_dir: Path) -> GeneratedInstance:
         + f"bits_to_integer({bit_value_expression(key_bits, variable_map)}).to_bytes({target.keysize // 8}, 'little')",
         "def bits_to_integer(b): return sum(int(x)*(1<<i) for i, x in enumerate(b))",
     ]
+    if not target.fixed_output:
+        comments[6:6] = [
+            "Output Indices: "
+            + ", ".join(str(variable_map[x[0]]) for x in result_bits),
+            "Output Values: "
+            + f"bits_to_integer({bit_value_expression(result_bits, variable_map)}).to_bytes(16, 'little')",
+        ]
     extra_stats = cnf_stats(cnf, varmap)
     extra_stats.update(
         {
             "family": "aes",
             "keysize": target.keysize,
             "mode": target.mode,
+            "output_mode": target.output_mode,
+            "output_hints": int(target.use_output_hints),
             "qubo_substitutions": len(submapq),
         }
     )
@@ -433,9 +540,10 @@ def validate_qubos(
     reference_dir: Path = REFERENCE_DIR,
     kind: str = "all",
     target_names: list[str] | None = None,
+    output_mode: str = "fixed",
 ) -> None:
     """Validate all reference QUBO instances against their checked-in solutions."""
-    for _family, target in select_targets(kind, target_names):
+    for _family, target in select_targets(kind, target_names, output_mode):
         qubo_file = reference_dir / f"{target.stem}.qubo"
         sol_file = reference_dir / f"{target.stem}.sol"
         Q, C, indices, keyindices, _sz, _min_val, _max_val = load_qubo_problem(qubo_file)
@@ -456,12 +564,22 @@ def validate_qubos(
         print(f"{target.stem}: energy with correct message = {energy:g}")
 
 
-def select_targets(kind: str, target_names: list[str] | None = None):
+def select_targets(
+    kind: str,
+    target_names: list[str] | None = None,
+    output_mode: str = "both",
+):
     targets = []
     if kind in ("all", "hash"):
         targets.extend(("hash", target) for target in HASH_TARGETS)
     if kind in ("all", "aes"):
         targets.extend(("aes", target) for target in AES_TARGETS)
+    if output_mode != "both":
+        targets = [
+            (target_kind, target)
+            for target_kind, target in targets
+            if target.output_mode == output_mode
+        ]
     if target_names:
         names = set(target_names)
         targets = [(target_kind, target) for target_kind, target in targets if target.stem in names]
@@ -475,8 +593,12 @@ def generate_targets(
     kind: str,
     out_dir: Path,
     target_names: list[str] | None = None,
+    output_mode: str = "both",
+    aes_sbox_mode: str | None = None,
+    xor_iterations: int | None = None,
+    xor_seed: int | None = None,
 ) -> list[GeneratedInstance]:
-    targets = select_targets(kind, target_names)
+    targets = select_targets(kind, target_names, output_mode)
     outputs = []
     for target_kind, target in targets:
         print(f"generating {target.stem}", flush=True)
@@ -484,7 +606,13 @@ def generate_targets(
         if target_kind == "hash":
             generated = build_hash_target(target, out_dir)
         else:
-            generated = build_aes_target(target, out_dir)
+            generated = build_aes_target(
+                target,
+                out_dir,
+                sbox_mode=aes_sbox_mode,
+                xor_iterations=xor_iterations,
+                xor_seed=xor_seed,
+            )
         elapsed = time.perf_counter() - started
         generated.stats["seconds"] = elapsed
         outputs.append(generated)
@@ -518,9 +646,10 @@ def compare_generated(
     reference_dir: Path = REFERENCE_DIR,
     kind: str = "all",
     target_names: list[str] | None = None,
+    output_mode: str = "fixed",
 ) -> bool:
     ok = True
-    for _target_kind, target in select_targets(kind, target_names):
+    for _target_kind, target in select_targets(kind, target_names, output_mode):
         for suffix in (".qubo", ".sol"):
             generated = out_dir / f"{target.stem}{suffix}"
             reference = reference_dir / f"{target.stem}{suffix}"
@@ -578,6 +707,7 @@ def package_artifact(
     archive_root: str = "qubo-artifact",
     include_generated: bool = False,
     include_reference: bool = True,
+    generated_dirs: list[Path] | None = None,
 ) -> Path:
     """Build a reviewer artifact ZIP from the minimal reproducibility surface."""
     zip_path.parent.mkdir(parents=True, exist_ok=True)
@@ -598,14 +728,21 @@ def package_artifact(
                 if path.is_file():
                     add_file_to_zip(zf, path, f"{archive_root}/{REFERENCE_DIR.as_posix()}")
 
-        if include_generated and DEFAULT_GENERATED_DIR.exists():
-            for path in sorted(DEFAULT_GENERATED_DIR.glob("*")):
-                if path.is_file():
-                    add_file_to_zip(
-                        zf,
-                        path,
-                        f"{archive_root}/{DEFAULT_GENERATED_DIR.as_posix()}",
-                    )
+        if include_generated:
+            source_dirs = generated_dirs or [DEFAULT_GENERATED_DIR]
+            generated_files = {}
+            for source_dir in source_dirs:
+                if source_dir.exists():
+                    for path in sorted(source_dir.glob("*")):
+                        if path.is_file():
+                            generated_files[path.name] = path
+            for name, path in sorted(generated_files.items()):
+                add_file_to_zip(
+                    zf,
+                    path,
+                    f"{archive_root}/{DEFAULT_GENERATED_DIR.as_posix()}",
+                    archive_name=name,
+                )
 
     print(f"wrote artifact ZIP: {zip_path}")
     return zip_path
@@ -619,28 +756,104 @@ def parse_args() -> argparse.Namespace:
     validate.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
     validate.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
     validate.add_argument("--target", action="append", dest="targets")
+    validate.add_argument(
+        "--output-mode",
+        choices=("fixed", "general", "both"),
+        default="fixed",
+    )
 
     generate = subparsers.add_parser("generate", help="generate QUBO files")
     generate.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
     generate.add_argument("--target", action="append", dest="targets")
     generate.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
+    generate.add_argument(
+        "--output-mode",
+        choices=("fixed", "general", "both"),
+        default="both",
+    )
+    generate.add_argument(
+        "--aes-sbox-mode",
+        choices=(
+            "auto",
+            "direct",
+            "output_basis",
+            *(f"frobenius{power}" for power in range(8)),
+            *(
+                f"frobenius{forward}_inverse{inverse}"
+                for forward in range(8)
+                for inverse in range(8)
+            ),
+            "compiler",
+            "xag",
+            "direct_inverse_compiler",
+            "frobenius4_inverse_compiler",
+            "compiler_core",
+            "compiler_core_output_basis",
+        ),
+        help="override the AES S-box implementation for generation",
+    )
+    generate.add_argument("--xor-iterations", type=int)
+    generate.add_argument("--xor-seed", type=int)
 
     compare = subparsers.add_parser("compare", help="compare generated files to QuboTests")
     compare.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
     compare.add_argument("--target", action="append", dest="targets")
     compare.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
     compare.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
+    compare.add_argument(
+        "--output-mode",
+        choices=("fixed", "general", "both"),
+        default="fixed",
+    )
 
     reproduce = subparsers.add_parser("reproduce", help="generate, then compare")
     reproduce.add_argument("--kind", choices=("all", "hash", "aes"), default="all")
     reproduce.add_argument("--target", action="append", dest="targets")
     reproduce.add_argument("--out-dir", type=Path, default=DEFAULT_GENERATED_DIR)
     reproduce.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR)
+    reproduce.add_argument(
+        "--output-mode",
+        choices=("fixed", "general", "both"),
+        default="fixed",
+    )
+    reproduce.add_argument(
+        "--aes-sbox-mode",
+        choices=(
+            "auto",
+            "direct",
+            "output_basis",
+            *(f"frobenius{power}" for power in range(8)),
+            *(
+                f"frobenius{forward}_inverse{inverse}"
+                for forward in range(8)
+                for inverse in range(8)
+            ),
+            "compiler",
+            "xag",
+            "direct_inverse_compiler",
+            "frobenius4_inverse_compiler",
+            "compiler_core",
+            "compiler_core_output_basis",
+        ),
+        help="override the AES S-box implementation for generation",
+    )
+    reproduce.add_argument("--xor-iterations", type=int)
+    reproduce.add_argument("--xor-seed", type=int)
 
     artifact = subparsers.add_parser("package-artifact", help="build reviewer ZIP")
     artifact.add_argument("--zip-path", type=Path, default=DEFAULT_ARTIFACT_ZIP)
     artifact.add_argument("--archive-root", default="qubo-artifact")
     artifact.add_argument("--include-generated", action="store_true")
+    artifact.add_argument(
+        "--generated-dir",
+        action="append",
+        type=Path,
+        dest="generated_dirs",
+        help=(
+            "source directory for generated files; repeat to merge corpora "
+            "(later directories replace duplicate names)"
+        ),
+    )
     artifact.add_argument(
         "--no-reference",
         action="store_true",
@@ -651,28 +864,66 @@ def parse_args() -> argparse.Namespace:
     if args.command is None:
         args.command = "validate"
         args.reference_dir = REFERENCE_DIR
+        args.output_mode = "fixed"
     return args
 
 
 def main() -> int:
     args = parse_args()
     if args.command == "validate":
-        validate_qubos(args.reference_dir, args.kind, args.targets)
+        validate_qubos(args.reference_dir, args.kind, args.targets, args.output_mode)
         return 0
     if args.command == "generate":
-        generate_targets(args.kind, args.out_dir, args.targets)
+        generate_targets(
+            args.kind,
+            args.out_dir,
+            args.targets,
+            args.output_mode,
+            args.aes_sbox_mode,
+            args.xor_iterations,
+            args.xor_seed,
+        )
         return 0
     if args.command == "compare":
-        return 0 if compare_generated(args.out_dir, args.reference_dir, args.kind, args.targets) else 1
+        return (
+            0
+            if compare_generated(
+                args.out_dir,
+                args.reference_dir,
+                args.kind,
+                args.targets,
+                args.output_mode,
+            )
+            else 1
+        )
     if args.command == "reproduce":
-        generate_targets(args.kind, args.out_dir, args.targets)
-        return 0 if compare_generated(args.out_dir, args.reference_dir, args.kind, args.targets) else 1
+        generate_targets(
+            args.kind,
+            args.out_dir,
+            args.targets,
+            args.output_mode,
+            args.aes_sbox_mode,
+            args.xor_iterations,
+            args.xor_seed,
+        )
+        return (
+            0
+            if compare_generated(
+                args.out_dir,
+                args.reference_dir,
+                args.kind,
+                args.targets,
+                args.output_mode,
+            )
+            else 1
+        )
     if args.command == "package-artifact":
         package_artifact(
             args.zip_path,
             args.archive_root,
             args.include_generated,
             include_reference=not args.no_reference,
+            generated_dirs=args.generated_dirs,
         )
         return 0
     raise AssertionError(args.command)

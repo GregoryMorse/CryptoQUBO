@@ -1,0 +1,27 @@
+# Verified overlapping-port recipes for odd prime-power nonunit products.
+# Unit multiples retarget the right decoder. No expanded QUBOs are cached.
+# maxQ excludes constant; 4maxh/4maxJ use exact quarter-units. No unit compiler claim.
+n=9 k=3 p=3 shared_vars=7 aux=0 maxQ=2 edges=7 degree=6 4maxh=2 4maxJ=2 parent=3^1 pairs=12 proof=components+full_cube
+n=25 k=5 p=5 shared_vars=11 aux=0 maxQ=2 edges=12 degree=10 4maxh=2 4maxJ=2 parent=5^1 pairs=40 proof=components+full_cube
+n=27 k=3 p=3 shared_vars=11 aux=0 maxQ=2 edges=13 degree=10 4maxh=3 4maxJ=2 parent=3^2 pairs=36 proof=components+full_cube
+n=49 k=7 p=7 shared_vars=13 aux=0 maxQ=2 edges=18 degree=12 4maxh=3 4maxJ=2 parent=7^1 pairs=84 proof=components+full_cube
+n=81 k=3 p=3 shared_vars=15 aux=0 maxQ=2 edges=22 degree=14 4maxh=5 4maxJ=2 parent=3^3 pairs=108 proof=components+full_cube
+n=121 k=11 p=11 shared_vars=18 aux=0 maxQ=2 edges=28 degree=16 4maxh=4 4maxJ=2 parent=11^1 pairs=220 proof=components+all_witnesses
+n=125 k=25 p=5 shared_vars=20 aux=0 maxQ=2 edges=25 degree=11 4maxh=2 4maxJ=2 parent=5^1 pairs=300 proof=components+all_witnesses
+n=169 k=13 p=13 shared_vars=19 aux=0 maxQ=2 edges=33 degree=18 4maxh=5 4maxJ=2 parent=13^1 pairs=312 proof=components+all_witnesses
+n=243 k=3 p=3 shared_vars=21 aux=0 maxQ=3 edges=43 degree=18 4maxh=7 4maxJ=3 parent=3^4 pairs=324 proof=components+all_witnesses
+n=243 k=9 p=3 shared_vars=25 aux=0 maxQ=2 edges=42 degree=15 4maxh=2 4maxJ=2 parent=3^3 pairs=486 proof=components+all_witnesses
+n=243 k=27 p=3 shared_vars=27 aux=0 maxQ=2 edges=41 degree=12 4maxh=2 4maxJ=2 parent=3^2 pairs=648 proof=components+all_witnesses
+n=289 k=17 p=17 shared_vars=25 aux=0 maxQ=2 edges=49 degree=24 4maxh=5 4maxJ=2 parent=17^1 pairs=544 proof=components+all_witnesses
+n=343 k=49 p=7 shared_vars=23 aux=0 maxQ=2 edges=34 degree=13 4maxh=2 4maxJ=2 parent=7^1 pairs=882 proof=components+all_witnesses
+n=361 k=19 p=19 shared_vars=25 aux=0 maxQ=4 edges=49 degree=24 4maxh=7 4maxJ=4 parent=19^1 pairs=684 proof=components+all_witnesses
+n=625 k=125 p=5 shared_vars=29 aux=0 maxQ=2 edges=38 degree=12 4maxh=3 4maxJ=2 parent=5^1 pairs=2000 proof=components+all_witnesses
+n=729 k=3 p=3 shared_vars=29 aux=0 maxQ=7 edges=84 degree=26 4maxh=11 4maxJ=7 parent=3^5 pairs=972 proof=components+all_witnesses
+n=729 k=9 p=3 shared_vars=35 aux=0 maxQ=3 edges=75 degree=23 4maxh=8 4maxJ=3 parent=3^4 pairs=1458 proof=components+all_witnesses
+n=729 k=27 p=3 shared_vars=35 aux=0 maxQ=2 edges=62 degree=16 4maxh=4 4maxJ=2 parent=3^3 pairs=1944 proof=components+all_witnesses
+n=729 k=81 p=3 shared_vars=35 aux=0 maxQ=2 edges=55 degree=12 4maxh=2 4maxJ=2 parent=3^2 pairs=2430 proof=components+all_witnesses
+n=1331 k=121 p=11 shared_vars=31 aux=0 maxQ=2 edges=49 degree=17 4maxh=3 4maxJ=2 parent=11^1 pairs=3630 proof=components+all_witnesses
+n=2187 k=3 p=3 shared_vars=42 aux=0 maxQ=8 edges=130 degree=36 4maxh=16 4maxJ=8 parent=3^6 pairs=2916 proof=components+all_witnesses
+n=2197 k=169 p=13 shared_vars=33 aux=0 maxQ=2 edges=57 degree=19 4maxh=2 4maxJ=2 parent=13^1 pairs=6084 proof=components+all_witnesses
+n=2401 k=343 p=7 shared_vars=33 aux=0 maxQ=2 edges=50 degree=14 4maxh=2 4maxJ=2 parent=7^1 pairs=8232 proof=components+all_witnesses
+n=3125 k=625 p=5 shared_vars=38 aux=0 maxQ=2 edges=51 degree=12 4maxh=2 4maxJ=2 parent=5^1 pairs=12500 proof=components+all_witnesses

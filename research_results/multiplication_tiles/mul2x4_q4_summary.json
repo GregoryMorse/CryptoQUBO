@@ -1,0 +1,37 @@
+{
+  "format": "cryptoqubo.mul2x4-q4-summary.v1",
+  "relation": "complete unsigned 2-by-4 multiplication graph",
+  "result": "historical q(2,4) <= 4 certificate, superseded in variable count by q(2,4) <= 3",
+  "previous_upper_bound": 5,
+  "best_certificate": "mul2x4_q4_quotients/d1.json",
+  "best_metrics": {
+    "auxiliaries": 4,
+    "maximum_absolute_coefficient": 28,
+    "nonzero_coefficients": 91,
+    "verification": "exact exhaustive 2^16-row projected-zero check"
+  },
+  "independent_certificates_recovered": 9,
+  "simple_pattern_certificate": "mul2x4_q4_quotients/d4.json",
+  "simple_pattern": {
+    "operand_convention": "A=2*a1+a0 and B=sum(2^j*bj)",
+    "coordinates": [
+      "z0 = a1*b0",
+      "z1 = a1*b1*(1 XOR a0*b0)",
+      "z2 = a1*b2*(1 XOR a0*b1)",
+      "z3 = a1*a0*b1*(b0 OR b2)"
+    ],
+    "observations": [
+      "all auxiliary coordinates vanish for A=0 or A=1",
+      "the codebook is independent of the most-significant multiplier bit b3",
+      "for A=3 the coordinates describe adjacent-one run boundaries and one neighbor-join flag",
+      "the high product outputs absorb the terminal state"
+    ]
+  },
+  "lower_bound": {
+    "proved": 2,
+    "method": "octahedral quadratic-moment trade coloring",
+    "note": "the active three-auxiliary search is required to distinguish q=3 from q=4; heuristic failure is not a lower bound"
+  },
+  "next_hypothesis": "q(2,k) <= k-1 for k>=2 via a punctured run-state recurrence",
+  "status": "retained as the lower-coefficient option (max 28); the three-auxiliary production certificate has priority by variable count"
+}

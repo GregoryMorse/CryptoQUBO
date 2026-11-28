@@ -1,0 +1,751 @@
+{
+  "schema": "paper-conventions-independent-delivery-observation/v1",
+  "scope": "Nine exact selected P04 contracts, full arbitrary domains and copied mathematical definitions; no full-parent credit or full-paper certification.",
+  "theorem_names": [
+    "CryptoQUBO.current_intro_literal_positive",
+    "CryptoQUBO.current_intro_literal_negative",
+    "CryptoQUBO.quadAdd_eval",
+    "CryptoQUBO.termCompile_correct",
+    "CryptoQUBO.termsCompile_correct",
+    "CryptoQUBO.complement_terms_eval",
+    "CryptoQUBO.flip_input_qubo_eval",
+    "CryptoQUBO.manuscript_dense_qubo_eq1",
+    "CryptoQUBO.manuscript_general_pattern_eq6"
+  ],
+  "definition_names": [
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.sumFn",
+    "CryptoQUBO.quadZero",
+    "CryptoQUBO.quadAdd",
+    "CryptoQUBO.quadConstant",
+    "CryptoQUBO.quadLinear",
+    "CryptoQUBO.quadPair",
+    "CryptoQUBO.termEval",
+    "CryptoQUBO.termCompile",
+    "CryptoQUBO.termsEval",
+    "CryptoQUBO.termsCompile",
+    "CryptoQUBO.quadraticTermList",
+    "CryptoQUBO.complementTerm",
+    "CryptoQUBO.complementTerms",
+    "CryptoQUBO.inputIndex",
+    "CryptoQUBO.auxIndex",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.clauseLiteralAssignment",
+    "CryptoQUBO.flipInputQubo",
+    "CryptoQUBO.manuscriptLinearTerms",
+    "CryptoQUBO.manuscriptProductTerms",
+    "CryptoQUBO.manuscriptDenseQubo",
+    "CryptoQUBO.manuscriptGeneralPatternEnergy",
+    "CryptoQUBO.manuscriptGeneralPatternTerms",
+    "CryptoQUBO.manuscriptGeneralPatternQubo",
+    "CryptoQUBO.currentIntroLiteralValue"
+  ],
+  "exact_original_headers": {
+    "CryptoQUBO.current_intro_literal_positive": "theorem current_intro_literal_positive {n : Nat} (i : Fin n) (x : Assignment n) : currentIntroLiteralValue \u27e8i,false\u27e9 x=x i",
+    "CryptoQUBO.current_intro_literal_negative": "theorem current_intro_literal_negative {n : Nat} (i : Fin n) (x : Assignment n) : currentIntroLiteralValue \u27e8i,true\u27e9 x= !(x i)",
+    "CryptoQUBO.quadAdd_eval": "theorem quadAdd_eval {n : Nat} (a b : Quadratic n) (x : Assignment n) : (quadAdd a b).eval x = a.eval x + b.eval x",
+    "CryptoQUBO.termCompile_correct": "theorem termCompile_correct {n : Nat} (t : QTerm n) (x : Assignment n) : (termCompile t).eval x = termEval x t",
+    "CryptoQUBO.termsCompile_correct": "theorem termsCompile_correct {n : Nat} (ts : List (QTerm n)) (x : Assignment n) : (termsCompile ts).eval x = termsEval ts x",
+    "CryptoQUBO.complement_terms_eval": "theorem complement_terms_eval {n : Nat} (flip : Fin n \u2192 Bool) (ts : List (QTerm n)) (x : Assignment n) : termsEval (complementTerms flip ts) x = termsEval ts (fun i => Bool.xor (x i) (flip i))",
+    "CryptoQUBO.flip_input_qubo_eval": "theorem flip_input_qubo_eval (n m : Nat) (flags x : Assignment n) (q : Quadratic (n+m)) (s : Assignment m) : (flipInputQubo n m flags q).eval (joinAssignment x s) = q.eval (joinAssignment (clauseLiteralAssignment flags x) s)",
+    "CryptoQUBO.manuscript_dense_qubo_eq1": "theorem manuscript_dense_qubo_eq1 (n : Nat) (matrix : Fin n \u2192 Fin n \u2192 Int) (x : Assignment n) : (manuscriptDenseQubo n matrix).eval x= sumFn n (fun i => sumFn n (fun j => matrix i j*bit (x i)*bit (x j)))",
+    "CryptoQUBO.manuscript_general_pattern_eq6": "theorem manuscript_general_pattern_eq6 {n aux : Nat} (c : ManuscriptPatternCoefficients n aux) (x : Assignment n) (s : Assignment aux) : (manuscriptGeneralPatternQubo c).eval (joinAssignment x s)= manuscriptGeneralPatternEnergy c x s"
+  },
+  "accepted_original_evidence": {
+    "CryptoQUBO.current_intro_literal_positive": {
+      "name": "CryptoQUBO.current_intro_literal_positive",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.CurrentNormalFormDefinitions",
+      "exact_full_statement": "theorem current_intro_literal_positive {n : Nat} (i : Fin n) (x : Assignment n) : currentIntroLiteralValue \u27e8i,false\u27e9 x=x i",
+      "exact_axioms": [],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/CurrentNormalFormDefinitions.lean": "4ffcb61ba3b59f68d3e90515e2d8da490d271475590474758219dad4133b7745",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean": "4ad50c8c9ba1f6cc296335d036e8145f13afeed0d0660413814e010c804cedcc",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.private": "96bb7b2782826906f6dd0a726dc0042d222346247caff5a552957f91968c464d",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.server": "8e877fbb4458ec67d0c5cc0d066d6ce03320301bd5d779bf941b19704b81525e",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.ir": "42041452810b94984ea71d8c779df1b995cf4eb5a69c2487feb348fb689513ec",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.ir.sig": "5d052e68380ea3d5d15d073186a29d64d61dde681c8c5ee814395f336de8dc9d"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.current_intro_literal_negative": {
+      "name": "CryptoQUBO.current_intro_literal_negative",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.CurrentNormalFormDefinitions",
+      "exact_full_statement": "theorem current_intro_literal_negative {n : Nat} (i : Fin n) (x : Assignment n) : currentIntroLiteralValue \u27e8i,true\u27e9 x= !(x i)",
+      "exact_axioms": [],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/CurrentNormalFormDefinitions.lean": "4ffcb61ba3b59f68d3e90515e2d8da490d271475590474758219dad4133b7745",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean": "4ad50c8c9ba1f6cc296335d036e8145f13afeed0d0660413814e010c804cedcc",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.private": "96bb7b2782826906f6dd0a726dc0042d222346247caff5a552957f91968c464d",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.server": "8e877fbb4458ec67d0c5cc0d066d6ce03320301bd5d779bf941b19704b81525e",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.ir": "42041452810b94984ea71d8c779df1b995cf4eb5a69c2487feb348fb689513ec",
+        ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.ir.sig": "5d052e68380ea3d5d15d073186a29d64d61dde681c8c5ee814395f336de8dc9d"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.quadAdd_eval": {
+      "name": "CryptoQUBO.quadAdd_eval",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.QuadraticCompiler",
+      "exact_full_statement": "theorem quadAdd_eval {n : Nat} (a b : Quadratic n) (x : Assignment n) : (quadAdd a b).eval x = a.eval x + b.eval x",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/QuadraticCompiler.lean": "5109069b26d4524c8c15c07b6cac4ca1c2326a78e99ba07ec45c620a7f5aeae5",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean": "72afaa48c620e1307bb49eb8d7e24bd8105a6e8a28f7873c8f8539d7d234a544",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.private": "093e5ca71332907c18b2e06a4a97cc53aa52795050d13b702da606b5398ea5e7",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.server": "ab493b867efbc0ded5ec77e7f8148a839c9b6be90e6ebdf25abde262e9b42b6e",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir": "1db495cc0cd3ec83d698300d43583e3b45d77014e102aebc43de43624d74cb1d",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir.sig": "2ee4be0bbe79b0773e96da6a6fd3e527cf4ef40a73cbb25921f85eafc839f4c8"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.termCompile_correct": {
+      "name": "CryptoQUBO.termCompile_correct",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.QuadraticCompiler",
+      "exact_full_statement": "theorem termCompile_correct {n : Nat} (t : QTerm n) (x : Assignment n) : (termCompile t).eval x = termEval x t",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/QuadraticCompiler.lean": "5109069b26d4524c8c15c07b6cac4ca1c2326a78e99ba07ec45c620a7f5aeae5",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean": "72afaa48c620e1307bb49eb8d7e24bd8105a6e8a28f7873c8f8539d7d234a544",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.private": "093e5ca71332907c18b2e06a4a97cc53aa52795050d13b702da606b5398ea5e7",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.server": "ab493b867efbc0ded5ec77e7f8148a839c9b6be90e6ebdf25abde262e9b42b6e",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir": "1db495cc0cd3ec83d698300d43583e3b45d77014e102aebc43de43624d74cb1d",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir.sig": "2ee4be0bbe79b0773e96da6a6fd3e527cf4ef40a73cbb25921f85eafc839f4c8"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.termsCompile_correct": {
+      "name": "CryptoQUBO.termsCompile_correct",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.QuadraticCompiler",
+      "exact_full_statement": "theorem termsCompile_correct {n : Nat} (ts : List (QTerm n)) (x : Assignment n) : (termsCompile ts).eval x = termsEval ts x",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/QuadraticCompiler.lean": "5109069b26d4524c8c15c07b6cac4ca1c2326a78e99ba07ec45c620a7f5aeae5",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean": "72afaa48c620e1307bb49eb8d7e24bd8105a6e8a28f7873c8f8539d7d234a544",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.private": "093e5ca71332907c18b2e06a4a97cc53aa52795050d13b702da606b5398ea5e7",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.server": "ab493b867efbc0ded5ec77e7f8148a839c9b6be90e6ebdf25abde262e9b42b6e",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir": "1db495cc0cd3ec83d698300d43583e3b45d77014e102aebc43de43624d74cb1d",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.ir.sig": "2ee4be0bbe79b0773e96da6a6fd3e527cf4ef40a73cbb25921f85eafc839f4c8"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.complement_terms_eval": {
+      "name": "CryptoQUBO.complement_terms_eval",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.QuadraticComplement",
+      "exact_full_statement": "theorem complement_terms_eval {n : Nat} (flip : Fin n \u2192 Bool) (ts : List (QTerm n)) (x : Assignment n) : termsEval (complementTerms flip ts) x = termsEval ts (fun i => Bool.xor (x i) (flip i))",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/QuadraticComplement.lean": "91d2b5ea9c5b2c9ed19748307edb54a934afd1d70efdeb4ced1e04e9c02c40b6",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean": "0b5a826fa91b56c58b7e6f06d9a60319213363ae7da37f6dd613f2b9d8fc3920",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.private": "7530b56ebb9d8b26e03220cdf15054b01d5a5a5694ac6cbfeb426fffd2939bbb",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.server": "16dc21dfb8e1777298ac38bd322c118be50f260ccac5c9e07f0b377c653b8044",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.ir": "d3139ebf0421024a4234ccd669ad063401ffaa6912d43492af7a67dd26565062",
+        ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.ir.sig": "950aaddebf71cce2f47e999f0801c1bdb46405b6e4ccc7702479d3a3bc1f28eb"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.flip_input_qubo_eval": {
+      "name": "CryptoQUBO.flip_input_qubo_eval",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.SignedGeneralClause",
+      "exact_full_statement": "theorem flip_input_qubo_eval (n m : Nat) (flags x : Assignment n) (q : Quadratic (n+m)) (s : Assignment m) : (flipInputQubo n m flags q).eval (joinAssignment x s) = q.eval (joinAssignment (clauseLiteralAssignment flags x) s)",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/accepted-current-normal-definition-claims.json",
+        "sha256": "bdbbc2202e0fb9db817383fc7a477e972493e1845b90b7f10253f6542ae4a172"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/linux-current-normal-definitions-axioms.json",
+        "sha256": "a50d59faacecdc5db3578bf658e85f172ac3db52d12f151e3ecb83b7f23a8def"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/SignedGeneralClause.lean": "31be06e0f6f26654940c61f2035a0deb45bb1c2227e07b9d04f8c9ee153c1c83",
+        ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean": "e3435ba6f78d9adda83f89e7d2747ee578c6fca6e067a78a4a49f9d73ca4cfec",
+        ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.private": "b5a8adf6464f5ad7b21d6634707bf5bd040b9ea5de8b6f160e4448b6a52ffe97",
+        ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.server": "4af99b99c5fef13cf1164901ffdf0cce029b3e9e10aee4e6b3685a62c16d352f",
+        ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.ir": "48a1a920592896fa5a087b4f3c4d995c5e629cd16346f90f944d5142359806fa",
+        ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.ir.sig": "4e9ab00d9f8e4fecd4f53b21dcfe0aa815e78fda874609cba4e0592279742613"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {},
+      "axiom_scope": "Saved exact allowed-axiom audit bound in accepted receipt.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.manuscript_dense_qubo_eq1": {
+      "name": "CryptoQUBO.manuscript_dense_qubo_eq1",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.ManuscriptQuadraticDisplays",
+      "exact_full_statement": "theorem manuscript_dense_qubo_eq1 (n : Nat) (matrix : Fin n \u2192 Fin n \u2192 Int) (x : Assignment n) : (manuscriptDenseQubo n matrix).eval x= sumFn n (fun i => sumFn n (fun j => matrix i j*bit (x i)*bit (x j)))",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/A01-scoped-root-kernel-v4-validated.json",
+        "sha256": "db471764954b7f6680adf61049dc73576fdaf39b0b5fbea80263e9af8170ac1f"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/manuscript-quadratic-displays-draft-axioms.json",
+        "sha256": "4cc67396b94a2e1a53f1052d7bad6f76c789de5079da2ba82b2ac54a0e12f918"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/ManuscriptQuadraticDisplays.lean": "7641e55f7f704dd282e7e949854a201ebb41fc154195e6e9c7f1a206767b3f79",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean": "6623018a8fe113b69be090523b600dbda594fe8e68c5b547bf93c057ceabef43",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean.private": "40e41f6639517f345bddc1b1e0c94af81d9aeade406227bd6992dd5160e0c586",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean.server": "08280732381525b607555385776620bfbd0bbebc841c800031486485d2ab560a"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.ir": "7acd15658f40bdf5458dbbf8a663bea110ba9f8c5df44115411574f0bd71bb2f",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.ir.sig": "c073616f5e8b0da4e18be6b5431fda3f0926f5428dd11246ebebe29de428f090"
+      },
+      "axiom_scope": "Saved exact source-matched draft audit; ordinary module coverage is separately accepted in root4.",
+      "new_acceptance_or_parent_closure": false
+    },
+    "CryptoQUBO.manuscript_general_pattern_eq6": {
+      "name": "CryptoQUBO.manuscript_general_pattern_eq6",
+      "outcome": "P04",
+      "owner": "CryptoQUBO.ManuscriptQuadraticDisplays",
+      "exact_full_statement": "theorem manuscript_general_pattern_eq6 {n aux : Nat} (c : ManuscriptPatternCoefficients n aux) (x : Assignment n) (s : Assignment aux) : (manuscriptGeneralPatternQubo c).eval (joinAssignment x s)= manuscriptGeneralPatternEnergy c x s",
+      "exact_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "saved_kernel_source_artifact_receipt": {
+        "path": "reports/A01-scoped-root-kernel-v4-validated.json",
+        "sha256": "db471764954b7f6680adf61049dc73576fdaf39b0b5fbea80263e9af8170ac1f"
+      },
+      "saved_exact_axiom_evidence": {
+        "path": "reports/manuscript-quadratic-displays-draft-axioms.json",
+        "sha256": "4cc67396b94a2e1a53f1052d7bad6f76c789de5079da2ba82b2ac54a0e12f918"
+      },
+      "selected_owner_matching_accepted_pins": {
+        "CryptoQUBO/ManuscriptQuadraticDisplays.lean": "7641e55f7f704dd282e7e949854a201ebb41fc154195e6e9c7f1a206767b3f79",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean": "6623018a8fe113b69be090523b600dbda594fe8e68c5b547bf93c057ceabef43",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean.private": "40e41f6639517f345bddc1b1e0c94af81d9aeade406227bd6992dd5160e0c586",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.olean.server": "08280732381525b607555385776620bfbd0bbebc841c800031486485d2ab560a"
+      },
+      "additional_current_IR_observations_not_historical_acceptance": {
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.ir": "7acd15658f40bdf5458dbbf8a663bea110ba9f8c5df44115411574f0bd71bb2f",
+        ".lake/build/lib/lean/CryptoQUBO/ManuscriptQuadraticDisplays.ir.sig": "c073616f5e8b0da4e18be6b5431fda3f0926f5428dd11246ebebe29de428f090"
+      },
+      "axiom_scope": "Saved exact source-matched draft audit; ordinary module coverage is separately accepted in root4.",
+      "new_acceptance_or_parent_closure": false
+    }
+  },
+  "all_source_blocks_literal": true,
+  "source_block_count": 60,
+  "no_holes_or_new_axioms": true,
+  "actual_project_imports": [],
+  "standard_library_imports": [
+    "Std"
+  ],
+  "actual_export_closure_checked_by_six_standard_kernels": true,
+  "all_nine_package_revisions": [
+    {
+      "name": "mathlib",
+      "expected": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+      "actual": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+      "actual_exit": 0
+    },
+    {
+      "name": "plausible",
+      "expected": "afc2695efcb6855264d85a45632db1ddc56c8774",
+      "actual": "afc2695efcb6855264d85a45632db1ddc56c8774",
+      "actual_exit": 0
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+      "actual": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+      "actual_exit": 0
+    },
+    {
+      "name": "importGraph",
+      "expected": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+      "actual": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+      "actual_exit": 0
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+      "actual": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+      "actual_exit": 0
+    },
+    {
+      "name": "aesop",
+      "expected": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+      "actual": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+      "actual_exit": 0
+    },
+    {
+      "name": "Qq",
+      "expected": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+      "actual": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+      "actual_exit": 0
+    },
+    {
+      "name": "batteries",
+      "expected": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+      "actual": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+      "actual_exit": 0
+    },
+    {
+      "name": "Cli",
+      "expected": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+      "actual": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+      "actual_exit": 0
+    }
+  ],
+  "tool_binary_pins": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "leanchecker-paranoid": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker-paranoid",
+      "sha256": "00034357f65aa93e49b710f7671960518459d91e052797532545adaae1275286"
+    },
+    "lean4lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean4lean",
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "con-leche": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/con-leche",
+      "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193"
+    },
+    "con-ron": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/con-ron",
+      "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+    }
+  },
+  "exact_export_meta": {
+    "challenge": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+        "version": "4.35.0-rc3"
+      }
+    },
+    "solution": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+        "version": "4.35.0-rc3"
+      }
+    }
+  },
+  "actual_terminals": {
+    "challenge-compile": {
+      "path": "reports/A01-conventions-challenge-compile-v1.json",
+      "sha256": "d1a46c2d807d09536a1d6b9c2e7bd40285dc2297af1fdf94c6c60e9ebb664a54",
+      "actual_exit": 0,
+      "elapsed_seconds": 2.622678980231285,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "solution-compile": {
+      "path": "reports/A01-conventions-solution-compile-v1.json",
+      "sha256": "6c501eb568e8303275b7b1a2c094b70d6fb282a1e259b732799cb9dc592790c3",
+      "actual_exit": 0,
+      "elapsed_seconds": 2.724001007154584,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "challenge-kernel": {
+      "path": "reports/A01-conventions-challenge-kernel-v1.json",
+      "sha256": "5174bf62508c8ad85067b26782b7f81aee980c3428b2c9f5b17553fae8064482",
+      "actual_exit": 0,
+      "elapsed_seconds": 8.336077818647027,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "challenge-export": {
+      "path": "reports/A01-conventions-challenge-export-v1.json",
+      "sha256": "2e3b2649cf8cebd2eb445109caf105592103375aac22148f326fa862a859b0ce",
+      "actual_exit": 0,
+      "elapsed_seconds": 2.2188074495643377,
+      "log_sha256": "af1a162fdc3f9a028e014c60f4bd8dff0a496421bd70ec67461539feddc0e8aa"
+    },
+    "solution-kernel": {
+      "path": "reports/A01-conventions-solution-kernel-v1.json",
+      "sha256": "35a35a19b45343f7f12cc294d933be2493ee85f2d4c068c99166872645875237",
+      "actual_exit": 0,
+      "elapsed_seconds": 8.233799237757921,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "solution-audit": {
+      "path": "reports/A01-conventions-solution-audit-v1.json",
+      "sha256": "631032524c5c66116a576f7f2bf3b6ad9298e8649311d510260b3fc1c783f188",
+      "actual_exit": 0,
+      "elapsed_seconds": 1.714276036247611,
+      "log_sha256": "63e35f81130fc62c66ce7891f009c6ff0bfb42c38e38a5c38b81f3ee0d8b2ea1"
+    },
+    "solution-export": {
+      "path": "reports/A01-conventions-solution-export-v1.json",
+      "sha256": "d549f7c3c835caa57fb05b4a97eb562304845b17f176b599adea479989c4050b",
+      "actual_exit": 0,
+      "elapsed_seconds": 2.216938152909279,
+      "log_sha256": "1ab94dc257c656d4e644a6555ec3e10642e90b65899b72b4d293fa10f9e9d1fb"
+    },
+    "comparator": {
+      "path": "reports/A01-conventions-comparator-v1.json",
+      "sha256": "533ea928ae0cbfe47896bc4dd43a41f83f17bb92fc96a76f613a6fec492f14e1",
+      "actual_exit": 0,
+      "elapsed_seconds": 15.560715759173036,
+      "log_sha256": "45b14333bc6f403d01ad60a8353f9510a7285532917bb41371e25d53e3f1b20e"
+    }
+  },
+  "kernels": [
+    "Lean paranoid",
+    "con-leche",
+    "con-ron",
+    "lean4lean",
+    "nanoda",
+    "Lean default"
+  ],
+  "type_parser_controls": {
+    "schema": "qualified-type-audit-controls/v4",
+    "all_inherited_controls_and_new_controls": 64,
+    "all_frozen_checker_and_control_code_objects_retained": true,
+    "only_header_alphabet_extended": "U+2082 in identifier continuations",
+    "audit_output_rewritten": false,
+    "proof_credit": false,
+    "retained_v3_controls": 42,
+    "retained_qualified_v1_controls": 22,
+    "all_qualified_v1_and_v2_controls_retained": true
+  },
+  "exact_axioms": {
+    "CryptoQUBO.bit": [],
+    "CryptoQUBO.Assignment": [],
+    "CryptoQUBO.Quadratic": [],
+    "CryptoQUBO.Quadratic.eval": [],
+    "CryptoQUBO.bit_idempotent": [],
+    "CryptoQUBO.sumFn": [],
+    "CryptoQUBO.sumFn_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.sumFn_congr": [
+      "Quot.sound"
+    ],
+    "CryptoQUBO.sumFn_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.sumFn_single": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.quadZero": [],
+    "CryptoQUBO.quadAdd": [],
+    "CryptoQUBO.quadZero_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.quadAdd_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.quadConstant": [],
+    "CryptoQUBO.quadConstant_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.quadLinear": [],
+    "CryptoQUBO.quadLinear_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.quadPair": [],
+    "CryptoQUBO.quadPair_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.QTerm": [],
+    "CryptoQUBO.termEval": [],
+    "CryptoQUBO.termCompile": [],
+    "CryptoQUBO.termCompile_correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.termsEval": [],
+    "CryptoQUBO.termsCompile": [],
+    "CryptoQUBO.termsCompile_correct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.append_terms_eval": [
+      "propext"
+    ],
+    "CryptoQUBO.flatmap_terms_eval": [
+      "propext"
+    ],
+    "CryptoQUBO.termsEval_append": [
+      "propext"
+    ],
+    "CryptoQUBO.quadraticTermList": [],
+    "CryptoQUBO.quadratic_term_list_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.complementTerm": [],
+    "CryptoQUBO.complementTerms": [],
+    "CryptoQUBO.complement_term_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.complement_terms_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.inputIndex": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.auxIndex": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.joinAssignment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.joinAssignment_input": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.joinAssignment_aux": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.clauseLiteralAssignment": [],
+    "CryptoQUBO.complement_join_assignment": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.flipInputQubo": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.flip_input_qubo_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.manuscriptLinearTerms": [],
+    "CryptoQUBO.manuscriptProductTerms": [
+      "propext"
+    ],
+    "CryptoQUBO.manuscript_linear_terms_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.manuscript_product_terms_eval": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.manuscriptDenseQubo": [
+      "propext"
+    ],
+    "CryptoQUBO.manuscript_dense_qubo_eq1": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.ManuscriptPatternCoefficients": [],
+    "CryptoQUBO.manuscriptGeneralPatternEnergy": [],
+    "CryptoQUBO.manuscriptGeneralPatternTerms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.manuscriptGeneralPatternQubo": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.manuscript_general_pattern_eq6": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CryptoQUBO.IndexedClauseLiteral": [],
+    "CryptoQUBO.currentIntroLiteralValue": [],
+    "CryptoQUBO.current_intro_literal_positive": [],
+    "CryptoQUBO.current_intro_literal_negative": []
+  },
+  "raw_axioms_log_sha256": "63e35f81130fc62c66ce7891f009c6ff0bfb42c38e38a5c38b81f3ee0d8b2ea1",
+  "axiom_display_adapter": {
+    "Quot.sound.{u}": "Quot.sound"
+  },
+  "source_and_all5_artifact_pins": {
+    ".lake/planning/PaperCoefficientConventionsChallengeV1.olean": "4bc7ce1aa3b25e19ec66ef2cf95ac063476b499427df5fb0ba3e4f5b390a4b2e",
+    ".lake/planning/PaperCoefficientConventionsChallengeV1.olean.private": "a48da918fbda0582b66c3e293d63fb581c8c784cc56e8cc9ed52faded13435df",
+    ".lake/planning/PaperCoefficientConventionsChallengeV1.olean.server": "5fb7588399ac846aa9e1701cca74bc0799e33e71e1e30b311b9991b99dc2c0a4",
+    ".lake/planning/PaperCoefficientConventionsChallengeV1.ir": "89c4753ea3ffeaeca0fcf6106d6b19155feb901b9783eba4de2cb1879e866337",
+    ".lake/planning/PaperCoefficientConventionsChallengeV1.ir.sig": "04dc7f7ba52e036ebdabe96e15e775fd6f5c9d3e99aae525c4b6aff21af74997",
+    "PaperCoefficientConventionsChallengeV1.lean": "570ba15bd4c192214b0664eeb8aa3bbc2fb8aa972a2d6ee9ed46a50842b2ede0",
+    ".lake/planning/PaperCoefficientConventionsSolutionV1.olean": "ffa61b6df1bd6999678073ddf8bd87d2f6151f2bc15fbcadd960bf4d3937546f",
+    ".lake/planning/PaperCoefficientConventionsSolutionV1.olean.private": "d2d3640b98b0d3f2d4c88713988a2ca05effac16b000e93d5107c458b936ce94",
+    ".lake/planning/PaperCoefficientConventionsSolutionV1.olean.server": "2a78c0b481ce526e392107323699a17b0ed172e64ee3247fc77b90503c61bbfa",
+    ".lake/planning/PaperCoefficientConventionsSolutionV1.ir": "0617bac889532ae32edf5632c217172a4b6682281089fb4e787671ed451201d4",
+    ".lake/planning/PaperCoefficientConventionsSolutionV1.ir.sig": "6ba40472b90f65388e0c134f1f6e01493939b465bb0c2aef26a5b85d216a49f3",
+    "PaperCoefficientConventionsSolutionV1.lean": "570ba15bd4c192214b0664eeb8aa3bbc2fb8aa972a2d6ee9ed46a50842b2ede0",
+    "plans/P04_CONVENTIONS_LITERAL_PAIR_20261117_v1.json": "2226676627444b4f9b7cfefe3d8fab79df1520ad37b578a74cc3e19ce15d1a47",
+    "plans/prepare_P04_conventions_pair_v1.py": "46cffea58ac909effcaa7f0cfaf2aa2d9056d91cfba7c2753be9c42983235ccb",
+    "plans/run_P04_conventions_pair_v1.py": "0c442b77f140e857e9f9f6e23d5ee8ff149a163fd2e2d73c228009bafb0c4cba",
+    "plans/A01-conventions-pair-audit-v1.lean": "4accd81ad93cc212ef5a03cc31cfc5c16be6a64d0893b39c392fcdd793a02f31",
+    "comparator-paper-conventions-v1.json": "1a72d1c23cb33cffe88457c4f8290236db426b9a66296e5ee62ad40ca35333db"
+  },
+  "ledger_hashes": {
+    "ledger.json": "2849ae15166e39d6020ac563c32ace920ba01a6c7aecdd1aeac6b7bb7dedc7c4",
+    "LEDGER.md": "3a733ef9db6850a13f0eb40428e1b65e6a857c4c02c9a6214b9de7d45da15dd7"
+  },
+  "proof_owner_checks_mode": "ordinary imported environment plus independent full exported proof-closure checking",
+  "C_family_mode": "verified; four workers each; sequential kernels",
+  "final_fresh_passed": false,
+  "GitHub_green": false,
+  "Palomar_complete": false,
+  "original_ids_closed": [],
+  "ledger_credit": false,
+  "new_acceptance_framework": false,
+  "goal_status": "active",
+  "live_jobs": [],
+  "closing_hash_guard": {
+    "schema": "stable-hash-scope/v5",
+    "hashes_computed": 58,
+    "cache_hits": 133,
+    "bytes_hashed": 108735287,
+    "hash_seconds": 0.10144647769629955,
+    "unique_resolved_paths": 58,
+    "all_scope_end_fingerprints_match": true,
+    "persisted_cache_used": false,
+    "closing_guard_replacement": false,
+    "proof_credit": false,
+    "frozen_checks": "stable-hash-scope/v1",
+    "read_cache_advice": {
+      "kind": "POSIX_FADV_DONTNEED",
+      "first_digests_only": true,
+      "calls": 58,
+      "bytes": 108735287
+    },
+    "resource_limits_changed": false,
+    "containment_resolution": "exact resolved alias from same guarded sha call",
+    "duplicate_digest_comparisons_skipped": false,
+    "stat_guards_deferred": false,
+    "frozen_sha_and_end_guards": "stable-hash-scope/v2",
+    "cached_hit_resolution": "Linux O_PATH + /proc/self/fd + fstat of same descriptor",
+    "descriptor_resolution_calls": 249,
+    "first_digest_guards": "complete frozen stable-hash-scope/v4 sha and cache advice",
+    "full_end_guards": "complete frozen stable-hash-scope/v4 seal",
+    "per_request_alias_and_stat_guards": true,
+    "expected_digest_checks_unchanged": true,
+    "containment_check_code_unchanged": true,
+    "immutable_path_value_interning": true,
+    "path_value_cache_hits": 266,
+    "interned_absolute_path_values": 58,
+    "interned_resolved_path_values": 58,
+    "actual_alias_resolution_memoized": false,
+    "actual_descriptor_stat_memoized": false
+  }
+}

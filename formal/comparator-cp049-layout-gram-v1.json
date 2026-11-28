@@ -1,0 +1,16 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049LayoutGramChallenge",
+  "solution_module": "CryptoQUBO.HashCompactBlockMaximum",
+  "theorem_names": [
+    "CryptoQUBO.hash_allocated_coefficient_bound_from_diagonal",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.additionPairIndex._proof_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,4530 @@
+{
+  "format": "cryptoqubo.structured-gate-frontier.v1",
+  "priority": "private auxiliaries, max|Q|, nnz, L1",
+  "direct_proof_scope": "global exact integer QUBO feasibility with the output as an interface wire and no private auxiliaries; all inequivalent free-NOT gauges",
+  "bounded_proof_scope": "catalog minima are exact only within the permutation-symmetric functional-popcount-witness model; every SAT cell is globally valid",
+  "entries": [
+    {
+      "input_count": 2,
+      "family": "and",
+      "accepted_weights": [
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "sat",
+        "input_count": 2,
+        "accepted_weights": [
+          2
+        ],
+        "input_complements": [
+          0
+        ],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": [
+          0,
+          0,
+          1,
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": 2,
+        "nonzero_coefficients": 5,
+        "l1_norm": 7,
+        "optimized_maximum": true,
+        "optimized_nnz": true,
+        "optimized_l1": true,
+        "verified": true,
+        "seconds": 0.01071499998215586,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 2,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "sat",
+        "input_count": 2,
+        "accepted_weights": [
+          1,
+          2
+        ],
+        "input_complements": [
+          0
+        ],
+        "output_complement": true,
+        "auxiliary_count": 0,
+        "coefficients": [
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -2,
+          2
+        ],
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": 2,
+        "nonzero_coefficients": 5,
+        "l1_norm": 7,
+        "optimized_maximum": true,
+        "optimized_nnz": true,
+        "optimized_l1": true,
+        "verified": true,
+        "seconds": 0.008357400074601173,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 2,
+      "family": "xor",
+      "accepted_weights": [
+        1
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 2,
+        "accepted_weights": [
+          1
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.0022282000281848013,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 13,
+          "l1_norm": 22,
+          "source": "solver-free incumbent",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 2,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 2,
+        "accepted_weights": [
+          0,
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.0022069999831728637,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 13,
+          "l1_norm": 22,
+          "source": "solver-free incumbent",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 10,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 2,
+      "family": "minority",
+      "accepted_weights": [
+        0
+      ],
+      "direct_zero_aux": {
+        "status": "sat",
+        "input_count": 2,
+        "accepted_weights": [
+          0
+        ],
+        "input_complements": [
+          0
+        ],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": [
+          0,
+          1,
+          0,
+          1,
+          -1,
+          -2,
+          2
+        ],
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": 2,
+        "nonzero_coefficients": 5,
+        "l1_norm": 7,
+        "optimized_maximum": true,
+        "optimized_nnz": true,
+        "optimized_l1": true,
+        "verified": true,
+        "seconds": 0.008281399961560965,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 5,
+          "l1_norm": 7,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "and",
+      "accepted_weights": [
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.005821600090712309,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          1,
+          2,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.004724099999293685,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 12,
+          "l1_norm": 15,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          1,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.006855500221718103,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 33,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          0,
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.006811900006141514,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 33,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 15,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "majority",
+      "accepted_weights": [
+        2,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "sat",
+        "input_count": 3,
+        "accepted_weights": [
+          2,
+          3
+        ],
+        "input_complements": [
+          0
+        ],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          2,
+          1,
+          -2,
+          -2
+        ],
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": 2,
+        "nonzero_coefficients": 9,
+        "l1_norm": 12,
+        "optimized_maximum": true,
+        "optimized_nnz": true,
+        "optimized_l1": true,
+        "verified": true,
+        "seconds": 0.014962799905333668,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1
+      ],
+      "direct_zero_aux": {
+        "status": "sat",
+        "input_count": 3,
+        "accepted_weights": [
+          0,
+          1
+        ],
+        "input_complements": [
+          0
+        ],
+        "output_complement": true,
+        "auxiliary_count": 0,
+        "coefficients": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          2,
+          1,
+          -2,
+          -2
+        ],
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": 2,
+        "nonzero_coefficients": 9,
+        "l1_norm": 12,
+        "optimized_maximum": true,
+        "optimized_nnz": true,
+        "optimized_l1": true,
+        "verified": true,
+        "seconds": 0.014613900100812316,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 0,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 9,
+          "l1_norm": 12,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "exact_middle",
+      "accepted_weights": [
+        1
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          1
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.005518399993889034,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 31,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 15,
+          "l1_norm": 33,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 15,
+          "l1_norm": 33,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 15,
+          "l1_norm": 33,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          1,
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.004986099957022816,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 3,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 3,
+        "accepted_weights": [
+          0,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.005097499990370125,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 15,
+          "l1_norm": 24,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "and",
+      "accepted_weights": [
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.009288599947467446,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.012853299907874316,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 19,
+          "l1_norm": 29,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          1,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.01034739997703582,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 34,
+          "l1_norm": 62,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          0,
+          2,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.012603100039996207,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 34,
+          "l1_norm": 62,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 27,
+          "l1_norm": 73,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "majority",
+      "accepted_weights": [
+        2,
+        3,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          2,
+          3,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.009958300099242479,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          0,
+          1
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.011634299997240305,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 18,
+          "l1_norm": 22,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "exact_middle",
+      "accepted_weights": [
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.00957140006357804,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 30,
+          "l1_norm": 54,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 22,
+          "l1_norm": 50,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 22,
+          "l1_norm": 50,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 22,
+          "l1_norm": 50,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          1,
+          2,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.009063600038643926,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 26,
+          "l1_norm": 38,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 26,
+          "l1_norm": 38,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 26,
+          "l1_norm": 38,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 26,
+          "l1_norm": 38,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          0,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.009546399989631027,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 35,
+          "l1_norm": 62,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 29,
+          "l1_norm": 67,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 29,
+          "l1_norm": 67,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 29,
+          "l1_norm": 67,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 4,
+      "family": "popcount_mod3_1",
+      "accepted_weights": [
+        1,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 4,
+        "accepted_weights": [
+          1,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.009746800002176315,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 34,
+          "l1_norm": 61,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 28,
+          "l1_norm": 70,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 28,
+          "l1_norm": 70,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 28,
+          "l1_norm": 70,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "and",
+      "accepted_weights": [
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.01783539995085448,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.01769810006953776,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 32,
+          "l1_norm": 45,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3,
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          1,
+          3,
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.019944299885537475,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 49,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          0,
+          2,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.02092020004056394,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 49,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 35,
+          "l1_norm": 92,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "majority",
+      "accepted_weights": [
+        3,
+        4,
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          3,
+          4,
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.021729599975515157,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 30,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          0,
+          1,
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.029856999986805022,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 30,
+          "l1_norm": 36,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 1,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 26,
+          "l1_norm": 40,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "exact_middle",
+      "accepted_weights": [
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.03623429994331673,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 46,
+          "l1_norm": 84,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 34,
+          "l1_norm": 81,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 34,
+          "l1_norm": 81,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 34,
+          "l1_norm": 81,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.018984500085934997,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 36,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 36,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 36,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 36,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          0,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.024177699990104884,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 46,
+          "l1_norm": 83,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 37,
+          "l1_norm": 96,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 37,
+          "l1_norm": 96,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 37,
+          "l1_norm": 96,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 5,
+      "family": "popcount_mod3_1",
+      "accepted_weights": [
+        1,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 5,
+        "accepted_weights": [
+          1,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.022456099919509143,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 5,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 57,
+          "l1_norm": 105,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 42,
+          "l1_norm": 99,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 42,
+          "l1_norm": 99,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 42,
+          "l1_norm": 99,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "and",
+      "accepted_weights": [
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.042493099928833544,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 43,
+          "l1_norm": 65,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04205150005873293,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 43,
+          "l1_norm": 65,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 40,
+          "l1_norm": 63,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3,
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          1,
+          3,
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04506020015105605,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 6,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 88,
+          "l1_norm": 169,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 58,
+          "l1_norm": 160,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 55,
+          "l1_norm": 169,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 45,
+          "l1_norm": 169,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04637709993403405,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 6,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 88,
+          "l1_norm": 169,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 58,
+          "l1_norm": 160,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 55,
+          "l1_norm": 169,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 45,
+          "l1_norm": 169,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "majority",
+      "accepted_weights": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04069400002481416,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1,
+        2
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          0,
+          1,
+          2
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.045811799936927855,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 41,
+          "l1_norm": 56,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "exact_middle",
+      "accepted_weights": [
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.05299430008744821,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 5,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 70,
+          "l1_norm": 132,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 50,
+          "l1_norm": 126,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 50,
+          "l1_norm": 126,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 50,
+          "l1_norm": 126,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04017629998270422,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 56,
+          "l1_norm": 85,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 56,
+          "l1_norm": 85,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 56,
+          "l1_norm": 85,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 56,
+          "l1_norm": 85,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": true
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          0,
+          3,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04367840010672808,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 18,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 124,
+          "l1_norm": 215,
+          "source": "solver-free incumbent",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 56,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 56,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 56,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 6,
+      "family": "popcount_mod3_1",
+      "accepted_weights": [
+        1,
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 6,
+        "accepted_weights": [
+          1,
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.04178079991834238,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 6,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 88,
+          "l1_norm": 163,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 57,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 57,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 57,
+          "l1_norm": 154,
+          "source": "exact symmetric synthesis",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "and",
+      "accepted_weights": [
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.10386750003090128,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 148,
+          "l1_norm": 254,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.10150290001183748,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 148,
+          "l1_norm": 254,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.11718389997258782,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 175,
+          "l1_norm": 314,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 224,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 66,
+          "l1_norm": 196,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 55,
+          "l1_norm": 196,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.1149393999367021,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 175,
+          "l1_norm": 314,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 224,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 66,
+          "l1_norm": 196,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 2,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 55,
+          "l1_norm": 196,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "majority",
+      "accepted_weights": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.1042547999531962,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 148,
+          "l1_norm": 254,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.09289580030599609,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 148,
+          "l1_norm": 254,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 200,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "exact_middle",
+      "accepted_weights": [
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.09766219987068325,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 150,
+          "l1_norm": 259,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 108,
+          "l1_norm": 203,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 108,
+          "l1_norm": 203,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 108,
+          "l1_norm": 203,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.08992910000961274,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 150,
+          "l1_norm": 259,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 201,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 201,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 107,
+          "l1_norm": 201,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          0,
+          3,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.10106349969282746,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 162,
+          "l1_norm": 286,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 7,
+      "family": "popcount_mod3_1",
+      "accepted_weights": [
+        1,
+        4,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 7,
+        "accepted_weights": [
+          1,
+          4,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.10000639985082671,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 21,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 162,
+          "l1_norm": 286,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 7,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 107,
+          "l1_norm": 212,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "and",
+      "accepted_weights": [
+        8
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          8
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.22397290007211268,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 185,
+          "l1_norm": 322,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "or",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.24780540011124685,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 185,
+          "l1_norm": 322,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "xor",
+      "accepted_weights": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2718421998433769,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 220,
+          "l1_norm": 399,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 136,
+          "l1_norm": 287,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 91,
+          "l1_norm": 289,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 78,
+          "l1_norm": 289,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "xnor",
+      "accepted_weights": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2649342999793589,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 220,
+          "l1_norm": 399,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 136,
+          "l1_norm": 287,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 4,
+          "maximum_absolute_coefficient": 8,
+          "nonzero_coefficients": 91,
+          "l1_norm": 289,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 3,
+          "maximum_absolute_coefficient": 16,
+          "nonzero_coefficients": 78,
+          "l1_norm": 289,
+          "source": "solver-free complete-radix parity-quotient square",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "majority",
+      "accepted_weights": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.21963579970179126,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 185,
+          "l1_norm": 322,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "minority",
+      "accepted_weights": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2160611999570392,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 185,
+          "l1_norm": 322,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 260,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "exact_middle",
+      "accepted_weights": [
+        4
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          4
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.229187999968417,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 187,
+          "l1_norm": 327,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 139,
+          "l1_norm": 263,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 139,
+          "l1_norm": 263,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 139,
+          "l1_norm": 263,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "nontrivial_range",
+      "accepted_weights": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2133496999158524,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 187,
+          "l1_norm": 327,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 261,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 261,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 3,
+          "nonzero_coefficients": 138,
+          "l1_norm": 261,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "popcount_mod3_0",
+      "accepted_weights": [
+        0,
+        3,
+        6
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          0,
+          3,
+          6
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2330385001259856,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 199,
+          "l1_norm": 354,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 138,
+          "l1_norm": 272,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 138,
+          "l1_norm": 272,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 138,
+          "l1_norm": 272,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    },
+    {
+      "input_count": 8,
+      "family": "popcount_mod3_1",
+      "accepted_weights": [
+        1,
+        4,
+        7
+      ],
+      "direct_zero_aux": {
+        "status": "unsat",
+        "input_count": 8,
+        "accepted_weights": [
+          1,
+          4,
+          7
+        ],
+        "input_complements": [],
+        "output_complement": false,
+        "auxiliary_count": 0,
+        "coefficients": null,
+        "coefficient_order": "constant, linear, lexicographic quadratic pairs",
+        "maximum_absolute_coefficient": null,
+        "nonzero_coefficients": null,
+        "l1_norm": null,
+        "optimized_maximum": true,
+        "optimized_nnz": false,
+        "optimized_l1": false,
+        "verified": null,
+        "seconds": 0.2427131001604721,
+        "proof_scope": "global integer quadratic feasibility for this zero-private-auxiliary gate and free-NOT gauge"
+      },
+      "bounded_cells": [
+        {
+          "cap": 2,
+          "auxiliary_count": 24,
+          "maximum_absolute_coefficient": 2,
+          "nonzero_coefficients": 205,
+          "l1_norm": 367,
+          "source": "solver-free triplicated-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 4,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 137,
+          "l1_norm": 275,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 8,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 137,
+          "l1_norm": 275,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        },
+        {
+          "cap": 16,
+          "auxiliary_count": 8,
+          "maximum_absolute_coefficient": 4,
+          "nonzero_coefficients": 137,
+          "l1_norm": 275,
+          "source": "solver-free one-thermometer formula",
+          "minimum_auxiliary_proven_within_symmetric_model": false
+        }
+      ]
+    }
+  ]
+}

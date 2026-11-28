@@ -87,8 +87,10 @@ def compute_max_carries(initcollens, maxlen):
       if not newcollens in resolved: S.append((idx+1, newcollens)); resolved.add(newcollens)
   return maxcarries
 #print(compute_max_carries(list(range(1, 20+1)) + list(range(20-1, -1, -1)), 20*2)); assert False
-def multiadd(addends, maxlen, usemarkers=True, usemincarry=False, qubomarkers=True):
+def multiadd(addends, maxlen, usemarkers=True, usemincarry=False, qubomarkers=True, block_size=6):
   import functools, itertools
+  if block_size < 1:
+    raise ValueError("block_size must be at least 1")
   if not usemarkers:
     return functools.reduce(lambda a, b: addcarry(a, b)[:maxlen], addends)  
   l = min(maxlen, max(len(x) for x in addends))
@@ -112,7 +114,7 @@ def multiadd(addends, maxlen, usemarkers=True, usemincarry=False, qubomarkers=Tr
       j += 1
   c = []
   if qubomarkers:
-    i, block_size = 0, 6
+    i = 0
     while i < len(cols):
       if len(cols[i]) <= 1:
         c.append(get_false() if len(cols[i]) == 0 else cols[i][0])
@@ -147,7 +149,7 @@ def multiadd(addends, maxlen, usemarkers=True, usemincarry=False, qubomarkers=Tr
         if i+j<len(cols): cols[i+j].append(carries[j])
   if len(c) != maxlen: c.extend([get_false()]*(maxlen-len(c)))
   return c
-def md5_cnf(M, usemarkers=True, merkledamgard=True):
+def md5_cnf(M, usemarkers=True, merkledamgard=True, block_size=6):
   s, K, a0, b0, c0, d0 = get_md5_params()
   K = [integer_to_bits(x, 32) for x in K]
   a0, b0, c0, d0 = integer_to_bits(a0, 32), integer_to_bits(b0, 32), integer_to_bits(c0, 32), integer_to_bits(d0, 32)
@@ -183,9 +185,9 @@ def md5_cnf(M, usemarkers=True, merkledamgard=True):
         elif usemarkers: F = [logicmarker([nary_func_to_num(lambda a, b, c: b ^ (a | (1-c)), 3)], [x[0], x[1], x[2]])[0] for x in zip(B, C, D)]
         else: F = binary_apply(xor, C, binary_apply(cimplies, B, D))
         g = (7*i) & 15
-      F = multiadd([K[i], M[chunk*512+g*32:chunk*512+g*32+32], A, F], 32, usemarkers) #addcarry(addcarry(F, A)[:32], addcarry(K[i], M[chunk*512+g*32:chunk*512+g*32+32])[:32])[:32]
-      A, D, C, B = D, C, B, multiadd([B, leftrotate_cnf(F, s[i])], 32, usemarkers)
-    a0, b0, c0, d0 = multiadd([a0, A], 32, usemarkers), multiadd([b0, B], 32, usemarkers), multiadd([c0, C], 32, usemarkers), multiadd([d0, D], 32, usemarkers)
+      F = multiadd([K[i], M[chunk*512+g*32:chunk*512+g*32+32], A, F], 32, usemarkers, block_size=block_size) #addcarry(addcarry(F, A)[:32], addcarry(K[i], M[chunk*512+g*32:chunk*512+g*32+32])[:32])[:32]
+      A, D, C, B = D, C, B, multiadd([B, leftrotate_cnf(F, s[i])], 32, usemarkers, block_size=block_size)
+    a0, b0, c0, d0 = multiadd([a0, A], 32, usemarkers, block_size=block_size), multiadd([b0, B], 32, usemarkers, block_size=block_size), multiadd([c0, C], 32, usemarkers, block_size=block_size), multiadd([d0, D], 32, usemarkers, block_size=block_size)
   return a0 + b0 + c0 + d0
 LOWERCASE, UPPERCASE, DECIMALNUM, HEXLOWER, HEXUPPER, SYMBOLS, ANY = 1, 2, 4, 8, 16, 32, 64
 def define_password_cnf(charset, utf16le=False, salt=0, idx=0): #salt=0 for no salt, 1 for before, 2 for after, use little endian by default  
@@ -323,7 +325,7 @@ def sha1(M):
       e, d, c, b, a = d, c, leftrotate(b, 30), a, temp
     h0, h1, h2, h3, h4 = (h0 + a) & 0xFFFFFFFF, (h1 + b) & 0xFFFFFFFF, (h2 + c) & 0xFFFFFFFF, (h3 + d) & 0xFFFFFFFF, (h4 + e) & 0xFFFFFFFF
   return (h0.to_bytes(4, 'big') + h1.to_bytes(4, 'big') + h2.to_bytes(4, 'big') + h3.to_bytes(4, 'big') + h4.to_bytes(4, 'big')).hex() #output in little endian
-def sha1_cnf(M, usemarkers=True, fourxor=True, merkledamgard=True):
+def sha1_cnf(M, usemarkers=True, fourxor=True, merkledamgard=True, block_size=6):
   hs, ks = get_sha1_params()
   h0, h1, h2, h3, h4 = [integer_to_bits(x, 32) for x in hs]
   ml = len(M)
@@ -364,9 +366,9 @@ def sha1_cnf(M, usemarkers=True, fourxor=True, merkledamgard=True):
         if False and usemarkers: f = [logicmarker([nary_func_to_num(lambda a, b, c: a ^ b ^ c, 3)], [x[0], x[1], x[2]])[0] for x in zip(b, c, d)]
         else: f = unary_apply(multi_input_reduce, binary_apply(xor, binary_apply(xor, b, c), d))
         k = integer_to_bits(ks[3], 32)
-      temp = multiadd([k, w[i], leftrotate_cnf(a, 5), e, f], 32, usemarkers)
+      temp = multiadd([k, w[i], leftrotate_cnf(a, 5), e, f], 32, usemarkers, block_size=block_size)
       e, d, c, b, a = d, c, leftrotate_cnf(b, 30), a, temp
-    h0, h1, h2, h3, h4 = multiadd([h0, a], 32, usemarkers), multiadd([h1, b], 32, usemarkers), multiadd([h2, c], 32, usemarkers), multiadd([h3, d], 32, usemarkers), multiadd([h4, e], 32, usemarkers)
+    h0, h1, h2, h3, h4 = multiadd([h0, a], 32, usemarkers, block_size=block_size), multiadd([h1, b], 32, usemarkers, block_size=block_size), multiadd([h2, c], 32, usemarkers, block_size=block_size), multiadd([h3, d], 32, usemarkers, block_size=block_size), multiadd([h4, e], 32, usemarkers, block_size=block_size)
   return bits_swap_endian(h0) + bits_swap_endian(h1) + bits_swap_endian(h2) + bits_swap_endian(h3) + bits_swap_endian(h4) #output in little endian
 def flip_sat(cnf):
   numvars = max(abs(x) for clause in cnf for x in clause)
@@ -468,7 +470,7 @@ def sha256(M):
     h4, h5, h6, h7 = (h4 + e) & 0xFFFFFFFF, (h5 + f) & 0xFFFFFFFF, (h6 + g) & 0xFFFFFFFF, (h7 + h) & 0xFFFFFFFF
   return (h0.to_bytes(4, 'big') + h1.to_bytes(4, 'big') + h2.to_bytes(4, 'big') + h3.to_bytes(4, 'big') +
           h4.to_bytes(4, 'big') + h5.to_bytes(4, 'big') + h6.to_bytes(4, 'big') + h7.to_bytes(4, 'big')).hex() #output in little endian
-def sha256_cnf(M, usemarkers=True, merkledamgard=True):
+def sha256_cnf(M, usemarkers=True, merkledamgard=True, block_size=6):
   hs, k = get_sha256_params()
   h0, h1, h2, h3, h4, h5, h6, h7 = [integer_to_bits(x, 32) for x in hs]  
   ml = len(M)
@@ -490,7 +492,7 @@ def sha256_cnf(M, usemarkers=True, merkledamgard=True):
       else:
         s0 = unary_apply(multi_input_reduce, binary_apply(xor, binary_apply(xor, rightrotate_cnf(w[i-15], 7), rightrotate_cnf(w[i-15], 18)), w[i-15][3:] + [get_false()]*3))
         s1 = unary_apply(multi_input_reduce, binary_apply(xor, binary_apply(xor, rightrotate_cnf(w[i-2], 17), rightrotate_cnf(w[i-2], 19)), w[i-2][10:] + [get_false()]*10))
-      w.append(multiadd([w[i-16], w[i-7], s0, s1], 32, usemarkers))
+      w.append(multiadd([w[i-16], w[i-7], s0, s1], 32, usemarkers, block_size=block_size))
     a, b, c, d, e, f, g, h = h0, h1, h2, h3, h4, h5, h6, h7
     for i in range(64):
       if False and usemarkers:
@@ -510,9 +512,9 @@ def sha256_cnf(M, usemarkers=True, merkledamgard=True):
         if True: maj = [qubologicmarker(*qubo_formula_lib[MAJORITY], x, [(MAJORITY,)], [lambda a,b,c: or_(or_(and_(a,b), and_(a,c)), and_(b,c))])[0] for x in zip(a, b, c)]
         else: maj = binary_apply(xor, binary_apply(xor, binary_apply(and_, a, b), binary_apply(and_, a, c)), binary_apply(and_, b, c))
       temp2 = [S0, maj]
-      h, g, f, e, d, c, b, a = g, f, e, multiadd(temp1 + [d], 32, usemarkers), c, b, a, multiadd(temp1 + temp2, 32, usemarkers)
-    h0, h1, h2, h3 = multiadd([h0, a], 32, usemarkers), multiadd([h1, b], 32, usemarkers), multiadd([h2, c], 32, usemarkers), multiadd([h3, d], 32, usemarkers)
-    h4, h5, h6, h7 = multiadd([h4, e], 32, usemarkers), multiadd([h5, f], 32, usemarkers), multiadd([h6, g], 32, usemarkers), multiadd([h7, h], 32 ,usemarkers)
+      h, g, f, e, d, c, b, a = g, f, e, multiadd(temp1 + [d], 32, usemarkers, block_size=block_size), c, b, a, multiadd(temp1 + temp2, 32, usemarkers, block_size=block_size)
+    h0, h1, h2, h3 = multiadd([h0, a], 32, usemarkers, block_size=block_size), multiadd([h1, b], 32, usemarkers, block_size=block_size), multiadd([h2, c], 32, usemarkers, block_size=block_size), multiadd([h3, d], 32, usemarkers, block_size=block_size)
+    h4, h5, h6, h7 = multiadd([h4, e], 32, usemarkers, block_size=block_size), multiadd([h5, f], 32, usemarkers, block_size=block_size), multiadd([h6, g], 32, usemarkers, block_size=block_size), multiadd([h7, h], 32, usemarkers, block_size=block_size)
   return (bits_swap_endian(h0) + bits_swap_endian(h1) + bits_swap_endian(h2) + bits_swap_endian(h3) +
           bits_swap_endian(h4) + bits_swap_endian(h5) + bits_swap_endian(h6) + bits_swap_endian(h7)) #output in little endian
 def bitcoin_get_target(nCompact):
@@ -592,18 +594,38 @@ def bitcoin_block_test():
 MD5_hashinfo = (16, md5_cnf, "md5", md5)
 SHA1_hashinfo = (20, sha1_cnf, "sha1", sha1)
 SHA256_hashinfo = (32, sha256_cnf, "sha256", sha256)
-def get_hash_instance_qubo(hashinfo, message, merkledamgard=True):
+def get_hash_instance_qubo(
+  hashinfo,
+  message,
+  merkledamgard=True,
+  hashbits=None,
+  hashhints=None,
+  smallcoeffs=False,
+  block_size=None,
+  nf_limit=None,
+):
   hashlen, hashfunc, hashname, oraclefunc = hashinfo
-  h = hashfunc(message, merkledamgard=merkledamgard)
-  hs = var_to_bits('r', hashlen*8)
-  wff = multi_input_reduce(all_(binary_apply(equal_, h, hs)))
-  cnf, varmap, submap, formmaps = wff_to_cnf(wff)
-  print(len(cnf), max(abs(x) for clause in cnf for x in clause))
+  if block_size is None: block_size = 1 if smallcoeffs else 6
+  if nf_limit is None and smallcoeffs: nf_limit = 13
+  h = hashfunc(message, merkledamgard=merkledamgard, block_size=block_size)
+  if hashbits is None:
+    if hashhints is None:
+      cnf, varmap, submap, formmaps, hs = wff_outputs_to_cnf_unconstrained(h)
+    else:
+      cnf, varmap, submap, formmaps, hs = wff_outputs_to_cnf(
+        h, hashhints, constrain=False
+      )
+  else:
+    hs = tuple(bool(bit) for bit in hashbits)
+    if len(hs) != hashlen*8:
+      raise ValueError(f"{hashname} requires {hashlen*8} fixed digest bits")
+    cnf, varmap, submap, formmaps = wff_outputs_to_cnf(h, hs)
+  print(len(cnf), max((abs(x) for clause in cnf for x in clause), default=0))
   #solved_vars, elimvars, cnfred = reduce_sat(cnf, no_bve=set().union(*formmaps))
   #print(solved_vars, elimvars, len(solved_vars), len(elimvars), len(cnf))
   #cnf, varmap, formmaps = renumber_sat(cnfred, varmap, formmaps)
   #bqm3, const3, varmap, submapq = max_three_sat_to_qubo([frozenset(x) for x in cnf], {varmap[x]: x for x in varmap}, False)
-  bqm3, const3, varmapq, submapq = max_ksat_to_qubo({frozenset(x) for x in cnf}, {varmap[x]: x for x in varmap}, False, formmaps, [z for z in submap if len(z[1])==2 and z[1][0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR)])
+  bqm3, const3, varmapq, submapq = max_ksat_to_qubo({frozenset(x) for x in cnf}, {varmap[x]: x for x in varmap}, False, formmaps, [z for z in submap if len(z[1])==2 and z[1][0] in (QUBOLOGICMARKER, MULTIXOR, MULTIXNOR)], nf_limit=nf_limit)
   return cnf, varmap, submap, formmaps, bqm3, const3, varmapq, submapq, hs
 def test_all_hash():
   for hashinfo in (MD5_hashinfo, SHA1_hashinfo, SHA256_hashinfo):

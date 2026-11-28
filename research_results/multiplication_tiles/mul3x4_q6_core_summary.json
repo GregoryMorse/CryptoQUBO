@@ -1,0 +1,32 @@
+{
+  "format": "cryptoqubo.mul3x4-q6-core-summary.v1",
+  "target": "complete unsigned 3-by-4 multiplication with six auxiliaries",
+  "full_relation_status": "unknown",
+  "valid_product_rows": 128,
+  "strongest_exact_subset": {
+    "required_rows": 45,
+    "source": "core_cegar_3x4/mul3x4_q6_core28_adaptive_45.json",
+    "construction": "30 synthesized rows plus 15 additional valid rows already exposed at zero energy by the unchanged exact QUBO",
+    "invalid_rows": "strictly positive for every auxiliary label",
+    "complete_lifted_cube": "nonnegative"
+  },
+  "adaptive_history": {
+    "exact_sat_required_row_counts": [24, 25, 28, 29, 30],
+    "closure_promoted_row_count": 45,
+    "label_changes_28_to_29_on_old_rows": 0,
+    "label_changes_29_to_30_on_old_rows": 0,
+    "next_forced_factor_pair": [7, 13]
+  },
+  "distance_frontier": {
+    "excluded_maximum_label_distances": [0, 1, 2, 3],
+    "artifacts": [
+      "core_cegar_3x4/mul3x4_q6_closed_distance_d0_46.json",
+      "core_cegar_3x4/mul3x4_q6_closed_distance_d1_46.json",
+      "core_cegar_3x4/mul3x4_q6_closed_distance_d2_46.json",
+      "core_cegar_3x4/mul3x4_q6_closed_distance_d3_46_resume2.json"
+    ],
+    "interpretation": "the selected 45-to-46 extension needs at least four changed row labels; these bounded exclusions are not an unrestricted lower bound"
+  },
+  "active_strategy": "minimum-label-distance MaxSAT and distance-three CEGAR replays; the latest server replay starts with 1942 inherited exact conflicts",
+  "interpretation": "six auxiliaries are feasible on 45 of 128 valid rows, but no complete six-auxiliary multiplier or six-auxiliary impossibility proof is known"
+}

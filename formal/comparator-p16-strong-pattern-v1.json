@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarP16StrongPatternChallenge",
+  "solution_module": "CryptoQUBO.CurrentSynthesisWitnessClaims",
+  "theorem_names": [
+    "CryptoQUBO.current_synthesis_strong_pattern_encodes"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Nonnegative",
+    "CryptoQUBO.currentSynthesisStrongPattern"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

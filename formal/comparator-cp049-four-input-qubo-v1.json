@@ -1,0 +1,20 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049FourInputQuboChallenge",
+  "solution_module": "CryptoQUBO.FourInputAdditionQubo",
+  "theorem_names": [
+    "CryptoQUBO.four_addition_full_qubo_zero_iff_manuscript_rows",
+    "CryptoQUBO.four_addition_full_qubo_coefficient_lower_witness",
+    "CryptoQUBO.four_addition_full_qubo_high_carry_linear",
+    "CryptoQUBO.inputIndex._proof_2",
+    "CryptoQUBO.additionPairIndex._proof_2",
+    "CryptoQUBO.fourAdditionCarryInAffine._proof_2",
+    "CryptoQUBO.auxIndex._proof_2",
+    "CryptoQUBO.fourAdditionCarryIndex._proof_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

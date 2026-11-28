@@ -1,0 +1,49 @@
+# CryptoQUBO zero-auxiliary max|Q|<=2 unit-leaf catalog (generated)
+# Scope: atomic fixed products xy=1 mod prime powers.
+# Priority after the hard max|Q|<=2/aux=0 constraints:
+# (total_variables,maxQ,asymmetric_radices,nnz,L1,max_side_width,radices).
+# Status is best-verified-observed, not a minimum-width proof unless a
+# complete census of every smaller width is supplied separately.
+# entries=22 production_relations=41 missing=19
+n=2 k=1 prime L=(1) R=L vars=2 extra=0 aux=0 max|Q|=1 nnz=2 L1=2 status=best-verified-observed source=active-cache
+n=3 k=1 prime L=(1,2) R=L vars=4 extra=0 aux=0 max|Q|=1 nnz=5 L1=5 status=best-verified-observed source=active-cache
+n=4 k=1 prime-power=2^2 L=(1,3) R=L vars=4 extra=0 aux=0 max|Q|=1 nnz=5 L1=5 status=best-verified-observed source=active-cache
+n=5 k=1 prime L=(1,1,3) R=L vars=6 extra=0 aux=0 max|Q|=1 nnz=13 L1=13 status=best-verified-observed source=active-cache
+n=7 k=1 prime L=(1,2,4) R=L vars=6 extra=0 aux=0 max|Q|=2 nnz=10 L1=13 status=best-verified-observed source=active-cache
+n=8 k=1 prime-power=2^3 L=(1,2,5) R=(1,3,4) vars=6 extra=0 aux=0 max|Q|=1 nnz=15 L1=15 status=best-verified-observed source=active-cache
+n=9 k=1 prime-power=3^2 L=(1,4,7) R=(2,5,8) vars=6 extra=0 aux=0 max|Q|=2 nnz=10 L1=14 status=best-verified-observed source=active-cache
+n=11 k=1 prime L=(1,1,3,6) R=L vars=8 extra=0 aux=0 max|Q|=2 nnz=20 L1=28 status=best-verified-observed source=active-cache
+n=13 k=1 prime L=(1,2,4,6) R=L vars=8 extra=0 aux=0 max|Q|=2 nnz=24 L1=34 status=best-verified-observed source=active-cache
+n=16 k=1 prime-power=2^4 L=(1,2,5,8) R=(1,8,11,12) vars=8 extra=0 aux=0 max|Q|=2 nnz=12 L1=14 status=best-verified-observed source=active-cache
+n=17 k=1 prime L=(1,1,3,4,8) R=L vars=10 extra=0 aux=0 max|Q|=2 nnz=38 L1=56 status=best-verified-observed source=C:/Users/Gregory/Documents/GitHub/CryptoQUBO/research_results/fixed_modular_qubo/standalone_verified/n17_gap_tree_d50650d0bfcbf9c93b30.json
+n=19 k=1 prime L=(1,1,3,4,10) R=(1,2,2,6,8) vars=10 extra=0 aux=0 max|Q|=2 nnz=42 L1=62 status=best-verified-observed source=active-cache
+n=23 k=1 prime L=(1,8,10,18,17,16,8,13) R=(3,1,5,21,17,10,9) vars=15 extra=5 aux=0 max|Q|=2 nnz=70 L1=103 status=best-verified-observed source=research_results/compact_campaign_20261001/round139/exact23_wrapped_maxq2.json
+n=27 k=1 prime-power=3^3 L=(26,1,24,3,18,9) R=L vars=12 extra=2 aux=0 max|Q|=2 nnz=40 L1=62 status=best-verified-observed source=research_results/compact_campaign_20261001/round61/balanced_inverse27_maxq2_fixed_support_polish.json
+n=32 k=1 prime-power=2^5 L=(1,2,4,8,16) R=(8,9,10,12,16) vars=10 extra=0 aux=0 max|Q|=2 nnz=13 L1=18 status=best-verified-observed source=active-cache
+n=64 k=1 prime-power=2^6 L=(1,2,4,8,16,32) R=(8,12,16,19,22,32) vars=12 extra=0 aux=0 max|Q|=2 nnz=17 L1=23 status=best-verified-observed source=active-cache
+n=81 k=1 prime-power=3^4 L=(49,79,78,78,9,9,27,27) R=(23,47,12,12,18,18,54,54,63,54,27,27,54) vars=21 extra=9 aux=0 max|Q|=2 nnz=56 L1=87 status=best-verified-observed source=research_results/compact_campaign_20261001/round159/ternary81_zero_offset_certificate.json
+n=128 k=1 prime-power=2^7 L=(1,12,120,64,58,112,96,64) R=(1,4,8,114,16,32,64) vars=15 extra=1 aux=0 max|Q|=2 nnz=27 L1=38 status=best-verified-observed source=C:/Users/Gregory/Documents/GitHub/CryptoQUBO/research_results/compact_campaign_20261001/round361/copy128_candidate.json
+n=256 k=1 prime-power=2^8 L=(163,86,204,200,240,224,192,128,64,128) R=(11,254,4,248,16,32,64,128) vars=18 extra=2 aux=0 max|Q|=2 nnz=36 L1=54 status=best-verified-observed source=active-cache
+n=512 k=1 prime-power=2^9 L=(53,308,456,272,480,64,128,256,256,234,448,384,256) R=(29,508,504,496,32,450,64,128,256) vars=22 extra=4 aux=0 max|Q|=2 nnz=56 L1=82 status=best-verified-observed source=solver-free:direct_power_of_two_unit_product_qubo_q2(9)
+n=1024 k=1 prime-power=2^10 L=(833,938,972,824,240,224,576,960,384,256,768,512,512,128,768,512) R=(193,2,4,8,16,32,960,896,256,512) vars=26 extra=6 aux=0 max|Q|=2 nnz=66 L1=106 status=best-verified-observed source=research_results/compact_campaign_20261001/round398/sparse1024.json
+n=2048 k=1 prime-power=2^11 L=(1791,818,456,1808,1056,64,128,1600,1664,1792,512,1024,768,1024,1536,1024,1366,2,1792,1536,1024) R=(255,2044,2040,2032,2016,1984,1920,2046,256,512,1024) vars=32 extra=10 aux=0 max|Q|=2 nnz=153 L1=204 status=best-verified-observed source=research_results/compact_campaign_20261001/round411/two_hop2048.json
+# Missing maxQ2 leaves among k=1 prime powers in the production catalog:
+n=25 k=1 prime-power=5^2 status=missing production-vars=10 production-max|Q|=4
+n=29 k=1 prime status=missing production-vars=11 production-max|Q|=8
+n=31 k=1 prime status=missing production-vars=11 production-max|Q|=18
+n=37 k=1 prime status=missing production-vars=12 production-max|Q|=23
+n=41 k=1 prime status=missing production-vars=12 production-max|Q|=61
+n=43 k=1 prime status=missing production-vars=14 production-max|Q|=16
+n=47 k=1 prime status=missing production-vars=14 production-max|Q|=16
+n=49 k=1 prime-power=7^2 status=missing production-vars=14 production-max|Q|=39
+n=53 k=1 prime status=missing production-vars=16 production-max|Q|=46
+n=59 k=1 prime status=missing production-vars=18 production-max|Q|=98
+n=61 k=1 prime status=missing production-vars=18 production-max|Q|=36
+n=67 k=1 prime status=missing production-vars=18 production-max|Q|=115
+n=71 k=1 prime status=missing production-vars=18 production-max|Q|=553
+n=73 k=1 prime status=missing production-vars=20 production-max|Q|=476
+n=79 k=1 prime status=missing production-vars=20 production-max|Q|=626
+n=4096 k=1 prime-power=2^12 status=missing production-vars=35 production-max|Q|=7
+n=8192 k=1 prime-power=2^13 status=missing production-vars=39 production-max|Q|=18
+n=16384 k=1 prime-power=2^14 status=missing production-vars=47 production-max|Q|=19
+n=32768 k=1 prime-power=2^15 status=missing production-vars=57 production-max|Q|=20

@@ -1,0 +1,75 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeData
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeLinkPart9
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink21 : optimizedInverse34CertificateNode0MergeOutput2688 = optimizedInverse34CertificateNode0SortedChunk21 ++ optimizedInverse34CertificateNode0MergeOutput2816 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength21 : optimizedInverse34CertificateNode0SortedChunk21.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink22 : optimizedInverse34CertificateNode0MergeOutput2816 = optimizedInverse34CertificateNode0SortedChunk22 ++ optimizedInverse34CertificateNode0MergeOutput2944 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength22 : optimizedInverse34CertificateNode0SortedChunk22.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink23 : optimizedInverse34CertificateNode0MergeOutput2944 = optimizedInverse34CertificateNode0SortedChunk23 ++ optimizedInverse34CertificateNode0MergeOutput3072 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength23 : optimizedInverse34CertificateNode0SortedChunk23.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink24 : optimizedInverse34CertificateNode0MergeOutput3072 = optimizedInverse34CertificateNode0SortedChunk24 ++ optimizedInverse34CertificateNode0MergeOutput3200 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength24 : optimizedInverse34CertificateNode0SortedChunk24.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink25 : optimizedInverse34CertificateNode0MergeOutput3200 = optimizedInverse34CertificateNode0SortedChunk25 ++ optimizedInverse34CertificateNode0MergeOutput3328 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength25 : optimizedInverse34CertificateNode0SortedChunk25.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink26 : optimizedInverse34CertificateNode0MergeOutput3328 = optimizedInverse34CertificateNode0SortedChunk26 ++ optimizedInverse34CertificateNode0MergeOutput3456 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength26 : optimizedInverse34CertificateNode0SortedChunk26.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink27 : optimizedInverse34CertificateNode0MergeOutput3456 = optimizedInverse34CertificateNode0SortedChunk27 ++ optimizedInverse34CertificateNode0MergeOutput3584 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength27 : optimizedInverse34CertificateNode0SortedChunk27.length = 128 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLink28 : optimizedInverse34CertificateNode0MergeOutput3584 = optimizedInverse34CertificateNode0SortedChunk28 ++ optimizedInverse34CertificateNode0MergeOutput3712 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeOutputChunkLength28 : optimizedInverse34CertificateNode0SortedChunk28.length = 128 := by
+  rfl
+
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink21
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength21
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink22
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength22
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink23
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength23
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink24
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength24
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink25
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength25
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink26
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength26
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink27
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength27
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLink28
+#print axioms optimizedInverse34CertificateNode0MergeOutputChunkLength28
+end CryptoQUBO

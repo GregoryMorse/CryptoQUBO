@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.checksum-collective-cegar.v1",
+  "status": "master_infeasible",
+  "certificate": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_q3_r1.json",
+  "initial_probe": "research_results/fixed_modular_qubo/bottom_up_checksum_p41_q3_r1_residual.json",
+  "runtime_seconds": 0.33209753036499023,
+  "iterations_completed": 1,
+  "distinct_codebooks": 0,
+  "final_cut_bank_rows": 42,
+  "history": [
+    {
+      "iteration": 1,
+      "cut_bank_rows": 42,
+      "master_status": "infeasible",
+      "master_runtime_seconds": 0.08422732353210449,
+      "master": "research_results/fixed_modular_qubo/bottom_up_p41_q3_r1_cegar_20260804/p41_q3_r1_master_i1.json"
+    }
+  ]
+}

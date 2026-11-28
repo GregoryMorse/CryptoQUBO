@@ -1,0 +1,1027 @@
+{
+  "format": "cryptoqubo.prime-codebook-transfer-ladder.v1",
+  "cache": "/home/morse/sat_qubo/sat_qubo/data/qubo_mod_n_eq_k.json",
+  "pairs": [
+    {
+      "variables": 12,
+      "source": 29,
+      "source_ensemble": [
+        29
+      ],
+      "target": 31,
+      "left_basis": [
+        1,
+        1,
+        1,
+        4,
+        8,
+        15
+      ],
+      "right_basis": [
+        1,
+        2,
+        2,
+        4,
+        6,
+        15
+      ]
+    },
+    {
+      "variables": 12,
+      "source": 31,
+      "source_ensemble": [
+        29,
+        31
+      ],
+      "target": 37,
+      "left_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "right_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ]
+    },
+    {
+      "variables": 12,
+      "source": 37,
+      "source_ensemble": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        19
+      ],
+      "right_basis": [
+        1,
+        1,
+        3,
+        5,
+        10,
+        21
+      ]
+    },
+    {
+      "variables": 14,
+      "source": 43,
+      "source_ensemble": [
+        43
+      ],
+      "target": 47,
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ]
+    },
+    {
+      "variables": 18,
+      "source": 59,
+      "source_ensemble": [
+        59
+      ],
+      "target": 61,
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        8,
+        15,
+        29
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        8,
+        15,
+        29
+      ]
+    },
+    {
+      "variables": 18,
+      "source": 61,
+      "source_ensemble": [
+        59,
+        61
+      ],
+      "target": 67,
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        11,
+        17,
+        22
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        11,
+        17,
+        22
+      ]
+    },
+    {
+      "variables": 18,
+      "source": 67,
+      "source_ensemble": [
+        59,
+        61,
+        67
+      ],
+      "target": 71,
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        12,
+        14,
+        28
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        12,
+        14,
+        28
+      ]
+    },
+    {
+      "variables": 20,
+      "source": 73,
+      "source_ensemble": [
+        73
+      ],
+      "target": 79,
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        6,
+        11,
+        22,
+        32
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        6,
+        11,
+        22,
+        32
+      ]
+    }
+  ],
+  "jobs": 48,
+  "completed": [
+    {
+      "tag": "p29-to-p31-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29
+      ],
+      "target": 31,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p29-to-p31-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p29-to-p31-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29
+      ],
+      "target": 31,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p29-to-p31-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p29-to-p31-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        29
+      ],
+      "target": 31,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p29-to-p31-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p29-to-p31-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29
+      ],
+      "target": 31,
+      "variables": 12,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p29-to-p31-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p31-to-p37-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-previous-r0-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-previous-r0-k1-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-previous-r0-k4-s0",
+      "source_kind": "previous",
+      "sources": [
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-previous-r0-k4-s0.json"
+    },
+    {
+      "tag": "p31-to-p37-previous-r0-k4-s1",
+      "source_kind": "previous",
+      "sources": [
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-previous-r0-k4-s1.json"
+    },
+    {
+      "tag": "p31-to-p37-previous-r1-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p31-to-p37-previous-r1-k1-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p37-to-p41-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-previous-r0-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-previous-r0-k1-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-previous-r0-k4-s0",
+      "source_kind": "previous",
+      "sources": [
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-previous-r0-k4-s0.json"
+    },
+    {
+      "tag": "p37-to-p41-previous-r0-k4-s1",
+      "source_kind": "previous",
+      "sources": [
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-previous-r0-k4-s1.json"
+    },
+    {
+      "tag": "p37-to-p41-previous-r1-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p37-to-p41-previous-r1-k1-s0.json"
+    },
+    {
+      "tag": "p43-to-p47-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        43
+      ],
+      "target": 47,
+      "variables": 14,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p43-to-p47-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p43-to-p47-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        43
+      ],
+      "target": 47,
+      "variables": 14,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p43-to-p47-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p43-to-p47-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        43
+      ],
+      "target": 47,
+      "variables": 14,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p43-to-p47-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p43-to-p47-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        43
+      ],
+      "target": 47,
+      "variables": 14,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p43-to-p47-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p59-to-p61-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59
+      ],
+      "target": 61,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p59-to-p61-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p59-to-p61-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59
+      ],
+      "target": 61,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p59-to-p61-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p59-to-p61-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        59
+      ],
+      "target": 61,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p59-to-p61-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p59-to-p61-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59
+      ],
+      "target": 61,
+      "variables": 18,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p59-to-p61-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p61-to-p67-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-previous-r0-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-previous-r0-k1-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-previous-r0-k4-s0",
+      "source_kind": "previous",
+      "sources": [
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-previous-r0-k4-s0.json"
+    },
+    {
+      "tag": "p61-to-p67-previous-r0-k4-s1",
+      "source_kind": "previous",
+      "sources": [
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-previous-r0-k4-s1.json"
+    },
+    {
+      "tag": "p61-to-p67-previous-r1-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        61
+      ],
+      "target": 67,
+      "variables": 18,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p61-to-p67-previous-r1-k1-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61,
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61,
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61,
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p67-to-p71-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        59,
+        61,
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-ensemble-r1-k1-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-previous-r0-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-previous-r0-k1-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-previous-r0-k4-s0",
+      "source_kind": "previous",
+      "sources": [
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-previous-r0-k4-s0.json"
+    },
+    {
+      "tag": "p67-to-p71-previous-r0-k4-s1",
+      "source_kind": "previous",
+      "sources": [
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-previous-r0-k4-s1.json"
+    },
+    {
+      "tag": "p67-to-p71-previous-r1-k1-s0",
+      "source_kind": "previous",
+      "sources": [
+        67
+      ],
+      "target": 71,
+      "variables": 18,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p67-to-p71-previous-r1-k1-s0.json"
+    },
+    {
+      "tag": "p73-to-p79-ensemble-r0-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        73
+      ],
+      "target": 79,
+      "variables": 20,
+      "choice_rank": 0,
+      "top_k": 1,
+      "seed": 0,
+      "status": "timeout",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p73-to-p79-ensemble-r0-k1-s0.json"
+    },
+    {
+      "tag": "p73-to-p79-ensemble-r0-k4-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        73
+      ],
+      "target": 79,
+      "variables": 20,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 0,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p73-to-p79-ensemble-r0-k4-s0.json"
+    },
+    {
+      "tag": "p73-to-p79-ensemble-r0-k4-s1",
+      "source_kind": "ensemble",
+      "sources": [
+        73
+      ],
+      "target": 79,
+      "variables": 20,
+      "choice_rank": 0,
+      "top_k": 4,
+      "seed": 1,
+      "status": "unsat",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p73-to-p79-ensemble-r0-k4-s1.json"
+    },
+    {
+      "tag": "p73-to-p79-ensemble-r1-k1-s0",
+      "source_kind": "ensemble",
+      "sources": [
+        73
+      ],
+      "target": 79,
+      "variables": 20,
+      "choice_rank": 1,
+      "top_k": 1,
+      "seed": 0,
+      "status": "timeout",
+      "maximum_absolute_coefficient": null,
+      "returncode": 0,
+      "output": "research_results/fixed_modular_qubo/prime_transfer_ladder_20260803/p73-to-p79-ensemble-r1-k1-s0.json"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.p23-q3-incremental-fibers.v1",
+  "status": "bounded-search-no-sat",
+  "modulus": 23,
+  "target": 1,
+  "left_width": 5,
+  "right_width": 6,
+  "total_variables": 11,
+  "auxiliary_variables": 0,
+  "coefficient_bound": 3,
+  "processed_total": 1,
+  "processed_this_run": 1,
+  "status_counts": {
+    "timeout": 1
+  },
+  "elapsed_seconds": 33.964222399983555,
+  "certificate": null,
+  "timeouts_are_unknown": true
+}

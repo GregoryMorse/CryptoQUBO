@@ -1,0 +1,4788 @@
+{
+  "format": "cryptoqubo.inverse-pair-codebook-audit.v1",
+  "cache": "C:\\Users\\Gregory\\Documents\\GitHub\\CryptoQUBO\\sat_qubo\\data\\qubo_mod_n_eq_k.json",
+  "primes": [
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79
+  ],
+  "scope": "complete zero-auxiliary target-one catalog leaves; one ground-state representative per inverse fiber",
+  "leaves": [
+    {
+      "modulus": 37,
+      "widths": [
+        6,
+        6
+      ],
+      "left_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "right_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "zero_rows": 36,
+      "fiber_choice_multiplicities": {
+        "1": 36
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 2,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 24,
+        "selected_map_swap_fraction": 0.6666666666666666,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 36,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 35,
+        "linear_complexities": [
+          15,
+          15,
+          18,
+          18,
+          18,
+          19,
+          18,
+          15,
+          18,
+          18,
+          19,
+          18
+        ],
+        "maximum_linear_complexity": 19,
+        "total_linear_complexity": 209,
+        "cyclic_periods": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          9,
+          7,
+          7,
+          7
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          12,
+          12,
+          16,
+          12,
+          12,
+          12,
+          12,
+          12,
+          16,
+          16,
+          12,
+          12
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0,
+            1,
+            7
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4,
+            5,
+            10,
+            11
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 6,
+        "affine_cyclic_equivalence_class_sizes": [
+          3,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 1,
+              "multiplier": 13,
+              "offset": 0,
+              "complement": 1
+            },
+            {
+              "coordinate": 7,
+              "multiplier": 23,
+              "offset": 0,
+              "complement": 1
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 17,
+              "complement": 1
+            },
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 16,
+              "complement": 1
+            },
+            {
+              "coordinate": 10,
+              "multiplier": 35,
+              "offset": 17,
+              "complement": 1
+            },
+            {
+              "coordinate": 11,
+              "multiplier": 35,
+              "offset": 16,
+              "complement": 1
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": [
+          {
+            "class": [
+              3,
+              4,
+              5,
+              10,
+              11
+            ],
+            "mother_antipodal": true,
+            "left_coordinates": [
+              3,
+              4,
+              5
+            ],
+            "left_effective_offsets": [
+              0,
+              35,
+              34
+            ],
+            "arithmetic_progression": true,
+            "step": 35,
+            "right_inversion_coordinates": [
+              10,
+              11
+            ],
+            "right_effective_offsets": [
+              35,
+              34
+            ],
+            "right_offsets_are_left_offsets": true
+          }
+        ]
+      },
+      "best_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 35,
+        "linear_complexities": [
+          15,
+          15,
+          18,
+          18,
+          18,
+          19,
+          18,
+          15,
+          18,
+          18,
+          19,
+          18
+        ],
+        "maximum_linear_complexity": 19,
+        "total_linear_complexity": 209,
+        "cyclic_periods": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 41,
+      "widths": [
+        6,
+        6
+      ],
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        19
+      ],
+      "right_basis": [
+        1,
+        1,
+        3,
+        5,
+        10,
+        21
+      ],
+      "zero_rows": 40,
+      "fiber_choice_multiplicities": {
+        "1": 40
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 6,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 0,
+        "selected_map_swap_fraction": 0.0,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 40,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 6,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 36,
+        "linear_complexities": [
+          20,
+          20,
+          21,
+          21,
+          21,
+          21,
+          21,
+          20,
+          17,
+          21,
+          21,
+          21
+        ],
+        "maximum_linear_complexity": 21,
+        "total_linear_complexity": 245,
+        "cyclic_periods": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          7,
+          9,
+          5,
+          7,
+          7,
+          7,
+          5,
+          7,
+          5,
+          5,
+          7,
+          7
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          16,
+          16,
+          8,
+          12,
+          12,
+          12,
+          8,
+          16,
+          8,
+          8,
+          12,
+          12
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4,
+            5,
+            10,
+            11
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 8,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 14,
+              "complement": 0
+            },
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 8,
+              "complement": 1
+            },
+            {
+              "coordinate": 10,
+              "multiplier": 39,
+              "offset": 14,
+              "complement": 0
+            },
+            {
+              "coordinate": 11,
+              "multiplier": 39,
+              "offset": 8,
+              "complement": 1
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": [
+          {
+            "class": [
+              3,
+              4,
+              5,
+              10,
+              11
+            ],
+            "mother_antipodal": true,
+            "left_coordinates": [
+              3,
+              4,
+              5
+            ],
+            "left_effective_offsets": [
+              0,
+              14,
+              28
+            ],
+            "arithmetic_progression": true,
+            "step": 14,
+            "right_inversion_coordinates": [
+              10,
+              11
+            ],
+            "right_effective_offsets": [
+              14,
+              28
+            ],
+            "right_offsets_are_left_offsets": true
+          }
+        ]
+      },
+      "best_root_metrics": {
+        "root": 15,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 36,
+        "linear_complexities": [
+          20,
+          20,
+          20,
+          20,
+          21,
+          20,
+          20,
+          20,
+          17,
+          20,
+          21,
+          20
+        ],
+        "maximum_linear_complexity": 21,
+        "total_linear_complexity": 239,
+        "cyclic_periods": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 43,
+      "widths": [
+        7,
+        7
+      ],
+      "left_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "right_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "zero_rows": 42,
+      "fiber_choice_multiplicities": {
+        "1": 42
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 3,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 6,
+        "selected_map_swap_fraction": 0.14285714285714285,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 42,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 3,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 41,
+        "linear_complexities": [
+          21,
+          19,
+          22,
+          22,
+          19,
+          20,
+          22,
+          19,
+          20,
+          22,
+          20,
+          21,
+          20,
+          21
+        ],
+        "maximum_linear_complexity": 22,
+        "total_linear_complexity": 288,
+        "cyclic_periods": [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          8,
+          12,
+          8,
+          8,
+          6,
+          6,
+          6,
+          8,
+          8,
+          6,
+          8,
+          10,
+          6,
+          6
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          18,
+          22,
+          14,
+          18,
+          14,
+          10,
+          14,
+          18,
+          14,
+          10,
+          14,
+          18,
+          10,
+          14
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 12,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 12,
+              "multiplier": 41,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 13,
+              "multiplier": 41,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 29,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 41,
+        "linear_complexities": [
+          21,
+          19,
+          21,
+          21,
+          19,
+          20,
+          21,
+          19,
+          20,
+          21,
+          20,
+          21,
+          20,
+          22
+        ],
+        "maximum_linear_complexity": 22,
+        "total_linear_complexity": 285,
+        "cyclic_periods": [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          42
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 47,
+      "widths": [
+        7,
+        7
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "zero_rows": 46,
+      "fiber_choice_multiplicities": {
+        "1": 46
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 5,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 8,
+        "selected_map_swap_fraction": 0.17391304347826086,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 46,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 5,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          3,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1098,
+        "linear_complexities": [
+          24,
+          24,
+          24,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          24,
+          23,
+          23,
+          24,
+          24
+        ],
+        "maximum_linear_complexity": 24,
+        "total_linear_complexity": 328,
+        "cyclic_periods": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          10,
+          12,
+          8,
+          8,
+          8,
+          8,
+          8,
+          10,
+          8,
+          10,
+          6,
+          6,
+          8,
+          8
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          18,
+          30,
+          22,
+          14,
+          14,
+          14,
+          14,
+          22,
+          18,
+          26,
+          10,
+          14,
+          14,
+          14
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            12,
+            13
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 9,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 5,
+              "complement": 1
+            },
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 10,
+              "complement": 0
+            },
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 15,
+              "complement": 1
+            },
+            {
+              "coordinate": 12,
+              "multiplier": 45,
+              "offset": 10,
+              "complement": 0
+            },
+            {
+              "coordinate": 13,
+              "multiplier": 45,
+              "offset": 15,
+              "complement": 1
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": [
+          {
+            "class": [
+              3,
+              4,
+              5,
+              6,
+              12,
+              13
+            ],
+            "mother_antipodal": true,
+            "left_coordinates": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "left_effective_offsets": [
+              0,
+              28,
+              10,
+              38
+            ],
+            "arithmetic_progression": true,
+            "step": 28,
+            "right_inversion_coordinates": [
+              12,
+              13
+            ],
+            "right_effective_offsets": [
+              10,
+              38
+            ],
+            "right_offsets_are_left_offsets": true
+          }
+        ]
+      },
+      "best_root_metrics": {
+        "root": 10,
+        "joint_log_anf_degrees": [
+          null,
+          3,
+          3,
+          3,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          3,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 810,
+        "linear_complexities": [
+          24,
+          23,
+          23,
+          24,
+          24,
+          24,
+          24,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "maximum_linear_complexity": 24,
+        "total_linear_complexity": 327,
+        "cyclic_periods": [
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46,
+          46
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 53,
+      "widths": [
+        8,
+        8
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        8,
+        16,
+        20
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        2,
+        4,
+        8,
+        16,
+        20
+      ],
+      "zero_rows": 54,
+      "fiber_choice_multiplicities": {
+        "1": 50,
+        "2": 2
+      },
+      "representative_maps_examined": 4,
+      "canonical_primitive_root": 2,
+      "selected_map_index": 1,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 4,
+        "selected_map_swap_fraction": 0.07692307692307693,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 52,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 48,
+        "linear_complexities": [
+          27,
+          26,
+          26,
+          27,
+          26,
+          27,
+          27,
+          27,
+          26,
+          27,
+          27,
+          27,
+          27,
+          26,
+          27,
+          26
+        ],
+        "maximum_linear_complexity": 27,
+        "total_linear_complexity": 426,
+        "cyclic_periods": [
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          11,
+          11,
+          9,
+          11,
+          11,
+          9,
+          13,
+          5,
+          9,
+          7,
+          9,
+          9,
+          9,
+          5,
+          11,
+          7
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          28,
+          24,
+          20,
+          20,
+          20,
+          16,
+          24,
+          8,
+          16,
+          20,
+          24,
+          16,
+          16,
+          8,
+          24,
+          12
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 16,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 3,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 3,
+        "total_joint_log_anf_degree": 48,
+        "linear_complexities": [
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          26,
+          27,
+          26,
+          26,
+          27,
+          27,
+          26,
+          26,
+          26,
+          27
+        ],
+        "maximum_linear_complexity": 27,
+        "total_linear_complexity": 420,
+        "cyclic_periods": [
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52,
+          52
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 59,
+      "widths": [
+        9,
+        9
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        7,
+        15,
+        28
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        7,
+        15,
+        28
+      ],
+      "zero_rows": 60,
+      "fiber_choice_multiplicities": {
+        "1": 56,
+        "2": 2
+      },
+      "representative_maps_examined": 4,
+      "canonical_primitive_root": 2,
+      "selected_map_index": 1,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 2,
+        "selected_map_swap_fraction": 0.034482758620689655,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 58,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          3,
+          null,
+          null,
+          3,
+          3,
+          null,
+          3,
+          3,
+          null,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1110,
+        "linear_complexities": [
+          30,
+          30,
+          30,
+          29,
+          29,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          30,
+          29,
+          29,
+          29,
+          30
+        ],
+        "maximum_linear_complexity": 30,
+        "total_linear_complexity": 535,
+        "cyclic_periods": [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          8,
+          8,
+          8,
+          8,
+          12,
+          8,
+          10,
+          8,
+          8,
+          8,
+          10,
+          8,
+          8,
+          8,
+          10,
+          8,
+          8,
+          8
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          14,
+          14,
+          14,
+          18,
+          30,
+          14,
+          18,
+          18,
+          18,
+          18,
+          18,
+          14,
+          14,
+          26,
+          22,
+          14,
+          18,
+          18
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7,
+            8,
+            17
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 16,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 28,
+              "complement": 1
+            },
+            {
+              "coordinate": 17,
+              "multiplier": 57,
+              "offset": 28,
+              "complement": 1
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": [
+          {
+            "class": [
+              7,
+              8,
+              17
+            ],
+            "mother_antipodal": true,
+            "left_coordinates": [
+              7,
+              8
+            ],
+            "left_effective_offsets": [
+              0,
+              57
+            ],
+            "arithmetic_progression": true,
+            "step": 57,
+            "right_inversion_coordinates": [
+              17
+            ],
+            "right_effective_offsets": [
+              57
+            ],
+            "right_offsets_are_left_offsets": true
+          }
+        ]
+      },
+      "best_root_metrics": {
+        "root": 47,
+        "joint_log_anf_degrees": [
+          3,
+          3,
+          null,
+          null,
+          3,
+          3,
+          null,
+          3,
+          null,
+          3,
+          3,
+          null,
+          null,
+          3,
+          null,
+          null,
+          3,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 918,
+        "linear_complexities": [
+          29,
+          29,
+          29,
+          30,
+          29,
+          29,
+          30,
+          30,
+          29,
+          29,
+          30,
+          29,
+          29,
+          29,
+          30,
+          30,
+          30,
+          29
+        ],
+        "maximum_linear_complexity": 30,
+        "total_linear_complexity": 529,
+        "cyclic_periods": [
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 61,
+      "widths": [
+        9,
+        9
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        8,
+        15,
+        29
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        8,
+        15,
+        29
+      ],
+      "zero_rows": 62,
+      "fiber_choice_multiplicities": {
+        "1": 58,
+        "2": 2
+      },
+      "representative_maps_examined": 4,
+      "canonical_primitive_root": 2,
+      "selected_map_index": 2,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 6,
+        "selected_map_swap_fraction": 0.1,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 60,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1782,
+        "linear_complexities": [
+          30,
+          31,
+          31,
+          31,
+          31,
+          29,
+          29,
+          27,
+          30,
+          30,
+          31,
+          31,
+          29,
+          27,
+          31,
+          30,
+          30,
+          30
+        ],
+        "maximum_linear_complexity": 31,
+        "total_linear_complexity": 538,
+        "cyclic_periods": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          11,
+          9,
+          9,
+          9,
+          11,
+          9,
+          9,
+          11,
+          7,
+          9,
+          9,
+          13,
+          13,
+          11,
+          9,
+          7,
+          9,
+          9
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          28,
+          16,
+          16,
+          16,
+          20,
+          16,
+          20,
+          20,
+          12,
+          24,
+          16,
+          28,
+          24,
+          24,
+          16,
+          12,
+          20,
+          20
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            16,
+            17
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 16,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 15,
+              "multiplier": 59,
+              "offset": 2,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 17,
+              "multiplier": 1,
+              "offset": 1,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 44,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1782,
+        "linear_complexities": [
+          30,
+          31,
+          30,
+          30,
+          30,
+          29,
+          29,
+          27,
+          31,
+          30,
+          30,
+          30,
+          29,
+          27,
+          31,
+          30,
+          30,
+          31
+        ],
+        "maximum_linear_complexity": 31,
+        "total_linear_complexity": 535,
+        "cyclic_periods": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 67,
+      "widths": [
+        9,
+        9
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        11,
+        17,
+        22
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        11,
+        17,
+        22
+      ],
+      "zero_rows": 66,
+      "fiber_choice_multiplicities": {
+        "1": 66
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 2,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 0,
+        "selected_map_swap_fraction": 0.0,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 66,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 2,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1686,
+        "linear_complexities": [
+          34,
+          33,
+          34,
+          33,
+          32,
+          33,
+          34,
+          33,
+          32,
+          33,
+          32,
+          34,
+          34,
+          33,
+          34,
+          33,
+          34,
+          34
+        ],
+        "maximum_linear_complexity": 34,
+        "total_linear_complexity": 599,
+        "cyclic_periods": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          10,
+          16,
+          14,
+          18,
+          10,
+          14,
+          18,
+          10,
+          8,
+          16,
+          10,
+          12,
+          8,
+          10,
+          10,
+          10,
+          12,
+          6
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          22,
+          34,
+          26,
+          38,
+          26,
+          26,
+          38,
+          26,
+          14,
+          30,
+          18,
+          22,
+          18,
+          22,
+          18,
+          18,
+          22,
+          14
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 18,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 17,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 28,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1686,
+        "linear_complexities": [
+          34,
+          34,
+          33,
+          33,
+          32,
+          33,
+          33,
+          34,
+          32,
+          33,
+          32,
+          33,
+          33,
+          34,
+          33,
+          34,
+          34,
+          33
+        ],
+        "maximum_linear_complexity": 34,
+        "total_linear_complexity": 597,
+        "cyclic_periods": [
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66,
+          66
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 71,
+      "widths": [
+        9,
+        9
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        12,
+        14,
+        28
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        8,
+        12,
+        14,
+        28
+      ],
+      "zero_rows": 70,
+      "fiber_choice_multiplicities": {
+        "1": 70
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 7,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 4,
+        "selected_map_swap_fraction": 0.05714285714285714,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 70,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 7,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1782,
+        "linear_complexities": [
+          36,
+          36,
+          36,
+          33,
+          36,
+          35,
+          36,
+          35,
+          32,
+          35,
+          36,
+          35,
+          32,
+          36,
+          35,
+          35,
+          35,
+          32
+        ],
+        "maximum_linear_complexity": 36,
+        "total_linear_complexity": 626,
+        "cyclic_periods": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          12,
+          10,
+          12,
+          10,
+          12,
+          8,
+          14,
+          12,
+          8,
+          14,
+          16,
+          12,
+          12,
+          10,
+          10,
+          12,
+          10,
+          8
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          26,
+          18,
+          26,
+          22,
+          22,
+          18,
+          34,
+          22,
+          14,
+          26,
+          46,
+          26,
+          22,
+          22,
+          18,
+          22,
+          30,
+          14
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 17,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            },
+            {
+              "coordinate": 17,
+              "multiplier": 69,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 35,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          3
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1398,
+        "linear_complexities": [
+          36,
+          35,
+          35,
+          33,
+          36,
+          36,
+          36,
+          35,
+          32,
+          35,
+          35,
+          36,
+          32,
+          36,
+          35,
+          35,
+          36,
+          32
+        ],
+        "maximum_linear_complexity": 36,
+        "total_linear_complexity": 626,
+        "cyclic_periods": [
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70,
+          70
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 73,
+      "widths": [
+        10,
+        10
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        9,
+        12,
+        19,
+        23
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        9,
+        12,
+        19,
+        23
+      ],
+      "zero_rows": 74,
+      "fiber_choice_multiplicities": {
+        "1": 70,
+        "2": 2
+      },
+      "representative_maps_examined": 4,
+      "canonical_primitive_root": 5,
+      "selected_map_index": 1,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 0,
+        "selected_map_swap_fraction": 0.0,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 72,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 5,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1980,
+        "linear_complexities": [
+          37,
+          36,
+          37,
+          31,
+          37,
+          37,
+          36,
+          35,
+          36,
+          36,
+          37,
+          36,
+          35,
+          36,
+          36,
+          35,
+          37,
+          33,
+          36,
+          36
+        ],
+        "maximum_linear_complexity": 37,
+        "total_linear_complexity": 715,
+        "cyclic_periods": [
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          13,
+          9,
+          11,
+          11,
+          9,
+          9,
+          11,
+          15,
+          9,
+          11,
+          9,
+          15,
+          15,
+          9,
+          13,
+          13,
+          13,
+          15,
+          11,
+          9
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          32,
+          16,
+          20,
+          20,
+          24,
+          16,
+          20,
+          28,
+          16,
+          20,
+          16,
+          28,
+          28,
+          16,
+          28,
+          24,
+          24,
+          36,
+          20,
+          16
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ],
+          [
+            18
+          ],
+          [
+            19
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 20,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 17,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 18,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 19,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 33,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1788,
+        "linear_complexities": [
+          36,
+          36,
+          37,
+          31,
+          36,
+          36,
+          36,
+          35,
+          37,
+          36,
+          37,
+          36,
+          35,
+          37,
+          37,
+          35,
+          37,
+          33,
+          36,
+          36
+        ],
+        "maximum_linear_complexity": 37,
+        "total_linear_complexity": 715,
+        "cyclic_periods": [
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72,
+          72
+        ],
+        "proper_period_coordinates": 0
+      }
+    },
+    {
+      "modulus": 79,
+      "widths": [
+        10,
+        10
+      ],
+      "left_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        6,
+        11,
+        22,
+        32
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        6,
+        11,
+        22,
+        32
+      ],
+      "zero_rows": 78,
+      "fiber_choice_multiplicities": {
+        "1": 78
+      },
+      "representative_maps_examined": 1,
+      "canonical_primitive_root": 3,
+      "selected_map_index": 0,
+      "inverse_pair_symmetries": {
+        "ground_relation_swap_closed": false,
+        "selected_map_swap_matches": 0,
+        "selected_map_swap_fraction": 0.0,
+        "ground_relation_complement_closed": true,
+        "selected_map_complement_matches": 78,
+        "selected_map_complement_fraction": 1.0,
+        "complement_semantic_map_is_negation": true
+      },
+      "canonical_root_metrics": {
+        "root": 3,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1980,
+        "linear_complexities": [
+          39,
+          39,
+          39,
+          39,
+          39,
+          39,
+          39,
+          38,
+          38,
+          38,
+          39,
+          40,
+          39,
+          40,
+          39,
+          40,
+          39,
+          38,
+          38,
+          38
+        ],
+        "maximum_linear_complexity": 40,
+        "total_linear_complexity": 777,
+        "cyclic_periods": [
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78
+        ],
+        "proper_period_coordinates": 0,
+        "autocorrelation_distinct_levels_excluding_half_shift": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          10,
+          8,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          14,
+          10,
+          10,
+          10,
+          14
+        ],
+        "autocorrelation_maximum_absolute_excluding_half_shift": [
+          34,
+          22,
+          22,
+          22,
+          26,
+          22,
+          18,
+          14,
+          14,
+          22,
+          30,
+          22,
+          22,
+          26,
+          22,
+          26,
+          22,
+          26,
+          18,
+          30
+        ],
+        "affine_cyclic_equivalence_classes": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ],
+          [
+            12
+          ],
+          [
+            13
+          ],
+          [
+            14
+          ],
+          [
+            15
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ],
+          [
+            18
+          ],
+          [
+            19
+          ]
+        ],
+        "affine_cyclic_equivalence_class_count": 20,
+        "affine_cyclic_equivalence_class_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "affine_cyclic_class_transforms": [
+          [
+            {
+              "coordinate": 0,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 1,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 2,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 3,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 4,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 5,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 6,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 7,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 8,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 9,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 10,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 11,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 12,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 13,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 14,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 15,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 16,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 17,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 18,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ],
+          [
+            {
+              "coordinate": 19,
+              "multiplier": 1,
+              "offset": 0,
+              "complement": 0
+            }
+          ]
+        ],
+        "cyclic_shift_ladders": []
+      },
+      "best_root_metrics": {
+        "root": 39,
+        "joint_log_anf_degrees": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          3,
+          null,
+          null
+        ],
+        "maximum_joint_log_anf_degree": 99,
+        "total_joint_log_anf_degree": 1788,
+        "linear_complexities": [
+          40,
+          39,
+          39,
+          39,
+          39,
+          39,
+          40,
+          38,
+          38,
+          38,
+          39,
+          40,
+          40,
+          39,
+          40,
+          39,
+          40,
+          38,
+          38,
+          38
+        ],
+        "maximum_linear_complexity": 40,
+        "total_linear_complexity": 780,
+        "cyclic_periods": [
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78,
+          78
+        ],
+        "proper_period_coordinates": 0
+      }
+    }
+  ],
+  "pooled_coordinate_rule_audit": [
+    {
+      "family": "log-pair-position",
+      "per_prime_samples": {
+        "37": 432,
+        "41": 480,
+        "43": 588,
+        "47": 644,
+        "53": 832,
+        "59": 1044,
+        "61": 1080,
+        "67": 1188,
+        "71": 1260,
+        "73": 1440,
+        "79": 1560
+      },
+      "degrees": [
+        {
+          "degree": 1,
+          "exact": false,
+          "rank": 3,
+          "columns": 19,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 3,
+            "columns": 19,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        },
+        {
+          "degree": 2,
+          "exact": false,
+          "rank": 15,
+          "columns": 172,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 15,
+            "columns": 172,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        }
+      ]
+    },
+    {
+      "family": "residue-pair-weight",
+      "per_prime_samples": {
+        "37": 432,
+        "41": 480,
+        "43": 588,
+        "47": 644,
+        "53": 832,
+        "59": 1044,
+        "61": 1080,
+        "67": 1188,
+        "71": 1260,
+        "73": 1440,
+        "79": 1560
+      },
+      "degrees": [
+        {
+          "degree": 1,
+          "exact": false,
+          "rank": 8,
+          "columns": 23,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 8,
+            "columns": 23,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        },
+        {
+          "degree": 2,
+          "exact": false,
+          "rank": 19,
+          "columns": 254,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 19,
+            "columns": 254,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        }
+      ]
+    },
+    {
+      "family": "joint-no-modulus",
+      "per_prime_samples": {
+        "37": 432,
+        "41": 480,
+        "43": 588,
+        "47": 644,
+        "53": 832,
+        "59": 1044,
+        "61": 1080,
+        "67": 1188,
+        "71": 1260,
+        "73": 1440,
+        "79": 1560
+      },
+      "degrees": [
+        {
+          "degree": 1,
+          "exact": false,
+          "rank": 8,
+          "columns": 40,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 8,
+            "columns": 40,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        },
+        {
+          "degree": 2,
+          "exact": false,
+          "rank": 19,
+          "columns": 781,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 19,
+            "columns": 781,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        }
+      ]
+    },
+    {
+      "family": "joint-with-modulus",
+      "per_prime_samples": {
+        "37": 432,
+        "41": 480,
+        "43": 588,
+        "47": 644,
+        "53": 832,
+        "59": 1044,
+        "61": 1080,
+        "67": 1188,
+        "71": 1260,
+        "73": 1440,
+        "79": 1560
+      },
+      "degrees": [
+        {
+          "degree": 1,
+          "exact": false,
+          "rank": 8,
+          "columns": 47,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 8,
+            "columns": 47,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        },
+        {
+          "degree": 2,
+          "exact": false,
+          "rank": 19,
+          "columns": 1082,
+          "samples": 10548,
+          "train_29_41_holdout_43_47": {
+            "training_consistent": false,
+            "training_rank": 19,
+            "columns": 1082,
+            "forced_correct": 0,
+            "forced_incorrect": 0,
+            "undetermined": 9636
+          }
+        }
+      ]
+    }
+  ],
+  "aligned_coordinate_rule_audit": {
+    "lsb-index": {
+      "coordinate_families": 20,
+      "exact_affine": 0,
+      "exact_quadratic_including_affine": 2,
+      "train_29_41_holdout_43_47": {
+        "1": {
+          "forced_correct": 0,
+          "forced_incorrect": 0,
+          "undetermined": 9636
+        },
+        "2": {
+          "forced_correct": 73,
+          "forced_incorrect": 17,
+          "undetermined": 9546
+        }
+      }
+    },
+    "msb-offset": {
+      "coordinate_families": 20,
+      "exact_affine": 0,
+      "exact_quadratic_including_affine": 2,
+      "train_29_41_holdout_43_47": {
+        "1": {
+          "forced_correct": 0,
+          "forced_incorrect": 0,
+          "undetermined": 9636
+        },
+        "2": {
+          "forced_correct": 81,
+          "forced_incorrect": 9,
+          "undetermined": 9546
+        }
+      }
+    }
+  },
+  "exact_pooled_degree_at_most_two_rules": [],
+  "conclusion": "no tested shared affine/quadratic coordinate rule describes the six leaves"
+}

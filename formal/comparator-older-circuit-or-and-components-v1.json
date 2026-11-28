@@ -1,0 +1,25 @@
+{
+  "challenge_module": "PalomarCircuitOrAndCertificatesChallenge",
+  "solution_module": "PalomarCircuitOrAndCertificatesSolution",
+  "theorem_names": [
+    "CryptoQUBO.or_output_encodes_assignments",
+    "CryptoQUBO.and_output_encodes_assignments"
+  ],
+  "definition_names": [
+    "CryptoQUBO.orOutputQubo",
+    "CryptoQUBO.andOutputQubo",
+    "CryptoQUBO.orOutputAuxiliaryCount",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.disjunction",
+    "CryptoQUBO.conjunction",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.Nonnegative"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

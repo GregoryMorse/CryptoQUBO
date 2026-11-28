@@ -1,0 +1,33 @@
+{
+  "format": "cryptoqubo.prime-codebook-transfer-ladder-summary.v1",
+  "date": "2026-08-03",
+  "artifact": "prime_transfer_ladder_20260803/manifest.json",
+  "purpose": "Calibrate literal catalog-codebook transfer on already-solved adjacent prime targets before extrapolating to larger primes.",
+  "jobs": 48,
+  "status_counts": {
+    "unsat": 46,
+    "timeout": 2,
+    "sat": 0
+  },
+  "target_status_counts": {
+    "31": {"unsat": 4},
+    "37": {"unsat": 8},
+    "41": {"unsat": 8},
+    "47": {"unsat": 4},
+    "61": {"unsat": 4},
+    "67": {"unsat": 8},
+    "71": {"unsat": 8},
+    "79": {"unsat": 2, "timeout": 2}
+  },
+  "source_policies": [
+    "immediately preceding same-width catalog prime",
+    "up to three preceding same-width catalog primes"
+  ],
+  "representative_variants": {
+    "choice_ranks": [0, 1],
+    "top_k_values": [1, 4],
+    "random_seeds_for_top_k_4": [0, 1]
+  },
+  "conclusion": "The current source-QUBO-energy ranking does not transfer a positive codebook even between solved neighboring primes. It must not be presented as a constructive prime ladder.",
+  "next_test": "Transfer exact obstruction schemas and measure structural versus residual Farkas clauses; do not transfer literal row labels."
+}

@@ -1,0 +1,18 @@
+{
+  "format": "cryptoqubo.mul2x5-q4-cegar-summary.v1",
+  "target": "complete unsigned 2-by-5 multiplication with four auxiliaries",
+  "result": "unknown",
+  "time_limit_seconds_per_lane": 900,
+  "lanes": [
+    {"seed": "drop-0", "sat_iterations": 153, "coefficient_checks": 155, "status": "unknown"},
+    {"seed": "drop-1", "sat_iterations": 126, "coefficient_checks": 128, "status": "unknown"},
+    {"seed": "drop-2", "sat_iterations": 132, "coefficient_checks": 133, "status": "unknown"},
+    {"seed": "drop-3", "sat_iterations": 134, "coefficient_checks": 136, "status": "unknown"},
+    {"seed": "drop-4", "sat_iterations": 128, "coefficient_checks": 130, "status": "unknown"},
+    {"seed": "unrestricted", "sat_iterations": 415, "coefficient_checks": 414, "status": "unknown"}
+  ],
+  "exact_conflicts_learned_total": 1088,
+  "raw_server_directory": "~/sat_qubo/research_results/multiplication_tiles/multibit_cegar",
+  "interpretation": "no certificate was found within the bound; this is neither infeasibility nor a lower bound",
+  "next_step": "reuse exact conflicts in a resumed search and derive stronger circuit-level clauses rather than repeating blind lanes"
+}

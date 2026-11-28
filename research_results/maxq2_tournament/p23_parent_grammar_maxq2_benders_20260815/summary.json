@@ -1,0 +1,180 @@
+{
+  "format": "cryptoqubo.unknown-polish-benders.v1",
+  "candidate_count": 24,
+  "counts": {
+    "sat": 0,
+    "unsat": 0,
+    "wall_time": 24,
+    "unknown": 0
+  },
+  "records": [
+    {
+      "index": 0,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_0.json"
+    },
+    {
+      "index": 1,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_1.json"
+    },
+    {
+      "index": 2,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_2.json"
+    },
+    {
+      "index": 5,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_5.json"
+    },
+    {
+      "index": 6,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_6.json"
+    },
+    {
+      "index": 7,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_7.json"
+    },
+    {
+      "index": 9,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_9.json"
+    },
+    {
+      "index": 10,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_10.json"
+    },
+    {
+      "index": 11,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_11.json"
+    },
+    {
+      "index": 12,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_12.json"
+    },
+    {
+      "index": 16,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_16.json"
+    },
+    {
+      "index": 17,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_17.json"
+    },
+    {
+      "index": 20,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_20.json"
+    },
+    {
+      "index": 23,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_23.json"
+    },
+    {
+      "index": 25,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_25.json"
+    },
+    {
+      "index": 27,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_27.json"
+    },
+    {
+      "index": 28,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_28.json"
+    },
+    {
+      "index": 32,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_32.json"
+    },
+    {
+      "index": 33,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_33.json"
+    },
+    {
+      "index": 34,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_34.json"
+    },
+    {
+      "index": 36,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_36.json"
+    },
+    {
+      "index": 37,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_37.json"
+    },
+    {
+      "index": 38,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_38.json"
+    },
+    {
+      "index": 39,
+      "return_code": 0,
+      "status": "wall_time",
+      "verified": false,
+      "output": "research_results/maxq2_tournament/p23_parent_grammar_maxq2_benders_20260815/results/candidate_39.json"
+    }
+  ]
+}

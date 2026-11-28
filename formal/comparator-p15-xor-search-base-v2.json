@@ -1,0 +1,15 @@
+{
+  "challenge_module": "PalomarP15XorSearchBaseV2Challenge",
+  "solution_module": "CryptoQUBO.CurrentXorSearchProposals",
+  "theorem_names": [
+    "CryptoQUBO.current_xor_search_row_write_truth",
+    "CryptoQUBO.current_xor_search_proposal_min_correct"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

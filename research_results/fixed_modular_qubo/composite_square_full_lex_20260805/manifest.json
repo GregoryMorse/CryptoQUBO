@@ -1,0 +1,137 @@
+{
+  "format": "cryptoqubo.composite-square-coefficient-frontier.v1",
+  "completed": [
+    {
+      "modulus": 4,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        4,
+        5
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n4_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 6,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        13,
+        22
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n6_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 8,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        9,
+        12
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n8_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 9,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        20,
+        31
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n9_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 10,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        16,
+        20
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n10_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 12,
+      "auxiliary_bits": 0,
+      "before": [
+        2,
+        15,
+        26
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n12_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 15,
+      "auxiliary_bits": 1,
+      "before": [
+        392,
+        44,
+        6369
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n15_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 16,
+      "auxiliary_bits": 0,
+      "before": [
+        3,
+        18,
+        36
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n16_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 25,
+      "auxiliary_bits": 0,
+      "before": [
+        36,
+        62,
+        1119
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n25_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 27,
+      "auxiliary_bits": 0,
+      "before": [
+        30,
+        60,
+        868
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n27_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    },
+    {
+      "modulus": 32,
+      "auxiliary_bits": 0,
+      "before": [
+        13,
+        47,
+        301
+      ],
+      "output": "research_results/fixed_modular_qubo/composite_square_full_lex_20260805/square_n32_full_lex.json",
+      "returncode": 0,
+      "status": "complete"
+    }
+  ]
+}

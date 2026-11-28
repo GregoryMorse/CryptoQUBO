@@ -1,0 +1,43 @@
+{
+  "challenge_module": "PalomarP21CountChallenge",
+  "solution_module": "PalomarP21CountSolution",
+  "theorem_names": [
+    "CryptoQUBO.older_nusslein_width_capacity",
+    "CryptoQUBO.older_nusslein_width_minimum",
+    "CryptoQUBO.older_nusslein_width_decreases",
+    "CryptoQUBO.older_nusslein_recurrence_all_boundaries",
+    "CryptoQUBO.older_nusslein_source_base_cases",
+    "CryptoQUBO.older_nusslein_source_recursive_allocation",
+    "CryptoQUBO.older_nusslein_blocks_sum",
+    "CryptoQUBO.older_nusslein_clause_auxiliary_card",
+    "CryptoQUBO.older_nusslein_family_auxiliary_and_total_card",
+    "CryptoQUBO.older_nusslein_allocation_disjoint",
+    "CryptoQUBO.older_nusslein_floor_log_below_width",
+    "CryptoQUBO.older_nusslein_count_floor_log_lower",
+    "CryptoQUBO.older_nusslein_recursive_allocation_saving",
+    "CryptoQUBO.older_nusslein_clause_strict_reduction",
+    "CryptoQUBO.older_nusslein_additive_saving_threshold",
+    "CryptoQUBO.older_nusslein_additive_saving_unbounded",
+    "CryptoQUBO.older_nusslein_family_strict_reduction",
+    "CryptoQUBO.older_bit_width_linear_below_power",
+    "CryptoQUBO.older_nusslein_allocation_at_most_arity",
+    "CryptoQUBO.older_nusslein_allocation_at_most_twice_width",
+    "CryptoQUBO.older_bit_width_le_floor_log_plus_two",
+    "CryptoQUBO.older_nusslein_same_order_count_bounds",
+    "CryptoQUBO.older_nusslein_growing_saving_same_order"
+  ],
+  "definition_names": [
+    "CryptoQUBO.olderNussleinWidth",
+    "CryptoQUBO.olderNussleinAuxiliaryCount",
+    "CryptoQUBO.olderNussleinAllocationBlocks",
+    "CryptoQUBO.olderNussleinClauseAuxiliary",
+    "CryptoQUBO.olderNussleinFamilyAuxiliary",
+    "CryptoQUBO.olderNussleinFamilyVariables"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

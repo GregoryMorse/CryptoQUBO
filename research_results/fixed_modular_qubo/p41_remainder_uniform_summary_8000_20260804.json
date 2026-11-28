@@ -1,0 +1,40 @@
+{
+  "format": "cryptoqubo.remainder-state-uniform-graph-summary.v1",
+  "modulus": 41,
+  "target": 1,
+  "left_basis": [
+    1,
+    2,
+    3,
+    6,
+    10,
+    19
+  ],
+  "right_basis": [
+    1,
+    1,
+    3,
+    5,
+    10,
+    21
+  ],
+  "source_files": [
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41800_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41801_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41802_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41803_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41804_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41805_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41806_20260804.json",
+    "research_results\\fixed_modular_qubo\\p41_remainder_uniform_seed41807_20260804.json"
+  ],
+  "independent_shards": 8,
+  "tested_samples": 8000,
+  "graph_feasible_samples": 0,
+  "indeterminate_samples": 0,
+  "observed_hit_rate": 0.0,
+  "confidence": 0.95,
+  "graph_feasible_rate_upper_bound": 0.00037439643035241943,
+  "equivalent_minimum_one_in": 2670.965636768224,
+  "bound_method": "exact one-sided binomial upper bound for zero successes"
+}

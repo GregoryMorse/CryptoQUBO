@@ -1,0 +1,32 @@
+# ZERO-FIELD6-spin4-input2-output deterministic graph cells. NOT modular leaves.
+# No Ising fields. Every entry has6 physical variables and2 charged outputs.
+# Graphs tested65536;feasible=12480;integer-affine classes=27.
+# All positive polynomials are sums of independently verified odd-form CUT6 facets;all64 assignments checked.
+# Completeness applies ONLY to zero-field,deterministic,full-input-domain graphs.
+id=10b3fcd98fcbf664 graph=21978 vars=6 outputs=2 maxQ=2 nnz=15 facets=(179, 34, 197, 8, 31) members=576 Q=(0, 2, 1, 0, 0, -1, 0, -1, -1, 2, 0, 0, -1, -1, -2, 1, -2, 0, -1, 2, 2, 1)
+id=1ceb750e215bda22 graph=21850 vars=6 outputs=2 maxQ=1 nnz=13 facets=(179, 34, 37) members=224 Q=(1, 0, 0, 0, 0, -1, 0, -1, -1, 1, -1, 0, 0, 0, 0, 1, -1, 1, -1, 1, 1, 1)
+id=2dcdd20f803e4d0f graph=22810 vars=6 outputs=2 maxQ=2 nnz=15 facets=(19, 194, 37, 0, 182) members=576 Q=(2, 0, 0, 1, 0, -1, 0, -1, 0, -1, -2, -1, -1, 2, 0, 1, -1, 2, -2, 0, 2, 1)
+id=3502698adf0d6590 graph=21977 vars=6 outputs=2 maxQ=2 nnz=15 facets=(264, 8, 3, 34, 184) members=576 Q=(0, 1, 2, 0, -1, 0, 1, -1, -1, 2, -1, 0, -1, 0, -2, 0, -2, -1, 0, 2, 2, 1)
+id=4e66f830167a5ffa graph=1416 vars=6 outputs=2 maxQ=2 nnz=15 facets=(45, 240, 191, 198) members=384 Q=(2, 1, 0, 1, 1, 1, 1, -1, 0, -2, -2, 0, -1, 0, -2, -1, 2, 0, -2, 2, 0, 0)
+id=57f522ad8b07c8b3 graph=17804 vars=6 outputs=2 maxQ=2 nnz=15 facets=(205, 240, 31, 38) members=384 Q=(1, 2, 0, 1, 1, 1, 1, 0, -1, 0, -2, -1, 0, -2, -2, -1, 2, 0, -2, 2, 0, 0)
+id=5a4f769ca953b24e graph=20889 vars=6 outputs=2 maxQ=2 nnz=15 facets=(264, 8, 3, 194, 24) members=576 Q=(1, 0, 2, 0, -1, 0, 1, 0, -1, 0, -2, -1, -1, 2, -1, 0, -2, -1, 0, 2, 2, 1)
+id=733730133d8dda1d graph=17830 vars=6 outputs=2 maxQ=2 nnz=15 facets=(26, 194, 11, 34, 191) members=576 Q=(2, 1, 0, 0, 0, -1, 0, 0, -1, -1, -2, -1, 1, -2, 0, -1, 2, 0, -1, 2, 2, 1)
+id=7fa6cd88e34f72ac graph=17829 vars=6 outputs=2 maxQ=2 nnz=15 facets=(205, 34, 3, 194, 21) members=576 Q=(1, 2, 0, 0, -1, 0, 0, 1, -1, 0, -2, -1, 0, -2, -1, -1, 2, -1, 0, 2, 2, 1)
+id=8407d1dea88b68f5 graph=20890 vars=6 outputs=2 maxQ=2 nnz=15 facets=(19, 194, 37, 8, 191) members=576 Q=(2, 0, 1, 0, 0, -1, 0, 0, -1, -1, -2, -1, -1, 2, 0, 1, -2, 0, -1, 2, 2, 1)
+id=91edaa28819e5820 graph=1188 vars=6 outputs=2 maxQ=2 nnz=15 facets=(26, 261, 181, 208) members=384 Q=(2, 1, 1, 0, 1, 1, 1, 0, -1, -2, -2, -1, 0, -2, 0, -1, 2, -2, 0, 2, 0, 0)
+id=a2eab665a35bd095 graph=21862 vars=6 outputs=2 maxQ=1 nnz=13 facets=(120, 8, 11) members=224 Q=(1, 0, 0, 0, 0, -1, -1, 0, -1, 1, -1, 0, 1, -1, 1, 0, 0, 0, -1, 1, 1, 1)
+id=ad1a91e9a997c4cf graph=12592 vars=6 outputs=2 maxQ=2 nnz=16 facets=(147, 1, 10, 196, 33) members=576 Q=(1, 0, 1, 1, 1, 2, -1, 1, 0, 0, -2, -1, -1, 2, 1, 0, 0, -2, -2, 1, -2, 0)
+id=b24bb83bf6dbd2ff graph=30054 vars=6 outputs=2 maxQ=2 nnz=15 facets=(120, 8, 197, 0, 23) members=576 Q=(0, 0, 2, 1, 0, -1, -1, 0, -1, 2, 0, -1, 1, -1, 2, 0, -1, -2, -2, 0, 2, 1)
+id=b29952be199cc62f graph=13072 vars=6 outputs=2 maxQ=2 nnz=16 facets=(126, 9, 2, 196, 24) members=576 Q=(1, 0, 1, 1, 1, 2, -1, 0, 1, 0, -2, -1, -1, 2, 1, 0, -2, 1, 0, -2, -2, 0)
+id=b2c34661ba7268a5 graph=22938 vars=6 outputs=2 maxQ=1 nnz=13 facets=(19, 194, 197) members=224 Q=(0, 1, 0, 0, 0, -1, 0, 0, 0, 0, 0, -1, -1, 1, -1, 1, -1, 1, -1, 1, 1, 1)
+id=b7f0a575a66d32ae graph=20912 vars=6 outputs=2 maxQ=2 nnz=15 facets=(147, 264, 5, 12) members=384 Q=(1, 0, 2, 1, 1, 1, 0, 1, -1, 0, -2, -1, -1, 2, 0, 0, -2, -2, -2, 2, 0, 0)
+id=bd8f9b6e7ce1c835 graph=22809 vars=6 outputs=2 maxQ=2 nnz=15 facets=(243, 0, 11, 194, 33) members=576 Q=(1, 0, 0, 2, -1, 0, 1, -1, 0, 0, -2, -1, -1, 2, -1, 0, 0, 2, -2, -1, 2, 1)
+id=bdce0dcd8833ea11 graph=3844 vars=6 outputs=2 maxQ=2 nnz=16 facets=(185, 35, 2, 196, 21) members=576 Q=(1, 1, 0, 1, 1, 2, 0, -1, 1, 0, -2, -1, 0, -2, 1, -1, 2, 1, 0, -2, -2, 0)
+id=bf0077cf664e94e6 graph=255 vars=6 outputs=2 maxQ=1 nnz=5 facets=(1, 4, 15) members=64 Q=(0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, -1, 1)
+id=c3f7b427883dbd9e graph=18524 vars=6 outputs=2 maxQ=2 nnz=15 facets=(188, 261, 22, 47) members=384 Q=(1, 2, 1, 0, 1, 1, 1, -1, 0, 0, -2, 0, -1, -2, -2, -1, -2, 2, 2, 0, 0, 0)
+id=d1b848512680962b graph=30053 vars=6 outputs=2 maxQ=2 nnz=15 facets=(150, 0, 37, 8, 193) members=576 Q=(0, 0, 1, 2, -1, 0, -1, 1, -1, 2, -1, -1, 0, 0, 2, 0, 0, -2, -2, -1, 2, 1)
+id=d71481389f8b3020 graph=4248 vars=6 outputs=2 maxQ=2 nnz=15 facets=(19, 202, 122, 267) members=384 Q=(2, 1, 1, 0, 1, 1, 0, 1, -1, -2, -2, -1, -1, 2, -2, 0, -2, 0, 0, 2, 0, 0)
+id=de7790d56dfd684a graph=22102 vars=6 outputs=2 maxQ=1 nnz=13 facets=(99, 0, 3) members=224 Q=(1, 0, 0, 0, 0, -1, -1, -1, 0, 1, -1, 1, 0, -1, 1, 0, -1, 1, 0, 0, 1, 1)
+id=e26d46801a26eeff graph=23898 vars=6 outputs=2 maxQ=2 nnz=15 facets=(179, 34, 197, 0, 22) members=576 Q=(0, 2, 0, 1, 0, -1, 0, -1, -1, 2, 0, -1, 0, -1, -2, 1, -1, 2, -2, 0, 2, 1)
+id=ef5d103effa00c69 graph=20236 vars=6 outputs=2 maxQ=2 nnz=16 facets=(25, 196, 1, 35, 182) members=576 Q=(1, 1, 0, 1, 2, 1, 0, -1, 0, 1, -2, -1, 1, -2, 0, -1, 1, 2, -2, 0, -2, 0)
+id=fbffa40a8bcd15e5 graph=23897 vars=6 outputs=2 maxQ=2 nnz=15 facets=(243, 0, 11, 34, 193) members=576 Q=(0, 1, 0, 2, -1, 0, 1, -1, -1, 2, -1, -1, 0, 0, -2, 0, 0, 2, -2, -1, 2, 1)

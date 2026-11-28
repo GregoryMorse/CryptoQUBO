@@ -1,0 +1,1066 @@
+{
+  "format": "cryptoqubo.exact-qubo-gadget-catalog.v1",
+  "coefficient_convention": "H=constant+sum(linear[v]*v)+sum(q[u,v]*u*v); all variables Boolean",
+  "selection_priority": "semantic correctness, physical-variable count, max|Q|, couplers, nnz",
+  "entries": [
+    {
+      "id": "pin_zero",
+      "variables": [
+        "x"
+      ],
+      "interface_variables": 1,
+      "witness_variables": 0,
+      "relation": "x=0",
+      "linear": {
+        "x": 1
+      },
+      "quadratic": [],
+      "constant": 0,
+      "formula": "1*x",
+      "source": "standard Boolean pin",
+      "composition": "Nonnegative fixed-zero boundary atom.",
+      "physical_variables": 1,
+      "max_abs_coefficient": 1,
+      "max_abs_field": 1,
+      "max_abs_coupler": 0,
+      "nonzero_coefficients": 1,
+      "quadratic_couplers": 0,
+      "maximum_degree": 0,
+      "zero_rows": 1,
+      "positive_gap": 1,
+      "maximum_energy": 1,
+      "zero_set_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "fixed_relation_min_maxQ": 1,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "pin_one",
+      "variables": [
+        "x"
+      ],
+      "interface_variables": 1,
+      "witness_variables": 0,
+      "relation": "x=1",
+      "linear": {
+        "x": -1
+      },
+      "quadratic": [],
+      "constant": 1,
+      "formula": "1 -1*x",
+      "source": "standard Boolean pin",
+      "composition": "Nonnegative fixed-one boundary atom.",
+      "physical_variables": 1,
+      "max_abs_coefficient": 1,
+      "max_abs_field": 1,
+      "max_abs_coupler": 0,
+      "nonzero_coefficients": 2,
+      "quadratic_couplers": 0,
+      "maximum_degree": 0,
+      "zero_rows": 1,
+      "positive_gap": 1,
+      "maximum_energy": 1,
+      "zero_set_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "fixed_relation_min_maxQ": 1,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "equality",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "interface_variables": 2,
+      "witness_variables": 0,
+      "relation": "x=y",
+      "linear": {
+        "x": 1,
+        "y": 1
+      },
+      "quadratic": [
+        [
+          "x",
+          "y",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*x +1*y -2*x*y",
+      "source": "(x-y)^2",
+      "composition": "Use in paths to bound fanout without changing semantics.",
+      "physical_variables": 2,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 1,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 3,
+      "quadratic_couplers": 1,
+      "maximum_degree": 1,
+      "zero_rows": 2,
+      "positive_gap": 1,
+      "maximum_energy": 1,
+      "zero_set_sha256": "12dfe505d47338616149e834c6bb5dc5e4e25ae093242c990773997df3a4f53b",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "not",
+      "variables": [
+        "x",
+        "y"
+      ],
+      "interface_variables": 2,
+      "witness_variables": 0,
+      "relation": "y=1-x",
+      "linear": {
+        "x": -1,
+        "y": -1
+      },
+      "quadratic": [
+        [
+          "x",
+          "y",
+          2
+        ]
+      ],
+      "constant": 1,
+      "formula": "1 -1*x -1*y +2*x*y",
+      "source": "(x+y-1)^2",
+      "composition": "Free logical polarity change with one physical edge.",
+      "physical_variables": 2,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 1,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 4,
+      "quadratic_couplers": 1,
+      "maximum_degree": 1,
+      "zero_rows": 2,
+      "positive_gap": 1,
+      "maximum_energy": 1,
+      "zero_set_sha256": "50581d977a511aad3fdb8c99c31c383625d094ef4b0bfede7ccd1e1fc7bdbff9",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "and_direct",
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "interface_variables": 3,
+      "witness_variables": 0,
+      "relation": "z=x*y",
+      "linear": {
+        "z": 3
+      },
+      "quadratic": [
+        [
+          "x",
+          "y",
+          1
+        ],
+        [
+          "x",
+          "z",
+          -2
+        ],
+        [
+          "y",
+          "z",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "3*z +1*x*y -2*x*z -2*y*z",
+      "source": "Rosenberg AND penalty",
+      "composition": "Minimum-wire AND; coefficient three.",
+      "physical_variables": 3,
+      "max_abs_coefficient": 3,
+      "max_abs_field": 3,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 4,
+      "quadratic_couplers": 3,
+      "maximum_degree": 2,
+      "zero_rows": 4,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "890701f4d20b982ac374b070860587305cba133cf6281b86b629afc70e7cf2d1",
+      "fixed_relation_min_maxQ": 3,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "and_one_input_complement_q2",
+      "variables": [
+        "a",
+        "b",
+        "z"
+      ],
+      "interface_variables": 3,
+      "witness_variables": 0,
+      "relation": "z=(1-a)*b",
+      "linear": {
+        "b": 1,
+        "z": 1
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          -1
+        ],
+        [
+          "a",
+          "z",
+          2
+        ],
+        [
+          "b",
+          "z",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*b +1*z -1*a*b +2*a*z -2*b*z",
+      "source": "exact global zero-private-state synthesis",
+      "composition": "Minimum-wire coefficient-two AND in a complemented-input gauge.",
+      "physical_variables": 3,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 1,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 5,
+      "quadratic_couplers": 3,
+      "maximum_degree": 2,
+      "zero_rows": 4,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "be7afae77500a8f4a652fa5470a198e87171bf8acd666a4ea289b7d2c57f5fd8",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "and_duplicate_q2",
+      "variables": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "interface_variables": 3,
+      "witness_variables": 1,
+      "relation": "z=w=x*y",
+      "linear": {
+        "z": 2,
+        "w": 2
+      },
+      "quadratic": [
+        [
+          "x",
+          "y",
+          1
+        ],
+        [
+          "x",
+          "z",
+          -1
+        ],
+        [
+          "x",
+          "w",
+          -1
+        ],
+        [
+          "y",
+          "z",
+          -1
+        ],
+        [
+          "y",
+          "w",
+          -1
+        ],
+        [
+          "z",
+          "w",
+          -1
+        ]
+      ],
+      "constant": 0,
+      "formula": "2*z +2*w +1*x*y -1*x*z -1*x*w -1*y*z -1*y*w -1*z*w",
+      "source": "mobius.tex duplicated-output AND tile",
+      "composition": "One output copy trades one variable for strict max-Q2.",
+      "physical_variables": 4,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 2,
+      "max_abs_coupler": 1,
+      "nonzero_coefficients": 8,
+      "quadratic_couplers": 6,
+      "maximum_degree": 3,
+      "zero_rows": 4,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "13976874478b9624979a833352745dddcbf8e149df58d0a650305e104d7e074e",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "and_complemented_dual_q1",
+      "variables": [
+        "a",
+        "b",
+        "z",
+        "w"
+      ],
+      "interface_variables": 3,
+      "witness_variables": 1,
+      "relation": "z=(1-a)*(1-b), w=1-z",
+      "linear": {
+        "z": -1
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          1
+        ],
+        [
+          "a",
+          "z",
+          1
+        ],
+        [
+          "a",
+          "w",
+          -1
+        ],
+        [
+          "b",
+          "z",
+          1
+        ],
+        [
+          "b",
+          "w",
+          -1
+        ],
+        [
+          "z",
+          "w",
+          1
+        ]
+      ],
+      "constant": 1,
+      "formula": "1 -1*z +1*a*b +1*a*z -1*a*w +1*b*z -1*b*w +1*z*w",
+      "source": "annealer_friendly_factor_port_qubo.tex, H_AND2",
+      "composition": "Coefficient-one tile in the complemented factor gauge.",
+      "physical_variables": 4,
+      "max_abs_coefficient": 1,
+      "max_abs_field": 1,
+      "max_abs_coupler": 1,
+      "nonzero_coefficients": 8,
+      "quadratic_couplers": 6,
+      "maximum_degree": 3,
+      "zero_rows": 4,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "e8ff63d19b50c3ccc916c7199b093f99cac59012c906802787de1223862bb6d9",
+      "fixed_relation_min_maxQ": 1,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "majority_direct",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "m"
+      ],
+      "interface_variables": 4,
+      "witness_variables": 0,
+      "relation": "m=majority(a,b,c)",
+      "linear": {
+        "m": 3
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          1
+        ],
+        [
+          "a",
+          "c",
+          1
+        ],
+        [
+          "b",
+          "c",
+          1
+        ],
+        [
+          "a",
+          "m",
+          -2
+        ],
+        [
+          "b",
+          "m",
+          -2
+        ],
+        [
+          "c",
+          "m",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "3*m +1*a*b +1*a*c +1*b*c -2*a*m -2*b*m -2*c*m",
+      "source": "standard majority penalty",
+      "composition": "Minimum-wire majority; coefficient three.",
+      "physical_variables": 4,
+      "max_abs_coefficient": 3,
+      "max_abs_field": 3,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 7,
+      "quadratic_couplers": 6,
+      "maximum_degree": 3,
+      "zero_rows": 8,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "0036d78674a7d80342bafba1a98273e348c1527dd03e18d6e8ec26589a716513",
+      "fixed_relation_min_maxQ": 3,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "majority_one_input_complement_q2",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "m"
+      ],
+      "interface_variables": 4,
+      "witness_variables": 0,
+      "relation": "m=majority(1-a,b,c)",
+      "linear": {
+        "b": 1,
+        "c": 1,
+        "m": 1
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          -1
+        ],
+        [
+          "a",
+          "c",
+          -1
+        ],
+        [
+          "a",
+          "m",
+          2
+        ],
+        [
+          "b",
+          "c",
+          1
+        ],
+        [
+          "b",
+          "m",
+          -2
+        ],
+        [
+          "c",
+          "m",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*b +1*c +1*m -1*a*b -1*a*c +2*a*m +1*b*c -2*b*m -2*c*m",
+      "source": "exact global zero-private-state synthesis",
+      "composition": "Minimum-wire coefficient-two majority in a complemented-input gauge.",
+      "physical_variables": 4,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 1,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 9,
+      "quadratic_couplers": 6,
+      "maximum_degree": 3,
+      "zero_rows": 8,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "3631435a0fa7bd86cb8855e2023412b73ae22603a63971333096df2710d49f59",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "majority_duplicate_q2",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "m",
+        "w"
+      ],
+      "interface_variables": 4,
+      "witness_variables": 1,
+      "relation": "m=w=majority(a,b,c)",
+      "linear": {
+        "m": 2,
+        "w": 2
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          1
+        ],
+        [
+          "a",
+          "c",
+          1
+        ],
+        [
+          "b",
+          "c",
+          1
+        ],
+        [
+          "a",
+          "m",
+          -1
+        ],
+        [
+          "a",
+          "w",
+          -1
+        ],
+        [
+          "b",
+          "m",
+          -1
+        ],
+        [
+          "b",
+          "w",
+          -1
+        ],
+        [
+          "c",
+          "m",
+          -1
+        ],
+        [
+          "c",
+          "w",
+          -1
+        ],
+        [
+          "m",
+          "w",
+          -1
+        ]
+      ],
+      "constant": 0,
+      "formula": "2*m +2*w +1*a*b +1*a*c +1*b*c -1*a*m -1*a*w -1*b*m -1*b*w -1*c*m -1*c*w -1*m*w",
+      "source": "mobius.tex duplicated-output majority tile",
+      "composition": "Zero input fields make equality-chain fanout coefficient-safe.",
+      "physical_variables": 5,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 2,
+      "max_abs_coupler": 1,
+      "nonzero_coefficients": 12,
+      "quadratic_couplers": 10,
+      "maximum_degree": 4,
+      "zero_rows": 8,
+      "positive_gap": 1,
+      "maximum_energy": 3,
+      "zero_set_sha256": "dc859f2c0853e00faa67f457f13100769efc3e4054408b89d8e274de5d379e43",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "full_adder_direct",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "s",
+        "t"
+      ],
+      "interface_variables": 5,
+      "witness_variables": 0,
+      "relation": "a+b+c=s+2*t",
+      "linear": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "s": 1,
+        "t": 4
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          2
+        ],
+        [
+          "a",
+          "c",
+          2
+        ],
+        [
+          "a",
+          "s",
+          -2
+        ],
+        [
+          "a",
+          "t",
+          -4
+        ],
+        [
+          "b",
+          "c",
+          2
+        ],
+        [
+          "b",
+          "s",
+          -2
+        ],
+        [
+          "b",
+          "t",
+          -4
+        ],
+        [
+          "c",
+          "s",
+          -2
+        ],
+        [
+          "c",
+          "t",
+          -4
+        ],
+        [
+          "s",
+          "t",
+          4
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*a +1*b +1*c +1*s +4*t +2*a*b +2*a*c -2*a*s -4*a*t +2*b*c -2*b*s -4*b*t -2*c*s -4*c*t +4*s*t",
+      "source": "square of the full-adder balance equation",
+      "composition": "Zero-extra-variable 3:2 counter; max coefficient four.",
+      "physical_variables": 5,
+      "max_abs_coefficient": 4,
+      "max_abs_field": 4,
+      "max_abs_coupler": 4,
+      "nonzero_coefficients": 15,
+      "quadratic_couplers": 10,
+      "maximum_degree": 4,
+      "zero_rows": 8,
+      "positive_gap": 1,
+      "maximum_energy": 9,
+      "zero_set_sha256": "dfee1139fe5c059a891004feaff9bbef53857c4a9a952e90c254152d4a082d41",
+      "fixed_relation_min_maxQ": 4,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "full_adder_duplicate_carry_q2",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "s",
+        "t",
+        "u"
+      ],
+      "interface_variables": 6,
+      "witness_variables": 0,
+      "relation": "a+b+c=s+2*t, u=t",
+      "linear": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "s": 1,
+        "t": 2,
+        "u": 2
+      },
+      "quadratic": [
+        [
+          "a",
+          "b",
+          2
+        ],
+        [
+          "a",
+          "c",
+          2
+        ],
+        [
+          "a",
+          "s",
+          -2
+        ],
+        [
+          "a",
+          "t",
+          -2
+        ],
+        [
+          "a",
+          "u",
+          -2
+        ],
+        [
+          "b",
+          "c",
+          2
+        ],
+        [
+          "b",
+          "s",
+          -2
+        ],
+        [
+          "b",
+          "t",
+          -2
+        ],
+        [
+          "b",
+          "u",
+          -2
+        ],
+        [
+          "c",
+          "s",
+          -2
+        ],
+        [
+          "c",
+          "t",
+          -2
+        ],
+        [
+          "c",
+          "u",
+          -2
+        ],
+        [
+          "s",
+          "t",
+          2
+        ],
+        [
+          "s",
+          "u",
+          2
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*a +1*b +1*c +1*s +2*t +2*u +2*a*b +2*a*c -2*a*s -2*a*t -2*a*u +2*b*c -2*b*s -2*b*t -2*b*u -2*c*s -2*c*t -2*c*u +2*s*t +2*s*u",
+      "source": "multiplication_qubo.coefficient_two_full_adder_qubo",
+      "composition": "One routed carry copy gives a strict max-Q2 3:2 counter.",
+      "physical_variables": 6,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 2,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 20,
+      "quadratic_couplers": 14,
+      "maximum_degree": 5,
+      "zero_rows": 8,
+      "positive_gap": 1,
+      "maximum_energy": 9,
+      "zero_set_sha256": "6871a4e36ab7ef04fc1c4c6276fecfdcd2ec8b3ce430e62841c398afc3325ff7",
+      "fixed_relation_min_maxQ": 2,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "product_full_adder_direct",
+      "variables": [
+        "p",
+        "q",
+        "a",
+        "b",
+        "s",
+        "c"
+      ],
+      "interface_variables": 6,
+      "witness_variables": 0,
+      "relation": "p+q+a*b=s+2*c",
+      "linear": {
+        "p": 1,
+        "q": 1,
+        "s": 3,
+        "c": 10
+      },
+      "quadratic": [
+        [
+          "p",
+          "q",
+          4
+        ],
+        [
+          "p",
+          "a",
+          2
+        ],
+        [
+          "p",
+          "b",
+          2
+        ],
+        [
+          "p",
+          "s",
+          -4
+        ],
+        [
+          "p",
+          "c",
+          -8
+        ],
+        [
+          "q",
+          "a",
+          2
+        ],
+        [
+          "q",
+          "b",
+          2
+        ],
+        [
+          "q",
+          "s",
+          -4
+        ],
+        [
+          "q",
+          "c",
+          -8
+        ],
+        [
+          "a",
+          "b",
+          1
+        ],
+        [
+          "a",
+          "s",
+          -2
+        ],
+        [
+          "a",
+          "c",
+          -4
+        ],
+        [
+          "b",
+          "s",
+          -2
+        ],
+        [
+          "b",
+          "c",
+          -4
+        ],
+        [
+          "s",
+          "c",
+          8
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*p +1*q +3*s +10*c +4*p*q +2*p*a +2*p*b -4*p*s -8*p*c +2*q*a +2*q*b -4*q*s -8*q*c +1*a*b -2*a*s -4*a*c -2*b*s -4*b*c +8*s*c",
+      "source": "multiplication_qubo.product_full_adder_qubo",
+      "composition": "Minimum-wire fused partial-product/full-adder relation.",
+      "physical_variables": 6,
+      "max_abs_coefficient": 10,
+      "max_abs_field": 10,
+      "max_abs_coupler": 8,
+      "nonzero_coefficients": 19,
+      "quadratic_couplers": 15,
+      "maximum_degree": 5,
+      "zero_rows": 16,
+      "positive_gap": 1,
+      "maximum_energy": 21,
+      "zero_set_sha256": "fdadb3b2876299a853e95845c3f79a2dc0b32b952f548a2a7879bd3138ba4880",
+      "fixed_relation_min_maxQ": 10,
+      "fixed_relation_min_maxQ_proven": true,
+      "minimality_scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed"
+    },
+    {
+      "id": "product_full_adder_q2",
+      "variables": [
+        "p",
+        "q",
+        "a",
+        "b",
+        "s",
+        "c",
+        "z",
+        "w",
+        "u"
+      ],
+      "interface_variables": 6,
+      "witness_variables": 3,
+      "relation": "p+q+a*b=s+2*c, z=w=a*b, u=c",
+      "linear": {
+        "p": 1,
+        "q": 1,
+        "s": 1,
+        "c": 2,
+        "z": 2,
+        "w": 2,
+        "u": 2
+      },
+      "quadratic": [
+        [
+          "p",
+          "q",
+          2
+        ],
+        [
+          "p",
+          "s",
+          -2
+        ],
+        [
+          "p",
+          "c",
+          -2
+        ],
+        [
+          "q",
+          "s",
+          -2
+        ],
+        [
+          "q",
+          "c",
+          -2
+        ],
+        [
+          "a",
+          "b",
+          1
+        ],
+        [
+          "s",
+          "c",
+          2
+        ],
+        [
+          "p",
+          "z",
+          1
+        ],
+        [
+          "q",
+          "z",
+          1
+        ],
+        [
+          "a",
+          "z",
+          -1
+        ],
+        [
+          "b",
+          "z",
+          -1
+        ],
+        [
+          "s",
+          "z",
+          -1
+        ],
+        [
+          "p",
+          "w",
+          1
+        ],
+        [
+          "q",
+          "w",
+          1
+        ],
+        [
+          "a",
+          "w",
+          -1
+        ],
+        [
+          "b",
+          "w",
+          -1
+        ],
+        [
+          "s",
+          "w",
+          -1
+        ],
+        [
+          "c",
+          "w",
+          -2
+        ],
+        [
+          "p",
+          "u",
+          -2
+        ],
+        [
+          "q",
+          "u",
+          -2
+        ],
+        [
+          "s",
+          "u",
+          2
+        ],
+        [
+          "z",
+          "u",
+          -2
+        ]
+      ],
+      "constant": 0,
+      "formula": "1*p +1*q +1*s +2*c +2*z +2*w +2*u +2*p*q -2*p*s -2*p*c -2*q*s -2*q*c +1*a*b +2*s*c +1*p*z +1*q*z -1*a*z -1*b*z -1*s*z +1*p*w +1*q*w -1*a*w -1*b*w -1*s*w -2*c*w -2*p*u -2*q*u +2*s*u -2*z*u",
+      "source": "multiplication_qubo.coefficient_two_product_full_adder_qubo",
+      "composition": "Fuses product formation and carry transition with zero factor fields.",
+      "physical_variables": 9,
+      "max_abs_coefficient": 2,
+      "max_abs_field": 2,
+      "max_abs_coupler": 2,
+      "nonzero_coefficients": 29,
+      "quadratic_couplers": 22,
+      "maximum_degree": 6,
+      "zero_rows": 16,
+      "positive_gap": 1,
+      "maximum_energy": 12,
+      "zero_set_sha256": "235334740ce4e397c83cb5a2e7a5dd91864b419c37530851a3446a949655a839"
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "format": "cryptoqubo.duplicated-output-gadget-census.v1",
+  "input_count": 2,
+  "physical_variables": 4,
+  "output_copies": 2,
+  "coefficient_bound": 2,
+  "start_code": 0,
+  "stop_code": 16,
+  "total_functions": 16,
+  "records": [
+    {
+      "function_code": 0,
+      "truth_table_lsb_first": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "essential_inputs": [],
+      "essential_arity": 0,
+      "npn_canonical_code": 0,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007161999819800258,
+      "nodes": 0.0,
+      "nnz": 2,
+      "positive_gap": 2,
+      "coefficient_vector": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "function_code": 1,
+      "truth_table_lsb_first": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0011492999619804323,
+      "nodes": 1.0,
+      "nnz": 8,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        -1,
+        -1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "function_code": 2,
+      "truth_table_lsb_first": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0005680000176653266,
+      "nodes": 1.0,
+      "nnz": 7,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        -1,
+        0,
+        -2,
+        0,
+        2,
+        -2
+      ]
+    },
+    {
+      "function_code": 3,
+      "truth_table_lsb_first": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "essential_inputs": [
+        1
+      ],
+      "essential_arity": 1,
+      "npn_canonical_code": 3,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007443000213243067,
+      "nodes": 1.0,
+      "nnz": 5,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        -1
+      ]
+    },
+    {
+      "function_code": 4,
+      "truth_table_lsb_first": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0006240000366233289,
+      "nodes": 1.0,
+      "nnz": 7,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        -1,
+        2,
+        0,
+        -2,
+        0,
+        -2
+      ]
+    },
+    {
+      "function_code": 5,
+      "truth_table_lsb_first": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "essential_inputs": [
+        0
+      ],
+      "essential_arity": 1,
+      "npn_canonical_code": 3,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007710999925620854,
+      "nodes": 1.0,
+      "nnz": 5,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "function_code": 6,
+      "truth_table_lsb_first": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 6,
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.00024770002346485853,
+      "nodes": 0.0,
+      "nnz": null,
+      "positive_gap": null,
+      "coefficient_vector": []
+    },
+    {
+      "function_code": 7,
+      "truth_table_lsb_first": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0002410999732092023,
+      "nodes": 0.0,
+      "nnz": null,
+      "positive_gap": null,
+      "coefficient_vector": []
+    },
+    {
+      "function_code": 8,
+      "truth_table_lsb_first": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.00027650000993162394,
+      "nodes": 0.0,
+      "nnz": 8,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "function_code": 9,
+      "truth_table_lsb_first": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 6,
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0002172000240534544,
+      "nodes": 0.0,
+      "nnz": null,
+      "positive_gap": null,
+      "coefficient_vector": []
+    },
+    {
+      "function_code": 10,
+      "truth_table_lsb_first": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "essential_inputs": [
+        0
+      ],
+      "essential_arity": 1,
+      "npn_canonical_code": 3,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0006398999830707908,
+      "nodes": 1.0,
+      "nnz": 5,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "function_code": 11,
+      "truth_table_lsb_first": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0008654999546706676,
+      "nodes": 1.0,
+      "nnz": 8,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        2,
+        -1,
+        0,
+        1,
+        -1,
+        -2,
+        0,
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "function_code": 12,
+      "truth_table_lsb_first": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "essential_inputs": [
+        1
+      ],
+      "essential_arity": 1,
+      "npn_canonical_code": 3,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0006531999679282308,
+      "nodes": 1.0,
+      "nnz": 5,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        -2
+      ]
+    },
+    {
+      "function_code": 13,
+      "truth_table_lsb_first": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0007565999985672534,
+      "nodes": 1.0,
+      "nnz": 8,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        -1,
+        2,
+        1,
+        0,
+        -1,
+        0,
+        2,
+        0,
+        -2,
+        -2
+      ]
+    },
+    {
+      "function_code": 14,
+      "truth_table_lsb_first": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "essential_inputs": [
+        0,
+        1
+      ],
+      "essential_arity": 2,
+      "npn_canonical_code": 1,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.001988600008189678,
+      "nodes": 1.0,
+      "nnz": 8,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        -2,
+        0,
+        -2,
+        -2
+      ]
+    },
+    {
+      "function_code": 15,
+      "truth_table_lsb_first": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "essential_inputs": [],
+      "essential_arity": 0,
+      "npn_canonical_code": 0,
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0005126000032760203,
+      "nodes": 0.0,
+      "nnz": 2,
+      "positive_gap": 1,
+      "coefficient_vector": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ]
+    }
+  ]
+}

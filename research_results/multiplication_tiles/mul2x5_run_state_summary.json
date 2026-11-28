@@ -1,0 +1,35 @@
+{
+  "format": "cryptoqubo.mul2x5-run-state-summary.v1",
+  "target": "five-auxiliary complete unsigned 2-by-5 multiplication",
+  "method": "fixed-codebook continuous LP with exact finite infeasibility certificates",
+  "base_formulas_tested": [
+    "best 2x4 code plus next boundary",
+    "simple 2x4 run code plus next boundary",
+    "lower and upper run patches",
+    "XOR and OR patch fusion",
+    "XOR and OR sheared boundary coordinates"
+  ],
+  "base_results": {
+    "tested": 7,
+    "sat": 0,
+    "infeasible": 7
+  },
+  "trade_audit": {
+    "total_obstructing_relation_hyperedges": 536,
+    "best_extend_zero_syndromes": 34,
+    "simple_extend_zero_syndromes": 34,
+    "patch2_zero_syndromes": 3,
+    "patch_or_zero_syndromes": 0,
+    "derived_common_event": "A=3 and B mod 8=3",
+    "interpretation": "patch2 is close in the four-row trade relaxation, while patch-or passes that relaxation but fails a higher signed circuit"
+  },
+  "sparse_patch_exhaustion": {
+    "event": "A=3 and B mod 8=3",
+    "state_deltas_tested": "all 31 nonzero five-bit XOR deltas",
+    "sat": 0,
+    "infeasible": 31,
+    "raw_server_directory": "~/sat_qubo/research_results/multiplication_tiles/mul2x5_run_state_fixed"
+  },
+  "conclusion": "the 2x4 code does not lift by one boundary coordinate plus one uniform rare-event relabeling; a recurrence needs a different state coordinate or a context-dependent transition rewrite",
+  "status": "negative finite family closed; q(2,5)<=5 remains open"
+}

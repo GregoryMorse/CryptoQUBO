@@ -1,0 +1,47 @@
+{
+  "relation": "exact-radix-multiplication-semantic-cores",
+  "factor_maxima": [7, 7],
+  "auxiliary_bits": 0,
+  "semantic_groups": 64,
+  "patterns": {
+    "quadrant": "x < 4 and y < 4",
+    "stripe": "x < 2",
+    "diagonals": "y == x or y == 7 - x"
+  },
+  "radix_families": {
+    "b3-b3": {
+      "first_basis": [1, 2, 4],
+      "second_basis": [1, 2, 4],
+      "output_basis": [1, 1, 3, 3, 6, 11, 24],
+      "total_variables": 13
+    },
+    "f2-b3": {
+      "first_basis": [1, 1, 2, 3],
+      "second_basis": [1, 2, 4],
+      "output_basis": [1, 2, 4, 6, 12, 24],
+      "total_variables": 13
+    },
+    "f2-f2": {
+      "first_basis": [1, 1, 2, 3],
+      "second_basis": [1, 1, 2, 3],
+      "output_basis": [1, 2, 4, 6, 12, 24],
+      "total_variables": 14
+    }
+  },
+  "records": [
+    {"family": "b3-b3", "pattern": "quadrant", "status": "core_unsat", "active": 16, "closure": 0, "iterations": 3, "max_coefficient": 0},
+    {"family": "b3-b3", "pattern": "stripe", "status": "core_sat", "active": 16, "closure": 16, "iterations": 10, "max_coefficient": 7},
+    {"family": "b3-b3", "pattern": "diagonals", "status": "core_sat", "active": 16, "closure": 20, "iterations": 9, "max_coefficient": 2756},
+    {"family": "f2-b3", "pattern": "quadrant", "status": "core_sat", "active": 16, "closure": 16, "iterations": 1, "max_coefficient": 5},
+    {"family": "f2-b3", "pattern": "stripe", "status": "core_sat", "active": 16, "closure": 16, "iterations": 1, "max_coefficient": 6},
+    {"family": "f2-b3", "pattern": "diagonals", "status": "core_sat", "active": 16, "closure": 22, "iterations": 5, "max_coefficient": 540},
+    {"family": "f2-f2", "pattern": "quadrant", "status": "core_sat", "active": 16, "closure": 16, "iterations": 1, "max_coefficient": 19},
+    {"family": "f2-f2", "pattern": "stripe", "status": "core_sat", "active": 16, "closure": 16, "iterations": 2, "max_coefficient": 36},
+    {"family": "f2-f2", "pattern": "diagonals", "status": "core_sat", "active": 16, "closure": 27, "iterations": 1, "max_coefficient": 48}
+  ],
+  "conclusions": [
+    "The b3-b3 output radix is globally impossible at zero auxiliaries because every full encoding must contain its exact core-UNSAT quadrant.",
+    "With both factor radices redundant, the diagonal core automatically closes the zero row and zero column; the union contains 27 fibers.",
+    "Only complete 64-fiber SAT records qualify as multiplication constructions; core_sat records are partial exposed faces."
+  ]
+}

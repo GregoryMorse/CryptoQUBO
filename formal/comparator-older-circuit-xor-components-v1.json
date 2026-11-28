@@ -1,0 +1,22 @@
+{
+  "challenge_module": "PalomarCircuitXorCertificateChallenge",
+  "solution_module": "PalomarCircuitXorCertificateSolution",
+  "theorem_names": [
+    "CryptoQUBO.xor_output_encodes_assignments"
+  ],
+  "definition_names": [
+    "CryptoQUBO.xorOutputQubo",
+    "CryptoQUBO.xorOutputAuxiliaryCount",
+    "CryptoQUBO.parity",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.Nonnegative"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

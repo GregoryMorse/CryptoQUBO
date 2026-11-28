@@ -1,0 +1,3787 @@
+{
+  "format": "cryptoqubo.dyadic-template-graph-lifts.v1",
+  "target_modulus": 23,
+  "source_modulus": 64,
+  "source_zero_support": 32,
+  "one_edit_stats": {
+    "source_template_count": 1,
+    "evaluated_edits": 313,
+    "globally_nonnegative_edits": 158,
+    "zero_enriching_edits": 3,
+    "retained_vector_count": 83,
+    "best_zero_support": 48,
+    "best_zero_support_by_source_distribution": {
+      "48": 1
+    }
+  },
+  "two_edit_stats": {
+    "search_is_exhaustive": false,
+    "budget": 100000,
+    "evaluated_pairs": 2008,
+    "globally_nonnegative_pairs": 496,
+    "zero_enriching_pairs": 49,
+    "budget_exhausted": false,
+    "promising_moves_per_source_limit": 64,
+    "beam_size_distribution": {
+      "64": 1
+    },
+    "retained_vector_count": 98,
+    "best_zero_support": 72
+  },
+  "candidate_count": 181,
+  "counts": {
+    "sat": 0,
+    "unsat": 166,
+    "unknown": 15
+  },
+  "records": [
+    {
+      "index": 0,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_000.json",
+      "zero_support": 72,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.24990899598924443
+    },
+    {
+      "index": 1,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_001.json",
+      "zero_support": 72,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.15940567199140787
+    },
+    {
+      "index": 2,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_002.json",
+      "zero_support": 72,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.15413705800892785
+    },
+    {
+      "index": 3,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_003.json",
+      "zero_support": 48,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.22456704499199986
+    },
+    {
+      "index": 4,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_004.json",
+      "zero_support": 48,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.2078094790049363
+    },
+    {
+      "index": 5,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_005.json",
+      "zero_support": 48,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.16352523799287155
+    },
+    {
+      "index": 6,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_006.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 74,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14654346101451665
+    },
+    {
+      "index": 7,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_007.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 68,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14748169601080008
+    },
+    {
+      "index": 8,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_008.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 64,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23769447900122032
+    },
+    {
+      "index": 9,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_009.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 59,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14714882400585338
+    },
+    {
+      "index": 10,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_010.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 56,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14048627199372277
+    },
+    {
+      "index": 11,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_011.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 52,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23353851301362738
+    },
+    {
+      "index": 12,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_012.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 51,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1538370769994799
+    },
+    {
+      "index": 13,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_013.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 50,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14628905899007805
+    },
+    {
+      "index": 14,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_014.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 46,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14649836998432875
+    },
+    {
+      "index": 15,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_015.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 42,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14634464899427257
+    },
+    {
+      "index": 16,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_016.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 38,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14017798998975195
+    },
+    {
+      "index": 17,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_017.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 34,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1539909570128657
+    },
+    {
+      "index": 18,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_018.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 33,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23528193301171996
+    },
+    {
+      "index": 19,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_019.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 77,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1458522860193625
+    },
+    {
+      "index": 20,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_020.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 74,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23175975098274648
+    },
+    {
+      "index": 21,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_021.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 73,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14604438698734157
+    },
+    {
+      "index": 22,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_022.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 70,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14513430197257549
+    },
+    {
+      "index": 23,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_023.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 68,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14520124200498685
+    },
+    {
+      "index": 24,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_024.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 61,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.15307230097823776
+    },
+    {
+      "index": 25,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_025.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 59,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.229524655995192
+    },
+    {
+      "index": 26,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_026.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 56,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23439646800397895
+    },
+    {
+      "index": 27,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_027.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 55,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23327978100860491
+    },
+    {
+      "index": 28,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_028.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 52,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.23390830398420803
+    },
+    {
+      "index": 29,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_029.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 50,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14474899802007712
+    },
+    {
+      "index": 30,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_030.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 77,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1443209559947718
+    },
+    {
+      "index": 31,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_031.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 70,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.14428764599142596
+    },
+    {
+      "index": 32,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_032.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 66,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11465243800194003
+    },
+    {
+      "index": 33,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_033.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 61,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11444438601029105
+    },
+    {
+      "index": 34,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_034.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 48,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11418702400987968
+    },
+    {
+      "index": 35,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_035.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 40,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1146579879859928
+    },
+    {
+      "index": 36,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_036.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 40,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11435915599577129
+    },
+    {
+      "index": 37,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_037.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 38,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11409085401101038
+    },
+    {
+      "index": 38,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_038.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 34,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11339392999070697
+    },
+    {
+      "index": 39,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_039.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 33,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11461380697437562
+    },
+    {
+      "index": 40,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_040.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 32,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.13152339501539245
+    },
+    {
+      "index": 41,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_041.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 32,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11402119402191602
+    },
+    {
+      "index": 42,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_042.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 29,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11522365201381035
+    },
+    {
+      "index": 43,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_043.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 28,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11900172499008477
+    },
+    {
+      "index": 44,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_044.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 28,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11415654499433003
+    },
+    {
+      "index": 45,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_045.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 27,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1149570100242272
+    },
+    {
+      "index": 46,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_046.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11400626401882619
+    },
+    {
+      "index": 47,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_047.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1141665150062181
+    },
+    {
+      "index": 48,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_048.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 25,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11439946602331474
+    },
+    {
+      "index": 49,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_049.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 24,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11618304799776524
+    },
+    {
+      "index": 50,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_050.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.116425858985167
+    },
+    {
+      "index": 51,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_051.json",
+      "zero_support": 36,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11511465100920759
+    },
+    {
+      "index": 52,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_052.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 77,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.17639548899023794
+    },
+    {
+      "index": 53,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_053.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 73,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11082717298995703
+    },
+    {
+      "index": 54,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_054.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 70,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.1139542639721185
+    },
+    {
+      "index": 55,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_055.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 66,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.13070114000584
+    },
+    {
+      "index": 56,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_056.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 61,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.20530557300662622
+    },
+    {
+      "index": 57,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_057.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 55,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11791164797614329
+    },
+    {
+      "index": 58,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_058.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 48,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.116991623013746
+    },
+    {
+      "index": 59,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_059.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 40,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11495519898016937
+    },
+    {
+      "index": 60,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_060.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 32,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.2051126520091202
+    },
+    {
+      "index": 61,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_061.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 66,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.12841789500089362
+    },
+    {
+      "index": 62,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_062.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 64,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.12853365499177016
+    },
+    {
+      "index": 63,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_063.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 51,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.12405534699792042
+    },
+    {
+      "index": 64,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_064.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 48,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11501942001632415
+    },
+    {
+      "index": 65,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_065.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 46,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11537807300919667
+    },
+    {
+      "index": 66,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_066.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 74,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11458491699886508
+    },
+    {
+      "index": 67,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_067.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 73,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11546253200503998
+    },
+    {
+      "index": 68,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_068.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 68,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11473157798172906
+    },
+    {
+      "index": 69,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_069.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 64,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11631543797557242
+    },
+    {
+      "index": 70,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_070.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 59,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11496455001179129
+    },
+    {
+      "index": 71,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_071.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 56,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11444200601545162
+    },
+    {
+      "index": 72,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_072.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        },
+        {
+          "index": 55,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11520093100261874
+    },
+    {
+      "index": 73,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_073.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 52,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11490489900461398
+    },
+    {
+      "index": 74,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_074.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 51,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11487876900355332
+    },
+    {
+      "index": 75,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_075.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 50,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11465903799398802
+    },
+    {
+      "index": 76,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_076.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 46,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11567589399055578
+    },
+    {
+      "index": 77,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_077.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 42,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11676415099645965
+    },
+    {
+      "index": 78,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_078.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 42,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11492574898875318
+    },
+    {
+      "index": 79,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_079.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 38,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11546663197805174
+    },
+    {
+      "index": 80,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_080.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 34,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11831850101589225
+    },
+    {
+      "index": 81,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_081.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 33,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11544252300518565
+    },
+    {
+      "index": 82,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_082.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 29,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11600567601271905
+    },
+    {
+      "index": 83,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_083.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 29,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.2049768609867897
+    },
+    {
+      "index": 84,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_084.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 28,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11048036199645139
+    },
+    {
+      "index": 85,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_085.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 27,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11540520199923776
+    },
+    {
+      "index": 86,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_086.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 27,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.18417492898879573
+    },
+    {
+      "index": 87,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_087.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11491728900000453
+    },
+    {
+      "index": 88,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_088.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 25,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11491366900736466
+    },
+    {
+      "index": 89,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_089.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 25,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 53,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11517341097351164
+    },
+    {
+      "index": 90,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_090.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 24,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11459336802363396
+    },
+    {
+      "index": 91,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_091.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 24,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 44,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11560724399168976
+    },
+    {
+      "index": 92,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_092.json",
+      "zero_support": 32,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 31,
+          "old": 2,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 0.11555986301391385
+    },
+    {
+      "index": 93,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_093.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 77,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.87076512101339
+    },
+    {
+      "index": 94,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_094.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 74,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.371129235019907
+    },
+    {
+      "index": 95,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_095.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 73,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.112029143987456
+    },
+    {
+      "index": 96,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_096.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 71,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.444654286984587
+    },
+    {
+      "index": 97,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_097.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 70,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.608183613978326
+    },
+    {
+      "index": 98,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_098.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 68,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.90472228699946
+    },
+    {
+      "index": 99,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_099.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 67,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.561701616010396
+    },
+    {
+      "index": 100,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_100.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 66,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.112961400009226
+    },
+    {
+      "index": 101,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_101.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 64,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.113469583011465
+    },
+    {
+      "index": 102,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_102.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 63,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 27.841140940989135
+    },
+    {
+      "index": 103,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_103.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 61,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.624998540995875
+    },
+    {
+      "index": 104,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_104.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 59,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.20485953000025
+    },
+    {
+      "index": 105,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_105.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 58,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.44778101699194
+    },
+    {
+      "index": 106,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_106.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 57,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.59116404299857
+    },
+    {
+      "index": 107,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_107.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 56,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 24.87144705199171
+    },
+    {
+      "index": 108,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_108.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 55,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.11220091499854
+    },
+    {
+      "index": 109,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_109.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 52,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.64587196399225
+    },
+    {
+      "index": 110,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_110.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 51,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 18.60364264898817
+    },
+    {
+      "index": 111,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_111.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 50,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 24.859360765025485
+    },
+    {
+      "index": 112,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_112.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 49,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.9507746490126
+    },
+    {
+      "index": 113,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_113.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 48,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.11705051199533
+    },
+    {
+      "index": 114,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_114.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 46,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 18.275203344994225
+    },
+    {
+      "index": 115,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_115.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 45,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.99235253900406
+    },
+    {
+      "index": 116,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_116.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 43,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.948309103987413
+    },
+    {
+      "index": 117,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_117.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 42,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.45380399998976
+    },
+    {
+      "index": 118,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_118.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 41,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.37350818500272
+    },
+    {
+      "index": 119,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_119.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 40,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.60394887701841
+    },
+    {
+      "index": 120,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_120.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 38,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.893364645016845
+    },
+    {
+      "index": 121,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_121.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 36,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 27.899545641994337
+    },
+    {
+      "index": 122,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_122.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 35,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.43145218299469
+    },
+    {
+      "index": 123,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_123.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 34,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.78521985799307
+    },
+    {
+      "index": 124,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_124.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 33,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 18.20696006101207
+    },
+    {
+      "index": 125,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_125.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 32,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.31287004900514
+    },
+    {
+      "index": 126,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_126.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 29,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 22.158875633991556
+    },
+    {
+      "index": 127,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_127.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 28,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.10841475101188
+    },
+    {
+      "index": 128,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_128.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 27,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.10933058700175
+    },
+    {
+      "index": 129,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_129.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.59524428198347
+    },
+    {
+      "index": 130,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_130.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 25,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.87333117800881
+    },
+    {
+      "index": 131,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_131.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 24,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.73868581201532
+    },
+    {
+      "index": 132,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_132.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.109022885008017
+    },
+    {
+      "index": 133,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_133.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 77,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.897506870998768
+    },
+    {
+      "index": 134,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_134.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 74,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.298096631013323
+    },
+    {
+      "index": 135,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_135.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 73,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.111484330991516
+    },
+    {
+      "index": 136,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_136.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 71,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.373819988017203
+    },
+    {
+      "index": 137,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_137.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 70,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.649017343006562
+    },
+    {
+      "index": 138,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_138.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 68,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.86580839002272
+    },
+    {
+      "index": 139,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_139.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 67,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.597013719991082
+    },
+    {
+      "index": 140,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_140.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 66,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.112420386984013
+    },
+    {
+      "index": 141,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_141.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 64,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.108146529993974
+    },
+    {
+      "index": 142,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_142.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 63,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 27.813611685996875
+    },
+    {
+      "index": 143,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_143.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 61,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.876089044002583
+    },
+    {
+      "index": 144,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_144.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 59,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.383737274998566
+    },
+    {
+      "index": 145,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_145.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 58,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.44861730199773
+    },
+    {
+      "index": 146,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_146.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 57,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.477653492009267
+    },
+    {
+      "index": 147,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_147.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 56,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 24.940278978989227
+    },
+    {
+      "index": 148,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_148.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 55,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.112140954995994
+    },
+    {
+      "index": 149,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_149.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 52,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.71272155700717
+    },
+    {
+      "index": 150,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_150.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 51,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 18.543891609995626
+    },
+    {
+      "index": 151,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_151.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 50,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 24.81829241401283
+    },
+    {
+      "index": 152,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_152.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 49,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.961410866992082
+    },
+    {
+      "index": 153,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_153.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 48,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.463944224000443
+    },
+    {
+      "index": 154,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_154.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 46,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 18.247127045993693
+    },
+    {
+      "index": 155,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_155.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 45,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.88505924801575
+    },
+    {
+      "index": 156,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_156.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 43,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.987227511010133
+    },
+    {
+      "index": 157,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_157.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 42,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.435155042010592
+    },
+    {
+      "index": 158,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_158.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 41,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.361970132013084
+    },
+    {
+      "index": 159,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_159.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 40,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.546963264991064
+    },
+    {
+      "index": 160,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_160.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 38,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.893875687994296
+    },
+    {
+      "index": 161,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_161.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 36,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 27.78834911598824
+    },
+    {
+      "index": 162,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_162.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 35,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.234877905983012
+    },
+    {
+      "index": 163,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_163.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 34,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.58714062999934
+    },
+    {
+      "index": 164,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_164.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 33,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 17.883904471003916
+    },
+    {
+      "index": 165,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_165.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 32,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.21648137702141
+    },
+    {
+      "index": 166,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_166.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 29,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 22.0039554410032
+    },
+    {
+      "index": 167,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_167.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 28,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.111066587996902
+    },
+    {
+      "index": 168,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_168.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 27,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.109762698994018
+    },
+    {
+      "index": 169,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_169.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.192874906992074
+    },
+    {
+      "index": 170,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_170.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 25,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 19.73882053399575
+    },
+    {
+      "index": 171,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_171.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 24,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.574055347009562
+    },
+    {
+      "index": 172,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_172.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 2
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.10975435000728
+    },
+    {
+      "index": 173,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_173.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 61,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 77,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.622260992997326
+    },
+    {
+      "index": 174,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_174.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 59,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 74,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 21.099940943997353
+    },
+    {
+      "index": 175,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_175.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 50,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 56,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 24.663941463979427
+    },
+    {
+      "index": 176,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_176.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 40,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 70,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.357056580018252
+    },
+    {
+      "index": 177,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_177.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 38,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 68,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 26.75033620701288
+    },
+    {
+      "index": 178,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_178.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 34,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 52,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 16.60862917700433
+    },
+    {
+      "index": 179,
+      "status": "unsat",
+      "solver_status": "infeasible",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_179.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 26,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 32,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 23.42484752999735
+    },
+    {
+      "index": 180,
+      "status": "unknown",
+      "solver_status": "timeout",
+      "verified": false,
+      "path": "research_results/maxq2_tournament/p23_dyadic_template_graph_lifts_full_20260815/candidate_180.json",
+      "zero_support": 24,
+      "edits": [
+        {
+          "index": 23,
+          "old": 0,
+          "new": 1
+        },
+        {
+          "index": 28,
+          "old": 0,
+          "new": 1
+        }
+      ],
+      "left_basis": [],
+      "right_basis": [],
+      "elapsed_seconds": 30.109163996996358
+    }
+  ]
+}

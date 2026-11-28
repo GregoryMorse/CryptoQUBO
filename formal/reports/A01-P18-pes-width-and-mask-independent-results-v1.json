@@ -1,0 +1,991 @@
+{
+  "schema": "selected-existing-native-proof-check-observation/v1",
+  "checkpoint": "A01 1917 / native1965",
+  "contract": "P18",
+  "prior_native_scope_evidence": {
+    "path": "reports/A01-P18-native-results-v1.json",
+    "sha256": "3faa45e871b5bc05be13069ae77815c1543e435ad3a559425a72a4adb303f1c1"
+  },
+  "selected_source_packet": {
+    "path": "plans/PAPER_FINAL_ROOTS_SYNTHESIS_GROUPING_ROOTS_20261117_v2.json",
+    "sha256": "db871474decf69277d22dc6b6f87c6c78cce2e512eb45fba83235f3be7f464a8"
+  },
+  "selected_statements": [
+    {
+      "name": "CryptoQUBO.current_pes_producer_width_floor_log",
+      "outcome": "P18",
+      "owner": "CryptoQUBO.CurrentPesProducerWeights",
+      "exact_full_statement": "theorem current_pes_producer_width_floor_log (n : Nat) : pesProducerWidth n=(n-1).log2",
+      "exact_accepted_type": {
+        "owner": "CryptoQUBO.CurrentPesProducerWeights",
+        "statement": "theorem current_pes_producer_width_floor_log (n : Nat) : pesProducerWidth n=(n-1).log2"
+      },
+      "accepted_type_representation": "Complete source header and lexical parameter context, bound to accepted source bytes and exact axiom audit; no new elaborated-type query.",
+      "exact_axioms": [
+        "propext"
+      ],
+      "accepted_receipt": {
+        "path": "reports/accepted-current-pes-first-zero-claims.json",
+        "sha256": "ed9b889238e2bab405850d0b4ca6a70560b88dff57c514c22c05bf2c68579dc8"
+      },
+      "accepted_exact_axiom_evidence": {
+        "path": "reports/linux-current-PES-first-zero-axioms.json",
+        "sha256": "654d55a8d37967291206254cf7ad91721750822c2b54453355fc661c4daaf124"
+      },
+      "current_source": {
+        "path": "CryptoQUBO/CurrentPesProducerWeights.lean",
+        "sha256": "268d0de459b2aa9f293821dac0464b9cdb40c6eabcb3f53df544aaf2071e50e2"
+      },
+      "owner_lexical_context": "module\npublic import CryptoQUBO.CurrentPesEmission\n@[expose] public section\nset_option autoImplicit false\nset_option Elab.async false\nnamespace CryptoQUBO\n\ndef pesProducerWidth (n : Nat) : Nat := if n=1 then 0 else (n-1).log2\ndef pesProducerCap (n : Nat) : Nat := (n-1)/2\ndef pesProducerHighOdd (n : Nat) : Int := (n : Int)-(1-(n : Int)%2)\n\ndef pesProducerRawInputCoefficients (n : Nat) : Int \u00d7 Int \u00d7 Int :=\n  (-4*(((n : Int)-1)/2)-1,2,pesProducerHighOdd n*pesProducerHighOdd n)\n\ndef pesProducerWeights (width cap : Nat) : List Nat :=\n  (List.range (width-1)).map (fun i=>2^i) ++\n    if width=0 then [] else [cap+1-2^(width-1)]\n\ndef pesProducerWeight (width cap : Nat) (i : Fin width) : Nat :=\n  if i.val+1<width then 2^i.val else cap+1-2^(width-1)\n\n/-- Literal ascending subvars list, with the source's empty range when width=0. -/\ndef pesProducerRawSubvars (n : Nat) : List Int :=\n  (List.range (pesProducerWidth n-1)).map (fun i=>(4 : Int)*(2^i : Nat)) ++\n    if pesProducerWidth n=0 then []\n    else [(((n : Int)+1-(2^pesProducerWidth n : Nat))/2)*4]\n\ndef pesProducerRegisterValue (width cap : Nat) (s : Assignment width) : Nat :=\n  \u2211 i, pesProducerWeight width cap i*natBit (s i)\n\n",
+      "new_kernel_or_parent_credit": false
+    }
+  ],
+  "newly_compared_exact_theorem_names": [
+    "CryptoQUBO.current_pes_producer_width_floor_log"
+  ],
+  "exact_compared_definitions": [
+    "CryptoQUBO.pesProducerWidth"
+  ],
+  "config": {
+    "path": "comparator-p18-pes-width-v1.json",
+    "sha256": "4cb92fc49396de784756682b2f775e8bb02d60776b67460721dc896cbf67c17d"
+  },
+  "Challenge_source": {
+    "path": "PalomarP18PesReturnChallenge.lean",
+    "sha256": "0cd73e6b6a6d2d825a0f2584bf8502b65689cd4e9f0e96da918e35baa018de43"
+  },
+  "Challenge_direct_imports": [
+    "Mathlib.Data.Finset.Image",
+    "Mathlib.Data.Nat.Bitwise"
+  ],
+  "Challenge_artifacts": {
+    ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean": "4adf9bf4e717c85c686709718f7b420862e5480d48ff1af390d7070d0be32b8c",
+    ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean.private": "036b74631ae5873edd66fa2fa232de16fdbb6c460158985bb26e8c22da18288e",
+    ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean.server": "58366568e09c93312893231f041c4017d78c4a993700becd85ec359a841ddb08"
+  },
+  "exact_Challenge_type_and_axiom_view": {
+    "CryptoQUBO.current_pes_producer_width_floor_log": {
+      "type": "CryptoQUBO.current_pes_producer_width_floor_log (n : \u2115) : CryptoQUBO.pesProducerWidth n = (n - 1).log2",
+      "axioms": []
+    },
+    "CryptoQUBO.pes_returned_mask_recovers_zero": {
+      "type": "CryptoQUBO.pes_returned_mask_recovers_zero (width n p : \u2115) (score : \u2115 \u2192 \u2115 \u2192 \u2124) (hp : 1 \u2264 p) (hpn : p \u2264 n)\n  (hodd : p % 2 = 1) (witness : \u2203 s < 2 ^ width, score p s = 0) :\n  \u2203 mask < 2 ^ width,\n    score p mask = 0 \u2227\n      (fun j => decide (p \u2208 CryptoQUBO.pesMaskColumn width (CryptoQUBO.pesOddMaskList width n score) j)) =\n        CryptoQUBO.pesMaskBits width mask",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "CryptoQUBO.pes_returned_bits_zero": {
+      "type": "CryptoQUBO.pes_returned_bits_zero (width n p : \u2115) (score : \u2115 \u2192 \u2115 \u2192 \u2124) (energy : \u2115 \u2192 (Fin width \u2192 Bool) \u2192 \u2124)\n  (scores : \u2200 (q mask : \u2115), score q mask = -energy q (CryptoQUBO.pesMaskBits width mask)) (hp : 1 \u2264 p) (hpn : p \u2264 n)\n  (hodd : p % 2 = 1) (witness : \u2203 mask < 2 ^ width, energy p (CryptoQUBO.pesMaskBits width mask) = 0) :\n  (energy p fun j => decide (p \u2208 CryptoQUBO.pesMaskColumn width (CryptoQUBO.pesOddMaskList width n score) j)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "Challenge_audit_source": "module\nimport PalomarP18PesReturnChallenge\n#check CryptoQUBO.current_pes_producer_width_floor_log\n#print axioms CryptoQUBO.current_pes_producer_width_floor_log\n#check CryptoQUBO.pes_returned_mask_recovers_zero\n#print axioms CryptoQUBO.pes_returned_mask_recovers_zero\n#check CryptoQUBO.pes_returned_bits_zero\n#print axioms CryptoQUBO.pes_returned_bits_zero\n",
+  "checked_return_stage_support": [
+    "CryptoQUBO.pes_returned_mask_recovers_zero",
+    "CryptoQUBO.pes_returned_bits_zero"
+  ],
+  "checked_return_stage_statement_scope": "For a positive odd population and any subcheck score with a zero in its complete bounded mask row, the exact returned-column membership recovers a valid zero mask. For score equal to minus the actual bit-decoded energy, that assignment has zero energy.",
+  "actual_commands": {
+    "compile": {
+      "actual_exit": 0,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "lean",
+        "-o",
+        ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean",
+        "PalomarP18PesReturnChallenge.lean"
+      ],
+      "elapsed_seconds": 2.8207578361034393,
+      "sampled_tool_bytes_max": 2977886208,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v3.json",
+        "sha256": "e397ed5434f911101a9cbf1884b08121458018d76520461caa9cb3078de50773"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "kernel": {
+      "actual_exit": 0,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "leanchecker",
+        "PalomarP18PesReturnChallenge"
+      ],
+      "elapsed_seconds": 9.236794548109174,
+      "sampled_tool_bytes_max": 2932748288,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-kernel-v3.json",
+        "sha256": "7d896a65f1510e0e736f3fd10f9a340b5e71c3e103b732617d43fa5bcc2b4a6d"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-kernel-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "audit": {
+      "actual_exit": 0,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "lean",
+        ".lake/planning/A01-p18-pes-width-compare/P18PesWidthChallengeAudit.lean"
+      ],
+      "elapsed_seconds": 2.5187279023230076,
+      "sampled_tool_bytes_max": 2944065536,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-audit-v3.json",
+        "sha256": "7af556c386457b6f83e393507c250f12986b3ab197816c9095130a8fd7b46a78"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-audit-v3.log",
+        "sha256": "3ee14dfac946f863670b7b8945e4b62bb64a422de86cef621bc67f6d1e83f143"
+      }
+    },
+    "width-challenge-export": {
+      "actual_exit": 0,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "leanexport",
+        "PalomarP18PesReturnChallenge",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "CryptoQUBO.current_pes_producer_width_floor_log",
+        "CryptoQUBO.pesProducerWidth",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "elapsed_seconds": 2.7178481332957745,
+      "sampled_tool_bytes_max": 3229667328,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-width-challenge-export-v3.json",
+        "sha256": "395a4ddd978a3ceb8787ae6d1af599628e169add732a3d13a0baf3e0e3427926"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-width-challenge-export-v3.log",
+        "sha256": "db50c05a7757e4b53489b98cc46ab344649a7dd509edcf72251f15779b7f1b71"
+      }
+    },
+    "width-comparator": {
+      "actual_exit": 0,
+      "command": [
+        "lake",
+        "comparator",
+        "--config",
+        "comparator-p18-pes-width-v1.json",
+        "--challenge-from-export",
+        "reports/A01-P18-pes-width-compare-width-challenge-export-v3.log",
+        "--solution-from-export",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "elapsed_seconds": 9.246254006400704,
+      "sampled_tool_bytes_max": 2849320960,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-width-comparator-v3.json",
+        "sha256": "b68b67e19d011aa2eab13ad61079d2a1436ad43f94042efe91528ad6120532c3"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-width-comparator-v3.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      }
+    },
+    "compile-v1-failed": {
+      "actual_exit": 1,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "lean",
+        "-o",
+        ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean",
+        "PalomarP18PesReturnChallenge.lean"
+      ],
+      "elapsed_seconds": 2.8214885890483856,
+      "sampled_tool_bytes_max": 2974982144,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v1.json",
+        "sha256": "6edb3571dcceaa6f6fe7f01f29afc9a883ef135a856640ee6dcef7a7c2036cab"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v1.log",
+        "sha256": "2faa46a550a2bd1d951c650b813b105fa45dd18edbc1d7598d8685fc1e790e9a"
+      }
+    },
+    "compile-v2-failed": {
+      "actual_exit": 1,
+      "command": [
+        "lake",
+        "env",
+        "python3",
+        "scripts/linux_private_lean_export_v1.py",
+        "--artifact-path",
+        ".lake/planning/A01-p18-pes-width-compare",
+        "lean",
+        "-o",
+        ".lake/planning/A01-p18-pes-width-compare/PalomarP18PesReturnChallenge.olean",
+        "PalomarP18PesReturnChallenge.lean"
+      ],
+      "elapsed_seconds": 2.6216765865683556,
+      "sampled_tool_bytes_max": 2977824768,
+      "terminal": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v2.json",
+        "sha256": "67006d493773a7f7e3ed9a1e345c7cdb078793ea547bdd0c0bcb12eae768f0ce"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-width-compare-compile-v2.log",
+        "sha256": "c0f403b6b947eea3823d1bc977132f3175e787cb10d7663ab3876571b3c8a325"
+      }
+    }
+  },
+  "Challenge_export": {
+    "log": {
+      "path": "reports/A01-P18-pes-width-compare-width-challenge-export-v3.log",
+      "sha256": "db50c05a7757e4b53489b98cc46ab344649a7dd509edcf72251f15779b7f1b71"
+    },
+    "meta": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+        "version": "4.35.0-rc3"
+      }
+    },
+    "exact_exported_records": {
+      "CryptoQUBO.pesProducerWidth": {
+        "all": [
+          1078
+        ],
+        "hints": {
+          "regular": 8
+        },
+        "levelParams": [],
+        "name": 1078,
+        "safety": "safe",
+        "type": 89,
+        "value": 4999
+      },
+      "CryptoQUBO.current_pes_producer_width_floor_log": {
+        "all": [
+          1149
+        ],
+        "levelParams": [],
+        "name": 1149,
+        "type": 5232,
+        "value": 5322
+      }
+    },
+    "record_counts": {
+      "inductive": 53,
+      "quot": 4,
+      "def": 275,
+      "thm": 137,
+      "axiom": 3
+    },
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "reused_Solution_export": {
+    "log": {
+      "path": "reports/A01-P18-pes-root-export-v1.log",
+      "sha256": "315acd380119945bbbefd89175f48ea2747788402fcd223cbbef9c3ae5414b2c"
+    },
+    "meta": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+        "version": "4.35.0-rc3"
+      }
+    },
+    "exact_exported_records": {
+      "CryptoQUBO.pesProducerWidth": {
+        "all": [
+          2584
+        ],
+        "hints": {
+          "regular": 8
+        },
+        "levelParams": [],
+        "name": 2584,
+        "safety": "safe",
+        "type": 89,
+        "value": 19827
+      },
+      "CryptoQUBO.current_pes_producer_width_floor_log": {
+        "all": [
+          27301
+        ],
+        "levelParams": [],
+        "name": 27301,
+        "type": 285407,
+        "value": 285523
+      }
+    },
+    "record_counts": {
+      "inductive": 315,
+      "quot": 4,
+      "def": 2280,
+      "thm": 4404,
+      "axiom": 3,
+      "opaque": 2
+    },
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "reused_Solution_checks": {
+    "export": {
+      "command": [
+        "lake",
+        "env",
+        "leanexport",
+        "CryptoQUBO.CurrentPesReturnedCovers",
+        "--",
+        "Quot",
+        "Quot.mk",
+        "Quot.lift",
+        "Quot.ind",
+        "CryptoQUBO.current_pes_returned_sets_length",
+        "CryptoQUBO.current_pes_returned_sets_zero_width",
+        "CryptoQUBO.current_pes_returned_reconstructs_odd_root",
+        "CryptoQUBO.current_pes_producer_width_floor_log",
+        "CryptoQUBO.current_root_squeezing_printed_conditions",
+        "propext",
+        "Quot.sound",
+        "Classical.choice",
+        "Nat.add",
+        "Nat.sub",
+        "Nat.mul",
+        "Nat.pow",
+        "Nat.gcd",
+        "Nat.div",
+        "Nat.mod",
+        "Nat.beq",
+        "Nat.ble",
+        "Nat.land",
+        "Nat.lor",
+        "Nat.xor",
+        "Nat.shiftLeft",
+        "Nat.shiftRight",
+        "String.ofList",
+        "Char.ofNat",
+        "List",
+        "eagerReduce",
+        "Nat",
+        "String",
+        "String.mk",
+        "Char",
+        "optParam",
+        "autoParam",
+        "semiOutParam",
+        "outParam"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 4.727978065609932,
+      "sampled_tool_bytes_max": 4020355072,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-export-v1.json",
+        "sha256": "651b4c79afd26399f4eb1497c8cfba3f18e6e3b1b7d95dcd5df0c1335cfbdcd9"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-export-v1.log",
+        "sha256": "315acd380119945bbbefd89175f48ea2747788402fcd223cbbef9c3ae5414b2c"
+      }
+    },
+    "nanoda": {
+      "command": [
+        "nanoda_bin",
+        "/home/morse/cryptoqubo-formal/qubo-full-proof-20261006T125212Z-0af45477/repo/formal/plans/A01-P18-pes-root-nanoda-config-v1.json"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 1.2108472865074873,
+      "sampled_tool_bytes_max": 3499569152,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-nanoda-v1.json",
+        "sha256": "c5ce4bbcb8bba6abc630faf108df829a3005f9825461235cd8b4521bca6166e1"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-nanoda-v1.log",
+        "sha256": "62e71babca266ba9760e0cf31afa30924bf9336a512c8ad5c005dae24dca89a5"
+      }
+    },
+    "lean-default": {
+      "command": [
+        "leanchecker",
+        "--silent",
+        "--from-export",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 6.426395332440734,
+      "sampled_tool_bytes_max": 3607183360,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-lean-default-v1.json",
+        "sha256": "44fc8c539a997bd77aa618df4847a9b9c13f11731174350c6d47da0c2984dbdd"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-lean-default-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "lean-paranoid": {
+      "command": [
+        "leanchecker-paranoid",
+        "--silent",
+        "--from-export",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 7.531689770519733,
+      "sampled_tool_bytes_max": 3538800640,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-lean-paranoid-v1.json",
+        "sha256": "428856f09c8c5b0608fc13d89f630eae52838c7afc20ed24b7c6417eb02ac0b9"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-lean-paranoid-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "lean4lean": {
+      "command": [
+        "lean4lean",
+        "--import",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 8.733387716114521,
+      "sampled_tool_bytes_max": 3525828608,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-lean4lean-v1.json",
+        "sha256": "65ce408bc99c8f8d7c3d87729eae66f5bd475d59eda6de16e9cec6a9e527f1af"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-lean4lean-v1.log",
+        "sha256": "b5ef16e8f6333ca37ba6e048af6e601bed7479a80e8e62aeb782476e6e456693"
+      }
+    },
+    "con-leche": {
+      "command": [
+        "con-leche",
+        "--verified",
+        "--jobs=4",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 7.931823544204235,
+      "sampled_tool_bytes_max": 3641511936,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-con-leche-v1.json",
+        "sha256": "e6bcd936a996cefddc37d441c9acbddd2fd1fb52fff2cef5c820359b17e0a8c7"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-con-leche-v1.log",
+        "sha256": "08a5986e7e8e4fbf6f5f007f19a70a08a3e5912408a38b4a5da8003e301dc502"
+      }
+    },
+    "con-ron": {
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=4",
+        "reports/A01-P18-pes-root-export-v1.log"
+      ],
+      "actual_exit": 0,
+      "elapsed_seconds": 10.344593508169055,
+      "sampled_tool_bytes_max": 3760500736,
+      "terminal": {
+        "path": "reports/A01-P18-pes-root-con-ron-v1.json",
+        "sha256": "89358a297ac9dde3547f3da5a26a6cb98b162d772b121366d060a298e9e7db69"
+      },
+      "log": {
+        "path": "reports/A01-P18-pes-root-con-ron-v1.log",
+        "sha256": "7129888d64eb35f9a041207a1f0fde01f54ff425bb688fe822aa2603cfc8d281"
+      }
+    }
+  },
+  "native_solution_checks_repeated": false,
+  "native_comparator_kernel_phases": [
+    "NanoDa",
+    "Lean default"
+  ],
+  "matched_actual_project_dependency_count": 65,
+  "bound_current_source_and_imported_environment_hashes": {
+    "CryptoQUBO/AesGadgets.lean": "ccb7966faeaf37da80039de288859b7ec04ffe82f82be3eb61f6eb58e627561c",
+    ".lake/build/lib/lean/CryptoQUBO/AesGadgets.olean": "e02dff26a4ff96e206ea56d076c9eb06a944ed609dd0def1f19a3711fd55bd75",
+    ".lake/build/lib/lean/CryptoQUBO/AesGadgets.olean.private": "188dcf436b3f752fc066731dfa7d3bf677bed1f01bd08c471ff1a5a153b1906f",
+    ".lake/build/lib/lean/CryptoQUBO/AesGadgets.olean.server": "3a492e785d1bab0a13028517597d3528ae4c74f9a2eebfb42fb00395e2f1f445",
+    "CryptoQUBO/AffineProduct.lean": "5764f25b3772f4622c707279a56912b2f3accc926bcdee71c4f93b7e7fb674f9",
+    ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean": "be93ce5ddb0789a08d02cba7815ff165793233f134ae27a2b91b60bd70ca1f9a",
+    ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean.private": "b59969e528ebbf133f9ff2190536c7289f4dbfb942bb265d91de3407d14fc47a",
+    ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean.server": "802e24406059bd9c1fb5d240dba46fae755588925543d546b6398d842e032f32",
+    "CryptoQUBO/AllClauses.lean": "a476f158389eb8059530396cbf54a5677d5679e1bb5cbf07504aade287a536b0",
+    ".lake/build/lib/lean/CryptoQUBO/AllClauses.olean": "b24c9fd0cc2d08c992bfb7f656413fecc9d179e110bdc2255fa2090d6d825443",
+    ".lake/build/lib/lean/CryptoQUBO/AllClauses.olean.private": "5177bcfc129ff4811bb4fad7b1378537df431fa74885c00d2fa70fc8c6d11afd",
+    ".lake/build/lib/lean/CryptoQUBO/AllClauses.olean.server": "efb403d1c56082af451abb732594af22e468c72ae70aac245404989140d63f94",
+    "CryptoQUBO/AndOutput.lean": "1927b13674c96a8494435fed55c3f8e67eacc41f7e32508f2a1073010c2ce95b",
+    ".lake/build/lib/lean/CryptoQUBO/AndOutput.olean": "b3d5867369c90da0d50e832d868320282184230bac59af1e6ba9545ec1eb45f4",
+    ".lake/build/lib/lean/CryptoQUBO/AndOutput.olean.private": "2378d2ff7b77c7d5060a74be21937d6dd42ac7c2f8664e7fe8251e9dd1b0a491",
+    ".lake/build/lib/lean/CryptoQUBO/AndOutput.olean.server": "34707d9a29920cd1e6ae146eeff8a8ef977382e0e9a27f608517993f0f203b3e",
+    "CryptoQUBO/Basic.lean": "e719d2b303aeb0736d2530b1550f4d531f73a9091e338d9ba6debe2ad52d4ce0",
+    ".lake/build/lib/lean/CryptoQUBO/Basic.olean": "3062aa3c6582bcb7473d95303d6e68b5c95c5acab0eea98fe13096a69347dfd5",
+    ".lake/build/lib/lean/CryptoQUBO/Basic.olean.private": "dd0a30d958408d32575a35c059be5583904a3c20583bb12a00ce22313d701ca2",
+    ".lake/build/lib/lean/CryptoQUBO/Basic.olean.server": "0997270d88e6d226918c53541e602db93399b8933fc02f36e8447ad137515e42",
+    "CryptoQUBO/BooleanDegree.lean": "c2a9823a446a91de739415148bd2e833d4eb393b13cd3a5a4d3919b3053278dd",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean": "0024b27f51f12bbbe88e5289c32a494f360536b342faee20eb78104d007369ed",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean.private": "9d84bfb4dde506a243b5b527f36c500783eb7ada4b9781417ace884a09a158dd",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean.server": "0ad23bfc31b3a8d93a544d82e36c06114617cc68658e2e2fef399fad4e2d3aff",
+    "CryptoQUBO/BooleanPopulation.lean": "143a692a9edd8421186abe17c310f56b27e892c10ee72ec5eb4188835b112b8c",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean": "837529228fbc8cd6265361da2d904d44ac9a88cee69fdefbfe2cdb4c4667d608",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean.private": "6574223e0e5851469bdc51d8ed1abfaf84048364dea22077b8ac47078efaf5f7",
+    ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean.server": "293742e6626711af18a6b1c7020e41dfdef4fa02d2a9b316ecf3be72f6eb07ca",
+    "CryptoQUBO/Composition.lean": "f9c678fc6307e092d36f499c81c64b72d9d00ba19c48b33b63b830aa3e512922",
+    ".lake/build/lib/lean/CryptoQUBO/Composition.olean": "cc20ef29d661dcd8d9ba6fc259174d5e640e4fc0384683b849c662dab8dffd50",
+    ".lake/build/lib/lean/CryptoQUBO/Composition.olean.private": "0a60ded6b60829a564ee3a5a140e7f2932960712e45e272c84c6427a16dd4097",
+    ".lake/build/lib/lean/CryptoQUBO/Composition.olean.server": "3a7be296b8a8c05cab8170710ae561b38a6d50411f01ce53ff59970846b0facc",
+    "CryptoQUBO/ConstraintFamily.lean": "2d60a4a303de49c7983b7993b931bbb613bd7bae353e2f2554167ffd52901de1",
+    ".lake/build/lib/lean/CryptoQUBO/ConstraintFamily.olean": "39bf4c071f3aa74e7a33f2cb74efee6272372e97cf9d031a2f5708b272506c82",
+    ".lake/build/lib/lean/CryptoQUBO/ConstraintFamily.olean.private": "86397ab462c7ebcce576a6b23964a3d2b7c9eebb441253a77cc0fcc87e48d020",
+    ".lake/build/lib/lean/CryptoQUBO/ConstraintFamily.olean.server": "7126d82e6e504b6942acc2799681c0e9e28911460720732aca3642fa822354ec",
+    "CryptoQUBO/CurrentNormalFormDefinitions.lean": "4ffcb61ba3b59f68d3e90515e2d8da490d271475590474758219dad4133b7745",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean": "4ad50c8c9ba1f6cc296335d036e8145f13afeed0d0660413814e010c804cedcc",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.private": "96bb7b2782826906f6dd0a726dc0042d222346247caff5a552957f91968c464d",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentNormalFormDefinitions.olean.server": "8e877fbb4458ec67d0c5cc0d066d6ce03320301bd5d779bf941b19704b81525e",
+    "CryptoQUBO/CurrentOrParagraph.lean": "b466349d72f4ee9927b20089d7191e68179aef252aa38df80540089efe525bf9",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentOrParagraph.olean": "8d47ff844a1f5d8744f4fdbcaf84203e6e80d63d3641fd94d01a98cc318ee7ac",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentOrParagraph.olean.private": "10a26e21f77e300d4c51d3d9207a88433b05a970389964ffb5dd5695b8105c1f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentOrParagraph.olean.server": "bf22eb9ebc671772135581012b55cd3520c89708df4ceaa5af945e29c30b4370",
+    "CryptoQUBO/CurrentPairedParagraph.lean": "9f3e72691ea712b0afd1143890a59463f4133cd51da8e9f3e6fcbafeb0849321",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPairedParagraph.olean": "3133ced5734cd73fcd4450954bdbc990908eb790619088e91506b3b623a5e380",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPairedParagraph.olean.private": "7f3c71581a4ae188b01c9b4566d115a9d5d20ec1b5d6a055b4226b175dd9f911",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPairedParagraph.olean.server": "279b51a07ba3fe54c1c37b2b47716334f652c8ffc95f43525ac637eecaa542ef",
+    "CryptoQUBO/CurrentParitySource.lean": "0e7b9696d1e520d2a15c090e1be4aca2cca2a4a21be4478cadd1b6295975ced6",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentParitySource.olean": "c8b99b55f5a0e85b9d4950ce2028b8c0ee93abff7f38262c8870cb937b76e71f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentParitySource.olean.private": "29e1b3ee661b3a91ed06ffc61ad53dd714025abf6d166174d3a7a9ef92e36ac6",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentParitySource.olean.server": "379dc40dde3cdb3b2b0cf596a32e1c6372a5364802488cc8da81fdb26a5b953c",
+    "CryptoQUBO/CurrentPatternIntroduction.lean": "abc80ee90962387b56b6fb4ced2cc84042aed953943a6b17cdf93204931e8e5f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPatternIntroduction.olean": "9309bf2d1565c7574e7ab78a8b0fedaf9ae5cc28aed9d14337640fa6cb9247df",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPatternIntroduction.olean.private": "a0705a2131cbe4524316c83bd598a2c59f4fe8224c5b7a19dba42c9cebb3be2c",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPatternIntroduction.olean.server": "b7545d2b91f5f0b18977fc6fe50d056963d9e7e15741d85f432a4437aeb027ee",
+    "CryptoQUBO/CurrentPesEmission.lean": "592a25c8f7995db9c60220ee8543fe9258f8fda35498afd2f5bbe2a923a6488b",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesEmission.olean": "54a89e6116502e6376492a56ae2c6d94538d67439119521aecbeed9d5d67722b",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesEmission.olean.private": "fff6ee5096df428c3f6fdfdbec48a02f4992a471a0edd5d776f654e063e60f4e",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesEmission.olean.server": "ad4061860bcb7caf2ff227b1d013c041aa80bb5983309c8d8921ffecd3e8c915",
+    "CryptoQUBO/CurrentPesFirstZero.lean": "2771a09edb07085d45e7c18b076ec797fd0787541c5e26b7b4706e87100067d3",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesFirstZero.olean": "92de797a117134fb5dbeb2373909d15ec61eb4ad6534f7e52847c40cfbb5de19",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesFirstZero.olean.private": "8d68bf0621033a3cf33962726affd47e8d7fbe6d2f4414338ffe3bd4924c768b",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesFirstZero.olean.server": "0d98834562c73c06740a51b15a0eee7778da5effe479f4a15fd1963b93e74e11",
+    "CryptoQUBO/CurrentPesProducerAlgebra.lean": "3613ca9570bd8d8e9903538a93351e256ebabb40aa153b4f2bde107654599fc7",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAlgebra.olean": "be0087f61e9a6c107592dd6d8d538d944f547448ad2fa716b71b05aa7f771bef",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAlgebra.olean.private": "36ca7d8d9737526811a2f20fe765f9777e7fe827ff3c76a66e2e03eb2212ead7",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAlgebra.olean.server": "61efa58fe6ce4389dfe5738eccf112c858ff6ff4c6d09519b24848bb112f0207",
+    "CryptoQUBO/CurrentPesProducerAppend.lean": "99fa00950fa09e6937ff92b1989a118bd219b5e4f0598bc94ae9478e4e9fc718",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAppend.olean": "313a2e1ace96200767111e9b3397a08863334c31271d500303d281fa1ef6d4e1",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAppend.olean.private": "15a195114798e56873c50345e39d77b251c7cdab01d3164984471d15d3de6285",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerAppend.olean.server": "76d9464903462da76140bc16ee4ca65e4b78a814e5f1e8d0ee4e4398d7441880",
+    "CryptoQUBO/CurrentPesProducerEnergy.lean": "9f545de9e9e906d209aff94f52d4a8b927b2d89e54480f99d6c9a9b86bc4a38a",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerEnergy.olean": "ad05d7aa8c4c3f21a5e8c5a46839ba1518becad4a837dab37b071e2f7b2d0fe5",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerEnergy.olean.private": "c35e453b8799d0fd9a4d0c2158fa51d7a31a35c1e859d6a64d84725387a8c42e",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerEnergy.olean.server": "fbc5f7d3ea3582e509e020c1c2b66bb6eacb5844c7800f9d6db880ebe798dcf8",
+    "CryptoQUBO/CurrentPesProducerWeights.lean": "268d0de459b2aa9f293821dac0464b9cdb40c6eabcb3f53df544aaf2071e50e2",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerWeights.olean": "affda7d0bcc25ba7f24c0c5e6070ccb808c9934c0483e46309ab8f7049d8c7b1",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerWeights.olean.private": "323efdc34526b6cf49dd39ffc13bb478c46f304d21bc33c3543e214c9fce5c6c",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesProducerWeights.olean.server": "004e14ba32c5d12b6e53c333856fbfb2e29cf512ab287b4b06c10a51cad478b1",
+    "CryptoQUBO/CurrentPesReturnedCovers.lean": "15fedea06bed49f592834d7103ed9e252d95cb550367ad03ed96e180d39b34f8",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesReturnedCovers.olean": "1f87386d3abc13028a83d200d4d2b176f6f7a1deb3da7f5a507aa614391118c1",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesReturnedCovers.olean.private": "7138cb1c02265fd2bfcc35599126fda5f0a55d4caa8f4ebe3c60f836c7051353",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesReturnedCovers.olean.server": "af2def8a09a08d8db6e1ccbc75dbf8258c2bee1a117b72049ac1ddfee95b5b35",
+    "CryptoQUBO/CurrentPesSeedCover.lean": "af015fc7c76a639cb31b4462280085c795c66d1508d660463eb8cc37c0a279bc",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedCover.olean": "0f77ba89400f3d80853f0190efffe05045c4ed3aee27f76c1a949ae773f1a860",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedCover.olean.private": "e0f78976ba4e63ade41068751e2882e81ae3403b3b3ccfd06da726f1d4a1f4a2",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedCover.olean.server": "d946b780a829def49ceca180d0f383bd6e2daae400c9c739b80d45cf671f501c",
+    "CryptoQUBO/CurrentPesSeedMaxima.lean": "60a5789f36a6cfee0c0e71d4fc1d4b211b108839df2c5ea49e368d7886387fc9",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedMaxima.olean": "77d179408cc03cfc01370496ec6072503758e4c2e34cefcf8e0086fb67334a2f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedMaxima.olean.private": "096cfb2cba59951e7e854d7c67d19afeecfb7760227ed72062806462000c2182",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSeedMaxima.olean.server": "6631532eac419cf4d24e9c3caa7828b89d4948036be17c4449152cf05e73f65f",
+    "CryptoQUBO/CurrentPesSubchecks.lean": "108d9d44c96ef8ca179eee83512cd808d7f611f01149fc2ac3fff32036a1fc4f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSubchecks.olean": "62e405e22a71b9b3480e712ea7f348b4bbf98532b910e526aa21944998718d1b",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSubchecks.olean.private": "b209a399ee24318d098612d31cd052b6338820923ed1a12bc606ce74ba1b742c",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentPesSubchecks.olean.server": "ee875f80b35653cb50e57c1744fdb492bf7985d82784b24e680ce9551400b05c",
+    "CryptoQUBO/CurrentRangeSummary.lean": "5f022684fc1782d9c327184bac30ce09802426f4ce603d0cbc420cd68d966adf",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRangeSummary.olean": "efaec4337a195a5bf0d1e8b8995edf5c1b5652aed60a23ccc14b1e1029e668e2",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRangeSummary.olean.private": "6605f2a1d19b26e6a642a69c4477f1aa07c157d7437368c7defa7e66618250b8",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRangeSummary.olean.server": "0576be165bbeb1939ec2dcaafff6913d7f13c8fddacd666a5b0af00225aa932d",
+    "CryptoQUBO/CurrentRootSqueezingSource.lean": "368eb987d5010f6bb6778a2c9a690b2506e235e8835fa7d075673f472271579f",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRootSqueezingSource.olean": "4113256f738d6081adf62326bb5942f16e3d521a2a55801f9aefa4876728c5b4",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRootSqueezingSource.olean.private": "9203b3357e81eabe751a089a2c9abd85e58e1eb7489a281ca1853c9b1d198df3",
+    ".lake/build/lib/lean/CryptoQUBO/CurrentRootSqueezingSource.olean.server": "05025bb3da1a0f53df6dc9988e356cfb77f76b65c7e15f2479fdcb9a22a718f0",
+    "CryptoQUBO/FinitePopulation.lean": "30125aea1a977c21e982fd1b677e7823705dc0f86fcd4caf4a188c147232833a",
+    ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean": "29530e6d97a8d8fef8822ea73164c72187415b9e4df2477aee32d634b166fc60",
+    ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean.private": "3d913f3b5558a47bb4ff6dc277c1e1b89450acfa6b3d2675107651449e2ee896",
+    ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean.server": "6dadc810b5294c450282ff9e30f9003f5a39eac5aedfc249cc3462475db8537f",
+    "CryptoQUBO/IndexedClauses.lean": "ae948ac54ab4eb6ad2b8e064b626c495e5f4ffc476a4ff53ef3283b26b3bbab6",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedClauses.olean": "fd58ecde752c5699e38349103576c876532a33bd8b62146d175999d185ebf86e",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedClauses.olean.private": "8b3045dcd73541bfd8e6d2bcb504be3306d72f79262c4f690838b734a91030a6",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedClauses.olean.server": "92d1ca830a338b988891328452f0878cde34868904b867b19bddec67e104f0b7",
+    "CryptoQUBO/IndexedFamily.lean": "c53dae2ee2c5eeb917005e24a72f2abde03cfcf757f7486388899118442f54ff",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedFamily.olean": "9ae3352eb2b69d65b3d12ea254b06ac40afcf88b34af13b4a64c078d87c7e567",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedFamily.olean.private": "6d9d12ba9a3601e532442c8daefffbab13b9efd326c77124937bb2aa50045dfd",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedFamily.olean.server": "6bc3805b3a9e579559c401ace36c0feb492b3712c97af029c5b04f60bbc66db1",
+    "CryptoQUBO/IndexedGates.lean": "cb782515f1632eaa1f2c1de16ec312e38f67d5cf19ce753081b8b3bddd4a2e7a",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedGates.olean": "f75b3d8c57486cd45c3911b497366505eaccfc052942d085f8b590688767a684",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedGates.olean.private": "d23ed7c262e606a930ea91e90e6760071955a9cb03d990a924f1776712498a91",
+    ".lake/build/lib/lean/CryptoQUBO/IndexedGates.olean.server": "2bf6d38020f3f93204d7aac9ee27e38dd653e596dc60abe77689717fa61db254",
+    "CryptoQUBO/ManuscriptEq19.lean": "68c014f0f66107f627e4066d039e0a5c31e6d67ecf73aa3a8302961ea7e3bcbf",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19.olean": "609ba7811795408a77b1ae07e98ee40d83f34f6e0eaca4f9c69ae1245829ecb8",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19.olean.private": "1c4ade0f26256918ba06173917397544cb473d6cfb638ada0c038c0e68b91fa6",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19.olean.server": "f9c197e7dea066f3278987133737b3eeb3b6da4c1b8275749212ced00885879e",
+    "CryptoQUBO/ManuscriptEq19Characterization.lean": "b52b236ee8d4404a11471b3bcfa03b7ce40a5c01669a3f0d5e33e092bf58b0d5",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19Characterization.olean": "2b631bd921d7ba37a8cc4e37dd2c2ce5b09aca3e0448bfa63b6043a2d013e0b0",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19Characterization.olean.private": "35494b481064ac3001c74a8a7184681563b7e0eb73bba4b888af1e266bb320d0",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptEq19Characterization.olean.server": "86dc51482c0d34b7c530bb06faa76abb12b1d604f29e9406097abcbe3d795230",
+    "CryptoQUBO/ManuscriptErrata.lean": "9f5585692bd6884799c1c0d40b801d43fe3b05e8040b40da4eec3e93833d5188",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptErrata.olean": "b2cb69b55c4cb9ed9bb37b760bf9f09f269432a92d6214197f232d7912ed3858",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptErrata.olean.private": "1049699a68e21b912a836c48a8762c3d54e293ff55523536ee81bf0927efd5df",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptErrata.olean.server": "afe54478eb728070ca4430b3e071e25a5a34c794c4cac13c8dff4101826cedcc",
+    "CryptoQUBO/ManuscriptRegisterBoundary.lean": "25def52563cb5aa0d19aa916083a2218376d01e1c1b5bc0818bbf423970eb05f",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisterBoundary.olean": "4f9b5fd49c737d0f9b7c2145a76b5342b4c54ddf6358a6d4d0678b9114ddbf30",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisterBoundary.olean.private": "5f0598c189da7960001ff5e52d2a7d7db623da3db40fb5aa7ace973b0f384a39",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisterBoundary.olean.server": "b11e9fe13b0041f0c4423c6b924522531bce022f49d968933fe11221d86f5b60",
+    "CryptoQUBO/ManuscriptRegisters.lean": "713949e6948e6a59d5987e1149ed137d900a53a85c731f53007ab39e933e7e00",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisters.olean": "2c71fce7613aa50cb94c096be0558ac3d0779cc8cad6dd2ca4d46c8461845020",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisters.olean.private": "978b75dba79535d333ef6a7890387871f4b9042d6fe96495c2e8c04baa483e35",
+    ".lake/build/lib/lean/CryptoQUBO/ManuscriptRegisters.olean.server": "b28b763823292cfe3fe3bd716cd5fe53366532178f399e64d961add73dd3ccae",
+    "CryptoQUBO/NormalForms.lean": "9900f8622479bda4efa863096641f4211eb7b4b619189016623d5167eaae8f8f",
+    ".lake/build/lib/lean/CryptoQUBO/NormalForms.olean": "4533e2a276d221e3e996ea35c1ac0ba17b388c3710f1e5205dff94cc34a51531",
+    ".lake/build/lib/lean/CryptoQUBO/NormalForms.olean.private": "5fa1370ead0fa97e6ec4c0b0fbcdcee545077470711e90803c0edf5139e3c73e",
+    ".lake/build/lib/lean/CryptoQUBO/NormalForms.olean.server": "aae005a19054d22f7b90d532b82fd9464d3126ee07542847968256cb6c3c68f2",
+    "CryptoQUBO/OlderCovering.lean": "ca98bb7412883688c954e492b9eba4916d36b01135a890be6242e6ca16c8648d",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean": "2bf9ff007d12c16aa02ee5d0bbe4424fc163f88384e96b7b1577460465899dda",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean.private": "03231bf5de6f75d3e9d7d4e2a318d4f5a756f4a764271be216aafe87db51539a",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean.server": "b3a903e77ee388ae5045c10c388715624c27951172577f6c27bc8d1b14ed0cb7",
+    "CryptoQUBO/OlderCoveringCounts.lean": "0d3dca0dc481cb0390bee40f3fa5c5ede0522f05bcdbb78d2d5df2af66dffd5a",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean": "fbb046846b80d2b99fabdfa98b38822c4213252ab5304ae8191fc4fdadf36ff2",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean.private": "452d2e9b348346024baeda5cf875be717f5578a28b02c2b0ebd2e334b1175cbb",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean.server": "ca8aae02d90b171ad23df647e31a348224e69aeb4ce17dbf019bca7887ef3816",
+    "CryptoQUBO/OlderCoveringSelection.lean": "3a31c94b39fbb1bb8b7d9de884069a1cfc4892634190ac8f4cf19ac41ff5b9da",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean": "98fdf26a7b998a1c67a83b9819483bc5f2a0a896b7f2dfaaf684e918b2e0dc75",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean.private": "ad1e12e56a05affe427c8aca8bb36168cdfd125cc495dbd4b62f4b7b3f04f6f6",
+    ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean.server": "d9783ba0e7955e6cf56f5121bb4eca07eb04d645e60e286b1d53387582312db7",
+    "CryptoQUBO/OlderKSat.lean": "b70e9a8ab7e1a2a669bec061cb289e29c94cf16c08bf7b16a0f2b9795d42f64e",
+    ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean": "ba2558da151cd53e05ed0990a601f54f542f2e3efe2622050e477db61f6334e0",
+    ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean.private": "836f1e04f3a1074d6d042f6aa333b3b6e3903c3d53d1efa5858b3d3880c8e49f",
+    ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean.server": "b73d76a04faa417e3069b416a21c7d3c468c89e2e8958cbff8ef5e60c734a4f6",
+    "CryptoQUBO/OlderTableCore.lean": "f8139b5075c9f1a6faebb368f271fdaaeb82c912ce6102f215f81c8f27dc6593",
+    ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean": "75313d44fbc045ca5e261035dd42265b4d32da06f054a009059ab5f268807b7b",
+    ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean.private": "9d4c79a472bca5353c74ee83138d90c09d7bd2b06eacf0aa0fd5a649987a2f62",
+    ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean.server": "8aa50deaef5b5427ec3ae5fb381c36c8cf620ad3803edcbbabf06c10ff748f74",
+    "CryptoQUBO/OrOutput.lean": "575cd2165e67964ec20ed72473dc5293527748a4aa486a51ce17f40bd8289362",
+    ".lake/build/lib/lean/CryptoQUBO/OrOutput.olean": "f499a8896882fa102336d844c157f406e61147bc2c27e79ffc0a0d01f5b14d2b",
+    ".lake/build/lib/lean/CryptoQUBO/OrOutput.olean.private": "a8c440181762e5306eddd200f0aa2296a2ec7e8482343d739fb3373e78ff3ee3",
+    ".lake/build/lib/lean/CryptoQUBO/OrOutput.olean.server": "652e6ea0bbab08adb49a77b4a8131b40121ac6554f71c88a8aa5ef1f04d7de1f",
+    "CryptoQUBO/PairedConjunction.lean": "96e275fc0589fa3a243a9570bdb3c53a373cf83f8ddd13d29aeb01ca67cdd4ca",
+    ".lake/build/lib/lean/CryptoQUBO/PairedConjunction.olean": "bc192ea0bf66cc3cd186d2143280501af27212e1a4f996aec8915efc7496a70d",
+    ".lake/build/lib/lean/CryptoQUBO/PairedConjunction.olean.private": "ada2cfc65f939daced7056e0c04788b95213b77d5724f02d92c0e52ca1f8e9ac",
+    ".lake/build/lib/lean/CryptoQUBO/PairedConjunction.olean.server": "db1922e2fa74a87629455409100d4e19784e8217086dd9eabc9580c30b4a53fc",
+    "CryptoQUBO/ParityMinimum.lean": "50d054199905991450da6633940f866c720b2c052af0418d673efa9187d04b00",
+    ".lake/build/lib/lean/CryptoQUBO/ParityMinimum.olean": "d996fe851ae4319df11273543d2a5e197256adaa6481607b2df97028f551e6e0",
+    ".lake/build/lib/lean/CryptoQUBO/ParityMinimum.olean.private": "dbde0ae2ab7fc46a8c34425cb309696bb2b6cce9c26ccdabcc9b15d7116daad3",
+    ".lake/build/lib/lean/CryptoQUBO/ParityMinimum.olean.server": "130be0273e5883b1bf8ccaaec22f21f121fd547be2950c053e7c670c8bd44e09",
+    "CryptoQUBO/Population.lean": "0ba9bea9b25aafccf3a537b0a7d0daa3c56e5ecbb082db191f6e86bc0ae860c7",
+    ".lake/build/lib/lean/CryptoQUBO/Population.olean": "409e94fa881aa5465a73740c5d8870ac839b762b4cf2b89a9cafbe4f0eb073bc",
+    ".lake/build/lib/lean/CryptoQUBO/Population.olean.private": "a394d1f71cb7217d677bb37b773f7a709b5d4b720b31f8f014361f7c475caefd",
+    ".lake/build/lib/lean/CryptoQUBO/Population.olean.server": "e099aba35976c37485ab93f6ed4acc9b3095e49b9b880889c865a61b101811c3",
+    "CryptoQUBO/PublishedIssues.lean": "38081471cd094625fe55f722fca28bd81393d791e1cf6abc55e72c545c6d7d49",
+    ".lake/build/lib/lean/CryptoQUBO/PublishedIssues.olean": "f510bcd3c072ec346be1250b681bc2ea93b24cbbc1c6b2204cea39a795cc551b",
+    ".lake/build/lib/lean/CryptoQUBO/PublishedIssues.olean.private": "30954c24d5d1406feb24f11aec5c8faa56f479022d3c974caaeefb24e9bb4fb1",
+    ".lake/build/lib/lean/CryptoQUBO/PublishedIssues.olean.server": "2df090898f44f5cf8a467037dc9f4ecf58d46e0cdb522ac54cd063404f3a6bf5",
+    "CryptoQUBO/QuadraticCompiler.lean": "5109069b26d4524c8c15c07b6cac4ca1c2326a78e99ba07ec45c620a7f5aeae5",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean": "72afaa48c620e1307bb49eb8d7e24bd8105a6e8a28f7873c8f8539d7d234a544",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.private": "093e5ca71332907c18b2e06a4a97cc53aa52795050d13b702da606b5398ea5e7",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.server": "ab493b867efbc0ded5ec77e7f8148a839c9b6be90e6ebdf25abde262e9b42b6e",
+    "CryptoQUBO/QuadraticComplement.lean": "91d2b5ea9c5b2c9ed19748307edb54a934afd1d70efdeb4ced1e04e9c02c40b6",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean": "0b5a826fa91b56c58b7e6f06d9a60319213363ae7da37f6dd613f2b9d8fc3920",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.private": "7530b56ebb9d8b26e03220cdf15054b01d5a5a5694ac6cbfeb426fffd2939bbb",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.server": "16dc21dfb8e1777298ac38bd322c118be50f260ccac5c9e07f0b377c653b8044",
+    "CryptoQUBO/QuadraticSpecialization.lean": "9c18278c309a879a8d7711a78dcdd6e52e774b29406b77e30bde5657cdb51210",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean": "c71245d1cab40c2a328f711750bf8b17ec0a14dbaf00700c6cb2b6dece80ded9",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean.private": "929afa84b0512621ec416b9b9097dab25ae178fea1868a659e2f786836ce876b",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean.server": "c7b9f557560d059e994474644331764491ce8bf371c8237ebe42f6a86851f365",
+    "CryptoQUBO/QuadraticTransport.lean": "3cf5691358e2bef2373a005738814575da5d38f14be2404cfd4be9076a719586",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean": "38da6dab1df459e40c17b8d0d40efae81238155bff3a86a940380c5a7d202729",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean.private": "6908cfcace88f32f793e0075aaf5e50459366201b69c0cc9133d3ab84eef3b5c",
+    ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean.server": "b3e6668a6dbeba23d5a4ece70a5e2ee4d63a248e5bba75aade245531f0b16c70",
+    "CryptoQUBO/QuboPopulation.lean": "137ccb0a5acb3b68ed50b9b9be0a12bb4e01d72160cf76698e472d64afa84a40",
+    ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean": "e2efbdfc6726d04d7944231496f9be6ba0c9abfead6ea7e260dc464ed5432a5b",
+    ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean.private": "049ebb88df1c753c0f78d538a2be9bc19ddc859c5aac684dc5de9faa39b2e037",
+    ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean.server": "753860953e57c70b1bbb4d9a2398f1c0ccbedc0a70044750165119a861ecedfd",
+    "CryptoQUBO/RangeMinimum.lean": "196f578e93a8fbd8c936ac425c18d7b1fe1a844ecacc3e75f0d843788481562f",
+    ".lake/build/lib/lean/CryptoQUBO/RangeMinimum.olean": "111b1c8f42d4a74dede37962ecda27438d51ded6d64caaaaac88d17ce4fd5b88",
+    ".lake/build/lib/lean/CryptoQUBO/RangeMinimum.olean.private": "671e9358835fbb5ea8e637c4328dfb11e641bc547a65395a6be8156f6b291872",
+    ".lake/build/lib/lean/CryptoQUBO/RangeMinimum.olean.server": "178fadf177dce049ce0f835c810c872c4e64ac531a164583a373abee42eb82bc",
+    "CryptoQUBO/RealAuxiliaryDegree.lean": "52c97c8a20ae7b1e43d80b0d9bac66bd30094e0fcdff97ab3d900e931c962a90",
+    ".lake/build/lib/lean/CryptoQUBO/RealAuxiliaryDegree.olean": "f21a68a1dcaf5bb6a5538c8f27b187c3e201d05c218ecd9d5d5890fc5673a7c2",
+    ".lake/build/lib/lean/CryptoQUBO/RealAuxiliaryDegree.olean.private": "8f6080bfc84840f33d77571f0abccb8d9be02bd27308abcc0bcba32054cc8636",
+    ".lake/build/lib/lean/CryptoQUBO/RealAuxiliaryDegree.olean.server": "1ba6e5531e4b504600037a7ce739465c093ceb3fa58163e4bbb1abd51b215296",
+    "CryptoQUBO/RealBooleanDegree.lean": "8709082eda1de2f09cb0deb9a5081f4934cf771db11f6e2887534f0782c4fc54",
+    ".lake/build/lib/lean/CryptoQUBO/RealBooleanDegree.olean": "5c40bd365847f8ae33e3bc490aa323f02be13b6ae82de383498e2bd8f25d1052",
+    ".lake/build/lib/lean/CryptoQUBO/RealBooleanDegree.olean.private": "a7b6769dde5ad1912b01782de018e03007ed5940254811247accbbcec095573d",
+    ".lake/build/lib/lean/CryptoQUBO/RealBooleanDegree.olean.server": "28f6c8ddd406105abbb6a77e1d38cd4461e68a6bb136cbd94da331ac156717e2",
+    "CryptoQUBO/RealConstructionOptimum.lean": "92c971d9e75401b6d5a4244031972992cf6bfb03d1672e1b0669878943d60ef2",
+    ".lake/build/lib/lean/CryptoQUBO/RealConstructionOptimum.olean": "d9ae2c09ef086f3730b84083e69b1db8bf363259438fcc28a1874e35f27ecc2d",
+    ".lake/build/lib/lean/CryptoQUBO/RealConstructionOptimum.olean.private": "060310dd2941e58d586f761190efeeddaa0fdfeb27fd8591799e75557145d7d4",
+    ".lake/build/lib/lean/CryptoQUBO/RealConstructionOptimum.olean.server": "6066875b8fc328cd9d621281e13fd73b7323804ae2b5116693d2593021ae5484",
+    "CryptoQUBO/RealIntegerQubo.lean": "b7d64cbb448d0752092dd11a3c7432fc064d97cc37fa8a57dafd2902281a3553",
+    ".lake/build/lib/lean/CryptoQUBO/RealIntegerQubo.olean": "0035b64bad8e9f944cc0bb53730cecf83a83882063aa0d9245433572e31a6f87",
+    ".lake/build/lib/lean/CryptoQUBO/RealIntegerQubo.olean.private": "7f68d78c7cecd19f407a742f67871f27abe793e8aba09ce0d1692aa01049226f",
+    ".lake/build/lib/lean/CryptoQUBO/RealIntegerQubo.olean.server": "ca1ebf91f6832413efaee72bb355358cb68f0fd85ab67d0a0113e6288e7e1c2c",
+    "CryptoQUBO/RealParityPhase.lean": "82c67d3a3aa8af13fbf7ce038d7197b64234573672110c7978f3fb61d245dbae",
+    ".lake/build/lib/lean/CryptoQUBO/RealParityPhase.olean": "3e6678b9fb3fcd7e9eb7cc740dd95dead50071508fb05ecb9b4ee6395c6582d7",
+    ".lake/build/lib/lean/CryptoQUBO/RealParityPhase.olean.private": "a63368645dd864f9600c444e8fa4cabe7c1795edb348239584889088e186a4e4",
+    ".lake/build/lib/lean/CryptoQUBO/RealParityPhase.olean.server": "c0774917b0b7b9a11cbf31f7bf8d2506e1c7eb1b7b617fa3354652f3f7bd6bc5",
+    "CryptoQUBO/RealQuadraticMatrix.lean": "dd330161b0e8dfe22462a373896444adb8da5c6a32051ba6ba2d274d4d431a53",
+    ".lake/build/lib/lean/CryptoQUBO/RealQuadraticMatrix.olean": "b9dd5d1bcecabf95d0432552ddb638c9d6c59a8a4611eeae779b2ef8d826d4ad",
+    ".lake/build/lib/lean/CryptoQUBO/RealQuadraticMatrix.olean.private": "e8e885b2e76331f51ec847798f267e220df669f8bc73e0844ddde762b8a34e95",
+    ".lake/build/lib/lean/CryptoQUBO/RealQuadraticMatrix.olean.server": "520d151f0703f15093a003f66a241401c7f2ec23c5b7676481e710d302f755e9",
+    "CryptoQUBO/RealRangeOptimum.lean": "b30469aacb6538c7dd83e41e4333cae603c753f6495b7c17937d30b8a24916a9",
+    ".lake/build/lib/lean/CryptoQUBO/RealRangeOptimum.olean": "0e2eac30b7125f721d42a2ccbe8e18f72427dea6b3feef1f9c17910e5dbb0be2",
+    ".lake/build/lib/lean/CryptoQUBO/RealRangeOptimum.olean.private": "a70db085ce0247b1c90bdd1e56cc1aa9d67db0d3ccd0b7495e30ca2180cd1a60",
+    ".lake/build/lib/lean/CryptoQUBO/RealRangeOptimum.olean.server": "6599fc8531a6917a82846c96e94e56ea827db55a5d403ff479d1fa080f073fd6",
+    "CryptoQUBO/Registers.lean": "f86e5398021e3faecac1ac55ca695f56655479e7239391a24ee3594d4f45bb97",
+    ".lake/build/lib/lean/CryptoQUBO/Registers.olean": "fd896f89188b5f3d1b8cd46a7eda2fd770919297a0da58838e806f54789ecc35",
+    ".lake/build/lib/lean/CryptoQUBO/Registers.olean.private": "19f36404a1231c22d1d40fe106ecea5023167cd978281ee63c938315c707aa56",
+    ".lake/build/lib/lean/CryptoQUBO/Registers.olean.server": "97ba7c914b5df21a86904d369373c65ce5e55e729b497e0e26b8398fdb34563f",
+    "CryptoQUBO/SignedGeneralClause.lean": "31be06e0f6f26654940c61f2035a0deb45bb1c2227e07b9d04f8c9ee153c1c83",
+    ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean": "e3435ba6f78d9adda83f89e7d2747ee578c6fca6e067a78a4a49f9d73ca4cfec",
+    ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.private": "b5a8adf6464f5ad7b21d6634707bf5bd040b9ea5de8b6f160e4448b6a52ffe97",
+    ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.server": "4af99b99c5fef13cf1164901ffdf0cce029b3e9e10aee4e6b3685a62c16d352f",
+    "CryptoQUBO/TernaryClassification.lean": "f5e08e8cb77612916994eb9e525d017a47963df1235345f8a7c9499bc4fecb7e",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean": "0c0b782796bd1301414e2114d153fcaefbb8f5d78b4f682eba7baa6a2d36c4b5",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean.private": "a26a1e27c8d0bd9856724a0ac1b5bb082c2b8a98a07ce96c5aceb5f073eb371a",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean.server": "ff70058a7ce07a25108e46faa43d3510867a62aa761ed2b8018fff79620882b9",
+    "CryptoQUBO/TernaryLowerBound.lean": "180f70f63ae492ed6ec7248493d84c26cff02b52fac2b30bac07666ac55afd4e",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean": "a58af8ee4b8fb3ee99582e33b0e9eab6d5f29c0be7dbb6ef0b5ebd2585fa79f9",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean.private": "d43b5730678f5706ad991d62b0fe038a166ef4a41f4bf1f9e8c329b8251f93fb",
+    ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean.server": "d5994e4ff53bd280a744dc74afe057aef0d67dc617f3fa8af2c0455813d4df77",
+    "CryptoQUBO/TowerFields.lean": "efe2df82bcc03808d2603e7efc96a44255442fd54c9032a4104bc78ec4e60551",
+    ".lake/build/lib/lean/CryptoQUBO/TowerFields.olean": "c6792e336dc2c733a55d544aa0d0140d7f67d4c57471045d07c15ad83f38d68b",
+    ".lake/build/lib/lean/CryptoQUBO/TowerFields.olean.private": "283ae2c1e7a6feef8fa45ee40826f19833a1536f9c69e00aea0ba6d2be7683e0",
+    ".lake/build/lib/lean/CryptoQUBO/TowerFields.olean.server": "f625bd2972d27da9f7678843457dcab7d4b74fcd3d820ef0222154626f572fe0",
+    "CryptoQUBO/XorOutput.lean": "e070e16df67c4b600197ecdd475b1f33426ed0ae9dd5a9b760adf8072bb74069",
+    ".lake/build/lib/lean/CryptoQUBO/XorOutput.olean": "b8c1a8e3824e0f05b0e23e368f02363b09340c305b28cdec357e037994845b74",
+    ".lake/build/lib/lean/CryptoQUBO/XorOutput.olean.private": "fbd639d5a0bc6bd19f86279ad8ce2f2e949ed68f88a3e6555358ef154404459a",
+    ".lake/build/lib/lean/CryptoQUBO/XorOutput.olean.server": "5848ef7cec65fdb7905bfd3fa3b92cf3901499c9911bd7245c3a2f86457c5581"
+  },
+  "pinned_tool_binaries": {
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "leanchecker-paranoid": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker-paranoid",
+      "sha256": "00034357f65aa93e49b710f7671960518459d91e052797532545adaae1275286"
+    },
+    "lean4lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean4lean",
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+    },
+    "con-leche": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/con-leche",
+      "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193"
+    },
+    "con-ron": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/con-ron",
+      "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+    }
+  },
+  "all_nine_package_revisions": [
+    {
+      "name": "mathlib",
+      "expected": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+      "actual": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+      "actual_exit": 0
+    },
+    {
+      "name": "plausible",
+      "expected": "afc2695efcb6855264d85a45632db1ddc56c8774",
+      "actual": "afc2695efcb6855264d85a45632db1ddc56c8774",
+      "actual_exit": 0
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+      "actual": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+      "actual_exit": 0
+    },
+    {
+      "name": "importGraph",
+      "expected": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+      "actual": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+      "actual_exit": 0
+    },
+    {
+      "name": "proofwidgets",
+      "expected": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+      "actual": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+      "actual_exit": 0
+    },
+    {
+      "name": "aesop",
+      "expected": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+      "actual": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+      "actual_exit": 0
+    },
+    {
+      "name": "Qq",
+      "expected": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+      "actual": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+      "actual_exit": 0
+    },
+    {
+      "name": "batteries",
+      "expected": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+      "actual": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+      "actual_exit": 0
+    },
+    {
+      "name": "Cli",
+      "expected": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+      "actual": "843844fa601dd56767b1eb22b7ada5b64d5e567a",
+      "actual_exit": 0
+    }
+  ],
+  "bounded_command_runner": {
+    "path": "scripts/linux_bounded_command.py",
+    "sha256": "0b01a87493ddffeaaeb818894e29d173030a1162a2b8851d7249ed9196bb0d12"
+  },
+  "private_lean_runner": {
+    "path": "scripts/linux_private_lean_export_v1.py",
+    "sha256": "5f8d1ea8bc1451cb678ba1bdfcac5c2c01d35bccd889681ff4ca91fb2c4553db"
+  },
+  "actual_outer_exits": [
+    1,
+    1,
+    0
+  ],
+  "failed_compiles": [
+    {
+      "source_sha256": "21aa0a22da67e57a5db65be68f09be012a19b25d4992fe47f0c34e1bbaafce03",
+      "actual_exit": 1,
+      "cause": "The shifted range equality and the dependent list lookup needed explicit transport."
+    },
+    {
+      "source_sha256": "82811abfc2eeac22c5228240498074dcc6c12da6ca13edbbbfb263d03bfa22ce",
+      "actual_exit": 1,
+      "cause": "The dependent getElem proof kept the map lookup opaque.",
+      "resolution": "Transport the bounded lookup through getElem? and read the range value by its checked index."
+    }
+  ],
+  "total_current_P18_independent_exact_matches": 3,
+  "remaining_current_independent_comparison_targets": [
+    "CryptoQUBO.current_pes_returned_sets_length",
+    "CryptoQUBO.current_pes_returned_sets_zero_width",
+    "CryptoQUBO.current_pes_returned_reconstructs_odd_root"
+  ],
+  "selected_final_paper_fresh_passed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "original_ids_closed": [],
+  "ledger_counts": {
+    "lean_verified": 6751,
+    "source_verified": 60,
+    "pending": 35,
+    "claim_disputed": 1
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "goal_status": "active",
+  "live_jobs": 0
+}

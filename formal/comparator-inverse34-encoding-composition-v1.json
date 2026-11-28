@@ -1,0 +1,41 @@
+{
+  "challenge_module": "PalomarInverse34EncodingCompositionChallenge",
+  "solution_module": "PalomarInverse34EncodingCompositionSolution",
+  "theorem_names": [
+    "CryptoQUBO.inverse34_flattened_trace_from_exact_constraints",
+    "CryptoQUBO.inverse34_encoded_trace_readouts",
+    "CryptoQUBO.inverse34_transport_encoding"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.Nonnegative",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.inputIndex",
+    "CryptoQUBO.auxIndex",
+    "CryptoQUBO.constraintFamilyAuxiliaryCount",
+    "CryptoQUBO.constraintFamilyTerms",
+    "CryptoQUBO.constraintFamilyQubo",
+    "CryptoQUBO.CompiledConstraint.polynomialData",
+    "CryptoQUBO.polynomialFamilyAuxiliaryCount",
+    "CryptoQUBO.polynomialFamilyTerms",
+    "CryptoQUBO.polynomialFamilyQubo",
+    "CryptoQUBO.aesCipherExternalCount",
+    "CryptoQUBO.aesCipherIntermediateCount",
+    "CryptoQUBO.aesCipherFlatLogicalWires",
+    "CryptoQUBO.aesCipherUnflattenLogical",
+    "CryptoQUBO.aesInverseCipherPolynomialData",
+    "CryptoQUBO.aesInverseCipherPolynomialFlatQubo",
+    "CryptoQUBO.inverse34SelectedForwardQuboWith",
+    "CryptoQUBO.inverse34SelectedLayoutQuboWith",
+    "CryptoQUBO.inverse34ProjectedTraceWith",
+    "CryptoQUBO.inverse34PackedEnergyWith"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

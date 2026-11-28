@@ -1,0 +1,233 @@
+{
+  "format": "cryptoqubo.prime-structural-cegar-ladder.v1",
+  "cache": "/home/morse/sat_qubo/sat_qubo/data/qubo_mod_n_eq_k.json",
+  "minimum_prime": 29,
+  "maximum_prime": 47,
+  "balanced_flip_half_sizes": [
+    3,
+    4,
+    5
+  ],
+  "structural_clause_batch": 32,
+  "jobs": 6,
+  "completed": [
+    {
+      "modulus": 29,
+      "left_basis": [
+        1,
+        1,
+        1,
+        4,
+        7,
+        14
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        4,
+        7,
+        14
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 284,
+      "clauses": 1886,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 211,
+        "balanced_coordinate_flip_h4": 861,
+        "balanced_coordinate_flip_h5": 738,
+        "cycle": 43,
+        "farkas": 16,
+        "subcube": 17
+      },
+      "structural_clauses": 1870,
+      "farkas_clauses": 16,
+      "structural_fraction_of_learned": 0.9915164369034994,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p29.json"
+    },
+    {
+      "modulus": 31,
+      "left_basis": [
+        1,
+        1,
+        1,
+        4,
+        8,
+        15
+      ],
+      "right_basis": [
+        1,
+        2,
+        2,
+        4,
+        6,
+        15
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 295,
+      "clauses": 4231,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 476,
+        "balanced_coordinate_flip_h4": 1483,
+        "balanced_coordinate_flip_h5": 2181,
+        "cycle": 89,
+        "subcube": 2
+      },
+      "structural_clauses": 4231,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p31.json"
+    },
+    {
+      "modulus": 37,
+      "left_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "right_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 210,
+      "clauses": 2507,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 394,
+        "balanced_coordinate_flip_h4": 1048,
+        "balanced_coordinate_flip_h5": 944,
+        "cycle": 90,
+        "farkas": 8,
+        "subcube": 23
+      },
+      "structural_clauses": 2499,
+      "farkas_clauses": 8,
+      "structural_fraction_of_learned": 0.9968089349820503,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p37.json"
+    },
+    {
+      "modulus": 41,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        19
+      ],
+      "right_basis": [
+        1,
+        1,
+        3,
+        5,
+        10,
+        21
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 135,
+      "clauses": 2556,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 582,
+        "balanced_coordinate_flip_h4": 1373,
+        "balanced_coordinate_flip_h5": 556,
+        "cycle": 37,
+        "farkas": 3,
+        "subcube": 5
+      },
+      "structural_clauses": 2553,
+      "farkas_clauses": 3,
+      "structural_fraction_of_learned": 0.9988262910798122,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p41.json"
+    },
+    {
+      "modulus": 43,
+      "left_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "right_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "variables": 14,
+      "status": "timeout",
+      "iterations": 107,
+      "clauses": 1967,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 318,
+        "balanced_coordinate_flip_h4": 1207,
+        "balanced_coordinate_flip_h5": 395,
+        "cycle": 47
+      },
+      "structural_clauses": 1967,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p43.json"
+    },
+    {
+      "modulus": 47,
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "variables": 14,
+      "status": "timeout",
+      "iterations": 88,
+      "clauses": 1607,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 357,
+        "balanced_coordinate_flip_h4": 1151,
+        "balanced_coordinate_flip_h5": 60,
+        "cycle": 39
+      },
+      "structural_clauses": 1607,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_batch32_20260803/p47.json"
+    }
+  ],
+  "status_counts": {
+    "timeout": 6
+  }
+}

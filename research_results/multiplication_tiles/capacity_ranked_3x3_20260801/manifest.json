@@ -1,0 +1,149 @@
+{
+  "relation": "ranked-multiplication-semantic-core-campaign",
+  "ranking": "research_results/multiplication_tiles/radix_mul3x3_capacity_rank_20260801.json",
+  "active_pairs": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "jobs": 8,
+  "completed": [
+    {
+      "name": "rank01-l1-1-1-4-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 19,
+      "iterations": 2,
+      "maximum_coefficient": 99
+    },
+    {
+      "name": "rank02-l1-1-1-4-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "core_unsat",
+      "active_fibers": 17,
+      "closure_fibers": 0,
+      "iterations": 4,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "rank03-l1-2-2-2-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 21,
+      "iterations": 6,
+      "maximum_coefficient": 92
+    },
+    {
+      "name": "rank04-l1-2-2-2-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 20,
+      "iterations": 2,
+      "maximum_coefficient": 3110
+    },
+    {
+      "name": "rank05-l1-1-2-3-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 19,
+      "iterations": 3,
+      "maximum_coefficient": 1154
+    },
+    {
+      "name": "rank06-l1-1-2-3-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 19,
+      "iterations": 6,
+      "maximum_coefficient": 131
+    },
+    {
+      "name": "rank07-l1-1-2-4-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 18,
+      "iterations": 5,
+      "maximum_coefficient": 258
+    },
+    {
+      "name": "rank08-l1-1-2-4-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 17,
+      "closure_fibers": 21,
+      "iterations": 3,
+      "maximum_coefficient": 470
+    }
+  ]
+}

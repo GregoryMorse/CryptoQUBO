@@ -1,0 +1,493 @@
+{
+  "format": "cryptoqubo.maxleading-prime-square-core-probe.v1",
+  "modulus": 29,
+  "input_width": 5,
+  "input_leading_ones": 1,
+  "input_family_size": 2,
+  "output_width": 5,
+  "output_bases_enumerated": 3066,
+  "output_enumeration_truncated": false,
+  "output_rank_limit": 32,
+  "pair_count": 16,
+  "auxiliary_bits": 0,
+  "active_inputs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "completed": [
+    {
+      "candidate": 0,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        12,
+        13,
+        16,
+        22,
+        24
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 16,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 172,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate000.json"
+    },
+    {
+      "candidate": 1,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        6,
+        7,
+        22,
+        25,
+        27
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 3,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 32,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate001.json"
+    },
+    {
+      "candidate": 2,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        5,
+        11,
+        22,
+        24,
+        25
+      ],
+      "returncode": 0,
+      "status": "core_unsat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": null,
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate002.json"
+    },
+    {
+      "candidate": 3,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        5,
+        7,
+        13,
+        16,
+        17
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 2,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 58,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate003.json"
+    },
+    {
+      "candidate": 4,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        4,
+        5,
+        7,
+        18,
+        24
+      ],
+      "returncode": 0,
+      "status": "core_unsat",
+      "iterations": 2,
+      "active_fibers": 12,
+      "closure_size": null,
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate004.json"
+    },
+    {
+      "candidate": 5,
+      "domain_score": [
+        1,
+        52,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        2,
+        4,
+        7,
+        22,
+        23
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 25,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate005.json"
+    },
+    {
+      "candidate": 6,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        9,
+        14,
+        16,
+        20,
+        28
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 25,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate006.json"
+    },
+    {
+      "candidate": 7,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        6,
+        10,
+        20,
+        23,
+        28
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 11,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 68,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate007.json"
+    },
+    {
+      "candidate": 8,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        4,
+        9,
+        23,
+        25,
+        26
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 33,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate008.json"
+    },
+    {
+      "candidate": 9,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        3,
+        4,
+        6,
+        20,
+        25
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 42,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate009.json"
+    },
+    {
+      "candidate": 10,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        1,
+        13,
+        21,
+        24,
+        28
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 6,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 452,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate010.json"
+    },
+    {
+      "candidate": 11,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        1,
+        9,
+        13,
+        15,
+        20
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 69,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate011.json"
+    },
+    {
+      "candidate": 12,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        1,
+        6,
+        9,
+        19,
+        23
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 20,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 118,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate012.json"
+    },
+    {
+      "candidate": 13,
+      "domain_score": [
+        1,
+        50,
+        -8
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        1,
+        5,
+        8,
+        16,
+        28
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 3,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 46,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate013.json"
+    },
+    {
+      "candidate": 14,
+      "domain_score": [
+        1,
+        48,
+        -4
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        14,
+        15,
+        20,
+        22,
+        25
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 9,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 63,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate014.json"
+    },
+    {
+      "candidate": 15,
+      "domain_score": [
+        1,
+        48,
+        -4
+      ],
+      "input_basis": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "output_basis": [
+        11,
+        14,
+        16,
+        22,
+        24
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_fibers": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 15,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_maxleading_i5_o5_20260803/candidate015.json"
+    }
+  ]
+}

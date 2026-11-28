@@ -1,0 +1,5 @@
+# Finite solver-free balanced-ternary unit leaves, aux=0 (generated)
+# Unit interfaces only; affine offsets are essential. NOT an all-width O(r) recurrence.
+n=9 k=1 Lo=7 L=(7, 3, 3) Ro=4 R=(7, 6, 6) vars=6 aux=0 max|Q|=2 nnz=9 L1=12 edges=3 maxdegree=1 maxh=0.0 maxJ=0.5 majority=0 status=finite-constructive source=solver-free:direct_power_three_affine_unit_product_qubo_q2(2)
+n=27 k=1 Lo=14 L=(2, 3, 3, 9, 9) Ro=5 R=(20, 12, 12, 18, 18, 18) vars=11 aux=0 max|Q|=2 nnz=21 L1=30 edges=11 maxdegree=4 maxh=0.0 maxJ=0.5 majority=1 status=finite-constructive source=solver-free:direct_power_three_affine_unit_product_qubo_q2(3)
+n=81 k=1 Lo=49 L=(79, 78, 78, 9, 9, 27, 27) Ro=62 R=(47, 12, 69, 18, 18, 54, 54, 63, 54, 27, 54, 54) vars=19 aux=0 max|Q|=2 nnz=52 L1=82 edges=35 maxdegree=8 maxh=0.0 maxJ=0.5 majority=5 status=finite-constructive source=solver-free:direct_power_three_affine_unit_product_qubo_q2(4)

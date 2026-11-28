@@ -1,0 +1,278 @@
+{
+  "format": "cryptoqubo.maxleading-complement-frontier.v1",
+  "modulus": 71,
+  "width": 8,
+  "leading_ones": 4,
+  "family_size": 10,
+  "completed": [
+    {
+      "candidate": 0,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        9,
+        18,
+        36
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 246,
+      "trade_clauses": 184,
+      "heuristic_clauses": 62,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 28,
+        "balanced_coordinate_flip_h4": 83,
+        "balanced_coordinate_flip_h5": 58,
+        "subcube": 7,
+        "two_cycle": 8
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate000.json"
+    },
+    {
+      "candidate": 1,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        8,
+        18,
+        36
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 358,
+      "trade_clauses": 317,
+      "heuristic_clauses": 41,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 44,
+        "balanced_coordinate_flip_h4": 137,
+        "balanced_coordinate_flip_h5": 127,
+        "subcube": 2,
+        "two_cycle": 7
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate001.json"
+    },
+    {
+      "candidate": 2,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        9,
+        17,
+        36
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 303,
+      "trade_clauses": 254,
+      "heuristic_clauses": 49,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 34,
+        "balanced_coordinate_flip_h4": 103,
+        "balanced_coordinate_flip_h5": 95,
+        "subcube": 11,
+        "two_cycle": 11
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate002.json"
+    },
+    {
+      "candidate": 3,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        9,
+        18,
+        35
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 343,
+      "trade_clauses": 303,
+      "heuristic_clauses": 40,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 34,
+        "balanced_coordinate_flip_h4": 125,
+        "balanced_coordinate_flip_h5": 128,
+        "subcube": 6,
+        "two_cycle": 10
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate003.json"
+    },
+    {
+      "candidate": 4,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        9,
+        19,
+        34
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 253,
+      "trade_clauses": 201,
+      "heuristic_clauses": 52,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 35,
+        "balanced_coordinate_flip_h4": 75,
+        "balanced_coordinate_flip_h5": 75,
+        "subcube": 5,
+        "two_cycle": 11
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate004.json"
+    },
+    {
+      "candidate": 5,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        16,
+        36
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 222,
+      "trade_clauses": 187,
+      "heuristic_clauses": 35,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 30,
+        "balanced_coordinate_flip_h4": 69,
+        "balanced_coordinate_flip_h5": 78,
+        "two_cycle": 10
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate005.json"
+    },
+    {
+      "candidate": 6,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        17,
+        35
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 198,
+      "trade_clauses": 141,
+      "heuristic_clauses": 57,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 20,
+        "balanced_coordinate_flip_h4": 47,
+        "balanced_coordinate_flip_h5": 60,
+        "subcube": 4,
+        "two_cycle": 10
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate006.json"
+    },
+    {
+      "candidate": 7,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        18,
+        34
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 288,
+      "trade_clauses": 253,
+      "heuristic_clauses": 35,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 32,
+        "balanced_coordinate_flip_h4": 88,
+        "balanced_coordinate_flip_h5": 119,
+        "subcube": 6,
+        "two_cycle": 8
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate007.json"
+    },
+    {
+      "candidate": 8,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        19,
+        33
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 299,
+      "trade_clauses": 259,
+      "heuristic_clauses": 40,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 23,
+        "balanced_coordinate_flip_h4": 100,
+        "balanced_coordinate_flip_h5": 116,
+        "subcube": 9,
+        "two_cycle": 11
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate008.json"
+    },
+    {
+      "candidate": 9,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        20,
+        32
+      ],
+      "returncode": 0,
+      "status": "timeout",
+      "iterations": 366,
+      "trade_clauses": 333,
+      "heuristic_clauses": 33,
+      "trade_kind_counts": {
+        "balanced_coordinate_flip_h3": 40,
+        "balanced_coordinate_flip_h4": 122,
+        "balanced_coordinate_flip_h5": 148,
+        "subcube": 14,
+        "two_cycle": 9
+      },
+      "maximum_absolute_coefficient": null,
+      "checkpoint": "research_results/fixed_modular_qubo/p71_maxleading_full_20260803/candidate009.json"
+    }
+  ]
+}

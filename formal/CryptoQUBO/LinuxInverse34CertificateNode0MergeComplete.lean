@@ -1,0 +1,16 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeData
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeLinks
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeProofPart7
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0MergeFull : xagSparseMergeFuel (optimizedInverse34CertificateNode1Sorted.length + optimizedInverse34CertificateNode32Sorted.length) optimizedInverse34CertificateNode1Sorted optimizedInverse34CertificateNode32Sorted = optimizedInverse34CertificateNode0Sorted := by
+  rw [optimizedInverse34CertificateNode0MergeLength, optimizedInverse34CertificateNode0MergeLeftWhole, optimizedInverse34CertificateNode0MergeRightWhole, optimizedInverse34CertificateNode0MergeSuffixProof0, ← optimizedInverse34CertificateNode0MergeOutputWhole]
+
+#print axioms optimizedInverse34CertificateNode0MergeFull
+end CryptoQUBO

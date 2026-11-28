@@ -1,0 +1,52 @@
+{
+  "relation": "modular-product-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/p79_growth_w8_20260803/step18-add31.json",
+  "source_closure": 31,
+  "candidates": 12,
+  "completed": [
+    {
+      "branch": 2,
+      "left": 34,
+      "gap": 63.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 32,
+      "closure_fibers": 32,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch02-add34.json"
+    },
+    {
+      "branch": 3,
+      "left": 19,
+      "gap": 67.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 32,
+      "closure_fibers": 32,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch03-add19.json"
+    },
+    {
+      "branch": 4,
+      "left": 74,
+      "gap": 69.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 32,
+      "closure_fibers": 32,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch04-add74.json"
+    },
+    {
+      "branch": 5,
+      "left": 16,
+      "gap": 77.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 32,
+      "closure_fibers": 32,
+      "iterations": 1,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch05-add16.json"
+    }
+  ]
+}

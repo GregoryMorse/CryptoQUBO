@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+# In-progress metadata; not a submission-readiness or proof-acceptance claim.
+version: v0.4
+project:
+  name: 'CryptoQUBO: mathematical formalization of two QUBO manuscripts'
+  description: 'Lean formalization of Boolean-to-QUBO encodings, compact modular-addition layouts, selected
+    AES constructions and hash/MaxSAT compositions. Accepted results include merged coefficient bounds
+    and positive diagonal attainment for the selected AES-128/192/256 generator. The local validation
+    also covers the older paper’s clause and circuit encodings, finite widths, covering constructions,
+    grouped MaxSAT and optimality claims. Protected validation remains pending.'
+  authors:
+  - name: Gregory Morse
+    github: GregoryMorse
+  responsible_maintainers:
+  - name: Gregory Morse
+    github: GregoryMorse
+  license: MIT
+  attribution_note: Paper authors are credited under sources and agent contributions under automation.
+    Gregory Morse directed the formalization and maintains this repository. The automation section records the Lean proof development by Codex.
+  license_evidence: The repository-root LICENSE retains the existing MIT copyright and permission notice.
+    The cited manuscripts and dependencies retain their own terms.
+sources:
+- title: On Optimal QUBO Encoding of Boolean Logic, (Max-)3-SAT and (Max-)k-SAT with Integer Programming
+  authors:
+  - Gregory Morse
+  - Tamás Kozsik
+  id: https://doi.org/10.1145/3631908.3631929
+  type: paper
+  relationship: adapts
+  author_endorsement: other
+  note: Formalizes the mathematical claims with documented corrections; published text remains immutable
+    and receives standalone errata. Author-directed session instructions are recorded; no separate signed
+    endorsement or human proof verification is asserted.
+  location: Source locators and exact corrections in sources/manifest.json, ledger.json and errata/publication-targets.json.
+- title: A compact QUBO encoding of computational logic formulae demonstrated on cryptography constructions
+  authors:
+  - Gregory Morse
+  - Tamás Kozsik
+  - Oskar Mencer
+  - Péter Rakyta
+  id: https://arxiv.org/abs/2409.07501v2
+  type: paper
+  relationship: adapts
+  author_endorsement: other
+  note: Source v2 is immutable evidence. Selected corrected text and source-to-proof crosswalks retain
+    exact domains, coefficient conventions and old/new formula distinctions. No endorsement by every coauthor
+    is asserted.
+  location: Current manuscript source locators in the delivery crosswalk and selected publication targets.
+classification:
+  arxiv:
+  - cs.LO
+  - cs.CR
+  msc2020:
+  - 03B35
+  - 90C20
+  - 94A60
+status:
+  scope: Both manuscripts mathematics and conceptual algorithms under plans/PAPER_SCOPE_20261116.md. Mathematical
+    generator/layout properties are proved once. Historical experimental observations receive documentary
+    provenance. Independent saved-output, fixture, solver-certificate and raw Python/AST/runtime verification
+    are excluded.
+  main_results:
+  - declaration: CryptoQUBO.hash_compact_addition_contract
+    file: CryptoQUBO/HashCompactAdditionContract.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    comparator_config: comparator-p11-v2.json
+  - declaration: CryptoQUBO.hash_four_input_32_six_contract
+    file: CryptoQUBO/HashCompactAdditionContract.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    comparator_config: comparator-p11-v2.json
+  - declaration: CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer
+    file: CryptoQUBO/AesGenericLayerCipherBounds.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    scope_note: Exact diagonal maximum for all three AES key sizes. The V3 Solution passed six native
+      kernels and strict independent comparison. Its exact canonical counterpart passed scoped stock fresh.
+  - declaration: CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer
+    file: CryptoQUBO/AesGenericLayerCipherBounds.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    scope_note: Exact doubled symmetric maximum for all three AES key sizes. The V3 Solution passed six
+      native kernels and strict independent comparison. Its exact canonical counterpart passed scoped stock fresh.
+  - declaration: CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer
+    file: CryptoQUBO/AesGenericLayerCipherBounds.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    scope_note: Exact combined coefficient contract for all three AES key sizes. The V3 Solution passed six
+      native kernels and strict independent comparison. Its exact canonical counterpart passed scoped stock fresh.
+  - declaration: CryptoQUBO.older_all_arity_bounded_coefficient_family
+    file: CryptoQUBO/OlderCoefficientGrowthScope.lean
+    sorry_count: 0
+    axioms:
+    - Quot.sound
+    - propext
+    comparator_config: comparator-p23-v1.json
+  - declaration: CryptoQUBO.olderRequiredCaption_full_original_source_scope_corrected_v2
+    file: CryptoQUBO/OlderRequiredCaptionSource.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    scope_note: The exact corrected caption contract passed scoped stock fresh. The independent component map
+      covers all 47 clauses and preserves its evidence scope.
+  main_results_note: Seven representative checked results; this is not an exhaustive paper or independent-submission
+    claim. The ten P20 public numerical theorem headers are mapped in plans/P20_FULL_NUMERICAL_THEOREM_DELIVERY_20261117_v3.json.
+    Admission/axiom claims are bound to exact owner receipts, not inferred from a whole-worktree scan.
+  completion: in-progress
+  known_gaps:
+  - Protected validation of the 62 older selections through 57 direct and five composed placements.
+  - Protected validation of the selected P07 inverse-cipher, P13 circuit and P20 coefficient placements,
+    including the exact principal hypotheses and construction matches.
+  - Confirmed human formalization authors and responsible maintainers, an authorized public commit,
+    GitHub validation at that commit, and protected Palomar results bound to it.
+  historical_accounting: Both ledgers preserve excluded unfinished work; pending-row totals are not a
+    completion gate.
+  existing_independent_fragment_note: P11/P22/P23 and listed P21 fragments are source-bound in the delivery
+    crosswalk; their exact scopes are preserved. The final manifest is not yet a complete independent
+    proof of both papers.
+  statement_manifest_note: All 247 active selected mathematical statements have local stock fresh coverage,
+    including all 62 older closeouts. The result binds the exact source headers and actual guarded terminals.
+    The manifest also retains supporting entries and explicit evidence limits. Public-snapshot validation
+    and integrated Palomar delivery remain open.
+  older_paper_delivery: The 26 local Comparator configurations cover 62 older selections through
+    57 direct capped comparisons and five exact compositions. The composed placements cover signed
+    covering, auxiliary and total binary circuit counts, and assertion reconstruction and encoding.
+    Their Solutions establish the full original types with the exact construction and all hypotheses.
+    Protected acceptance is pending. See reports/a01-2402-older-validation-package-v1.json.
+  P07_inverse34_nonnegativity_composition: Three cap-compliant local entries check the selected forward
+    and inverse byte formulas and the full inverse-cipher layout. The layout Solution applies the exact
+    byte nonnegativity proofs, proves equality of the auxiliary counts and of the dependent QUBO values,
+    and supplies the original unconditional theorem for all three AES key sizes.
+  P20_numerical_delivery: Ten exact full theorem targets are supplied by the existing checked V3 Solution.
+    All ten passed strict independent comparisons and have six-kernel Solution coverage. Their exact
+    canonical counterparts passed scoped stock fresh. The export retains one nonfatal NanoDa axiom-printer
+    diagnostic and zero typechecker errors. Compact V4 successes and failures remain recorded at their
+    original scopes.
+  P20_logical_diagonal_standalone: The exact 187,388 bound for AES-128, AES-192 and AES-256 passed local
+    strict Comparator, Lean and NanoDa checks with a standalone Challenge of 998 lines. The allowed-axiom
+    audit passed. The capped P20 principal packet compares four exact propositions on the concrete
+    generator, including the combined metric contract with upper-pair bound 442,614. The existing
+    unconditional Solution proofs and the distinct P07 metric route retain their checks.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex interactive TUI with native Goal continuation
+    tool_setup: Pinned Lean 4.35.0-rc3 and all nine package revisions; standard owning Lean kernel, exact
+      type/axiom checks and scoped accepted-dependency evidence. Independent kernel and Comparator evidence
+      is recorded per fragment; not every required final statement has completed independent coverage.
+      Four Lean threads maximum, one heavy job, 6GB proofjobs and 8GB aggregate.
+    prompting_notes: Author-directed full two-paper mathematical goal, source correspondence and minimal
+      errata. Explicit author corrections exclude generated research artifact and runtime side projects;
+      acceptance gates and unfinished evidence are preserved.
+  notes: Model/cost attribution across all historical phases is not exhaustively established. No human
+    authorship, expert review, autonomous publishing or registry registration is inferred from agent execution.
+fidelity:
+  divergences: Corrections and exact old/new scopes are recorded in errata/publication-targets.json and
+    mathematical crosswalks. Selected AES is basis4 key for 128/192, basis0 including extra SubWord for
+    256, inverse34 rounds. Shared coefficients add before bounds. Diagonal maximum234808 and doubled-symmetric
+    maximum469616 include positive attainment; sorted-pair442614 is an upper bound, not claimed attained.
+    Historical optimality/empirical observations are not promoted to unrestricted optima. Literal research-output/runtime
+    certification is outside the author-approved paper scope.
+review:
+  status: unchecked
+  reviewers: []
+  notes: The final whole-paper submission has not received recorded expert or registry review. Scoped
+    agent source reviews and actual mechanical receipts exist; these do not constitute human endorsement,
+    public-commit CI, registry acceptance or full-paper completion.
+alignment:
+  older_validation_package: reports/a01-2402-older-validation-package-v1.json
+  principal_delivery_projection: reports/a01-2412-principal-delivery-projection-v1.json
+  P20_principal_claims: reports/a01-2407-p20-principal-claims-v1.json
+  P07_integer_and_real_readouts: reports/A01_P07_UNCONDITIONAL_READOUTS_KERNELS_v1.md
+  hash_preimage_delivery: docs/P09_HASH_PREIMAGE_DELIVERY.md
+  namespace: CryptoQUBO
+  controlling_scope: plans/PAPER_SCOPE_20261116.md
+  completion_view: plans/PAPER_COMPLETION_SCOPE.json
+  selected_publication_targets: errata/publication-targets.json
+  required_statement_delivery_manifest: plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json
+  P20_numerical_theorem_delivery: plans/P20_FULL_NUMERICAL_THEOREM_DELIVERY_20261117_v3.json
+  P20_mathematical_account: docs/P20_NUMERICAL_DELIVERY.md
+  P07_inverse34_nonnegativity_composition: reports/a01-2389-p07-inverse34-nonnegative-composition-v1.json
+acknowledgements: Uses Lean and Mathlib with their pinned dependencies and independent checker tooling.
+  Bibliographic source authorship is separate from formalization authorship.

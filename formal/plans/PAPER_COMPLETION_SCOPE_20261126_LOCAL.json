@@ -1,0 +1,50 @@
+{
+  "schema": "paper-mathematics-completion-scope/v1",
+  "date": "2026-11-26",
+  "controlling_policy": "plans/CURRENT_PAPER_LOCAL_CLOSURE_20261126.md",
+  "supersedes_conflicting_historical_mandatory_flags": true,
+  "required": {
+    "both_papers_mathematical_claims_and_conceptual_algorithms": true,
+    "manuscript_pseudocode_to_Lean_correspondence": true,
+    "claimed_semantics_witnesses_objectives_counts_and_bounds": true,
+    "claimed_mathematical_optimality_at_stated_domain": true,
+    "old_new_formula_semantics_and_corrected_errata": true,
+    "empirical_results_documented_honestly": true,
+    "required_math_proof_kernel_axiom_and_dependency_checks": true,
+    "matching_principal_statement_local_machine_verification": true
+  },
+  "excluded_from_this_goal": {
+    "independent_generated_research_artifact_verification": true,
+    "large_exported_certificate_verification": true,
+    "per_fixture_or_per_file_proof_completion": true,
+    "raw_Python_AST_CPython_runtime_refinement": true,
+    "new_optional_artifact_or_runtime_side_projects": true,
+    "paper_table_or_exact_artifact_exception_allowed": false,
+    "CI_verification": true,
+    "human_verification": true,
+    "public_registration_or_release_gates": true
+  },
+  "method": "Prove the mathematical encoder/generator and its output properties compositionally; instantiate its theorem instead of proving each saved research output. Small mathematical gadget formulas do not authorize giant export audits.",
+  "historical_mapping_overrides": {
+    "IMPL-W15": "Independent exported-file/fixture/parser certification is excluded. Mathematical convention and generator metric claims remain required through their algorithm-level paper outcomes; preserve the historical row and status.",
+    "IMPL-W16": "Literal Python/AST/runtime refinement is excluded; preserve the historical row, accepted support and WIP.",
+    "P19": "Preserve the finite MD5 artifact proof as support; independent artifact verification is not required. Documentary provenance remains; genuine generator metric claims are proved at algorithm level.",
+    "P20": "Retire the historical requirement to match and certify each saved matrix/certificate. Mathematical construction metrics remain required at algorithm/layout level; historical experimental statistics/comparisons receive honest documentary treatment.",
+    "D04": "Documentary provenance and coefficient-convention correspondence only; do not expand or certify saved research files.",
+    "SHARED-W09_P21": "Actual mathematical lower bounds, optima and enumeration coverage remain required at their stated scope. Do not require a separate large exported search certificate; use mathematical proofs and accepted results. Best-known observations are not universal optimum theorems."
+  },
+  "accounting": {
+    "preserve_historical_rows_evidence_and_statuses": true,
+    "do_not_mark_excluded_work_lean_verified": true,
+    "all_historical_pending_rows_zero_is_completion_gate": false,
+    "all_required_mathematical_claims_resolved_is_completion_gate": true,
+    "raw_ledger_counts_are_not_a_completion_percentage": true,
+    "historical_mapping_reference": "plans/PAPER_SCOPE_CLOSURE_20261109_v2.json",
+    "historical_round_plans_are_not_active_proof_or_turn_gates": true
+  },
+  "validation_boundary": "Verify required local exact statements, kernel, allowed axioms and actual imported dependencies. Reuse matching independent machine results. Public release and registry acceptance are tracked separately.",
+  "goal_status": "active",
+  "new_review_round_authorized_by_this_file": false,
+  "new_worker_watcher_or_automatic_retrieval_authorized": false,
+  "skipped_validation_is_passed": false
+}

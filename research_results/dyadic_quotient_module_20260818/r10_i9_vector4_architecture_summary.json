@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.dyadic-residual-vector4-architecture-summary.v1",
+  "residual_truth_code": 18355727491569205888,
+  "scalar4_complement_canonical_functions_tested": 32768,
+  "scalar4_zero_auxiliary_quadratic_cells": 45,
+  "scalar4_composed_distinct_coordinates": 1480,
+  "scalar4_new_coordinates_beyond_prior_scalar_closure": 0,
+  "vector4x2_restricted_maps_tested": 1473570,
+  "vector4x2_quadratic_cells": 6035,
+  "vector4x2_genuinely_multi_output_cells": 5000,
+  "structural_four_state_windows": 1001,
+  "rank_0_through_32_separator_evaluations": 10565,
+  "rank_33_through_35_separator_evaluations": 209111,
+  "rank_36_through_46_separator_evaluations": 3269438,
+  "total_separator_evaluations": 3489114,
+  "feasible_closures": 0,
+  "conclusion": "No 27-variable residual closure occurs by composing any cataloged restricted 4-input/2-output cell with any four-state window.",
+  "scope_limit": "The vector catalog is complete only for 4-input/2-output cells with at least one independently zero-auxiliary quadratic scalar projection. Separator infeasibility is recorded from the exhaustive HiGHS LP census; independently checkable rational Farkas certificates were not emitted for every negative."
+}

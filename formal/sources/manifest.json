@@ -1,0 +1,33 @@
+{
+  "CURRENT": {
+    "doi": "10.48550/arXiv.2409.07501",
+    "version": "2409.07501v2",
+    "url": "https://arxiv.org/html/2409.07501v2",
+    "sha256": "1dba1f6f7c05c84e6c267d04fa469b5bed9b9f03c53726737be7a92e856fe423"
+  },
+  "OLD": {
+    "doi": "10.1145/3631908.3631929",
+    "source": "D:/OneDrive/documents/projects/elte/sat_qubo/icacs2023-21/source",
+    "files": [
+      {
+        "file": "booleanquboencoding.tex",
+        "sha256": "b78d5e4fc68433bca2332558221e7bc6b9b8e4fcc70a2e56778efe54e133881b"
+      },
+      {
+        "file": "biblio.bib",
+        "sha256": "689e49a68a873dfaf9e0f5fca3eb9f7c11d6eaaf53184b8b7913e2c8b6c347ec"
+      },
+      {
+        "file": "booleanquboencoding.aux",
+        "sha256": "4e80191eba613220fda07aec973118832cb646b138232d9d89990c3a15ac47f3"
+      },
+      {
+        "file": "booleanquboencoding.bbl",
+        "sha256": "0e17951bb40bee1eb6d650464bce3fa46d5c430d9a1993edd21527f8dc7902b2"
+      }
+    ],
+    "pdf_sha256": "5c483dbf4ebac9e71f8f0e4204160bb3360fc75e7d354bc39a5f6bfe5678a75d"
+  },
+  "old_repository": "excluded",
+  "lean_release": "leanprover/lean4:v4.35.0-rc3"
+}

@@ -1,0 +1,50 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "python3",
+    "-B",
+    "scripts/linux_private_lean.py",
+    "--artifact-path",
+    ".lake/planning/a01-p13-forward29-stock-v1/lib",
+    "leanchecker",
+    "--fresh",
+    "--verbose",
+    "CryptoQUBO.PaperForward29ByteEncoding"
+  ],
+  "started_utc": "2026-11-18T16:03:02.943137+00:00",
+  "resource_policy": {
+    "hard_job_commit_bytes": 5999996928,
+    "hard_aggregate_commit_bytes": 8000000000,
+    "proofjobs_commit_bytes": 5999996928,
+    "scope": "inherited cgroup and all descendants combined",
+    "cgroup_path": "/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-47fed937.scope/proofjobs",
+    "proofjobs_path": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-47fed937.scope/proofjobs",
+    "aggregate_path": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-47fed937.scope",
+    "limit_file": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-47fed937.scope/proofjobs/memory.max",
+    "aggregate_limit_file": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-47fed937.scope/memory.max",
+    "swap_disabled": true,
+    "group_oom_kill": true,
+    "enforcement": "kernel cgroup v2 memory.max"
+  },
+  "soft_tool_bytes": 5400000000,
+  "seconds_limit": 540.0,
+  "actual_exit": 0,
+  "live_job": false,
+  "public_credit": false,
+  "sampled_tool_bytes_max": 3149131776,
+  "kernel_events_before": "low 0\nhigh 20612225\nmax 69636\noom 2\noom_kill 4\noom_group_kill 2\n",
+  "kernel_peak_before": 5999996928,
+  "config_sha256": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "pid": 4,
+  "kernel_memory_stat_at_sampled_peak": "anon 1826021376\nfile 1222774784\nkernel 82698240\nkernel_stack 131072\npagetables 47198208\nsec_pagetables 0\npercpu 16640\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 1048408064\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 1484783616\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 1842413568\ninactive_file 621002752\nactive_file 601747456\nunevictable 0\nslab_reclaimable 26488376\nslab_unreclaimable 6634000\nslab 33122376\nworkingset_refault_anon 0\nworkingset_refault_file 60496895\nworkingset_activate_anon 0\nworkingset_activate_file 14916558\nworkingset_restore_anon 0\nworkingset_restore_file 8384428\nworkingset_nodereclaim 1335739\npgscan 154846745\npgsteal 146939022\npgscan_kswapd 0\npgscan_direct 154846745\npgscan_khugepaged 0\npgsteal_kswapd 0\npgsteal_direct 146939022\npgsteal_khugepaged 0\npgfault 1519498196\npgmajfault 4178528\npgrefill 840314110\npgactivate 2553786\npgdeactivate 0\npglazyfree 34150\npglazyfreed 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 3939984\nthp_collapse_alloc 100\nthp_swpout 0\nthp_swpout_fallback 0\n",
+  "elapsed_seconds": 313.0135026667267,
+  "finished_utc": "2026-11-18T16:08:15.957563+00:00",
+  "kernel_events_after": "low 0\nhigh 20612225\nmax 69636\noom 2\noom_kill 4\noom_group_kill 2\n",
+  "kernel_peak_after": 5999996928,
+  "log_sha256": "d5375070ffd691dacbad7bf2a5c752888e83fa45a57b44106fb03592e6e654e1"
+}

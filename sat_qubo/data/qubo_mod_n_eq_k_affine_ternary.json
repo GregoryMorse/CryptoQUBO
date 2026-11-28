@@ -1,0 +1,1582 @@
+{
+  "format": "cryptoqubo.affine-ternary-unit-cache.v1",
+  "semantics": "X=Lo+L.bits, Y=Ro+R.bits mod n; unit-target relation only. Retarget BOTH Ro and R by k.",
+  "coefficient_order": "all left/right linears, lexicographic quadratic pairs, constant LAST",
+  "scope": "finite powers3**2,3**3,3**4; zero auxiliaries; literal maxQ<=2",
+  "optimality_warning": "These low-coefficient alternatives do not replace smaller variable-first main incumbents",
+  "entries": [
+    {
+      "status": "sat",
+      "mode": "product",
+      "modulus": 9,
+      "target": 1,
+      "left_offset": 7,
+      "left_basis": [
+        7,
+        3,
+        3
+      ],
+      "right_offset": 4,
+      "right_basis": [
+        7,
+        6,
+        6
+      ],
+      "variables": 6,
+      "existing_variables": 6,
+      "auxiliary_bits": 0,
+      "coefficients": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "max_abs_coefficient": 2,
+      "nonzero_coefficients": 9,
+      "coefficient_l1": 12,
+      "majority_gates": [],
+      "construction": "finite balanced-ternary inverse series; equality/majority cells plus exact Boolean gauge",
+      "uniform_linear_recurrence_proved": false,
+      "global_variable_minimality_proved": false,
+      "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(2)",
+      "physical_Ising_ranges_and_graph_unchanged_by_gauge": true,
+      "adapter_ready_alternative": {
+        "status": "sat",
+        "mode": "product",
+        "modulus": 9,
+        "target": 1,
+        "left_offset": 7,
+        "left_basis": [
+          7,
+          3,
+          3
+        ],
+        "right_offset": 4,
+        "right_basis": [
+          7,
+          6,
+          6
+        ],
+        "variables": 6,
+        "existing_variables": 6,
+        "auxiliary_bits": 0,
+        "coefficients": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_coefficient": 2,
+        "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(2,wrapper_ready=True)",
+        "uniform_linear_recurrence_proved": false
+      },
+      "verification": {
+        "status": "verified",
+        "minimum_energy": 0,
+        "minimum_invalid_energy": 1,
+        "covered_semantics": 6,
+        "missing_semantics": 0,
+        "zero_states": 8,
+        "all_zero_words": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63
+        ],
+        "witnesses": [
+          [
+            [
+              1,
+              1
+            ],
+            18
+          ],
+          [
+            [
+              2,
+              5
+            ],
+            63
+          ],
+          [
+            [
+              4,
+              7
+            ],
+            54
+          ],
+          [
+            [
+              5,
+              2
+            ],
+            9
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            0
+          ],
+          [
+            [
+              8,
+              8
+            ],
+            27
+          ]
+        ],
+        "assignments": 64
+      },
+      "logical_Ising_metrics": {
+        "max_abs_h": 0.0,
+        "max_abs_J": 0.5,
+        "interaction_edges": 3,
+        "maximum_degree": 1
+      }
+    },
+    {
+      "status": "sat",
+      "mode": "product",
+      "modulus": 27,
+      "target": 1,
+      "left_offset": 14,
+      "left_basis": [
+        2,
+        3,
+        3,
+        9,
+        9
+      ],
+      "right_offset": 5,
+      "right_basis": [
+        20,
+        12,
+        12,
+        18,
+        18,
+        18
+      ],
+      "variables": 11,
+      "existing_variables": 11,
+      "auxiliary_bits": 0,
+      "coefficients": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "max_abs_coefficient": 2,
+      "nonzero_coefficients": 21,
+      "coefficient_l1": 30,
+      "majority_gates": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "construction": "finite balanced-ternary inverse series; equality/majority cells plus exact Boolean gauge",
+      "uniform_linear_recurrence_proved": false,
+      "global_variable_minimality_proved": false,
+      "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(3)",
+      "physical_Ising_ranges_and_graph_unchanged_by_gauge": true,
+      "adapter_ready_alternative": {
+        "status": "sat",
+        "mode": "product",
+        "modulus": 27,
+        "target": 1,
+        "left_offset": 14,
+        "left_basis": [
+          2,
+          3,
+          3,
+          9,
+          9
+        ],
+        "right_offset": 17,
+        "right_basis": [
+          20,
+          12,
+          15,
+          18,
+          18,
+          18
+        ],
+        "variables": 11,
+        "existing_variables": 11,
+        "auxiliary_bits": 0,
+        "coefficients": [
+          1,
+          0,
+          2,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "max_abs_coefficient": 2,
+        "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(3,wrapper_ready=True)",
+        "uniform_linear_recurrence_proved": false
+      },
+      "verification": {
+        "status": "verified",
+        "minimum_energy": 0,
+        "minimum_invalid_energy": 1,
+        "covered_semantics": 18,
+        "missing_semantics": 0,
+        "zero_states": 32,
+        "all_zero_words": [
+          101,
+          163,
+          192,
+          225,
+          365,
+          427,
+          456,
+          489,
+          629,
+          691,
+          720,
+          753,
+          893,
+          955,
+          984,
+          1017,
+          1030,
+          1063,
+          1092,
+          1154,
+          1294,
+          1327,
+          1356,
+          1418,
+          1558,
+          1591,
+          1620,
+          1682,
+          1822,
+          1855,
+          1884,
+          1946
+        ],
+        "witnesses": [
+          [
+            [
+              1,
+              1
+            ],
+            365
+          ],
+          [
+            [
+              2,
+              14
+            ],
+            1294
+          ],
+          [
+            [
+              4,
+              7
+            ],
+            1327
+          ],
+          [
+            [
+              5,
+              11
+            ],
+            984
+          ],
+          [
+            [
+              7,
+              4
+            ],
+            1017
+          ],
+          [
+            [
+              8,
+              17
+            ],
+            1884
+          ],
+          [
+            [
+              10,
+              19
+            ],
+            893
+          ],
+          [
+            [
+              11,
+              5
+            ],
+            1822
+          ],
+          [
+            [
+              13,
+              25
+            ],
+            1855
+          ],
+          [
+            [
+              14,
+              2
+            ],
+            192
+          ],
+          [
+            [
+              16,
+              22
+            ],
+            225
+          ],
+          [
+            [
+              17,
+              8
+            ],
+            1092
+          ],
+          [
+            [
+              19,
+              10
+            ],
+            101
+          ],
+          [
+            [
+              20,
+              23
+            ],
+            1030
+          ],
+          [
+            [
+              22,
+              16
+            ],
+            1063
+          ],
+          [
+            [
+              23,
+              20
+            ],
+            456
+          ],
+          [
+            [
+              25,
+              13
+            ],
+            489
+          ],
+          [
+            [
+              26,
+              26
+            ],
+            1356
+          ]
+        ],
+        "assignments": 2048
+      },
+      "logical_Ising_metrics": {
+        "max_abs_h": 0.0,
+        "max_abs_J": 0.5,
+        "interaction_edges": 11,
+        "maximum_degree": 4
+      }
+    },
+    {
+      "status": "sat",
+      "mode": "product",
+      "modulus": 81,
+      "target": 1,
+      "left_offset": 49,
+      "left_basis": [
+        79,
+        78,
+        78,
+        9,
+        9,
+        27,
+        27
+      ],
+      "right_offset": 62,
+      "right_basis": [
+        47,
+        12,
+        69,
+        18,
+        18,
+        54,
+        54,
+        63,
+        54,
+        27,
+        54,
+        54
+      ],
+      "variables": 19,
+      "existing_variables": 19,
+      "auxiliary_bits": 0,
+      "coefficients": [
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -2,
+        -2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        -2,
+        0,
+        0,
+        -2,
+        1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        2,
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "max_abs_coefficient": 2,
+      "nonzero_coefficients": 52,
+      "coefficient_l1": 82,
+      "majority_gates": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ]
+      ],
+      "construction": "finite balanced-ternary inverse series; equality/majority cells plus exact Boolean gauge",
+      "uniform_linear_recurrence_proved": false,
+      "global_variable_minimality_proved": false,
+      "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(4)",
+      "physical_Ising_ranges_and_graph_unchanged_by_gauge": true,
+      "adapter_ready_alternative": {
+        "status": "sat",
+        "mode": "product",
+        "modulus": 81,
+        "target": 1,
+        "left_offset": 49,
+        "left_basis": [
+          79,
+          78,
+          78,
+          9,
+          9,
+          27,
+          27
+        ],
+        "right_offset": 23,
+        "right_basis": [
+          47,
+          12,
+          12,
+          18,
+          18,
+          54,
+          54,
+          63,
+          54,
+          27,
+          27,
+          54
+        ],
+        "variables": 19,
+        "existing_variables": 19,
+        "auxiliary_bits": 0,
+        "coefficients": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -2,
+          -2,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          -2,
+          0,
+          0,
+          -2,
+          1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          -2,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "max_abs_coefficient": 2,
+        "source": "solver-free:direct_power_three_affine_unit_product_qubo_q2(4,wrapper_ready=True)",
+        "uniform_linear_recurrence_proved": false
+      },
+      "verification": {
+        "status": "verified",
+        "minimum_energy": 0,
+        "minimum_invalid_energy": 1,
+        "covered_semantics": 54,
+        "missing_semantics": 0,
+        "zero_states": 128,
+        "all_zero_words": [
+          18580,
+          22708,
+          26836,
+          30964,
+          32773,
+          36901,
+          41029,
+          45157,
+          52380,
+          56508,
+          60636,
+          64764,
+          66176,
+          70304,
+          74432,
+          78560,
+          82052,
+          82183,
+          82310,
+          82818,
+          83342,
+          84374,
+          85406,
+          86180,
+          86311,
+          86438,
+          86946,
+          87470,
+          88502,
+          89534,
+          90308,
+          90439,
+          90566,
+          91074,
+          91598,
+          92630,
+          93662,
+          94436,
+          94567,
+          94694,
+          95202,
+          95726,
+          96758,
+          97790,
+          115852,
+          119980,
+          124108,
+          128236,
+          164877,
+          169005,
+          173133,
+          177261,
+          214922,
+          219050,
+          223178,
+          227306,
+          231048,
+          235176,
+          239304,
+          243432,
+          247055,
+          251183,
+          255311,
+          259439,
+          264848,
+          268976,
+          273104,
+          277232,
+          280855,
+          284983,
+          289111,
+          293239,
+          296981,
+          301109,
+          305237,
+          309365,
+          347026,
+          351154,
+          355282,
+          359410,
+          396051,
+          400179,
+          404307,
+          408435,
+          426497,
+          427529,
+          428561,
+          429085,
+          429593,
+          429720,
+          429851,
+          430625,
+          431657,
+          432689,
+          433213,
+          433721,
+          433848,
+          433979,
+          434753,
+          435785,
+          436817,
+          437341,
+          437849,
+          437976,
+          438107,
+          438881,
+          439913,
+          440945,
+          441469,
+          441977,
+          442104,
+          442235,
+          445727,
+          449855,
+          453983,
+          458111,
+          459523,
+          463651,
+          467779,
+          471907,
+          479130,
+          483258,
+          487386,
+          491514,
+          493323,
+          497451,
+          501579,
+          505707
+        ],
+        "witnesses": [
+          [
+            [
+              1,
+              1
+            ],
+            22708
+          ],
+          [
+            [
+              2,
+              41
+            ],
+            431657
+          ],
+          [
+            [
+              4,
+              61
+            ],
+            235176
+          ],
+          [
+            [
+              5,
+              65
+            ],
+            449855
+          ],
+          [
+            [
+              7,
+              58
+            ],
+            89534
+          ],
+          [
+            [
+              8,
+              71
+            ],
+            433213
+          ],
+          [
+            [
+              10,
+              73
+            ],
+            56508
+          ],
+          [
+            [
+              11,
+              59
+            ],
+            433721
+          ],
+          [
+            [
+              13,
+              25
+            ],
+            433848
+          ],
+          [
+            [
+              14,
+              29
+            ],
+            94567
+          ],
+          [
+            [
+              16,
+              76
+            ],
+            94694
+          ],
+          [
+            [
+              17,
+              62
+            ],
+            45157
+          ],
+          [
+            [
+              19,
+              64
+            ],
+            94436
+          ],
+          [
+            [
+              20,
+              77
+            ],
+            438881
+          ],
+          [
+            [
+              22,
+              70
+            ],
+            78560
+          ],
+          [
+            [
+              23,
+              74
+            ],
+            259439
+          ],
+          [
+            [
+              25,
+              13
+            ],
+            95726
+          ],
+          [
+            [
+              26,
+              53
+            ],
+            177261
+          ],
+          [
+            [
+              28,
+              55
+            ],
+            30964
+          ],
+          [
+            [
+              29,
+              14
+            ],
+            439913
+          ],
+          [
+            [
+              31,
+              34
+            ],
+            243432
+          ],
+          [
+            [
+              32,
+              38
+            ],
+            458111
+          ],
+          [
+            [
+              34,
+              31
+            ],
+            97790
+          ],
+          [
+            [
+              35,
+              44
+            ],
+            441469
+          ],
+          [
+            [
+              37,
+              46
+            ],
+            64764
+          ],
+          [
+            [
+              38,
+              32
+            ],
+            441977
+          ],
+          [
+            [
+              40,
+              79
+            ],
+            442104
+          ],
+          [
+            [
+              41,
+              2
+            ],
+            82183
+          ],
+          [
+            [
+              43,
+              49
+            ],
+            82310
+          ],
+          [
+            [
+              44,
+              35
+            ],
+            32773
+          ],
+          [
+            [
+              46,
+              37
+            ],
+            82052
+          ],
+          [
+            [
+              47,
+              50
+            ],
+            426497
+          ],
+          [
+            [
+              49,
+              43
+            ],
+            66176
+          ],
+          [
+            [
+              50,
+              47
+            ],
+            247055
+          ],
+          [
+            [
+              52,
+              67
+            ],
+            83342
+          ],
+          [
+            [
+              53,
+              26
+            ],
+            164877
+          ],
+          [
+            [
+              55,
+              28
+            ],
+            18580
+          ],
+          [
+            [
+              56,
+              68
+            ],
+            427529
+          ],
+          [
+            [
+              58,
+              7
+            ],
+            231048
+          ],
+          [
+            [
+              59,
+              11
+            ],
+            445727
+          ],
+          [
+            [
+              61,
+              4
+            ],
+            85406
+          ],
+          [
+            [
+              62,
+              17
+            ],
+            429085
+          ],
+          [
+            [
+              64,
+              19
+            ],
+            52380
+          ],
+          [
+            [
+              65,
+              5
+            ],
+            429593
+          ],
+          [
+            [
+              67,
+              52
+            ],
+            429720
+          ],
+          [
+            [
+              68,
+              56
+            ],
+            86311
+          ],
+          [
+            [
+              70,
+              22
+            ],
+            86438
+          ],
+          [
+            [
+              71,
+              8
+            ],
+            36901
+          ],
+          [
+            [
+              73,
+              10
+            ],
+            86180
+          ],
+          [
+            [
+              74,
+              23
+            ],
+            430625
+          ],
+          [
+            [
+              76,
+              16
+            ],
+            70304
+          ],
+          [
+            [
+              77,
+              20
+            ],
+            251183
+          ],
+          [
+            [
+              79,
+              40
+            ],
+            87470
+          ],
+          [
+            [
+              80,
+              80
+            ],
+            169005
+          ]
+        ],
+        "assignments": 524288
+      },
+      "logical_Ising_metrics": {
+        "max_abs_h": 0.0,
+        "max_abs_J": 0.5,
+        "interaction_edges": 35,
+        "maximum_degree": 8
+      }
+    }
+  ]
+}

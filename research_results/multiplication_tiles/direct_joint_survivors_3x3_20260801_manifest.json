@@ -1,0 +1,133 @@
+{
+  "relation": "direct-joint-multiplication-survivors",
+  "source": "research_results/multiplication_tiles/direct_joint_root_filter_3x3_20260801/manifest.json",
+  "jobs": 14,
+  "completed": [
+    {
+      "name": "c0144-l1-1-2-3-r1-2-4-o1-2-3-7-13-23",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0356650352478,
+      "nodes": 1067.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0254-l1-1-2-3-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0750708580017,
+      "nodes": 1150.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0289-l1-2-2-2-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.235946893692,
+      "nodes": 1302.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0497-l1-1-2-4-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0250871181488,
+      "nodes": 1053.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0527-l1-1-2-4-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0255019664764,
+      "nodes": 963.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0573-l1-1-3-3-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0447030067444,
+      "nodes": 1314.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0709-l1-2-2-3-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0389671325684,
+      "nodes": 1321.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0814-l1-2-2-3-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0153539180756,
+      "nodes": 1150.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0884-l1-1-2-5-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0509979724884,
+      "nodes": 1016.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c0999-l1-1-3-4-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "unsat_at_required_margin",
+      "normalized_margin": null,
+      "runtime": 66.83917284011841,
+      "nodes": 31.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c1128-l1-2-2-4-r1-2-4-o1-2-4-6-11-25",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.2230679988861,
+      "nodes": 1112.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c1130-l1-2-2-4-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": null,
+      "runtime": 600.0526630878448,
+      "nodes": 1043.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c1414-l1-1-3-5-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "unsat_at_required_margin",
+      "normalized_margin": null,
+      "runtime": 117.15577006340027,
+      "nodes": 85.0,
+      "maximum_coefficient": null
+    },
+    {
+      "name": "c1547-l1-2-2-5-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "unsat_at_required_margin",
+      "normalized_margin": null,
+      "runtime": 141.1471128463745,
+      "nodes": 79.0,
+      "maximum_coefficient": null
+    }
+  ]
+}

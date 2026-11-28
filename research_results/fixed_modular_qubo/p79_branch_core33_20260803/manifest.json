@@ -1,0 +1,21 @@
+{
+  "relation": "modular-product-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/p79_growth_from32_alt_20260803/step01-add64.json",
+  "source_closure": 33,
+  "candidates": 12,
+  "completed": [
+    {
+      "branch": 2,
+      "left": 16,
+      "gap": 308.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 34,
+      "closure_fibers": 34,
+      "iterations": 1,
+      "maximum_absolute_coefficient": 1435,
+      "nonzero_coefficients": 137,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_branch_core33_20260803/branch02-add16.json"
+    }
+  ]
+}

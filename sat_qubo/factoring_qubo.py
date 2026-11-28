@@ -1,4 +1,14 @@
+import functools
+
 from .hash_qubo import *
+from .unit_log_factoring import (
+  PowerTwoUnitLogFactoringQubo,
+  get_power_two_unit_log_factoring_qubo,
+  mahler_lift_components,
+  mahler_lift_trace,
+  mahler_unit_power,
+  unit_log_coordinates,
+)
 
 def apply_substitution_penalty(bqm, s, a, b, C=1):
   if C == 0: return
@@ -114,14 +124,39 @@ def propogate_duplicates(num):
         d[x] -= 2
   return num
 def qubo_column_addsub(columns, subcols, bqm, const, submap, subidx, target=None, onlycarry=False, blocksize=32, delayprop=True):
+  if target is not None:
+    # Enforce columns - subcols == target by treating every set target bit as
+    # a constant term on the subtraction side.  Keeping a non-None sentinel
+    # suppresses result-bit creation below while allowing the normal carry
+    # bounds to account for the fixed target.
+    subcols = add_cols(
+      subcols,
+      [[[(CONST, 1)]] if bit else [] for bit in target],
+    )
+    target = []
   columns, subcols = propogate_duplicates(columns), propogate_duplicates(subcols)
   #optimal ILP provable formula is simply proving (a+b=2*c+2*d+4*e+4*f)==(8*j+4*i+2*h+g) by subtracting and squaring
   #block_size==1 is base case, block_size==3 (since 4^3==64) is best for int8, block_size==6 is best for float16 (since 4^15==2^30, but mantissa 11+1 makes for 4^6==2^12)
   if delayprop: return columns, subcols, bqm, const, submap, subidx
   blocksize = 1 if onlycarry else blocksize #10
   num = [] if target is None else None
-  totalpos, totalneg = sum(len(x)<<i for i, x in enumerate(columns)), sum(len(x)<<i for i, x in enumerate(subcols))
-  resultbits = (totalpos+totalneg).bit_length()
+  # Coefficients can be larger than one (especially in Toom evaluation and
+  # interpolation constraints), so counting polynomials is not a safe width
+  # bound.  Sum absolute coefficient magnitudes to avoid silently dropping a
+  # final carry.
+  totalpos = sum(
+    sum(sum(abs(term[1]) for term in polynomial) for polynomial in column)
+    << bit
+    for bit, column in enumerate(columns)
+  )
+  totalneg = sum(
+    sum(sum(abs(term[1]) for term in polynomial) for polynomial in column)
+    << bit
+    for bit, column in enumerate(subcols)
+  )
+  resultbits = max(
+    (totalpos+totalneg).bit_length(), len(columns), len(subcols)
+  )
   #if not target is None: subcols = add_cols(subcols, [[[(CONST, (1<<i))]] if x else [] for i, x in enumerate(target)])
   while len(subcols) < resultbits: subcols.append([])
   while len(columns) < resultbits: columns.append([])
@@ -135,18 +170,32 @@ def qubo_column_addsub(columns, subcols, bqm, const, submap, subidx, target=None
         num.append(col); startidx +=1; colidx += 1; continue
       block.append((col, subcols[colidx]))
       colidx += 1
-    col, maxpos, maxneg, maxconst = [], 0, 0, 0
+    col, block_min, block_max = [], 0, 0
+    def polynomial_bounds(polynomial):
+      lower, upper = 0, 0
+      for term in polynomial:
+        coefficient = term[1]
+        if term[0] == CONST:
+          lower += coefficient
+          upper += coefficient
+        else:
+          lower += min(0, coefficient)
+          upper += max(0, coefficient)
+      return lower, upper
     for i, (pcol, ncol) in enumerate(block):
-      maxconst += sum(x[0][1] for x in pcol if len(x)==1 and x[0][0] == CONST) << i
-      maxconst -= sum(x[0][1] for x in ncol if len(x)==1 and x[0][0] == CONST) << i
-      maxpos += sum(1 for x in pcol if len(x)!=1 or x[0][0] != CONST) << i
-      maxneg += sum(1 for x in ncol if len(x)!=1 or x[0][0] != CONST) << i
+      for polynomial in pcol:
+        lower, upper = polynomial_bounds(polynomial)
+        block_min += lower << i
+        block_max += upper << i
+      for polynomial in ncol:
+        lower, upper = polynomial_bounds(polynomial)
+        block_min -= upper << i
+        block_max -= lower << i
       col.extend([mul_pq([(CONST, (1<<i))], x) for x in pcol])
       col.extend([mul_pq([(CONST, -(1<<i))], x) for x in ncol])
-    maxneg -= maxconst; maxpos += maxconst
+    maxneg, maxpos = max(0, -block_min), max(0, block_max)
     carryoffset = -(-maxneg >> len(block))
     maxcarry = (maxpos >> len(block)) + carryoffset
-    maxcarry = min((totalpos+totalneg) >> colidx, maxcarry)
     if colidx >= resultbits: carryoffset, maxcarry = 0, 0
     carryvar = [make_sym('c'+str(subidx+i)) for i in range(maxcarry.bit_length())]
     subidx += maxcarry.bit_length()
@@ -162,9 +211,6 @@ def qubo_column_addsub(columns, subcols, bqm, const, submap, subidx, target=None
         submap[s] = (1<<i, [x for y in col for x in y])
         col.append([(CONSTP, -(1<<i), s)])
         num.append([[(CONSTP, 1, s)]])
-      elif startidx+i < len(target) and target[startidx+i]:
-        assert False, target
-        col.append([(CONST, -(1<<i))])
     def bits_to_int(x):
       return sum(x<<i for i,x in enumerate(x))
     for i, xi in enumerate(carryvar):
@@ -229,6 +275,72 @@ def toom_cook_3(a, b):
   w = (w3<<(3*m))+(w1<<m)+w0 #Final recomposition:
   assert w == a * b, (w, a*b)
   return w
+
+
+def toom_cook_k(a, b, k=3):
+  """Multiply nonnegative integers with exact generic Toom-Cook arithmetic.
+
+  This reference implementation deliberately uses rational interpolation so
+  that it can validate evaluation schedules without floating-point rounding.
+  It is an arithmetic oracle, not a QUBO encoding: an exact QUBO Toom-Cook
+  builder must separately constrain the non-power-of-two exact divisions.
+  """
+  from fractions import Fraction
+  if not isinstance(k, int) or k < 2:
+    raise ValueError("k must be an integer greater than or equal to 2")
+  if a < 0 or b < 0:
+    raise ValueError("toom_cook_k currently accepts nonnegative integers")
+  if a == 0 or b == 0:
+    return 0
+
+  limb_bits = max(1, (max(a.bit_length(), b.bit_length()) + k - 1)//k)
+  limb_mask = (1 << limb_bits)-1
+  left = [(a >> (limb_bits*i)) & limb_mask for i in range(k)]
+  right = [(b >> (limb_bits*i)) & limb_mask for i in range(k)]
+  points = [0]
+  for value in range(1, k):
+    points.extend((value, -value))
+  points = points[:2*k-1]
+
+  def evaluate(coefficients, point):
+    result = 0
+    for coefficient in reversed(coefficients):
+      result = result*point + coefficient
+    return result
+
+  augmented = [
+    [Fraction(point**degree) for degree in range(2*k-1)]
+    + [Fraction(evaluate(left, point)*evaluate(right, point))]
+    for point in points
+  ]
+  for pivot in range(2*k-1):
+    pivot_row = next(
+      row for row in range(pivot, 2*k-1)
+      if augmented[row][pivot] != 0
+    )
+    augmented[pivot], augmented[pivot_row] = (
+      augmented[pivot_row], augmented[pivot]
+    )
+    scale = augmented[pivot][pivot]
+    augmented[pivot] = [value/scale for value in augmented[pivot]]
+    for row in range(2*k-1):
+      if row == pivot:
+        continue
+      scale = augmented[row][pivot]
+      if scale != 0:
+        augmented[row] = [
+          value-scale*pivot_value
+          for value, pivot_value in zip(augmented[row], augmented[pivot])
+        ]
+  coefficients = [row[-1] for row in augmented]
+  if any(value.denominator != 1 for value in coefficients):
+    raise ArithmeticError("Toom-Cook interpolation was not exact")
+  result = sum(
+    int(value) << (limb_bits*degree)
+    for degree, value in enumerate(coefficients)
+  )
+  assert result == a*b
+  return result
 #toom_cook_3(2349082349082342, 23490234890284903)
 #fortunately magic number multiplication has a signed version
 #https://github.com/hcs0/Hackers-Delight/blob/master/magicg.py.txt
@@ -242,12 +354,18 @@ def magicg(nmax, d):
    assert False, "Can't find p, something is wrong."
 #m, p = magicg((1<<8)-1, 3)
 #assert all(((x*m)>>p)+(1 if x<0 else 0)==x//3 for x in range(-1<<8, 1<<8) if x%3==0)
-def generic_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True, basecase=18):
+def generic_mul_qubo(
+    num1, num2, bqm, const, submap, subidx, delayprop=True, basecase=18,
+    blocksize=32,
+):
   n1, n2 = len(num1), len(num2)
   if n1 <= basecase or n2 <= basecase: #3 is smallest base case due to growth in mid without var limiting
     return gradeschool_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=delayprop)
   else:
-    return karatsuba_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=delayprop, basecase=basecase)
+    return karatsuba_mul_qubo(
+      num1, num2, bqm, const, submap, subidx,
+      delayprop=delayprop, basecase=basecase, blocksize=blocksize,
+    )
 def gradeschool_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True):
   n1, n2 = len(num1), len(num2)
   numbits = (sum((1<<i)*len(x) for i, x in enumerate(num1)) * sum((1<<i)*len(x) for i, x in enumerate(num2))).bit_length()
@@ -259,13 +377,19 @@ def gradeschool_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True)
           res = mul_pq(col1, col2)
           if res != []: s[i+j].append(res)
   return qubo_column_addsub(s, [], bqm, const, submap, subidx, delayprop=delayprop)
-def karatsuba_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True, basecase=18, var_limit=True):
+def karatsuba_mul_qubo(
+    num1, num2, bqm, const, submap, subidx, delayprop=True, basecase=18,
+    var_limit=True, blocksize=32,
+):
   n1, n2 = len(num1), len(num2)
   m = max(n1, n2) #; m2 = (m + 1) // 2 #m // 2
   m2 = min((x for x in range(m)), key=lambda x: abs(sum(len(z) for z in num1[:x])+sum(len(z) for z in num2[:x])-sum(len(z) for z in num1[x:])-sum(len(z) for z in num2[x:])))
   high1, low1 = num1[m2:], num1[:m2]
   high2, low2 = num2[m2:], num2[:m2]
-  z0, z0sub, bqm, const, submap, subidx = generic_mul_qubo(low1, low2, bqm, const, submap, subidx, delayprop=delayprop, basecase=basecase)
+  z0, z0sub, bqm, const, submap, subidx = generic_mul_qubo(
+    low1, low2, bqm, const, submap, subidx,
+    delayprop=delayprop, basecase=basecase, blocksize=blocksize,
+  )
   mid1max = sum(len(x)<<i for i, x in enumerate(low1)) + sum(len(x)<<i for i, x in enumerate(high1))  
   def bits_to_int(x):
     return sum(x<<i for i,x in enumerate(x))
@@ -279,7 +403,8 @@ def karatsuba_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True, b
     for i, xi in enumerate(mid1var):
       submap[xi] = (add_cols(low1, high1), NARYFUNC, lambda vs, i=i: (num_to_num_limit_pow2(bits_to_int(vs), numcoeffs1) >> i) & 1)
     _, _, bqm, const, submap, subidx = qubo_column_addsub(
-      add_cols(low1, high1), add_cols(mid1, []), bqm, const, submap, subidx, target=[], delayprop=False)
+      add_cols(low1, high1), add_cols(mid1, []), bqm, const, submap,
+      subidx, target=[], blocksize=blocksize, delayprop=False)
   else:
     mid1, _, bqm, const, submap, subidx = qubo_column_addsub(
       add_cols(low1, high1) + [[] for _ in range(mid1max.bit_length()-max(len(low1), len(high1)))], [], bqm, const, submap, subidx, delayprop=False)
@@ -296,19 +421,595 @@ def karatsuba_mul_qubo(num1, num2, bqm, const, submap, subidx, delayprop=True, b
       for i, xi in enumerate(mid2var):
         submap[xi] = (add_cols(low2, high2), NARYFUNC, lambda vs, i=i: (num_to_num_limit_pow2(bits_to_int(vs), numcoeffs2) >> i) & 1)
       _, _, bqm, const, submap, subidx = qubo_column_addsub(
-        add_cols(low2, high2), add_cols(mid2, []), bqm, const, submap, subidx, target=[], delayprop=False)
+        add_cols(low2, high2), add_cols(mid2, []), bqm, const, submap,
+        subidx, target=[], blocksize=blocksize, delayprop=False)
     else:
       mid2, _, bqm, const, submap, subidx = qubo_column_addsub(
             add_cols(low2, high2) + [[] for _ in range(mid2max.bit_length()-max(len(low2), len(high2)))], [], bqm, const, submap, subidx, delayprop=False)
-  z1, z1sub, bqm, const, submap, subidx = generic_mul_qubo(mid1, mid2, bqm, const, submap, subidx, delayprop=delayprop, basecase=basecase)
-  z2, z2sub, bqm, const, submap, subidx = generic_mul_qubo(high1, high2, bqm, const, submap, subidx, delayprop=delayprop, basecase=basecase)
+  z1, z1sub, bqm, const, submap, subidx = generic_mul_qubo(
+    mid1, mid2, bqm, const, submap, subidx,
+    delayprop=delayprop, basecase=basecase, blocksize=blocksize,
+  )
+  z2, z2sub, bqm, const, submap, subidx = generic_mul_qubo(
+    high1, high2, bqm, const, submap, subidx,
+    delayprop=delayprop, basecase=basecase, blocksize=blocksize,
+  )
   bitlen = (mid1max*mid2max).bit_length()
   z1, z1sub = z1[:bitlen], z1sub[:bitlen]
   #maxbits = (sum((1<<i)*len(x) for i, x in enumerate(num1)) * sum((1<<i)*len(x) for i, x in enumerate(num2))).bit_length()  
   columns = add_cols([[]]*(2*m2) + z2, add_cols([[]]*m2 + add_cols(z1, add_cols(z2sub, z0sub)), z0))
   subcols = add_cols([[]]*(2*m2) + z2sub, add_cols([[]]*m2 + add_cols(z1sub, add_cols(z2, z0)), z0sub))
-  return qubo_column_addsub(columns, subcols, bqm, const, submap, subidx, delayprop=delayprop)
-def get_low_bits_p_q(n):
+  return qubo_column_addsub(
+    columns, subcols, bqm, const, submap, subidx,
+    blocksize=blocksize, delayprop=delayprop,
+  )
+
+
+def get_multiplication_factoring_qubo(
+    target, pbits, qbits, method="karatsuba", basecase=18, blocksize=1,
+    toom_k=3, toom_schedule="balanced",
+):
+  """Build a fixed-product factoring QUBO without solving or printing.
+
+  The returned tuple is ``(p_variables, q_variables, bqm, constant,
+  substitution_map, next_substitution_index)``.  ``method`` may be
+  ``"gradeschool"``, ``"karatsuba"``, or ``"toom"``.  Convenience names
+  ``"toom2"``, ``"toom3"``, ``"toom3_gmp"``, ``"toom3_cook"``,
+  ``"toom4"``, and ``"toom4_cook"`` select common Toom parameters.
+  """
+  if target < 0:
+    raise ValueError("target must be nonnegative")
+  if pbits < 1 or qbits < 1:
+    raise ValueError("operand widths must be positive")
+  if target >= 1 << (pbits+qbits):
+    raise ValueError("target does not fit the requested operand widths")
+  toom_methods = {
+    "toom": (toom_k, toom_schedule),
+    "toom2": (2, toom_schedule),
+    "toom3": (3, toom_schedule),
+    "toom3_gmp": (3, "gmp"),
+    "toom3_cook": (3, "cook"),
+    "toom4": (4, toom_schedule),
+    "toom4_cook": (4, "cook"),
+  }
+  if method not in {"gradeschool", "karatsuba", *toom_methods}:
+    raise ValueError(f"unsupported multiplication QUBO method: {method!r}")
+  if method in toom_methods:
+    selected_k, selected_schedule = toom_methods[method]
+    return get_toom_cook_factoring_qubo(
+      target,
+      pbits,
+      qbits,
+      k=selected_k,
+      schedule=selected_schedule,
+      basecase=basecase,
+      blocksize=blocksize,
+    )
+
+  pvars = [variable[0] for variable in var_to_bits("p", pbits)]
+  qvars = [variable[0] for variable in var_to_bits("q", qbits)]
+  left = [[[(CONSTP, 1, variable)]] for variable in pvars]
+  right = [[[(CONSTP, 1, variable)]] for variable in qvars]
+  bqm, const, submap, subidx = {}, 0, {}, 0
+  if method == "gradeschool":
+    columns, subcols, bqm, const, submap, subidx = gradeschool_mul_qubo(
+      left, right, bqm, const, submap, subidx, delayprop=True,
+    )
+  else:
+    columns, subcols, bqm, const, submap, subidx = karatsuba_mul_qubo(
+      left, right, bqm, const, submap, subidx,
+      delayprop=True, basecase=basecase, blocksize=blocksize,
+    )
+  _, _, bqm, const, submap, subidx = qubo_column_addsub(
+    columns, subcols, bqm, const, submap, subidx,
+    target=integer_to_bits(target), blocksize=blocksize, delayprop=False,
+  )
+  return pvars, qvars, bqm, const, submap, subidx
+
+
+def get_qubo_metrics(bqm, input_variables=()):
+  """Return stable structural metrics for this project's sparse BQM format."""
+  nonzero = {key: value for key, value in bqm.items() if value != 0}
+  variables = {variable for key in nonzero for variable in key}
+  inputs = set(input_variables)
+  return {
+    "variables": len(variables),
+    "input_variables": len(variables & inputs),
+    "auxiliary_variables": len(variables-inputs),
+    "linear_terms": sum(left == right for left, right in nonzero),
+    "quadratic_terms": sum(left != right for left, right in nonzero),
+    "terms": len(nonzero),
+    "max_abs_coefficient": max(map(abs, nonzero.values()), default=0),
+  }
+
+
+def bounded_binary_coefficients(max_value):
+  """Return binary-like weights representing every integer in [0, max_value].
+
+  The final (possibly non-power-of-two) weight keeps the encoding bounded
+  without adding a comparator.  Multiple bit strings may represent the same
+  value, which is harmless for slack, quotient, and remainder variables.
+  """
+  if not isinstance(max_value, int) or max_value < 0:
+    raise ValueError("max_value must be a nonnegative integer")
+  if max_value == 0:
+    return ()
+  width = max_value.bit_length()
+  return tuple(
+    [1 << bit for bit in range(width-1)]
+    + [max_value+1-(1 << (width-1))]
+  )
+
+
+def floor_div_const_qubo(
+    dividend_columns, max_dividend, divisor, bqm, const, submap, subidx,
+    exact=False, label="div", blocksize=1,
+):
+  """Constrain ``dividend = divisor*quotient + remainder``.
+
+  ``dividend_columns`` is a nonnegative little-endian symbolic number bounded
+  by ``max_dividend``.  For floor division, the remainder is bounded to
+  ``0..divisor-1``; for exact division it is fixed to zero.  The returned
+  tuple starts with quotient/remainder variables and their bounded weights,
+  followed by the usual QUBO construction state.
+  """
+  if not isinstance(max_dividend, int) or max_dividend < 0:
+    raise ValueError("max_dividend must be a nonnegative integer")
+  if not isinstance(divisor, int) or divisor <= 0:
+    raise ValueError("divisor must be a positive integer")
+
+  quotient_coeffs = bounded_binary_coefficients(max_dividend//divisor)
+  remainder_coeffs = (
+    () if exact
+    else bounded_binary_coefficients(min(divisor-1, max_dividend))
+  )
+  quotient = [
+    variable[0]
+    for variable in var_to_bits(
+      f"{label}_q_{subidx}_", len(quotient_coeffs)
+    )
+  ]
+  remainder = [
+    variable[0]
+    for variable in var_to_bits(
+      f"{label}_r_{subidx}_", len(remainder_coeffs)
+    )
+  ]
+  quotient_raw = [[[(CONSTP, 1, variable)]] for variable in quotient]
+  remainder_raw = [[[(CONSTP, 1, variable)]] for variable in remainder]
+  quotient_columns = limit_var(quotient_raw, quotient_coeffs)
+  remainder_columns = limit_var(remainder_raw, remainder_coeffs)
+  scaled_quotient = limit_var(
+    quotient_raw, tuple(divisor*weight for weight in quotient_coeffs)
+  )
+  source_columns = [
+    [[term for term in polynomial] for polynomial in column]
+    for column in dividend_columns
+  ]
+
+  def columns_to_int(values):
+    return sum(value << bit for bit, value in enumerate(values))
+
+  for bit, variable in enumerate(quotient):
+    submap[variable] = (
+      source_columns,
+      NARYFUNC,
+      lambda values, bit=bit, quotient_coeffs=quotient_coeffs: (
+        num_to_num_limit_pow2(
+          columns_to_int(values)//divisor, quotient_coeffs
+        ) >> bit
+      ) & 1,
+    )
+  for bit, variable in enumerate(remainder):
+    submap[variable] = (
+      source_columns,
+      NARYFUNC,
+      lambda values, bit=bit, remainder_coeffs=remainder_coeffs: (
+        num_to_num_limit_pow2(
+          columns_to_int(values) % divisor, remainder_coeffs
+        ) >> bit
+      ) & 1,
+    )
+
+  _, _, bqm, const, submap, subidx = qubo_column_addsub(
+    [
+      [[term for term in polynomial] for polynomial in column]
+      for column in dividend_columns
+    ],
+    add_cols(scaled_quotient, remainder_columns),
+    bqm,
+    const,
+    submap,
+    subidx,
+    target=[],
+    blocksize=blocksize,
+    delayprop=False,
+  )
+  return (
+    quotient,
+    remainder,
+    quotient_coeffs,
+    remainder_coeffs,
+    quotient_columns,
+    remainder_columns,
+    bqm,
+    const,
+    submap,
+    subidx,
+  )
+
+
+def get_floor_div_const_qubo(
+    max_dividend, divisor, exact=False, blocksize=1,
+):
+  """Build a standalone bounded unsigned constant-division QUBO."""
+  dividend_coeffs = bounded_binary_coefficients(max_dividend)
+  dividend = [
+    variable[0]
+    for variable in var_to_bits("dividend_", len(dividend_coeffs))
+  ]
+  dividend_columns = limit_var(
+    [[[(CONSTP, 1, variable)]] for variable in dividend],
+    dividend_coeffs,
+  )
+  result = floor_div_const_qubo(
+    dividend_columns,
+    max_dividend,
+    divisor,
+    {},
+    0,
+    {},
+    0,
+    exact=exact,
+    blocksize=blocksize,
+  )
+  return (dividend, dividend_coeffs, *result)
+
+
+def _copy_columns(columns):
+  return [
+    [[term for term in polynomial] for polynomial in column]
+    for column in columns
+  ]
+
+
+def _constant_columns(value):
+  if value < 0:
+    raise ValueError("_constant_columns requires a nonnegative value")
+  return [
+    [[(CONST, 1)]] if (value >> bit) & 1 else []
+    for bit in range(value.bit_length())
+  ]
+
+
+def _scale_columns(columns, coefficient):
+  if coefficient == 0:
+    return [[] for _ in columns]
+  return [
+    [mul_pq([(CONST, coefficient)], polynomial) for polynomial in column]
+    for column in columns
+  ]
+
+
+def _signed_weighted_variable_columns(variables, weights):
+  """Split a signed weighted sum of binary variables into positive/negative."""
+  if len(variables) != len(weights):
+    raise ValueError("variables and weights must have equal lengths")
+  positive, negative = [], []
+  max_bits = max((abs(weight).bit_length() for weight in weights), default=0)
+  positive = [[] for _ in range(max_bits)]
+  negative = [[] for _ in range(max_bits)]
+  for variable, weight in zip(variables, weights):
+    destination = positive if weight >= 0 else negative
+    for bit in range(abs(weight).bit_length()):
+      if (abs(weight) >> bit) & 1:
+        destination[bit].append([(CONSTP, 1, variable)])
+  return positive, negative
+
+
+def get_toom_cook_evaluation_points(k, schedule="balanced"):
+  """Return finite points plus ``None`` for infinity for a Toom-k schedule.
+
+  ``balanced`` uses small alternating signed points.  For k=3 this is GMP's
+  0, 1, -1, 2, infinity schedule.  ``cook`` uses the original nonnegative
+  0, 1, ..., 2k-3, infinity schedule, useful as a coefficient/variable
+  baseline.
+
+  Sources:
+  https://gmplib.org/manual/Toom-3_002dWay-Multiplication
+  https://www.crypt-security.com/site/wp-content/uploads/2018/05/WhatAboutToomCookMatricesOptimality.pdf
+  """
+  if not isinstance(k, int) or k < 2:
+    raise ValueError("k must be an integer greater than or equal to 2")
+  if schedule in {"gmp", "gmp_toom3"}:
+    if k != 3:
+      raise ValueError("the GMP schedule is specifically a Toom-3 schedule")
+    return (0, 1, -1, 2, None)
+  if schedule == "cook":
+    return tuple(range(2*k-2)) + (None,)
+  if schedule != "balanced":
+    raise ValueError(f"unsupported Toom-Cook schedule: {schedule!r}")
+  points = [0]
+  magnitude = 1
+  while len(points) < 2*k-2:
+    points.append(magnitude)
+    if len(points) < 2*k-2:
+      points.append(-magnitude)
+    magnitude += 1
+  return tuple(points) + (None,)
+
+
+def get_toom_cook_factoring_qubo(
+    target, pbits, qbits, k=3, schedule="balanced", basecase=18,
+    blocksize=1,
+):
+  """Build a fixed-product Toom-Cook QUBO using direct interpolation.
+
+  Classical Toom interpolation chains use exact divisions.  In a QUBO those
+  chains are valid (see :func:`floor_div_const_qubo`), but each quotient is
+  extra state.  This builder instead introduces the nonnegative product
+  coefficients and constrains the evaluation matrix directly.  It therefore
+  has the same exact integer semantics without materializing interpolation
+  quotients merely to eliminate them again.
+  """
+  if target < 0:
+    raise ValueError("target must be nonnegative")
+  if pbits < 1 or qbits < 1:
+    raise ValueError("operand widths must be positive")
+  if target >= 1 << (pbits+qbits):
+    raise ValueError("target does not fit the requested operand widths")
+  points = get_toom_cook_evaluation_points(k, schedule)
+  limb_bits = (max(pbits, qbits)+k-1)//k
+  pvars = [variable[0] for variable in var_to_bits("p", pbits)]
+  qvars = [variable[0] for variable in var_to_bits("q", qbits)]
+  psource = [[[(CONSTP, 1, variable)]] for variable in pvars]
+  qsource = [[[(CONSTP, 1, variable)]] for variable in qvars]
+  input_source = _copy_columns(psource+qsource)
+  plimbs = [
+    pvars[limb*limb_bits:min((limb+1)*limb_bits, pbits)]
+    for limb in range(k)
+  ]
+  qlimbs = [
+    qvars[limb*limb_bits:min((limb+1)*limb_bits, qbits)]
+    for limb in range(k)
+  ]
+  pmax = [(1 << len(limb))-1 for limb in plimbs]
+  qmax = [(1 << len(limb))-1 for limb in qlimbs]
+  coefficient_maxima = [
+    sum(
+      pmax[left]*qmax[degree-left]
+      for left in range(k)
+      if 0 <= degree-left < k
+    )
+    for degree in range(2*k-1)
+  ]
+
+  bqm, const, submap, subidx = {}, 0, {}, 0
+  coefficient_vars, coefficient_coeffs, coefficient_columns = [], [], []
+
+  def input_values(values):
+    left = sum(value << bit for bit, value in enumerate(values[:pbits]))
+    right = sum(value << bit for bit, value in enumerate(values[pbits:]))
+    left_limbs = [
+      (left >> (limb_bits*limb)) & ((1 << limb_bits)-1)
+      for limb in range(k)
+    ]
+    right_limbs = [
+      (right >> (limb_bits*limb)) & ((1 << limb_bits)-1)
+      for limb in range(k)
+    ]
+    return [
+      sum(
+        left_limbs[index]*right_limbs[degree-index]
+        for index in range(k)
+        if 0 <= degree-index < k
+      )
+      for degree in range(2*k-1)
+    ]
+
+  for degree, maximum in enumerate(coefficient_maxima):
+    weights = bounded_binary_coefficients(maximum)
+    variables = [
+      variable[0]
+      for variable in var_to_bits(
+        f"tc{k}_coef_{degree}_", len(weights)
+      )
+    ]
+    raw = [[[(CONSTP, 1, variable)]] for variable in variables]
+    columns = limit_var(raw, weights)
+    coefficient_vars.append(variables)
+    coefficient_coeffs.append(weights)
+    coefficient_columns.append(columns)
+    for bit, variable in enumerate(variables):
+      submap[variable] = (
+        input_source,
+        NARYFUNC,
+        lambda values, bit=bit, degree=degree, weights=weights: (
+          num_to_num_limit_pow2(input_values(values)[degree], weights) >> bit
+        ) & 1,
+      )
+
+  def constrain_evaluation(variables, point, prefix):
+    nonlocal bqm, const, submap, subidx
+    weights = [
+      (1 << (bit % limb_bits)) * point**(bit//limb_bits)
+      for bit in range(len(variables))
+    ]
+    minimum = sum(min(0, weight) for weight in weights)
+    maximum = sum(max(0, weight) for weight in weights)
+    shifted_maximum = maximum-minimum
+    eval_coeffs = bounded_binary_coefficients(shifted_maximum)
+    eval_vars = [
+      variable[0]
+      for variable in var_to_bits(
+        f"tc{k}_{prefix}_{point}_{subidx}_", len(eval_coeffs)
+      )
+    ]
+    raw = [[[(CONSTP, 1, variable)]] for variable in eval_vars]
+    eval_columns = limit_var(raw, eval_coeffs)
+    positive, negative = _signed_weighted_variable_columns(
+      variables, weights
+    )
+    positive = add_cols(positive, _constant_columns(-minimum))
+    for bit, variable in enumerate(eval_vars):
+      source = psource if variables is pvars else qsource
+      submap[variable] = (
+        source,
+        NARYFUNC,
+        lambda values, bit=bit, weights=weights, minimum=minimum,
+        eval_coeffs=eval_coeffs: (
+          num_to_num_limit_pow2(
+            sum(value*weight for value, weight in zip(values, weights))
+            - minimum,
+            eval_coeffs,
+          ) >> bit
+        ) & 1,
+      )
+    _, _, bqm, const, submap, subidx = qubo_column_addsub(
+      _copy_columns(positive),
+      add_cols(_copy_columns(negative), _copy_columns(eval_columns)),
+      bqm,
+      const,
+      submap,
+      subidx,
+      target=[],
+      blocksize=blocksize,
+      delayprop=False,
+    )
+    return eval_columns, minimum, maximum
+
+  for point in points:
+    if point is None:
+      left = [
+        [[(CONSTP, 1, variable)]]
+        for variable in plimbs[-1]
+      ]
+      right = [
+        [[(CONSTP, 1, variable)]]
+        for variable in qlimbs[-1]
+      ]
+      if left and right:
+        product, product_sub, bqm, const, submap, subidx = (
+          generic_mul_qubo(
+            left,
+            right,
+            bqm,
+            const,
+            submap,
+            subidx,
+            delayprop=True,
+            basecase=basecase,
+            blocksize=blocksize,
+          )
+        )
+      else:
+        product, product_sub = [], []
+      _, _, bqm, const, submap, subidx = qubo_column_addsub(
+        _copy_columns(product),
+        add_cols(
+          _copy_columns(product_sub),
+          _copy_columns(coefficient_columns[-1]),
+        ),
+        bqm,
+        const,
+        submap,
+        subidx,
+        target=[],
+        blocksize=blocksize,
+        delayprop=False,
+      )
+      continue
+
+    left_eval, left_minimum, _ = constrain_evaluation(
+      pvars, point, "p"
+    )
+    right_eval, right_minimum, _ = constrain_evaluation(
+      qvars, point, "q"
+    )
+    product, product_sub, bqm, const, submap, subidx = generic_mul_qubo(
+      left_eval,
+      right_eval,
+      bqm,
+      const,
+      submap,
+      subidx,
+      delayprop=True,
+      basecase=basecase,
+      blocksize=blocksize,
+    )
+    value_positive = _copy_columns(product)
+    value_negative = _copy_columns(product_sub)
+    for scalar, columns in (
+        (left_minimum, right_eval),
+        (right_minimum, left_eval),
+    ):
+      if scalar >= 0:
+        value_positive = add_cols(
+          value_positive, _scale_columns(columns, scalar)
+        )
+      else:
+        value_negative = add_cols(
+          value_negative, _scale_columns(columns, -scalar)
+        )
+    constant = left_minimum*right_minimum
+    if constant >= 0:
+      value_positive = add_cols(
+        value_positive, _constant_columns(constant)
+      )
+    else:
+      value_negative = add_cols(
+        value_negative, _constant_columns(-constant)
+      )
+
+    interpolation_positive, interpolation_negative = [], []
+    for degree, columns in enumerate(coefficient_columns):
+      scalar = point**degree
+      if scalar >= 0:
+        interpolation_positive = add_cols(
+          interpolation_positive, _scale_columns(columns, scalar)
+        )
+      else:
+        interpolation_negative = add_cols(
+          interpolation_negative, _scale_columns(columns, -scalar)
+        )
+    _, _, bqm, const, submap, subidx = qubo_column_addsub(
+      add_cols(value_positive, interpolation_negative),
+      add_cols(value_negative, interpolation_positive),
+      bqm,
+      const,
+      submap,
+      subidx,
+      target=[],
+      blocksize=blocksize,
+      delayprop=False,
+    )
+
+  recomposed = []
+  for degree, columns in enumerate(coefficient_columns):
+    recomposed = add_cols(
+      recomposed, [[] for _ in range(limb_bits*degree)] + _copy_columns(columns)
+    )
+  _, _, bqm, const, submap, subidx = qubo_column_addsub(
+    recomposed,
+    [],
+    bqm,
+    const,
+    submap,
+    subidx,
+    target=integer_to_bits(target),
+    blocksize=blocksize,
+    delayprop=False,
+  )
+  return pvars, qvars, bqm, const, submap, subidx
+
+
+def get_low_bits_p_q(n, max_bits=8):
+  """Prove inexpensive low-order factor-bit relations.
+
+  Only low product columns can yield unconditional relations.  Capping the
+  symbolic scan avoids an exponential SymPy search over hundreds or thousands
+  of columns after the useful relations have already been exhausted.
+  """
 
   from sympy import Symbol, false, true
   from sympy.logic.boolalg import to_cnf, Xnor
@@ -332,7 +1033,7 @@ def get_low_bits_p_q(n):
   solved = {}
   carries = []
 
-  for i in range(n.bit_length()):
+  for i in range(min(n.bit_length(), max_bits)):
 
     nextcarries = []
     sm = false
@@ -356,6 +1057,8 @@ def get_low_bits_p_q(n):
     models = list(satisfiable(formula, all_models=True))    
     #print(models)
 
+    if models == [False]:
+      break
     if len(models) == 1: #AND yields single values
       subs = models[0]
       solved.update({str(x): bool(subs[x]) for x in subs})
@@ -404,7 +1107,10 @@ def num_to_num_limit_pow2(p, coeffs):
       val |= 1<<i
   assert p == 0, (val, p, coeffs)
   return val
-def get_check_bqm(checkvals, bqm, const, submap, cnfmap=None, satmap=None):
+def get_check_bqm(
+    checkvals, bqm, const, submap, cnfmap=None, satmap=None,
+    check_invariants=True,
+):
   #checkvals = {**{'p' + str(i): 1 if (p & (1<<i)) != 0 else 0 for i in range(plen)},
   #  **{'q' + str(i): 1 if (q & (1<<i)) != 0 else 0 for i in range(qlen)}}
   for z in submap:
@@ -418,13 +1124,17 @@ def get_check_bqm(checkvals, bqm, const, submap, cnfmap=None, satmap=None):
       else:
         checkvals[z] = submap[z][2]([sum(check_sum(y, checkvals) for y in x) for i, x in enumerate(submap[z][0])])
     elif isinstance(z, int):
-      assert check_multi_sum(submap[z][0], checkvals) == check_multi_sum(submap[z][1], checkvals) - check_multi_sum(submap[z][2], checkvals), (submap[z], check_multi_sum(submap[z][0], checkvals), check_multi_sum(submap[z][1], checkvals), check_multi_sum(submap[z][2], checkvals))
+      if check_invariants:
+        assert check_multi_sum(submap[z][0], checkvals) == check_multi_sum(submap[z][1], checkvals) - check_multi_sum(submap[z][2], checkvals), (submap[z], check_multi_sum(submap[z][0], checkvals), check_multi_sum(submap[z][1], checkvals), check_multi_sum(submap[z][2], checkvals))
     else: checkvals[submap[z]] = checkvals[z[0]] * checkvals[z[1]]
   if not cnfmap is None: checkvals = wff_submap_to_sol({x: bool(checkvals[x]) for x in checkvals}, cnfmap)
   if not satmap is None: checkvals = qubo_submap_to_sol(checkvals, satmap)
   return checkvals
 def check_bqm(checkvals, bqm, const, submap, cnfmap=None, satmap=None, iseq=True):
-  checkvals = get_check_bqm(checkvals, bqm, const, submap, cnfmap=cnfmap, satmap=satmap)
+  checkvals = get_check_bqm(
+    checkvals, bqm, const, submap, cnfmap=cnfmap, satmap=satmap,
+    check_invariants=iseq,
+  )
   s = sum(checkvals[k[0]] * checkvals[k[1]] * bqm[k] for k in bqm) + const
   assert s == 0 if iseq else s > 0, (iseq, s, const, checkvals)
 def mod_2n_plus_c(x, k, c): #x % 2**k+c where c can be +/-
@@ -504,16 +1214,50 @@ def test_barrett_reduction():
 #test_barrett_reduction()
 #test_vectorized_modulo()
 @lru_cache(maxsize=None)
-def get_covering_primes(n):
+def _compact_modular_auxiliary_count(modulus, target):
+  """Return cached/direct auxiliary count for one normalized target class."""
+  import math
+  normalized = (
+    0 if target % modulus == 0
+    else math.gcd(modulus, target % modulus)
+  )
+  soldict = get_qubo_ilp_mul_mod_n_eq_k_sols()
+  entry = soldict.get((modulus, normalized, False))
+  if entry is not None:
+    return len(entry[7])
+  if modulus >= 4 and (modulus & (modulus-1)) == 0:
+    exponent = modulus.bit_length()-1
+    if normalized == 1 and 2 <= exponent <= 12:
+      return 2 if exponent == 8 else 0
+    if normalized == modulus//2:
+      return 0
+  return None
+
+
+@lru_cache(maxsize=None)
+def get_covering_primes(
+    n, target=None, factor_bits=None, fallback_blocksize=4,
+    maximum_abs_coefficient=None, leaf_cache_path=None,
+):
+  """Choose CRT moduli whose least common multiple covers ``range(n)``.
+
+  When ``target`` is supplied, partial fixed-modulus tables are eligible only
+  if the exact normalized gcd class needed by that target is available.
+  With ``factor_bits=(pbits, qbits)``, the covering MILP minimizes measured
+  auxiliary variables for each complete constructed CRT block.  Coefficients
+  are intentionally excluded from this primary discovery objective.
+  """
   import sympy, math, scipy
   from sympy import primerange, factorint, isprime
+  if n <= 1:
+    return []
   def unique_prime_product(moduli):
     max_factors = {}
     for modulus in moduli:
       for prime, exponent in factorint(modulus).items():
         max_factors[prime] = max(max_factors.get(prime, 0), exponent)
     return math.prod(p**e for p, e in max_factors.items())
-  limit = min(4096, math.isqrt(n)+1) #1<<(n.bit_length()//2)) # #avoid situation e.g. where 10 bit sqrt is 5 bits which causes infinite recursion
+  limit = max(3, min(4096, math.isqrt(n)+1)) #1<<(n.bit_length()//2)) # #avoid situation e.g. where 10 bit sqrt is 5 bits which causes infinite recursion
   def is_square_free(n):
     return sympy.ntheory.factor_.core(n)==n
     #return all(x<2 for _, x in factorint(n).items())
@@ -534,10 +1278,139 @@ def get_covering_primes(n):
     primes.append(r)
   for i in range(2, primes[-1]): #15, 21
     if not isprime(i) and is_square_free(i) and i % 2 != 0: primes.append(i) #the primes making up square free numbers must also have been or be added to avoid conflicts
-  primes.extend([4, 8, 9, 16, 25, 27, 32, 64])
+  cached_moduli = {
+    modulus
+    for modulus, _target, square
+    in get_qubo_ilp_mul_mod_n_eq_k_sols()
+    if not square and 2 <= modulus <= limit
+  }
+  if leaf_cache_path is not None:
+    from .modular_cache import load_modular_cache
+    cached_moduli.update(
+      modulus for modulus, _target, square
+      in load_modular_cache(leaf_cache_path, missing_ok=False)
+      if not square and 2 <= modulus <= limit
+    )
+  primes.extend([
+    4, 8, 9, 16, 25, 27, 32, 64,
+    # The solver-free inverse-polynomial blocks remain cheap through 1024
+    # even after connecting them to arbitrarily wide binary factor inputs.
+    # They contribute only one 2-adic CRT factor, so the covering MILP will
+    # select at most one of these overlapping powers.
+    256, 512, 1024,
+  ])
+  primes.extend(cached_moduli)
+  # Do not automatically select the generated 2048/4096 unit relations yet.
+  # Their polynomial is compact, but the generic CRT residue adapter reaches
+  # a witness-map cliff at exponent 11.  The measured adapters through
+  # exponent 10 avoid that cliff and are substantially cheaper than a
+  # similarly sized odd-prime fallback block.
+  primes = sorted(set(primes))
   #print(n, limit, primes)
-  res = scipy.optimize.linprog([get_mul_verify_mod_n_qbits(n, p)[0] for p in primes], [[-math.log2(p) for p in primes]] + [[q%p==0 for q in primes] for p in primes], [-math.log2(n)]+[1]*len(primes), bounds=(0, 1), integrality=1)
-  primes = [primes[i] for i, z in enumerate(res.x) if int(round(z))]
+  if factor_bits is not None:
+    if (
+        len(factor_bits) != 2
+        or any(not isinstance(bits, int) or bits < 1 for bits in factor_bits)
+    ):
+      raise ValueError("factor_bits must contain two positive integers")
+    pbits, qbits = factor_bits
+    block_metrics = [
+      get_crt_modulus_cost(
+        pbits, qbits, modulus,
+        0 if target is None else target % modulus,
+        fallback_blocksize,
+        leaf_cache_path,
+      )
+      for modulus in primes
+    ]
+    if maximum_abs_coefficient is not None:
+      keep = [
+        index for index, metrics in enumerate(block_metrics)
+        if metrics["max_abs_coefficient"] <= maximum_abs_coefficient
+      ]
+      primes = [primes[index] for index in keep]
+      block_metrics = [block_metrics[index] for index in keep]
+      if not primes:
+        raise RuntimeError(
+          "no CRT modulus satisfies the coefficient bound"
+        )
+    costs = [metrics["auxiliary_variables"] for metrics in block_metrics]
+  else:
+    costs = [
+      get_mul_verify_mod_n_qbits(n, modulus, target=target)[0]
+      for modulus in primes
+    ]
+  # Lexicographically minimize (auxiliary variables, number of moduli).
+  # The scale is larger than the greatest possible modulus-count difference,
+  # so the secondary tie-break can never trade away one auxiliary variable.
+  primary_scale = len(primes)+1
+  # Model log2(lcm(selected)) exactly.  Summing log2(modulus) is wrong when
+  # two useful composite moduli overlap in a prime factor.  A binary layer
+  # variable records whether the selected LCM contains p**e.
+  factorizations = [factorint(modulus) for modulus in primes]
+  layers = tuple(
+    (prime, exponent)
+    for prime in sorted({
+      prime for factors in factorizations for prime in factors
+    })
+    for exponent in range(
+      1, max(factors.get(prime, 0) for factors in factorizations)+1
+    )
+  )
+  layer_index = {
+    layer: len(primes)+index for index, layer in enumerate(layers)
+  }
+  variable_count = len(primes)+len(layers)
+  row_indices, column_indices, values, bounds = [], [], [], []
+
+  def add_row(entries, bound):
+    row = len(bounds)
+    for column, value in entries:
+      row_indices.append(row)
+      column_indices.append(column)
+      values.append(value)
+    bounds.append(bound)
+
+  add_row(
+    (
+      (layer_index[(prime, exponent)], -math.log2(prime))
+      for prime, exponent in layers
+    ),
+    -math.log2(n),
+  )
+  for prime, exponent in layers:
+    layer_column = layer_index[(prime, exponent)]
+    containing = [
+      index for index, factors in enumerate(factorizations)
+      if factors.get(prime, 0) >= exponent
+    ]
+    # selected_modulus => layer
+    for modulus_index in containing:
+      add_row(((modulus_index, 1), (layer_column, -1)), 0)
+    # layer => at least one selected modulus containing it
+    add_row(
+      ((layer_column, 1), *((index, -1) for index in containing)),
+      0,
+    )
+  from scipy.sparse import coo_array
+  constraint_matrix = coo_array(
+    (values, (row_indices, column_indices)),
+    shape=(len(bounds), variable_count),
+  ).tocsr()
+  res = scipy.optimize.linprog(
+    [cost*primary_scale+1 for cost in costs] + [0]*len(layers),
+    A_ub=constraint_matrix,
+    b_ub=bounds,
+    bounds=(0, 1),
+    integrality=1,
+  )
+  if not res.success or res.x is None:
+    raise RuntimeError(f"CRT covering MILP failed: {res.message}")
+  primes = [
+    primes[i]
+    for i, z in enumerate(res.x[:len(primes)])
+    if int(round(z))
+  ]
   assert unique_prime_product(primes) >= n, (primes, unique_prime_product(primes), n)
   #print(primes, unique_prime_product(primes), n)
   #print(n, k, primes)
@@ -549,21 +1422,24 @@ def max_mod_qbits(maxp, n):
   if (n & (n-1) == 0): return 0 #exact power of 2 modulus is just lower bit selection
   return (min(maxp, sum([pow(2, i, n) for i in range(maxp.bit_length())])) // n).bit_length()
 @lru_cache(maxsize=None)
-def get_mul_verify_mod_n_qbits(x, z): #p*q%z==k where p.bit_length()+q.bit_length()==x.bit_length()
-  if z & (z-1) == 0: return (0, None) #powers of 2 are essentially free
+def get_mul_verify_mod_n_qbits(x, z, target=None): #p*q%z==k where p.bit_length()+q.bit_length()==x.bit_length()
+  if target is not None:
+    auxiliaries = _compact_modular_auxiliary_count(z, target)
+    if auxiliaries is not None:
+      return (auxiliaries, None)
   resolve = (z-1).bit_length()*2+max_mod_qbits((1<<((x.bit_length()+1)//2))-1, z)*2
   maxmul = (z-1)*(z-1) #((1<<(z-1).bit_length())-1)*((1<<(z-1).bit_length())-1)
-  if z <= 41 or z==64: return ((2 if z == 29 or z == 31 else 0)+ (0 if x <= maxmul else resolve), None)
-  primes = get_covering_primes(maxmul)
-  decomp = [get_mul_verify_mod_n_qbits(maxmul, p) for p in primes]
+  if target is None and z & (z-1) == 0:
+    return (0, None)
   return (resolve+(z-1).bit_length()*(z-1).bit_length()+max_mod_qbits(maxmul, z), None)
-  #return min((resolve+(z-1).bit_length()*(z-1).bit_length()+max_mod_qbits(maxmul, z), None),
-  #          (resolve+maxmul.bit_length()+max_mod_qbits(maxmul, z)+sum(x[0] for x in decomp), list(zip(primes, (x[1] for x in decomp)))))
 def get_mul_verify_qbits(x): #p*q==x
   if x.bit_length() <= 4: return (0, None) #direct encoding
   maxmul = ((1<<((x.bit_length()+1)//2))-1)*((1<<((x.bit_length()+1)//2))-1)
-  primes = get_covering_primes(maxmul)
-  decomp = [get_mul_verify_mod_n_qbits(maxmul, p) for p in primes]
+  primes = get_covering_primes(maxmul, target=x)
+  decomp = [
+    get_mul_verify_mod_n_qbits(maxmul, p, target=x)
+    for p in primes
+  ]
   return (sum(x[0] for x in decomp), list(zip(primes, (x[1] for x in decomp))))
   #((x.bit_length()+1)//2) * ((x.bit_length()+1)//2), #+max_mod_qbits((1<<x.bit_length())-1, z)
 #(a+b)(a-b)=a^2-b^2
@@ -582,15 +1458,31 @@ def factor_chinese_remainder_theorem(n):
   c = f1 * f2
   #allprimes = ((1<<i)-1 for i in itertools.count(2, 1)) #efficient algo for 2^i-1
   #allprimes = (j for i in itertools.count(2, 1) for j in ((1<<i)-1, (1<<i)+1)) #efficient algo for 2^i+1
-  primes = get_covering_primes(c)
+  primes = get_covering_primes(c, target=c)
   print(n, c, primes, n**2, get_mul_verify_qbits(c))
   for p in range(1<<n):
     for q in range(1<<n):
       if all((p % r) * (q % r) % r == (c % r) for r in primes): print(p, q)
 #factor_chinese_remainder_theorem(512)
 def limit_var(x, coeffs): #[0, val) so inclusive to exclusive but this gives ambiguous result, only for slack
-  s = [[] for _ in range(len(x))]
-  return [[y for j, coeff in enumerate(coeffs) if (coeff & (1<<i)) != 0 for y in x[j]] for i in range(len(x))]
+  # A redundant radix can have fewer digits than the binary width of one of
+  # its weights (for example the square-32 output radix (9, 13, 16, 27)).
+  # Allocating only ``len(x)`` columns silently discarded those high weight
+  # bits and made the compact-square CRT adapter inconsistent.
+  width = max(
+    len(x),
+    max((abs(int(coeff)).bit_length() for coeff in coeffs), default=0),
+  )
+  s = [[] for _ in range(width)]
+  return [
+    [
+      y
+      for j, coeff in enumerate(coeffs)
+      if (coeff & (1 << i)) != 0
+      for y in x[j]
+    ]
+    for i in range(width)
+  ]
 def mod_n_qubo(psub, n, coeffs, bqm, const, submap, subidx, pnegsub=[], target=None, lbl="", extradata=[], limitfunc=None, neqaddsub=False, blocksize=32):
   assert (extradata == []) == (limitfunc is None)
   if n & (n-1) == 0:
@@ -658,7 +1550,6 @@ def mod_n_qubo(psub, n, coeffs, bqm, const, submap, subidx, pnegsub=[], target=N
   if neqaddsub:
     kbound = integer_to_bits(negoffset)
     popksub = [[(CONST, 1), (CONSTP, -1, x)] if i >= len(kbound) or not kbound[i] else [(CONSTP, 1, x)] for i, x in enumerate(k)] #column sum to do NAND formula across equality
-    print(kbound, popksub)
     slack = var_to_bits(f'slack_{lbl}', (len(popksub)-1).bit_length()) #optimal encoding is of course (x-k)(x-k-1)//2 not (x-k)^2==0
     slack = [x[0] for x in slack]
     slacksub = [[[(CONSTP, 1, x)]] for x in slack]
@@ -703,32 +1594,173 @@ def partition_int_sum(n, k, start=1):
     return
   for i in range(start, n - k + 2):
     for tail in partition_int_sum(n - i, k - 1, i): yield [i] + tail
+def _complete_basis_partitions(total, length, start=1, prefix_sum=0, prefix=()):
+  """Enumerate sorted complete sequences with a prescribed sum.
+
+  A sorted positive sequence is complete on ``[0, sum(sequence)]`` exactly
+  when its first term is 1 and every later term is no larger than one plus
+  the preceding prefix sum.  Applying that criterion while constructing the
+  sequence avoids enumerating the overwhelmingly larger set of integer
+  partitions which cannot possibly be number bases.
+  """
+  if length == 0:
+    if total == 0: yield prefix
+    return
+
+  # Nondecreasing terms need at least ``length * value`` of the remaining
+  # total.  Completeness supplies the other, usually much tighter, bound.
+  stop = min(total // length, prefix_sum + 1)
+  for value in range(start, stop + 1):
+    new_sum = prefix_sum + value
+    # If every later coefficient is chosen as large as completeness permits,
+    # t further coefficients grow S to (S + 1) * 2**t - 1.
+    max_final_sum = (new_sum + 1) * (1 << (length - 1)) - 1
+    if prefix_sum + total > max_final_sum: continue
+    yield from _complete_basis_partitions(
+      total - value, length - 1, value, new_sum, prefix + (value,)
+    )
+
+def _ordered_factorizations(n):
+  """Yield ordered mixed-radix factorizations of n, fine-grained first."""
+  for radix in range(2, n):
+    if n % radix != 0: continue
+    for tail in _ordered_factorizations(n // radix):
+      yield (radix,) + tail
+  yield (n,)
+
+def _bounded_compositions(total, lower_bounds, index=0, prefix=()):
+  """Yield compositions, assigning redundant bits to low positions first."""
+  if index + 1 == len(lower_bounds):
+    if total >= lower_bounds[index]: yield prefix + (total,)
+    return
+  remaining_minimum = sum(lower_bounds[index + 1:])
+  for value in range(total - remaining_minimum, lower_bounds[index] - 1, -1):
+    yield from _bounded_compositions(
+      total - value, lower_bounds, index + 1, prefix + (value,)
+    )
+
+def _mixed_radix_bases(n, k):
+  """Generate structured bases by independently encoding mixed-radix digits."""
+  import itertools
+  for radices in _ordered_factorizations(n):
+    minimum_bits = tuple((radix - 1).bit_length() for radix in radices)
+    if sum(minimum_bits) > k: continue
+    for bit_counts in _bounded_compositions(k, minimum_bits):
+      digit_bases = []
+      for radix, nbits in zip(radices, bit_counts):
+        choices = []
+        # A total of radix gives a useful one-value redundancy (and is where
+        # the compact modular QUBO bases tend to occur); radix-1 is canonical.
+        for total in (radix, radix - 1):
+          if nbits <= total <= (1 << nbits) - 1:
+            choices.extend(_complete_basis_partitions(total, nbits))
+        if not choices: break
+        digit_bases.append(choices)
+      else:
+        for digits in itertools.product(*digit_bases):
+          place, basis = 1, []
+          for radix, digit_basis in zip(radices, digits):
+            basis.extend(place * coefficient for coefficient in digit_basis)
+            place *= radix
+          yield tuple(sorted(basis))
+
+def _add_subset_sum(mask, coefficient, modulus):
+  """Add one 0/1 coefficient to a cyclic subset-sum bitset."""
+  coefficient %= modulus
+  if coefficient == 0: return mask
+  full_mask = (1 << modulus) - 1
+  rotated = ((mask << coefficient) | (mask >> (modulus - coefficient))) & full_mask
+  return mask | rotated
+
 def find_valid_bases(n, k=None, cover=None, nowrap=True):
-  import itertools, math
-  if k == 0: yield (); return
+  """Enumerate sorted coefficient bases whose subset sums cover ``cover``.
+
+  Mixed-radix and complete-sequence bases are emitted first.  Both families
+  are constructed directly from their mathematical characterizations.  A
+  bitset backtracker then supplies non-complete modular bases when a partial
+  cover needs them.  This replaces repeated integer-partition enumeration and
+  repeated construction of all 2**k subset tuples.
+  """
+  if n <= 0: raise ValueError("n must be positive")
   if k is None: k = (n-1).bit_length()
+  if k < 0: raise ValueError("k must be nonnegative")
   if cover is None: cover = set(range(n))
-  #return {tuple(sorted(part)) for part in itertools.combinations_with_replacement(range(1, n), k) if cover.issubset({sum(c*x for c, x in zip(coeffs, part))%n for coeffs in itertools.product([0, 1], repeat=k)})}
-  #binary: [1<<i for i in range(k-1)]
-  #limited: [1<<i for i in range(k-1)] + [n-(1<<(k-1))]
+  else: cover = set(cover)
+  if not nowrap: cover = {value % n for value in cover}
+  if k == 0:
+    if not cover or cover <= {0}: yield ()
+    return
+  if not cover:
+    yield tuple(1 for _ in range(k))
+    return
+
+  cover_limit = max(cover)
+  cover_mask = sum(1 << value for value in cover)
+  integer_mask = (1 << (cover_limit + 1)) - 1
   results = set()
-  mpliers = [x for x in range(2, n) if math.gcd(x, n) == 1]
-  def do_mod(x): return x if nowrap else x%n
-  for s in range(min(1<<k, n, max(cover)+1)-1, 1<<(k+1)): #(1<<k):
-    #yield from (part for x in range(1, s-n+3) for part in partition_int_sum(s, k, x) if cover.issubset({sum(c*x for c, x in zip(coeffs, part))%n for coeffs in itertools.product([0, 1], repeat=k)}))
-    for part in partition_int_sum(s, k):
-      if cover.issubset({do_mod(sum(c*x for c, x in zip(coeffs, part))) for coeffs in itertools.product([0, 1], repeat=k)}):
-        p = tuple(sorted([c%n for c in part]))
-        if not p in results: yield p
-        results.add(p)
+
+  def subset_sum_mask(basis):
+    mask = 1
+    if nowrap:
+      for coefficient in basis:
+        mask = (mask | (mask << coefficient)) & integer_mask
+    else:
+      for coefficient in basis:
+        mask = _add_subset_sum(mask, coefficient, n)
+    return mask
+
+  def emit(basis):
+    basis = tuple(sorted(coefficient % n if not nowrap else coefficient
+                         for coefficient in basis))
+    if basis in results: return None
+    if subset_sum_mask(basis) & cover_mask != cover_mask: return None
+    results.add(basis)
+    return basis
+
+  # Conventional mixed-radix digit encodings directly produce the important
+  # prime-power bases (binary, limited-binary, and redundant variants).
+  for basis in _mixed_radix_bases(n, k):
+    basis = emit(basis)
+    if basis is not None: yield basis
+
+  # For a one-value modular redundancy, total n is generally more useful than
+  # n-1.  It is deliberately tried first, followed by every other complete
+  # sequence total.  Construction is output-sensitive and needs no subset-sum
+  # test to reject incomplete integer partitions.
+  maximum_complete_total = (1 << k) - 1
+  minimum_complete_total = max(k, n - 1)
+  preferred_totals = [total for total in (n, n - 1)
+                      if minimum_complete_total <= total <= maximum_complete_total]
+  complete_totals = preferred_totals + [
+    total for total in range(minimum_complete_total, maximum_complete_total + 1)
+    if total not in preferred_totals
+  ]
+  for total in complete_totals:
+    for basis in _complete_basis_partitions(total, k):
+      basis = emit(basis)
+      if basis is not None: yield basis
+
   if nowrap: return
-  for part in set(results):
-    for mp in mpliers:
-      if cover.issubset({do_mod(sum(c*mp*x for c, x in zip(coeffs, part))) for coeffs in itertools.product([0, 1], repeat=k)}):
-        p = tuple(sorted([c*mp%n for c in part]))
-        #assert cover.issubset({sum(c*x for c, x in zip(coeffs, p))%n for coeffs in itertools.product([0, 1], repeat=k)})
-        if not p in results: yield p
-        results.add(p)
+
+  # Partial residue covers can also have genuinely modular (non-complete)
+  # bases.  Enumerate those exactly over canonical residues, maintaining the
+  # reachable residue set as a machine-word bitset and pruning branches which
+  # cannot possibly grow enough to cover the target.
+  cover_size = len(cover)
+  def modular_backtrack(prefix, start, reachable):
+    remaining = k - len(prefix)
+    if reachable.bit_count() * (1 << remaining) < cover_size: return
+    if remaining == 0:
+      if reachable & cover_mask == cover_mask:
+        basis = emit(prefix)
+        if basis is not None: yield basis
+      return
+    for coefficient in range(start, n):
+      yield from modular_backtrack(
+        prefix + (coefficient,), coefficient,
+        _add_subset_sum(reachable, coefficient, n)
+      )
+  yield from modular_backtrack((), 1, 1)
 def find_best_basis(n, k=None, cover=None, nowrap=True):
   import itertools
   if k is None: k = (n-1).bit_length()
@@ -1025,7 +2057,12 @@ def do_get_qubo_unenc_solve(f, n, greedy=True, mtermgroups=None, maxslack=None):
   fincoeffs = shuffle_coeffs(coeffres[0], n, nsubs)
   assert check_encoding(fincoeffs, f, n, nsubs)
   return fincoeffs, res[1]
-def get_qubo_unenc_solve(f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=None):
+def get_qubo_unenc_solve(
+    f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=None,
+    coefficient_bound=None, timeout=None, threads=None,
+    relax_integrality=False, status_only=False, return_status=False,
+    msg=True,
+):
   import itertools
   #res = fraction_free_gaussian_elim(func_to_quadratic_matrix(lambda *x: False, n+nsubs))
   #print(res); assert False
@@ -1041,9 +2078,11 @@ def get_qubo_unenc_solve(f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=
   import pulp
   from pulp import LpProblem, LpVariable, lpSum, LpStatus, value
   minterms = {i for i, x in enumerate(itertools.product((0, 1), repeat=n)) if f(*x)}
-  slacks = [0 if nsubs==0 and i in minterms else LpVariable(f"c_{i}", 0, cat='Integer') for i in range(1<<(n+nsubs))]
+  discrete_category = 'Continuous' if relax_integrality else 'Integer'
+  selector_category = 'Continuous' if relax_integrality else 'Binary'
+  slacks = [0 if nsubs==0 and i in minterms else LpVariable(f"c_{i}", 0, cat=discrete_category) for i in range(1<<(n+nsubs))]
   dontcares = {i for i, x in enumerate(itertools.product((0, 1), repeat=n)) if f(*x) is None}
-  subs = {} if nsubs==0 else {x: [LpVariable(f"s_{x}_{i}", 0, 1, cat='Binary') for i in range(1<<nsubs)] for x in minterms}
+  subs = {} if nsubs==0 else {x: [LpVariable(f"s_{x}_{i}", 0, 1, cat=selector_category) for i in range(1<<nsubs)] for x in minterms}
   prob = LpProblem("QUBO_Slack_Encoding")
   #n-ary has n linear 1-(n-1)==2-n times, n(n-1)/2 quadratic once, 1 constant - n choose 2 + 2*(n choose 2)/n = 1-n(n-1)/2-n(2-n)=1-n(n-1+2(2-n))/2=1+n(n-3)/2
   for popcount in range(3, n+nsubs+1):
@@ -1066,7 +2105,7 @@ def get_qubo_unenc_solve(f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=
       #                (sum(1<<x for x in z), -1))) == 0
   #for z in res[encvars:]:
   #  prob += lpSum(x*(slacks[i]+(0 if i>>nsubs in minterms or i>>nsubs in dontcares else 1)) for i, x in enumerate(z[encvars:])) == 0
-  notfoundmterm = {x: LpVariable(f"f_{x}", 0, 1, cat='Binary') if maxmterms else 0 for x in subs}
+  notfoundmterm = {x: LpVariable(f"f_{x}", 0, 1, cat=selector_category) if maxmterms else 0 for x in subs}
   M = min(1<<10, 1<<(2*(n+nsubs-1)))
   for s in subs:
     for i, x in enumerate(subs[s]):
@@ -1084,7 +2123,7 @@ def get_qubo_unenc_solve(f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=
     for i, x in enumerate(itertools.product((0, 1), repeat=n)):
       if x in mtermgroups:
         for j in range(1<<nsubs):
-          v = LpVariable(f"s_{i}_{j}", 0, 1, cat='Binary')
+          v = LpVariable(f"s_{i}_{j}", 0, 1, cat=selector_category)
           prob += slacks[(i<<nsubs) | j] <= v*M
           mtermgroupvars[mtermgroups[x]].append(v)
         if nsubs != 0: subs[i] = mtermgroupvars[mtermgroups[x]][-1<<nsubs:]
@@ -1099,22 +2138,44 @@ def get_qubo_unenc_solve(f, n, nsubs, nomin=False, maxmterms=False, mtermgroups=
   for j, z in enumerate((((0, 1),), *(((0, -1), (1<<i, 1)) for i in range(n+nsubs-1,-1,-1)), *(((0, 1), (1<<i, -1), (1<<j, -1), ((1<<i) | (1<<j), 1)) for i in range(n+nsubs-1,-1,-1) for j in range(i-1,-1,-1)))):
     v = lpSum(x*(slacks[i]+(0 if i>>nsubs in minterms or i>>nsubs in dontcares else 1)) for i, x in z)
     coeffs.append(v)
+    if coefficient_bound is not None:
+      prob += v <= coefficient_bound
+      prob += v >= -coefficient_bound
     if not nomin:
       prob += abscoeffs[j] >= v
       prob += abscoeffs[j] >= -v
       prob += abscoeffs[j] <= zerocoeffs[j]*M
   if maxmterms: prob.setObjective(lpSum(notfoundmterm[x] for x in notfoundmterm))
   elif not nomin: prob.setObjective(lpSum(abscoeffs) + lpSum(zerocoeffs)*M*encvars)
-  from gurobilic import get_gurobi_options
-  status = prob.solve(pulp.GUROBI(manageEnv=True, msg=True, envOptions=get_gurobi_options(), IntegralityFocus=1, MIPFocus=1 if nomin and not maxmterms else 0))
+  solver_options = {
+    "IntegralityFocus": 1,
+    "MIPFocus": 1 if nomin and not maxmterms else 0,
+  }
+  if timeout is not None:
+    solver_options["TimeLimit"] = timeout
+  if threads is not None:
+    solver_options["Threads"] = threads
+  status = solve_pulp_with_gurobi_fallback(
+    prob, msg=msg, **solver_options,
+  )
   prob.sol_status
-  if status == 1 or status == 0 and (not nomin or maxmterms) and not prob.objective.value() is None: 
+  if status_only:
+    if status == 1:
+      return "feasible"
+    if status == -1:
+      return "infeasible"
+    return "unknown"
+  status_name = "feasible" if status == 1 else (
+    "infeasible" if status == -1 else "unknown"
+  )
+  if status == 1 or status == 0 and (not nomin or maxmterms) and not prob.objective.value() is None:
     #print([[int(value(v)) for v in subs[s]] for s in subs], [int(value(v)) for v in slacks], [int(value(v)) for v in coeffs])
     #if not nomin: print([int(value(v)) for v in abscoeffs], [int(value(v)) for v in zerocoeffs])
     #num_minterms = sum(1 for v in slacks if int(value(v))==0)
-    return ([1 if value(v) is None else int(value(v)) for v in coeffs], [sum(1<<s for s in subs if next(iter(((j>>i)&1)!=0 for j, v in enumerate(subs[s]) if int(value(v))==0), False)) for i in range(nsubs)])
-  elif status == -1: return None
-  else: return None # assert False, status #0 is 'Not Solved' but might contain feasible solution, need to check
+    result = ([1 if value(v) is None else int(value(v)) for v in coeffs], [sum(1<<s for s in subs if next(iter(((j>>i)&1)!=0 for j, v in enumerate(subs[s]) if int(value(v))==0), False)) for i in range(nsubs)])
+  else:
+    result = None
+  return (result, status_name) if return_status else result
 
   print(res, conds, [z[encvars:] for z in res[encvars:]]); assert False  
   #print([sum(x for x, y in z if not f(*y)) for z in conds])
@@ -1373,13 +2434,82 @@ def get_qubo_enc_decompose(f, n):
   return solution
 #print(get_qubo_enc_decompose(lambda a,b,c,d,e,f: b|(1-c) and (2*a+1*b+c)*(2*d+1*e+f)%5==1, 6)); assert False
 #print(get_qubo_enc_decompose(lambda a,b,c,d,e,f,g,h,i,j: (15*a+8*b+4*c+2*d+e)*(15*f+8*g+4*h+2*i+j)%31==1, 10)); assert False
+@functools.lru_cache(maxsize=1)
 def get_qubo_ilp_mul_mod_n_eq_k_sols():
-  import os
-  namespace = {'soldict': {}}
-  if os.path.exists("qubo_mod_n_eq_k.py"):
-    with open("qubo_mod_n_eq_k.py", "r") as file:
-      exec(file.read(), namespace)
-  return namespace['soldict']
+  """Load the verified modular certificate database from versioned JSON."""
+  from .modular_cache import load_modular_cache
+  return load_modular_cache()
+
+
+@functools.lru_cache(maxsize=None)
+def _direct_power_of_two_modular_entry(modn, eqval, square):
+  """Generate cheap proved power-of-two classes without static caching."""
+  if (
+      square
+      or eqval is None
+      or modn < 4
+      or (modn & (modn-1)) != 0
+  ):
+    return None
+  exponent = modn.bit_length()-1
+  # The generic catalog adapter requires an explicit witness table.  The
+  # direct API verifies exponents 13--20 algebraically and intentionally does
+  # not retain their exponentially large tables.
+  if exponent > 12:
+    return None
+  if eqval == 1:
+    from .modular_qubo import direct_power_of_two_unit_product_qubo
+    try:
+      problem, encoding = direct_power_of_two_unit_product_qubo(exponent)
+    except ValueError:
+      return None
+  elif eqval == modn//2:
+    from .modular_qubo import direct_prime_power_top_gcd_product_qubo
+    problem, encoding = direct_prime_power_top_gcd_product_qubo(2, exponent)
+  else:
+    return None
+  left_bits = len(problem.left_basis)
+  right_bits = len(problem.right_basis)
+
+  def raw_word(bits):
+    return sum(int(bit) << index for index, bit in enumerate(bits))
+
+  mterms = tuple(
+    (
+      raw_word(original[:left_bits]),
+      raw_word(original[left_bits:]),
+      0,
+    )
+    for _semantic, original, _auxiliary in encoding.zero_witnesses
+  )
+  raw_witnesses = tuple(
+    (
+      raw_word(original[:left_bits]),
+      raw_word(original[left_bits:]),
+      tuple(map(int, auxiliary)),
+    )
+    for _semantic, original, auxiliary in encoding.zero_witnesses
+  )
+  subterms = [
+    {
+      (left, right)
+      for left, right, auxiliary in raw_witnesses
+      if auxiliary[index]
+    }
+    for index in range(encoding.nsubs)
+  ]
+  return (
+    left_bits,
+    right_bits,
+    tuple(problem.left_basis),
+    tuple(problem.right_basis),
+    (),
+    mterms,
+    list(encoding.coefficients),
+    subterms,
+  )
+
+
 def check_submodularity(f, n):
   import itertools
   mterms = {S for S in itertools.product((0, 1), repeat=n) if f(*S)}
@@ -1388,8 +2518,253 @@ def check_submodularity(f, n):
       if T < S: continue
       if (S in mterms) + (T in mterms) < (tuple(x|y for x, y in zip(S, T)) in mterms) + (tuple(x&y for x, y in zip(S, T)) in mterms): return False
   return True
+def solve_grouped_ideal_qubo_cutting_plane(n, mtermgroups, max_constraints=1900):
+  """Find a grouped ideal QUBO while staying below restricted Gurobi limits.
+
+  The original finite-difference formulation creates one integer energy
+  variable for every truth-table row.  Here the quadratic coefficients are
+  the only integer variables.  Invalid-row inequalities are added as cutting
+  planes until the candidate is valid over the complete truth table.
+  """
+  import functools, itertools, math
+  from fractions import Fraction
+  try:
+    import gurobipy as gp
+    from gurobipy import GRB
+  except ImportError:
+    return None
+
+  valid = tuple(mtermgroups)
+  valid_set = set(valid)
+  groups = {}
+  for assignment, group in mtermgroups.items():
+    groups.setdefault(group, []).append(assignment)
+  invalid = [
+    assignment for assignment in itertools.product((0, 1), repeat=n)
+    if assignment not in valid_set
+  ]
+  ncoeffs = n + n*(n-1)//2 + 1
+  coefficient_bound = min(1 << 10, 1 << (2*(n-1)))
+
+  def features(assignment):
+    return assignment + tuple(
+      assignment[i]*assignment[j]
+      for i in range(n) for j in range(i+1, n)
+    ) + (1,)
+
+  def energy(assignment, coefficients):
+    index = 0
+    result = 0
+    for value in assignment:
+      result += value*coefficients[index]
+      index += 1
+    for i in range(n):
+      for j in range(i+1, n):
+        result += assignment[i]*assignment[j]*coefficients[index]
+        index += 1
+    return result + coefficients[-1]
+
+  def solve_fixed_representatives(representatives):
+    model = gp.Model("QUBO_Fixed_Representatives")
+    model.Params.OutputFlag = 0
+    model.Params.IntegralityFocus = 1
+    coefficient_vars = model.addVars(
+      ncoeffs, lb=-coefficient_bound, ub=coefficient_bound,
+      vtype=GRB.CONTINUOUS, name="q"
+    )
+    for assignment in valid:
+      expression = gp.quicksum(
+        value*coefficient_vars[index]
+        for index, value in enumerate(features(assignment)) if value
+      )
+      model.addConstr(expression >= 0)
+    for assignment in representatives:
+      expression = gp.quicksum(
+        value*coefficient_vars[index]
+        for index, value in enumerate(features(assignment)) if value
+      )
+      model.addConstr(expression <= 0)
+    model.setObjective(0, GRB.MINIMIZE)
+    model.update()
+    available_cuts = max_constraints - model.NumConstrs
+    if available_cuts <= 0:
+      model.dispose()
+      return None
+    active_cuts = {}
+
+    def add_cut(assignment):
+      expression = gp.quicksum(
+        value*coefficient_vars[index]
+        for index, value in enumerate(features(assignment)) if value
+      )
+      active_cuts[assignment] = model.addConstr(expression >= 1)
+
+    initial_count = min(256, available_cuts, len(invalid))
+    for index in ({
+      index*len(invalid)//initial_count for index in range(initial_count)
+    } if initial_count else ()):
+      add_cut(invalid[index])
+    for _ in range(50):
+      model.optimize()
+      if model.Status == GRB.INFEASIBLE or model.SolCount == 0:
+        model.dispose()
+        return None
+      rational = [
+        Fraction(coefficient_vars[index].X).limit_denominator(4096)
+        for index in range(ncoeffs)
+      ]
+      denominator = functools.reduce(
+        math.lcm, (value.denominator for value in rational), 1
+      )
+      result = [
+        value.numerator*(denominator//value.denominator) for value in rational
+      ]
+      divisor = functools.reduce(math.gcd, map(abs, result), 0)
+      if divisor > 1:
+        result = [value//divisor for value in result]
+      if (any(energy(assignment, result) < 0 for assignment in valid)
+          or any(energy(assignment, result) != 0
+                 for assignment in representatives)):
+        model.dispose()
+        return None
+      violations = sorted(
+        (energy(assignment, result), assignment)
+        for assignment in invalid
+        if energy(assignment, result) < 1
+      )
+      if not violations:
+        model.dispose()
+        return result
+      new_violations = [
+        assignment for _, assignment in violations
+        if assignment not in active_cuts
+      ]
+      free_slots = available_cuts-len(active_cuts)
+      if len(new_violations) > free_slots:
+        removable = sorted(
+          (
+            (energy(assignment, result), assignment)
+            for assignment in active_cuts
+            if energy(assignment, result) > 1
+          ),
+          reverse=True,
+        )
+        for _, assignment in removable[:len(new_violations)-free_slots]:
+          model.remove(active_cuts.pop(assignment))
+        model.update()
+        free_slots = available_cuts-len(active_cuts)
+      if free_slots == 0:
+        model.dispose()
+        return None
+      for assignment in new_violations[:free_slots]:
+        add_cut(assignment)
+    model.dispose()
+    return None
+
+  try:
+    sorted_groups = [sorted(assignments) for assignments in groups.values()]
+    for offset in range(min(8, max(map(len, sorted_groups), default=0))):
+      fixed_result = solve_fixed_representatives(
+        [assignments[offset % len(assignments)] for assignments in sorted_groups]
+      )
+      if fixed_result is not None:
+        return fixed_result
+
+    model = gp.Model("QUBO_Grouped_Cutting_Plane")
+    model.Params.OutputFlag = 0
+    model.Params.IntegralityFocus = 1
+    model.Params.MIPFocus = 1
+    coefficients = model.addVars(
+      ncoeffs, lb=-coefficient_bound, ub=coefficient_bound,
+      vtype=GRB.INTEGER, name="q"
+    )
+    valid_expressions = {}
+    for assignment in valid:
+      expression = gp.quicksum(
+        value*coefficients[index]
+        for index, value in enumerate(features(assignment)) if value
+      )
+      valid_expressions[assignment] = expression
+      model.addConstr(expression >= 0)
+    for assignments in groups.values():
+      # Energies are nonnegative integers.  A sum below the group cardinality
+      # therefore forces at least one representative to have exactly zero
+      # energy without introducing one binary selector per truth-table row.
+      model.addConstr(
+        gp.quicksum(valid_expressions[assignment]
+                    for assignment in assignments) <= len(assignments)-1
+      )
+    model.setObjective(0, GRB.MINIMIZE)
+    model.update()
+
+    available_cuts = max_constraints - model.NumConstrs
+    if available_cuts <= 0:
+      return None
+    initial_count = min(256, available_cuts, len(invalid))
+    initial_indices = {
+      index*len(invalid)//initial_count for index in range(initial_count)
+    } if initial_count else set()
+    active_cuts = {}
+
+    def add_cut(assignment):
+      expression = gp.quicksum(
+        value*coefficients[index]
+        for index, value in enumerate(features(assignment)) if value
+      )
+      active_cuts[assignment] = model.addConstr(expression >= 1)
+
+    for index in initial_indices:
+      add_cut(invalid[index])
+
+    for _ in range(100):
+      model.optimize()
+      if model.Status == GRB.INFEASIBLE or model.SolCount == 0:
+        return None
+      result = [int(round(coefficients[index].X)) for index in range(ncoeffs)]
+      violations = [
+        (energy(assignment, result), assignment)
+        for assignment in invalid
+        if energy(assignment, result) < 1
+      ]
+      if not violations:
+        return result
+      violations.sort()
+
+      new_violations = [
+        assignment for _, assignment in violations
+        if assignment not in active_cuts
+      ]
+      free_slots = available_cuts - len(active_cuts)
+      if len(new_violations) > free_slots:
+        removable = sorted(
+          (
+            (energy(assignment, result), assignment)
+            for assignment in active_cuts
+            if energy(assignment, result) > 1
+          ),
+          reverse=True,
+        )
+        remove_count = min(len(removable), len(new_violations)-free_slots)
+        for _, assignment in removable[:remove_count]:
+          model.remove(active_cuts.pop(assignment))
+        model.update()
+        free_slots = available_cuts - len(active_cuts)
+      if free_slots == 0:
+        return None
+      for assignment in new_violations[:free_slots]:
+        add_cut(assignment)
+    return None
+  except gp.GurobiError:
+    return None
 def do_get_qubo_ilp_mul_mod_n_eq_k(nbits1, nbits2, modn=None, eqval=None, square=False, nowrap=True, usecoeffs=None, usecoeffs2=None, usecoeffs3=None, nsubs=0):
   import math, itertools
+  if modn is not None:
+    from .modular_cache import is_prime_power_modulus
+    if not is_prime_power_modulus(modn):
+      raise ValueError(
+        "non-prime-power modular relations are CRT-derived; synthesize the "
+        "missing prime-power component instead"
+      )
   def disambiguate_int(x, coeffs, valid):
     if not valid is None: return x in valid
     if not coeffs is None:
@@ -1443,7 +2818,10 @@ def do_get_qubo_ilp_mul_mod_n_eq_k(nbits1, nbits2, modn=None, eqval=None, square
         #non_minterm_combs, remove_nminterms = find_quadratic_non_minterms(lambda *args: handle_dont_care(disambiguate_int(args[:nbits1], coeffs), disambiguate_int(args[nbits1:nbits1+nbits2], coeffs2), do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], None))), nbits1+nbits2+outbits)
         #print(non_minterm_combs, len(remove_nminterms))
         #print([fraction_free_rank_matrix(func_to_quadratic_matrix(lambda *args: handle_dont_care(disambiguate_int(args[:nbits1], coeffs), disambiguate_int(args[nbits1:nbits1+nbits2], coeffs2), do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], None))), nbits1+nbits2+outbits, usemaxterms)) for usemaxterms in (False, True)])
-        ret = [do_get_qubo_unenc_solve(lambda *args: None if do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], coeffs3)) else False, nbits1+nbits2+outbits, greedy=False, mtermgroups=mtermgroups, maxslack=2)]
+        direct = solve_grouped_ideal_qubo_cutting_plane(
+          nbits1+nbits2+outbits, mtermgroups
+        )
+        ret = [(direct, [])] if direct is not None else [do_get_qubo_unenc_solve(lambda *args: None if do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], coeffs3)) else False, nbits1+nbits2+outbits, greedy=False, mtermgroups=mtermgroups, maxslack=2)]
         #ret = [iqp_ideal_qubo_encoding_allsubs(lambda *args: None if do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], coeffs3)) else False, nbits1+nbits2+outbits, nsubs=nsubs, mtermgroups=mtermgroups)]
         #ret = ilp_ideal_qubo_encoding(lambda *args: handle_dont_care(args, valset, do_mul(bits_to_int(args[:nbits1], coeffs), bits_to_int(args[nbits1:nbits1+nbits2], coeffs2), bits_to_int(args[nbits1+nbits2:], coeffs3))), nbits1+nbits2+outbits, [[]], nomin=True)
         if ret != [None]:
@@ -1480,31 +2858,54 @@ def do_get_qubo_ilp_mul_mod_n_eq_k(nbits1, nbits2, modn=None, eqval=None, square
   soldict = get_qubo_ilp_mul_mod_n_eq_k_sols()
   soldict[(modn, -1 if eqval is None else eqval, square)] = (nbits1, nbits2, tuple(coeffs), tuple(coeffs2), tuple(coeffs3), tuple(mterms), list(ret[0][0]), minterms)
   print((modn, eqval, square), soldict[(modn, -1 if eqval is None else eqval, square)])
-  with open("qubo_mod_n_eq_k.py", "w") as file:
-    dstr = ",\n\t".join(f"{x}: {y}" for x, y in sorted(soldict.items()))
-    file.write(f'soldict = {{{dstr}}}')
+  from .modular_cache import DEFAULT_MODULAR_CACHE, save_modular_cache
+  save_modular_cache(DEFAULT_MODULAR_CACHE, soldict)
   return (nbits1, nbits2, coeffs, coeffs2, coeffs3, mterms, list(ret[0][0]), minterms)
 def get_qubo_ilp_mul_mod_n_eq_k(modn, eqval=None, square=False):
-  from sympy import factorint
   soldict = get_qubo_ilp_mul_mod_n_eq_k_sols()
-  if (modn, -1 if eqval is None else eqval, square) in soldict: return soldict[(modn, -1 if eqval is None else eqval, square)]
+  lookup_target = -1 if eqval is None else eqval % modn
+  unit = 1
+  if not square and eqval is not None and lookup_target != 0:
+    from .modular_qubo import canonical_modular_target
+    lookup_target, unit = canonical_modular_target(modn, lookup_target)
+  cached = soldict.get((modn, lookup_target, square))
+  if cached is None:
+    # Non-prime-power leaves are derived objects, not catalog atoms.  Compose
+    # them solver-free from the prime-power catalog before considering any
+    # direct ILP synthesis.  ``lookup_target`` is the canonical gcd class;
+    # the existing unit retargeting below remains valid for the composite.
+    from .modular_cache import (
+      compose_crt_cache_entry,
+      is_prime_power_modulus,
+    )
+    if not is_prime_power_modulus(modn):
+      try:
+        cached = compose_crt_cache_entry(
+          soldict, modn, target=lookup_target, square=square,
+        )
+      except (KeyError, ValueError) as error:
+        raise ValueError(
+          f"cannot CRT-compose modulus {modn}: {error}; search the missing "
+          "prime-power component, not the composite modulus"
+        ) from error
+  if cached is not None:
+    if unit == 1:
+      return cached
+    # Retarget the canonical gcd-class certificate without duplicating it in
+    # the cache. Coordinate order is preserved, so Q and raw witnesses remain
+    # unchanged; only the semantic weights of the right operand are scaled.
+    scaled_right = tuple(
+      (unit * int(weight)) % modn or modn for weight in cached[3]
+    )
+    return (
+      cached[0], cached[1], cached[2], scaled_right,
+      cached[4], cached[5], cached[6], cached[7],
+    )
+  direct = _direct_power_of_two_modular_entry(modn, eqval, square)
+  if direct is not None:
+    return direct
   nbits = (modn-1).bit_length()
-  fs = factorint(modn)
   while True:
-    if False and (len(fs) != 1 or fs[next(iter(fs))] != 1):
-      if modn == 25: magiccoeffs = [1,1,2,5,5,10]
-      elif modn == 27: magiccoeffs = [1,1,3,3,9,9]
-      elif modn == 29: magiccoeffs = [1,1,1,4,7,14]
-      elif modn == 31: magiccoeffs = [1,1,1,4,8,15]
-      elif modn == 32: magiccoeffs = [1,1,1,4,8,16]
-      #elif modn == 64: magiccoeffs = [1,1,1,4,8,16,32]
-      elif modn == 37: magiccoeffs = [1,2,3,4,9,18] #1,2,3,4,6,9,12,18
-      elif modn == 41: magiccoeffs = [1,1,3,5,10,20] #1,2,4,5,8,10,20
-      #elif modn == 43: magiccoeffs = [1,2,4,7,14,14] #1,2,3,6,7,14,21
-      #elif modn == 47: magiccoeffs = [1,1,3,6,12,24] #1,2,23 -> 1,2,3,4,6,8,12,16,24
-      #elif modn == 49: magiccoeffs = [1,2,3,6,12,24] #[1,2,3,7,14,21]
-      res = do_get_qubo_ilp_mul_mod_n_eq_k(len(magiccoeffs), 0 if square else len(magiccoeffs), modn=modn, eqval=eqval, square=square, usecoeffs=[magiccoeffs], usecoeffs2=None if square else [magiccoeffs])
-      if not res is None: return res
     #res = do_get_qubo_ilp_mul_mod_n_eq_k(nbits, 0 if square else nbits, modn=modn, eqval=eqval, square=square)
     #if not res is None: return res
     res = do_get_qubo_ilp_mul_mod_n_eq_k(nbits, 0 if square else nbits, modn=modn, eqval=eqval, square=square, nowrap=False)
@@ -1512,10 +2913,42 @@ def get_qubo_ilp_mul_mod_n_eq_k(modn, eqval=None, square=False):
     #res = do_get_qubo_ilp_mul_mod_n_eq_k(nbits, 0 if square else nbits, modn=modn, eqval=eqval, square=square, nsubs=1)
     #if not res is None: return res
     nbits += 1
-def mul_mod_n_eq_k_qubo(p, q, n, k, bqm, const, submap, subidx, outbits=None, lagrangian=1):
+
+
+@lru_cache(maxsize=None)
+def _modular_leaf_override(modulus, target, cache_path):
+  """Return one retargeted certificate from an explicit leaf catalog."""
+  if cache_path is None:
+    return None
+  import math
+  from .modular_cache import load_modular_cache
+  normalized = 0 if target % modulus == 0 else math.gcd(modulus, target % modulus)
+  entry = load_modular_cache(cache_path, missing_ok=False).get(
+    (modulus, normalized, False)
+  )
+  if entry is None or target % modulus == 0:
+    return entry
+  unit = (target % modulus)//normalized
+  if unit == 1:
+    return entry
+  scaled_right = tuple(
+    (unit * int(weight)) % modulus or modulus for weight in entry[3]
+  )
+  return (
+    entry[0], entry[1], entry[2], scaled_right,
+    entry[4], entry[5], entry[6], entry[7],
+  )
+
+
+def mul_mod_n_eq_k_qubo(
+    p, q, n, k, bqm, const, submap, subidx, outbits=None, lagrangian=1,
+    encoding=None,
+):
   import math #we assume coeffs are for p and q coeffs are coeffs*pow(k, -1, n)
   if (n & (n-1)) == 0: p, q = p[:n-1], q[:n-1] #simplify powers of 2
-  enc = get_qubo_ilp_mul_mod_n_eq_k(n, k if k is None or k==0 else math.gcd(n, k), square=len(q)==0)
+  enc = encoding or get_qubo_ilp_mul_mod_n_eq_k(
+    n, k if k is None or k == 0 else math.gcd(n, k), square=len(q) == 0
+  )
   #print(enc)
   assert len(p) == enc[0] and len(q) == enc[1]
   def bits_to_int(x):
@@ -1598,11 +3031,46 @@ def get_crt_recovery_mpliers(n):
     p = prod // n_i
     v.append(pow(p, -1, n_i) * p % prod)
   return v
-def get_crt_factoring_qubo_sqr(p, q, mulsquare=False, simplecrt=False):
+
+
+@lru_cache(maxsize=None)
+def _cached_square_crt_moduli():
+  """Return the largest cached square modulus for each prime-power family.
+
+  Distinct prime powers are pairwise coprime, so they are directly usable as
+  CRT factors.  Smaller powers are dominated for coverage and composite
+  multi-prime entries can conflict with more than one family.  Deriving this
+  list from the verified cache lets future modular-square discoveries become
+  available without another hard-coded edit.
+  """
+  from sympy import factorint
+
+  largest = {}
+  for (modulus, target, square), entry in (
+      get_qubo_ilp_mul_mod_n_eq_k_sols().items()
+  ):
+    if not square or target != -1 or len(entry[7]) > 2:
+      continue
+    factors = factorint(modulus)
+    if len(factors) != 1:
+      continue
+    prime = next(iter(factors))
+    if modulus > largest.get(prime, 0):
+      largest[prime] = modulus
+  return tuple(sorted(largest.values()))
+
+
+def get_crt_factoring_qubo_sqr(
+    p, q, mulsquare=False, simplecrt=False, verbose=False,
+):
   import functools, operator, math
   from sympy import prevprime, nextprime
+  if p > q:
+    p, q = q, p
   n = p * q
-  sqrprimes = [7, 11, 13, 17, 19, 23, 25, 27, 32]
+  sqrprimes = list(_cached_square_crt_moduli())
+  if not sqrprimes:
+    raise RuntimeError("the modular-square cache has no CRT-compatible entries")
   #Jacobi symbol of fixing a number e.g. 1 *may* be quadratic residue, not guaranteed as n is composite!
   num1, num2 = var_to_bits('p', (p-1).bit_length()), var_to_bits('q', (q-1).bit_length())
   num1, num2 = [x[0] for x in num1], [x[0] for x in num2]
@@ -1621,11 +3089,18 @@ def get_crt_factoring_qubo_sqr(p, q, mulsquare=False, simplecrt=False):
         primes.append(mxp)
         prod *= mxp
     elif numlimit*numlimit <= maxp:
-      primes, prod, i = [], 1, 0
+      primes, prod = [], 1
       while prod < numlimit*numlimit:
-        primes.append(min((x for x in sqrprimes if not x in primes and x >= (numlimit*numlimit+prod-1) // prod), default=max(x for x in sqrprimes if not x in primes)))
-        prod *= sqrprimes[i]
-        i += 1
+        remaining = [x for x in sqrprimes if x not in primes]
+        if not remaining:
+          raise RuntimeError("cached square moduli do not cover the range")
+        required = (numlimit*numlimit+prod-1) // prod
+        chosen = min(
+          (x for x in remaining if x >= required),
+          default=max(remaining),
+        )
+        primes.append(chosen)
+        prod *= chosen
     else: #log(N)//k k-bit pieces, and grade school is O(n^2/2) so log(N)//k*k^2/2=log(n)k/2.  Karatsuba is O(n^log2(3)=n^1.585) or log(n)k^0.585/2 both favoring small k
       primes, prod, mxp = [], 1, math.isqrt(maxp)
       while prod < numlimit*numlimit:
@@ -1633,7 +3108,8 @@ def get_crt_factoring_qubo_sqr(p, q, mulsquare=False, simplecrt=False):
         else: mxp = prevprime(mxp)
         primes.append(mxp)
         prod *= mxp
-    print(primes)
+    if verbose:
+      print(primes)
     for p in primes:
       if p in sqrprimes or p in [2, 3, 5]:
         _, _, numcoeffs, _, outcoeffs, mterms, _, _ = get_qubo_ilp_mul_mod_n_eq_k(p, None, square=True)
@@ -1707,11 +3183,212 @@ def get_crt_factoring_qubo_sqr(p, q, mulsquare=False, simplecrt=False):
   #finally k!=x2bound ensures num1!=num2, x1!=x2 which could only be useful on a multiple of the prime, but not in this construct would need to solve non-trivial N % p == N % q == 0
 
   return num1, num2, numcoeffs1, numcoeffs2, bqm, const, submap, subidx
-def get_crt_factoring_qubo(p, q):
+def _add_crt_modular_constraints(
+    primes, num1, num2, k, coeffs1, coeffs2, bqm, const, submap, subidx,
+    *, verbose=False, fallback_blocksize=4, lbl="", factor_ports=False,
+    leaf_cache_path=None,
+):
+  """Add complete residue-reduction and fixed-product blocks for CRT moduli."""
+  import math
+
+  def bits_to_int(values):
+    return sum(value << bit for bit, value in enumerate(values))
+
+  if verbose:
+    print(primes, k, get_crt_recovery_mpliers([x[0] for x in primes]))
+  previous1, previous2 = list(num1), list(num2)
+  for leaf_index, prime in enumerate(primes):
+    modulus = prime[0]
+    residue_target = k % modulus
+    leaf_num1, leaf_num2 = list(num1), list(num2)
+    if factor_ports and leaf_index:
+      leaf_num1, leaf_num2 = [], []
+      for side, originals, previous, destination in (
+          ("p", num1, previous1, leaf_num1),
+          ("q", num2, previous2, leaf_num2),
+      ):
+        for bit, (original, prior) in enumerate(zip(originals, previous)):
+          port = f"fp_{side}_{bit}_{leaf_index}_{modulus}"
+          destination.append(port)
+          # (prior-port)^2 is an exact equality wire with coefficient two.
+          add_bqm(bqm, (prior, prior), 1)
+          add_bqm(bqm, (port, port), 1)
+          add_bqm(bqm, (prior, port), -2)
+          submap[port] = (
+            {0: original}, NARYFUNC, lambda values: values[0]
+          )
+      previous1, previous2 = leaf_num1, leaf_num2
+    num1sub = limit_var(
+      [[[(CONSTP, 1, variable)]] for variable in leaf_num1], coeffs1
+    )
+    num2sub = limit_var(
+      [[[(CONSTP, 1, variable)]] for variable in leaf_num2], coeffs2
+    )
+    compact = _modular_leaf_override(
+      modulus, residue_target, leaf_cache_path
+    )
+    if compact is None and _compact_modular_auxiliary_count(modulus, k) is not None:
+      normalized_target = (
+        0 if residue_target == 0 else math.gcd(modulus, residue_target)
+      )
+      candidate = get_qubo_ilp_mul_mod_n_eq_k(
+        modulus, normalized_target, square=False
+      )
+      if len(leaf_num1) >= candidate[0] and len(leaf_num2) >= candidate[1]:
+        compact = candidate
+    if compact is not None:
+      _, _, newcoeffs1, newcoeffs2, _, mterms, _, _ = compact
+      kmul = (
+        1 if residue_target == 0
+        else residue_target//math.gcd(modulus, residue_target)
+      )
+      while math.gcd(modulus, kmul) != 1:
+        kmul += modulus//kmul
+      newcoeffs2 = [coefficient*kmul % modulus
+                    for coefficient in newcoeffs2]
+      if verbose:
+        print(
+          modulus, residue_target, kmul, newcoeffs1, newcoeffs2
+        )
+      mtermset = {
+        (
+          num_limit_to_num(row[0], newcoeffs1) % modulus,
+          num_limit_to_num(row[1], newcoeffs2) % modulus,
+        ): (row[0], row[1])
+        for row in mterms
+      }
+      numlimmap1 = get_num_limit_map(newcoeffs1, modulus)
+      r1, _, bqm, const, submap, subidx = mod_n_qubo(
+        num1sub, modulus, newcoeffs1, bqm, const, submap, subidx,
+        lbl=f'p_{lbl}', extradata=num2sub,
+        limitfunc=lambda vs,ns,es,modulus=modulus,mtermset=mtermset,numlimmap1=numlimmap1: next(
+          mtermset.get(
+            (value, bits_to_int(es) % modulus), (numlimmap1[value], 0)
+          )[0]
+          for value in (bits_to_int(vs) % modulus,)
+        ),
+        blocksize=1,
+      )
+      numlimmap2 = get_num_limit_map(newcoeffs2, modulus)
+      r2, _, bqm, const, submap, subidx = mod_n_qubo(
+        num2sub, modulus, newcoeffs2, bqm, const, submap, subidx,
+        lbl=f'q_{lbl}', extradata=num1sub,
+        limitfunc=lambda vs,ns,es,modulus=modulus,mtermset=mtermset,numlimmap2=numlimmap2: next(
+          mtermset.get(
+            (bits_to_int(es) % modulus, value), (0, numlimmap2[value])
+          )[1]
+          for value in (bits_to_int(vs) % modulus,)
+        ),
+        blocksize=1,
+      )
+    else:
+      residue_bits = (modulus-1).bit_length()
+      newcoeffs1 = (
+        [1 << bit for bit in range(residue_bits-1)]
+        + [modulus-(1 << (residue_bits-1))]
+      )
+      newcoeffs2 = list(newcoeffs1)
+      if len(leaf_num1) > residue_bits:
+        r1, _, bqm, const, submap, subidx = mod_n_qubo(
+          num1sub, modulus, newcoeffs1, bqm, const, submap, subidx,
+          lbl=f'p_{lbl}', blocksize=fallback_blocksize,
+        )
+      else:
+        r1, newcoeffs1 = leaf_num1, coeffs1
+      if len(leaf_num2) > residue_bits:
+        r2, _, bqm, const, submap, subidx = mod_n_qubo(
+          num2sub, modulus, newcoeffs2, bqm, const, submap, subidx,
+          lbl=f'q_{lbl}', blocksize=fallback_blocksize,
+        )
+      else:
+        r2, newcoeffs2 = leaf_num2, coeffs2
+    if prime[1] is not None:
+      # Recursive CRT blocks are reserved for a future implementation.
+      continue
+    if compact is not None:
+      _, bqm, const, submap, subidx = mul_mod_n_eq_k_qubo(
+        r1, r2, modulus, residue_target,
+        bqm, const, submap, subidx, lagrangian=1, encoding=compact,
+      )
+    else:
+      r1sub = limit_var(
+        [[[(CONSTP, 1, variable)]] for variable in r1], newcoeffs1
+      )
+      r2sub = limit_var(
+        [[[(CONSTP, 1, variable)]] for variable in r2], newcoeffs2
+      )
+      columns, _, bqm, const, submap, subidx = gradeschool_mul_qubo(
+        r1sub, r2sub, bqm, const, submap, subidx, delayprop=True
+      )
+      _, _, bqm, const, submap, subidx = mod_n_qubo(
+        columns, modulus, [], bqm, const, submap, subidx,
+        target=residue_target, lbl=f'g_{lbl}',
+        blocksize=fallback_blocksize,
+      )
+  return bqm, const, submap, subidx
+
+
+@lru_cache(maxsize=None)
+def get_crt_modulus_cost(
+    pbits, qbits, modulus, residue_target, fallback_blocksize=4,
+    leaf_cache_path=None,
+):
+  """Measure one complete CRT block before shared-input substitutions.
+
+  The primary cost is the number of constructed auxiliary variables.  Inputs
+  are excluded because all selected moduli share the same factor bits.
+  Secondary structural metrics are returned for reporting and future
+  tie-break experiments, but coefficient size is deliberately not part of
+  discovery or covering selection.
+  """
+  if pbits < 1 or qbits < 1:
+    raise ValueError("factor widths must be positive")
+  if modulus < 2:
+    raise ValueError("modulus must be at least two")
+  residue_target %= modulus
+  num1 = [variable[0] for variable in var_to_bits("p", pbits)]
+  num2 = [variable[0] for variable in var_to_bits("q", qbits)]
+  bqm, const, submap, subidx = _add_crt_modular_constraints(
+    [(modulus, None)],
+    num1,
+    num2,
+    residue_target,
+    [1 << bit for bit in range(pbits)],
+    [1 << bit for bit in range(qbits)],
+    {},
+    0,
+    {},
+    0,
+    fallback_blocksize=fallback_blocksize,
+    leaf_cache_path=leaf_cache_path,
+  )
+  metrics = get_qubo_metrics(bqm, num1+num2)
+  return {
+    **metrics,
+    "constant": const,
+    "substitution_index": subidx,
+  }
+
+
+def get_crt_factoring_qubo(
+    p, q, verbose=False, fallback_blocksize=4, factor_ports=False,
+    maximum_abs_coefficient=None, leaf_cache_path=None,
+):
   n = p * q
   max_verify = ((1<<p.bit_length())-1)*((1<<q.bit_length())-1)+1 #n
-  _, primes = get_mul_verify_qbits(n) #here we must cover max_p*max_q not n, or aliasing could occur
-  print(primes)
+  primes = [
+    (modulus, None)
+    for modulus in get_covering_primes(
+      max_verify,
+      target=n,
+      factor_bits=(p.bit_length(), q.bit_length()),
+      fallback_blocksize=fallback_blocksize,
+      maximum_abs_coefficient=maximum_abs_coefficient,
+      leaf_cache_path=leaf_cache_path,
+    )
+  ] #cover max_p*max_q rather than n, or aliasing can occur
+  if verbose:
+    print(primes)
   #alternatively we could place a var_limit on p and q centered around isqrt(n)+1
   num1, num2 = var_to_bits('p', p.bit_length()), var_to_bits('q', q.bit_length())
   num1, num2 = [x[0] for x in num1], [x[0] for x in num2]
@@ -1720,38 +3397,112 @@ def get_crt_factoring_qubo(p, q):
   def bits_to_int(x):
     return sum(x<<i for i,x in enumerate(x))
   def mul_mod_n_eq_k_qubo_large(primes, num1, num2, k, coeffs1, coeffs2, bqm, const, submap, subidx, lbl=""): #pq % n - k == 0
+    return _add_crt_modular_constraints(
+      primes, num1, num2, k, coeffs1, coeffs2,
+      bqm, const, submap, subidx,
+      verbose=verbose, fallback_blocksize=fallback_blocksize, lbl=lbl,
+      factor_ports=factor_ports,
+      leaf_cache_path=leaf_cache_path,
+    )
     import math
-    print(primes, k, get_crt_recovery_mpliers([x[0] for x in primes]))
+    if verbose:
+      print(primes, k, get_crt_recovery_mpliers([x[0] for x in primes]))
     for prime in primes:
-      _, _, newcoeffs1, newcoeffs2, _, mterms, _, _ = get_qubo_ilp_mul_mod_n_eq_k(prime[0], k % prime[0] if k % prime[0]==0 else math.gcd(prime[0], k % prime[0]), square=False)
-      kmul = 1 if k % prime[0]==0 else (k % prime[0])//math.gcd(prime[0], k % prime[0]) #must rebase k if starting from other than 0, 1 e.g. p^e where e>=2
-      while math.gcd(prime[0], kmul) != 1: kmul += prime[0]//kmul
-      newcoeffs2 = [x*kmul%prime[0] for x in newcoeffs2]
-      print(prime[0], k % prime[0], kmul, newcoeffs1, newcoeffs2)
+      modulus = prime[0]
+      residue_target = k % modulus
       num1sub = [[[(CONSTP, 1, x)]] for x in num1]
       num1sub = limit_var(num1sub, coeffs1)
       num2sub = [[[(CONSTP, 1, x)]] for x in num2]
       num2sub = limit_var(num2sub, coeffs2)
-      mtermset = {(num_limit_to_num(x[0], newcoeffs1)%prime[0], num_limit_to_num(x[1], newcoeffs2)%prime[0]): (x[0], x[1]) for x in mterms}
-      if len(num1) > (prime[0]-1).bit_length():
-        numlimmap1 = get_num_limit_map(newcoeffs1, prime[0])
-        r1, _, bqm, const, submap, subidx = mod_n_qubo(num1sub, prime[0], newcoeffs1, bqm, const, submap, subidx, lbl=f'p_{lbl}', extradata=num2sub,
-          limitfunc=lambda vs,ns,es,prime=prime,mtermset=mtermset,numlimmap1=numlimmap1: next(mtermset.get((z, bits_to_int(es)%prime[0]), (numlimmap1[z], 0))[0] for z in (bits_to_int(vs)%prime[0],)), blocksize=1)
-      else: r1 = num1
-      if len(num2) > (prime[0]-1).bit_length():
-        numlimmap2 = get_num_limit_map(newcoeffs2, prime[0])
-        r2, _, bqm, const, submap, subidx = mod_n_qubo(num2sub, prime[0], newcoeffs2, bqm, const, submap, subidx, lbl=f'q_{lbl}', extradata=num1sub,
-          limitfunc=lambda vs,ns,es,prime=prime,mtermset=mtermset,numlimmap2=numlimmap2: next(mtermset.get((bits_to_int(es)%prime[0], z), (0, numlimmap2[z]))[1] for z in (bits_to_int(vs)%prime[0],)), blocksize=1)
-      else: r2 = num2
+      compact = None
+      if _compact_modular_auxiliary_count(modulus, k) is not None:
+        normalized_target = (
+          0 if residue_target == 0 else math.gcd(modulus, residue_target)
+        )
+        candidate = get_qubo_ilp_mul_mod_n_eq_k(
+          modulus, normalized_target, square=False
+        )
+        if len(num1) >= candidate[0] and len(num2) >= candidate[1]:
+          compact = candidate
+      if compact is not None:
+        _, _, newcoeffs1, newcoeffs2, _, mterms, _, _ = compact
+        kmul = (
+          1 if residue_target == 0
+          else residue_target//math.gcd(modulus, residue_target)
+        )
+        while math.gcd(modulus, kmul) != 1:
+          kmul += modulus//kmul
+        newcoeffs2 = [x*kmul % modulus for x in newcoeffs2]
+        if verbose:
+          print(modulus, residue_target, kmul, newcoeffs1, newcoeffs2)
+        mtermset = {
+          (
+            num_limit_to_num(x[0], newcoeffs1) % modulus,
+            num_limit_to_num(x[1], newcoeffs2) % modulus,
+          ): (x[0], x[1])
+          for x in mterms
+        }
+        numlimmap1 = get_num_limit_map(newcoeffs1, modulus)
+        r1, _, bqm, const, submap, subidx = mod_n_qubo(
+          num1sub, modulus, newcoeffs1, bqm, const, submap, subidx,
+          lbl=f'p_{lbl}', extradata=num2sub,
+          limitfunc=lambda vs,ns,es,modulus=modulus,mtermset=mtermset,numlimmap1=numlimmap1: next(
+            mtermset.get(
+              (z, bits_to_int(es) % modulus), (numlimmap1[z], 0)
+            )[0]
+            for z in (bits_to_int(vs) % modulus,)
+          ),
+          blocksize=1,
+        )
+        numlimmap2 = get_num_limit_map(newcoeffs2, modulus)
+        r2, _, bqm, const, submap, subidx = mod_n_qubo(
+          num2sub, modulus, newcoeffs2, bqm, const, submap, subidx,
+          lbl=f'q_{lbl}', extradata=num1sub,
+          limitfunc=lambda vs,ns,es,modulus=modulus,mtermset=mtermset,numlimmap2=numlimmap2: next(
+            mtermset.get(
+              (bits_to_int(es) % modulus, z), (0, numlimmap2[z])
+            )[1]
+            for z in (bits_to_int(vs) % modulus,)
+          ),
+          blocksize=1,
+        )
+      else:
+        residue_bits = (modulus-1).bit_length()
+        newcoeffs1 = (
+          [1<<i for i in range(residue_bits-1)]
+          + [modulus-(1<<(residue_bits-1))]
+        )
+        newcoeffs2 = list(newcoeffs1)
+        if len(num1) > residue_bits:
+          r1, _, bqm, const, submap, subidx = mod_n_qubo(
+            num1sub, modulus, newcoeffs1, bqm, const, submap, subidx,
+            lbl=f'p_{lbl}', blocksize=fallback_blocksize,
+          )
+        else:
+          r1, newcoeffs1 = num1, coeffs1
+        if len(num2) > residue_bits:
+          r2, _, bqm, const, submap, subidx = mod_n_qubo(
+            num2sub, modulus, newcoeffs2, bqm, const, submap, subidx,
+            lbl=f'q_{lbl}', blocksize=fallback_blocksize,
+          )
+        else:
+          r2, newcoeffs2 = num2, coeffs2
       if prime[1] is None:
-        if prime[0] <= 41 or prime[0] == 64:
-          _, bqm, const, submap, subidx = mul_mod_n_eq_k_qubo(r1, r2, prime[0], k % prime[0], bqm, const, submap, subidx, lagrangian=1)
+        if compact is not None:
+          _, bqm, const, submap, subidx = mul_mod_n_eq_k_qubo(
+            r1, r2, modulus, residue_target,
+            bqm, const, submap, subidx, lagrangian=1,
+          )
         else:
           r1sub = [[[(CONSTP, 1, x)]] for x in r1]
           r2sub = [[[(CONSTP, 1, x)]] for x in r2]
           r1sub, r2sub = limit_var(r1sub, newcoeffs1), limit_var(r2sub, newcoeffs2)
           columns, _, bqm, const, submap, subidx = gradeschool_mul_qubo(r1sub, r2sub, bqm, const, submap, subidx, delayprop=True)
-          _, _, bqm, const, submap, subidx = mod_n_qubo(columns, prime[0], [], bqm, const, submap, subidx, target=k % prime[0], lbl=f'g_{lbl}')
+          _, _, bqm, const, submap, subidx = mod_n_qubo(
+            columns, modulus, [], bqm, const, submap, subidx,
+            target=residue_target, lbl=f'g_{lbl}',
+            blocksize=fallback_blocksize,
+          )
       else:
         #a*a%mi-a*a//N*N%mi)%mi==(b*b%mi-b*b//N*N%mi)%mi
         #pq % N == k % N === (p%N)(q%N)%N==k%N === (p%N)(q%N)%N%p==k%N%p===(p%N)(q%N)%N%p==k%N%p===((p%N)(q%N)-Nr)%p==k%N%p
@@ -1791,7 +3542,7 @@ def get_crt_factoring_qubo(p, q):
               elif r2:
                 const += value; value = -value
               else: key = None
-              if not r2 is None: print(r1, r2, key, value)
+              if not r2 is None and verbose: print(r1, r2, key, value)
         elif r1:
           if key[0] == key[1]: key = None; const += value
           else: key = (key[1], key[1])
@@ -1810,8 +3561,16 @@ def get_crt_factoring_qubo(p, q):
         else: key = None
       if not key is None: add_bqm(newbqm, key, value)
     return newbqm, const
-  print(provable_relations)
+  if verbose:
+    print(provable_relations)
   bqm, const = apply_to_bqm(bqm, const, provable_relations)
+  if maximum_abs_coefficient is not None:
+    assembled_maximum = max((abs(value) for value in bqm.values()), default=0)
+    if assembled_maximum > maximum_abs_coefficient:
+      raise RuntimeError(
+        "assembled CRT QUBO exceeds maximum_abs_coefficient: "
+        f"{assembled_maximum} > {maximum_abs_coefficient}"
+      )
   #for n in range(1025,1035,2): print(n, get_low_bits_p_q(n))
   #N%8==1 p0=q0=1, q1=p1, q2=p2
   #N%8==3 p0=q0=1, q1=~p1, q2=p2, q3=p3, q4=p4
@@ -1985,7 +3744,17 @@ if __name__ == '__main__':
 #test_crt_factoring_qubo(32653, 22303)
 #test_crt_factoring_qubo(469900919, 313783919) #(7*11*13*17*19*23*25*27*29*31*37*41*64).bit_length()==59
 def get_rsa_prime_pair(n): from sympy import randprime; return (randprime(1<<(n-1), 1<<n), randprime(1<<(n-1), 1<<n))
-def get_efficient_factoring_qubo(p, q):
+def get_efficient_factoring_qubo(
+    p, q, method="karatsuba", basecase=18, blocksize=1,
+):
+  """Compatibility entry point for the side-effect-free product builder."""
+  return get_multiplication_factoring_qubo(
+    p*q, p.bit_length(), q.bit_length(),
+    method=method, basecase=basecase, blocksize=blocksize,
+  )
+
+
+def _legacy_get_efficient_factoring_qubo(p, q):
   n = p * q
   num1, num2 = var_to_bits('p', p.bit_length()), var_to_bits('q', q.bit_length())
   num1, num2 = [x[0] for x in num1], [x[0] for x in num2]
@@ -2033,7 +3802,12 @@ def get_efficient_factoring_qubo(p, q):
   sol.update(provsol)
   prec, qrec = sum(int(sol[x])<<i for i, x in enumerate(num1)), sum(int(sol[x])<<i for i, x in enumerate(num2))
   print(prec, qrec)
-def get_montgomery_factoring_qubo(p, q, uniquediff=False):
+def get_montgomery_factoring_qubo(p, q, uniquediff=False, solve=False):
+  """Build the Montgomery difference-of-squares factoring QUBO.
+
+  Solving is opt-in so model generation can be tested and benchmarked without
+  requiring Gurobi or mutating external state.
+  """
   n = p * q
   if p < q: p, q = q, p
   if uniquediff:
@@ -2048,6 +3822,7 @@ def get_montgomery_factoring_qubo(p, q, uniquediff=False):
   #(p != q) != 0 and pmod != 0 is just a k-CNF clause
   bqm, const = {}, 0
   submap, subidx = {}, 0
+  B, R, Np, R2 = toMontgomery(n)
   #max_ksat_to_qubo(num1, ) #p!=0
   #calculate p^2
   columns, subcols, bqm, const, submap, subidx = generic_mul_qubo(num1sub, num1sub, bqm, const, submap, subidx, delayprop=True)
@@ -2062,7 +3837,6 @@ def get_montgomery_factoring_qubo(p, q, uniquediff=False):
     cnfmap, satmap = None, None
   else:
     nbits = [[[(CONST, int(x))]] for x in integer_to_bits(n)]
-    B, R, Np, R2 = toMontgomery(n)
     npbits = [[[(CONST, int(x))]] for x in integer_to_bits(Np)]
     pval, qval = (p+q)//2, (p-q)//2
     """
@@ -2097,6 +3871,7 @@ def get_montgomery_factoring_qubo(p, q, uniquediff=False):
     #calculate (((p^2)*Np)&(R-1))*N
     npcolumns, _, bqm, const, submap, subidx = gradeschool_mul_qubo(columns, npbits, bqm, const, submap, subidx, delayprop=True)
     npcolumns, _, bqm, const, submap, subidx = qubo_column_addsub(npcolumns[:B], [], bqm, const, submap, subidx, onlycarry=False, delayprop=False)
+    npcolumns = npcolumns[:B]
     #for qc in range(1<<n2bits):
     #  for pc in range(qc, 1<<n1bits):
     #    if qc&1==pc&1: continue
@@ -2105,8 +3880,11 @@ def get_montgomery_factoring_qubo(p, q, uniquediff=False):
     #    checkvals = get_check_bqm(pc, n1bits, qc, n2bits, bqm, const, submap)
     #    assert [check_sum([x for y in col for x in y], checkvals) for col in npcolumns] == [int(x) for x in integer_to_bits(s, len(npcolumns))], (pc, qc, [check_sum([x for y in col for x in y], checkvals) for col in npcolumns], [int(x) for x in integer_to_bits(s, len(npcolumns))])
     npcolumns, _, bqm, const, submap, subidx = gradeschool_mul_qubo(npcolumns, nbits, bqm, const, submap, subidx, delayprop=True)
-    #add to p^2 to (((p^2)*Np)&(R-1))*N and shift right B
-    npcolumns, _, bqm, const, submap, subidx = qubo_column_addsub(add_cols(npcolumns, columns), [], bqm, const, submap, subidx, onlycarry=True, delayprop=False)
+    # Add T=p^2-q^2 to mN.  Constraining the complete sum to N*R
+    # simultaneously proves divisibility by R and the Montgomery result N;
+    # the former ``onlycarry`` path discarded the low columns and produced a
+    # false model.
+    npcolumns = add_cols(npcolumns, columns)
     #for i, col in enumerate(npcolumns[:B]): #shift right requires that we still guarantee each column sum is either 0 or 1, in fact only 0 per REDC
     #  col = [x for y in col for x in y]
     #  col = consolidate_col(col)
@@ -2163,6 +3941,9 @@ def get_montgomery_factoring_qubo(p, q, uniquediff=False):
 
     check_bqm(pval, n1bits, qval, n2bits, bqm, const, submap, cnfmap, satmap)
     """
+  if not solve:
+    return num1, num2, provable_relations, bqm, const, submap, subidx
+
   from qubo_ising import get_Q_from_BQM
   import numpy as np
   Q, h_qubo, Qvarmap = get_Q_from_BQM(bqm)

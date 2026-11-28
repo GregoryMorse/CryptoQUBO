@@ -1,0 +1,52 @@
+{
+  "relation": "mul_gf2_4",
+  "semantic_variables": 12,
+  "true_rows": 256,
+  "bit_order": "x0..x3,y0..y3,z0..z3; big-endian tower-basis coordinates",
+  "trade_layer": {
+    "octahedral_hyperedges": 34988,
+    "pair_syndrome_clique_size": 8,
+    "global_auxiliary_lower_bound": 3,
+    "proof": "exact K8 pair-syndrome clique with 28 integer quadratic-moment identities",
+    "width_0": "unsat",
+    "width_1": "unsat by GF(2) Gaussian elimination",
+    "width_2": {
+      "status": "unsat",
+      "solver": "cadical195",
+      "sat_variables": 210440,
+      "sat_clauses": 874702
+    },
+    "width_3": {
+      "status": "unknown",
+      "notes": [
+        "raw trade CNF did not decide in 120 seconds",
+        "full truth-column RREF symmetry breaking did not decide in 180 seconds",
+        "K8 pair-syndrome RREF symmetry breaking did not decide in 240 seconds"
+      ]
+    }
+  },
+  "lp_free_local_atom_search": {
+    "width_3": {
+      "status": "unknown",
+      "time_limit_seconds": 240,
+      "atom_count": 24618,
+      "sat_iterations": 8972,
+      "coverage_clauses": 512,
+      "compatibility_clauses": 17751281
+    },
+    "width_4": {
+      "status": "unknown",
+      "time_limit_seconds": 240,
+      "elapsed_seconds": 243.73,
+      "atom_count": 33336,
+      "sat_iterations": 12315,
+      "coverage_clauses": 256,
+      "compatibility_clauses": 44251344
+    }
+  },
+  "conclusion": {
+    "proved": "Every direct ideal QUBO needs at least three auxiliaries.",
+    "open": "No direct three- or four-auxiliary coefficient certificate was found in the bounded runs.",
+    "importance": "A direct three-auxiliary construction would be globally optimal and could replace each of the three mul_gf2_4 calls in the recursive modinv_gf2_8 tower."
+  }
+}

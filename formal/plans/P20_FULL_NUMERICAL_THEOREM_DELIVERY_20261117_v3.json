@@ -1,0 +1,311 @@
+{
+  "schema": "paper-full-numerical-theorem-delivery/v1",
+  "controlling_policy": {
+    "path": "plans/PAPER_SCOPE_20261116.md",
+    "sha256": "d2594cda53fd7e5a373e7288dd0162851deb4b6d7b23b5373a15af708dcb336d"
+  },
+  "completion_scope": {
+    "path": "plans/PAPER_COMPLETION_SCOPE.json",
+    "sha256": "b5fc51e82b3481d201d514c08345beae75d59cbce6ead7747c9ab5c44cf9aa16"
+  },
+  "solution_module": "PaperAesFullCipherMetricProofsV3",
+  "solution_source": {
+    "path": "PaperAesFullCipherMetricProofsV3.lean",
+    "sha256": "a674a38ae501375239ae6900c1eaa180d4e0c4cb612471322981f5c039fb97be"
+  },
+  "ordinary_checks": {
+    "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+    "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+  },
+  "existing_exact_definition_and_proposition_comparison": {
+    "path": "plans/A01-full-cipher-standard-statement-body-comparison-v1.json",
+    "sha256": "c9ad8be7bc844ef7c3b0d22520690079130954546f313e7629f7cfafa0b3e448"
+  },
+  "existing_accepted_mathematical_correspondence": {
+    "path": "plans/A01-generic-layer-cipher-full-contract-correspondence-v1.json",
+    "sha256": "7b8ebc916dea792decfae23d05fc8e71a22eef397a2d43dbf5a02b4527173b61"
+  },
+  "compact_numerical_progress": {
+    "path": "plans/P20_COMPACT_NUMERICAL_DELIVERY_PROGRESS_20261117_v6.json",
+    "sha256": "395d2c221405011091fed474ff2b7add245bb3d29b099123ab7b519ea3843ae5"
+  },
+  "targets": [
+    {
+      "original_target": "CryptoQUBO.aes_structural_inverse_cipher_logical_diagonal_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_inverse_cipher_logical_diagonal_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_cipher_logical_diagonal_bound",
+      "checks": {
+        "path": "reports/A01-key-schedule-logical-checks-v1.json",
+        "sha256": "8fd62154f33045b361bba62bcbaef7b7a6be056695026bc4c7fea8280bce35bf"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_inverse_cipher_logical_diagonal_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_inverse_cipher_logical_diagonal_bound_composed (size : AesKeySize) (v : Fin (aesCipherLogicalCount size)) : paper_statement_aes_structural_inverse_cipher_logical_diagonal_bound_composed size v",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_inverse_cipher_private_diagonal_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_inverse_cipher_private_diagonal_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_cipher_private_diagonal_bound",
+      "checks": {
+        "path": "reports/A01-key-private-budgets-checks-v1.json",
+        "sha256": "09f877243b6de65aa8922c74f702ddf981dd76c84d1c4a4e3527c7a60802ea68"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_inverse_cipher_private_diagonal_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_inverse_cipher_private_diagonal_bound_composed (size : AesKeySize) : paper_statement_aes_structural_inverse_cipher_private_diagonal_bound_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_selected_flat_diagonal_bound",
+      "checks": {
+        "path": "reports/A01-flat-diagonal-checks-v1.json",
+        "sha256": "9f64b99a8162d725e35a8ec555352d12692cac2aeff2b48c1fb22099e06aa694"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_selected_inverse34_polynomial_diagonal_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_selected_inverse34_polynomial_diagonal_bound_composed (size : AesKeySize) : paper_statement_aes_structural_selected_inverse34_polynomial_diagonal_bound_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_selected_flat_diagonal_maximum",
+      "checks": {
+        "path": "reports/A01-flat-diagonal-checks-v1.json",
+        "sha256": "9f64b99a8162d725e35a8ec555352d12692cac2aeff2b48c1fb22099e06aa694"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed (size : AesKeySize) : paper_statement_aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_inverse_cipher_logical_pair_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_inverse_cipher_logical_pair_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_cipher_logical_pair_bound",
+      "checks": {
+        "path": "reports/A01-key-pair-ownership-checks-v1.json",
+        "sha256": "a416c225ab0248565fbae2a54663b3eb405e1635516f1e32e04c5a2660ba6153"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_inverse_cipher_logical_pair_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_inverse_cipher_logical_pair_bound_composed (size : AesKeySize) (i j : Fin (aesCipherLogicalCount size)) (hij : i.val<j.val) : paper_statement_aes_structural_inverse_cipher_logical_pair_bound_composed size i j hij",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_inverse_cipher_member_private_pair_bounds_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_inverse_cipher_member_private_pair_bounds_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_cipher_member_private_pair_bounds",
+      "checks": {
+        "path": "reports/A01-round-pair-composition-checks-v1.json",
+        "sha256": "7b0398529aec4bc88977f07d66e29672360ae4db3f9eaf6803fee2abc2bbac34"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_inverse_cipher_member_private_pair_bounds_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_inverse_cipher_member_private_pair_bounds_composed (size : AesKeySize) (c : PolynomialConstraint (aesCipherLogicalCount size)) (hc : c\u2208aesInverseCipherPolynomialData (aesStructuralSelectedKeyPolynomial size) aesStructuralInverse34Polynomial size) : paper_statement_aes_structural_inverse_cipher_member_private_pair_bounds_composed size c hc",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_inverse_cipher_all_pair_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_inverse_cipher_all_pair_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_cipher_all_pair_bound",
+      "checks": {
+        "path": "reports/A01-full-pair-metrics-checks-v1.json",
+        "sha256": "23a554ea2817a4374873303a18832e8fab9b2b27367ce156a27dfcbefc4337be"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_inverse_cipher_all_pair_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_inverse_cipher_all_pair_bound_composed (size : AesKeySize) : paper_statement_aes_structural_inverse_cipher_all_pair_bound_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_pair_bound_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_pair_bound_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_selected_flat_pair_bound",
+      "checks": {
+        "path": "reports/A01-full-pair-metrics-checks-v1.json",
+        "sha256": "23a554ea2817a4374873303a18832e8fab9b2b27367ce156a27dfcbefc4337be"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_selected_inverse34_polynomial_pair_bound_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_selected_inverse34_polynomial_pair_bound_composed (size : AesKeySize) : paper_statement_aes_structural_selected_inverse34_polynomial_pair_bound_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_selected_flat_symmetric_maximum",
+      "checks": {
+        "path": "reports/A01-full-pair-metrics-checks-v1.json",
+        "sha256": "23a554ea2817a4374873303a18832e8fab9b2b27367ce156a27dfcbefc4337be"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed (size : AesKeySize) : paper_statement_aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    },
+    {
+      "original_target": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed",
+      "existing_ordinary_proof": "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer",
+      "compact_delivery_status": "ordinary_kernel_checked",
+      "compact_proof": "CryptoQUBO.PaperCipherTransport.full_selected_flat_direct_metrics",
+      "checks": {
+        "path": "reports/A01-full-pair-metrics-checks-v1.json",
+        "sha256": "23a554ea2817a4374873303a18832e8fab9b2b27367ce156a27dfcbefc4337be"
+      },
+      "existing_ordinary_mathematics_reopened": false,
+      "delivery_theorem": "CryptoQUBO.paper_proof_aes_structural_selected_inverse34_polynomial_direct_metrics_composed",
+      "exact_delivery_header": "theorem paper_proof_aes_structural_selected_inverse34_polynomial_direct_metrics_composed (size : AesKeySize) : paper_statement_aes_structural_selected_inverse34_polynomial_direct_metrics_composed size",
+      "delivery_module": "PaperAesFullCipherMetricProofsV3",
+      "delivery_checks": {
+        "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+        "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+      }
+    }
+  ],
+  "actual_project_import_module_count": null,
+  "actual_project_imports": null,
+  "independent_definition_surface": {
+    "path": "PaperAesFullCipherMetricStatementsV3.lean",
+    "sha256": "ad62a7a520071d76fa8ee7b168dc6732b9dbf5111630be047952c88c7743a442"
+  },
+  "independent_definition_surface_lines": 637,
+  "independent_definition_surface_bytes": 68428,
+  "full_theorem_Challenge_prepared": false,
+  "Challenge_policy_question_pending": "Repository forbids admissions; current Palomar rules permit deliberate Challenge-only statement holes. Author clarification requested; none introduced. All Solution proofs remain checked and admission-free.",
+  "numerical_proof_reconstruction": false,
+  "successful_dependency_kernels_replayed": false,
+  "large_research_artifacts_added": false,
+  "new_original_parent_credit": false,
+  "original_ids_closed": [],
+  "proof_statuses_changed": false,
+  "final_fresh_passed": false,
+  "full_numerical_Comparator_rerun": false,
+  "GitHub_green": false,
+  "Palomar_complete": false,
+  "goal_status": "active",
+  "previous_version": {
+    "path": "plans/P20_FULL_NUMERICAL_THEOREM_DELIVERY_20261117_v2.json",
+    "sha256": "592f540f0bd795edc774f1e4d7d173886ea562f846e144ad9b8320f7981dffee"
+  },
+  "compact_solution_native_results": {
+    "path": "reports/A01-compact-numerical-solution-native-results-v1.json",
+    "sha256": "3d62a59dff7eab96b25cf2893c25880a16c9d1822bbc936d711f33847bc2d13f"
+  },
+  "all_six_compact_solution_native_kernels_passed": false,
+  "NanoDa_stack_abort_is_not_missing_paper_mathematics": true,
+  "existing_alternative_Solution": {
+    "module": "PaperAesFullCipherMetricProofsV3",
+    "ordinary_checks": {
+      "path": "reports/A01-full-cipher-independent-statement-checks-v3.json",
+      "sha256": "8b438e4f150b2879595efcabd0842e268b52be5488edbd0c1acc4b26c58c8fae"
+    },
+    "source": {
+      "path": "PaperAesFullCipherMetricProofsV3.lean",
+      "sha256": "a674a38ae501375239ae6900c1eaa180d4e0c4cb612471322981f5c039fb97be"
+    },
+    "same_ten_public_headers": true,
+    "current_private_all5_match": true,
+    "existing_original_numerical_native_collection": {
+      "path": "reports/A01-full-cipher-source-kernel-progress-v1.json",
+      "sha256": "4ae001dcb562d4a55af0c1a1263af9451e7c380f48b603d0918d960625a2e7de"
+    },
+    "next_action": "Prefer the already accepted original numerical proof route for required independent theorem delivery; reuse its matching successes, rather than redesigning accepted mathematics or changing the pinned checker. No new V3 ten-theorem export or closing is claimed here."
+  },
+  "retained_compact_solution": {
+    "module": "PaperAesFullCipherMetricProofsV4",
+    "source": {
+      "path": "PaperAesFullCipherMetricProofsV4.lean",
+      "sha256": "ca5ea6e2db92cbb7e9dd7642f058b793abf24987b76a9148a3577ea964fa4d9c"
+    },
+    "ordinary_checks": {
+      "path": "reports/A01-full-cipher-delivery-proofs-checks-v1.json",
+      "sha256": "579363666b68e311275be07f4ae492d3606dc5b7e8e00a65818646352a3b6ad4"
+    },
+    "actual_project_import_module_count": 22,
+    "actual_project_imports": [
+      "PaperAesFullPairMetricsV1",
+      "PaperAesKeyPairOwnershipV1",
+      "PaperAesKeyTightPairBudgetsV1",
+      "PaperAesRoundPairOwnershipV1",
+      "PaperAesRoundPairCompositionV1",
+      "PaperAesMergedPairWeightsV1",
+      "PaperAesXor19PairSignaturesV1",
+      "PaperAesPairTransportV1",
+      "PaperAesInverse34PairBudgetsV1",
+      "PaperAesFlatDiagonalV1",
+      "PaperAesKeyPrivateBudgetsV1",
+      "PaperAesMixDiagonalBudgetsV1",
+      "PaperAesFamilyPrivateOwnershipV1",
+      "PaperAesKeyScheduleLogicalV1",
+      "PaperAesKeyByteReversalV1",
+      "PaperAesKeyPortComplementV1",
+      "PaperAesFullCipherRoundFamilyV1",
+      "PaperAesFullCipherRoundInstantiationV1",
+      "PaperAesFullCipherRoundBudgetsV5",
+      "PaperAesFullCipherAffineBudgetsV3",
+      "PaperAesFullCipherCoefficientTransportV1",
+      "PaperAesFullCipherMetricStatementsV3"
+    ],
+    "native_results": {
+      "path": "reports/A01-compact-numerical-solution-native-results-v1.json",
+      "sha256": "3d62a59dff7eab96b25cf2893c25880a16c9d1822bbc936d711f33847bc2d13f"
+    }
+  },
+  "actual_project_import_scope_note": "Existing checked V3 Solution and scoped accepted numerical owner/dependency evidence reused; no new historical whole-import inventory or all-artifact closing. The22-owner compact closure remains separately retained.",
+  "selected_existing_solution_NanoDa_results": {
+    "path": "reports/A01-existing-numerical-solution-nanoda-results-v1.json",
+    "sha256": "f310e9640bb1b87a44d3a769bd0437eeb9153a34f2b115c04bbc0318301cf5b7"
+  },
+  "full_numerical_Solution_proof_objects_NanoDa_checked": true,
+  "nonfatal_NanoDa_printer_warning_retained": true,
+  "independent_Challenge_comparison_still_open": true
+}

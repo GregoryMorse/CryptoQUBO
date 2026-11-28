@@ -1,0 +1,5377 @@
+{
+  "relation": "direct-joint-multiplication-root-filter",
+  "configurations": 1820,
+  "completed": 1820,
+  "statuses": {
+    "unsat": 1223,
+    "root_survivor": 595,
+    "timeout": 1,
+    "numerical_candidate": 1
+  },
+  "survivors": [
+    {
+      "name": "c0143-l1-1-2-3-r1-2-4-o1-2-3-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666516,
+      "runtime": 35.91226410865784,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0140-l1-1-2-3-r1-2-4-o1-2-3-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666483,
+      "runtime": 38.573395013809204,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0144-l1-1-2-3-r1-2-4-o1-2-3-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666672,
+      "runtime": 40.86210012435913,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0146-l1-1-2-3-r1-2-4-o1-2-4-5-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999464,
+      "runtime": 41.01269507408142,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0149-l1-1-2-3-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666666,
+      "runtime": 42.377660036087036,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0153-l1-1-2-3-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666665906,
+      "runtime": 41.99721384048462,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0164-l1-1-2-3-r1-2-4-o1-2-4-8-15-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 36.16214394569397,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0160-l1-1-2-3-r1-2-4-o1-2-4-8-11-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999855,
+      "runtime": 38.41729712486267,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0151-l1-1-2-3-r1-2-4-o1-2-4-6-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666653,
+      "runtime": 43.33818697929382,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0145-l1-1-2-3-r1-2-4-o1-2-3-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666583,
+      "runtime": 44.75975584983826,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0148-l1-1-2-3-r1-2-4-o1-2-4-6-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999944,
+      "runtime": 44.56331396102905,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0150-l1-1-2-3-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999981,
+      "runtime": 45.29023313522339,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0142-l1-1-2-3-r1-2-4-o1-2-3-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666607,
+      "runtime": 47.432491064071655,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0159-l1-1-2-3-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999814,
+      "runtime": 43.110105991363525,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0155-l1-1-2-3-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666516,
+      "runtime": 45.11631202697754,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0168-l1-1-2-3-r1-2-4-o1-2-3-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947226,
+      "runtime": 40.29902911186218,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0154-l1-1-2-3-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666594,
+      "runtime": 47.04143691062927,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0161-l1-1-2-3-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999506,
+      "runtime": 44.01476693153381,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0152-l1-1-2-3-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666383,
+      "runtime": 50.131174087524414,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0162-l1-1-2-3-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666305,
+      "runtime": 45.12794899940491,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0141-l1-1-2-3-r1-2-4-o1-2-3-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947234,
+      "runtime": 54.25589203834534,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0158-l1-1-2-3-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999956,
+      "runtime": 50.05174803733826,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0169-l1-1-2-3-r1-2-4-o1-2-3-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999922,
+      "runtime": 46.07101607322693,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0171-l1-1-2-3-r1-2-4-o1-2-4-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1025641025641033,
+      "runtime": 46.29000401496887,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0156-l1-1-2-3-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666367,
+      "runtime": 51.74526286125183,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0147-l1-1-2-3-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666505,
+      "runtime": 55.16944885253906,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0166-l1-1-2-3-r1-2-4-o1-2-3-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999932,
+      "runtime": 49.76232385635376,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0167-l1-1-2-3-r1-2-4-o1-2-3-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999822,
+      "runtime": 51.846765995025635,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0163-l1-1-2-3-r1-2-4-o1-2-4-8-14-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666651,
+      "runtime": 53.039353132247925,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0170-l1-1-2-3-r1-2-4-o1-2-4-5-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410146,
+      "runtime": 51.436233043670654,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0157-l1-1-2-3-r1-2-4-o1-2-4-7-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666646,
+      "runtime": 56.96045112609863,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0165-l1-1-2-3-r1-2-4-o1-2-4-8-16-18",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999928,
+      "runtime": 59.4386830329895,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0175-l1-1-2-3-r1-2-4-o1-2-4-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999756,
+      "runtime": 38.21204710006714,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0178-l1-1-2-3-r1-2-4-o1-2-4-7-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999796,
+      "runtime": 39.68516206741333,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0172-l1-1-2-3-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999998444,
+      "runtime": 48.60749793052673,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0182-l1-1-2-3-r1-2-4-o1-2-4-8-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947312,
+      "runtime": 43.13612389564514,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0173-l1-1-2-3-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.249999999999989,
+      "runtime": 52.738303899765015,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0174-l1-1-2-3-r1-2-4-o1-2-4-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222035,
+      "runtime": 50.27456998825073,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0183-l1-1-2-3-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2222222222222223,
+      "runtime": 46.30472207069397,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0177-l1-1-2-3-r1-2-4-o1-2-4-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999534,
+      "runtime": 49.22927188873291,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0180-l1-1-2-3-r1-2-4-o1-2-4-8-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222082,
+      "runtime": 48.86458396911621,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0181-l1-1-2-3-r1-2-4-o1-2-4-8-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275537,
+      "runtime": 49.36333394050598,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0176-l1-1-2-3-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947295,
+      "runtime": 51.92025303840637,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0179-l1-1-2-3-r1-2-4-o1-2-4-8-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1538461538461519,
+      "runtime": 50.452147006988525,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0197-l1-1-2-3-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999967,
+      "runtime": 39.327406883239746,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0187-l1-1-2-3-r1-2-4-o1-2-3-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947412,
+      "runtime": 46.659034967422485,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0190-l1-1-2-3-r1-2-4-o1-2-4-5-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999998466,
+      "runtime": 44.66169595718384,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0189-l1-1-2-3-r1-2-4-o1-2-3-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999998154,
+      "runtime": 45.48193407058716,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0188-l1-1-2-3-r1-2-4-o1-2-3-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000003,
+      "runtime": 48.30125713348389,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0186-l1-1-2-3-r1-2-4-o1-2-3-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1355932203389816,
+      "runtime": 51.186134815216064,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0200-l1-1-2-3-r1-2-4-o1-2-4-8-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.03773584905660293,
+      "runtime": 39.42057490348816,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0193-l1-1-2-3-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999999,
+      "runtime": 46.223886013031006,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0191-l1-1-2-3-r1-2-4-o1-2-4-6-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999363,
+      "runtime": 49.12719488143921,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0194-l1-1-2-3-r1-2-4-o1-2-4-7-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894738,
+      "runtime": 47.14551591873169,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0196-l1-1-2-3-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999864,
+      "runtime": 48.796194076538086,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0192-l1-1-2-3-r1-2-4-o1-2-4-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1025641025641012,
+      "runtime": 50.93670105934143,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0195-l1-1-2-3-r1-2-4-o1-2-4-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894716,
+      "runtime": 53.86077380180359,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0205-l1-1-2-3-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1538461538461498,
+      "runtime": 42.41869282722473,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0198-l1-1-2-3-r1-2-4-o1-2-4-7-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347825814,
+      "runtime": 52.07623910903931,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0202-l1-1-2-3-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1454545454545437,
+      "runtime": 49.0127010345459,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0204-l1-1-2-3-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275842,
+      "runtime": 50.76756715774536,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0203-l1-1-2-3-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222185,
+      "runtime": 54.230823040008545,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0201-l1-1-2-3-r1-2-4-o1-2-4-8-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410059,
+      "runtime": 57.776756048202515,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0199-l1-1-2-3-r1-2-4-o1-2-4-8-10-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256409759,
+      "runtime": 58.93421387672424,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0206-l1-1-2-3-r1-2-4-o1-2-3-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999958,
+      "runtime": 42.27603602409363,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0209-l1-1-2-3-r1-2-4-o1-2-4-6-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999991,
+      "runtime": 42.34743404388428,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0214-l1-1-2-3-r1-2-4-o1-2-4-8-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.03603603603603527,
+      "runtime": 40.01096987724304,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0208-l1-1-2-3-r1-2-4-o1-2-4-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09999999999999704,
+      "runtime": 48.60208201408386,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0207-l1-1-2-3-r1-2-4-o1-2-3-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26666666666666283,
+      "runtime": 50.441813945770264,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0215-l1-1-2-3-r1-2-4-o1-2-4-8-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1428571428571424,
+      "runtime": 41.428565979003906,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0211-l1-1-2-3-r1-2-4-o1-2-4-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2222222222222222,
+      "runtime": 44.59291195869446,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0225-l1-1-2-3-r1-2-4-o1-2-4-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 39.099395990371704,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0210-l1-1-2-3-r1-2-4-o1-2-4-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999996,
+      "runtime": 48.719261169433594,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0220-l1-1-2-3-r1-2-4-o1-2-3-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999868,
+      "runtime": 45.05852293968201,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0212-l1-1-2-3-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999883,
+      "runtime": 49.742632150650024,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0221-l1-1-2-3-r1-2-4-o1-2-3-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000008,
+      "runtime": 46.521522998809814,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0223-l1-1-2-3-r1-2-4-o1-2-4-6-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999672,
+      "runtime": 46.29891800880432,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0226-l1-1-2-3-r1-2-4-o1-2-4-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999895,
+      "runtime": 44.33943510055542,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0217-l1-1-2-3-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222221324,
+      "runtime": 51.030723094940186,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0229-l1-1-2-3-r1-2-4-o1-2-4-8-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410206,
+      "runtime": 42.799468994140625,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0224-l1-1-2-3-r1-2-4-o1-2-4-7-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999512,
+      "runtime": 47.91500186920166,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0222-l1-1-2-3-r1-2-4-o1-2-4-6-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1999999999999988,
+      "runtime": 51.353307008743286,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0216-l1-1-2-3-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999898,
+      "runtime": 55.77252817153931,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0227-l1-1-2-3-r1-2-4-o1-2-4-7-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15094339622641528,
+      "runtime": 48.70040202140808,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0233-l1-1-2-3-r1-2-4-o1-2-4-8-16-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.03773584905660207,
+      "runtime": 41.508992195129395,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0230-l1-1-2-3-r1-2-4-o1-2-4-8-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16000000000000045,
+      "runtime": 43.15685701370239,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0228-l1-1-2-3-r1-2-4-o1-2-4-8-11-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947184,
+      "runtime": 49.746761083602905,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0234-l1-1-2-3-r1-2-4-o1-2-3-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999978,
+      "runtime": 48.10462403297424,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0235-l1-1-2-3-r1-2-4-o1-2-4-6-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999734,
+      "runtime": 47.041553020477295,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0237-l1-1-2-3-r1-2-4-o1-2-4-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999895,
+      "runtime": 44.543282985687256,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0239-l1-1-2-3-r1-2-4-o1-2-4-8-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1333333333333327,
+      "runtime": 42.24004888534546,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0241-l1-1-2-3-r1-2-4-o1-2-4-8-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2222222222222225,
+      "runtime": 39.394500970840454,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0240-l1-1-2-3-r1-2-4-o1-2-4-8-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16438356164383378,
+      "runtime": 44.361042976379395,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0236-l1-1-2-3-r1-2-4-o1-2-4-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999885,
+      "runtime": 50.99634385108948,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0231-l1-1-2-3-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947079,
+      "runtime": 56.53417611122131,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0244-l1-1-2-3-r1-2-4-o1-2-3-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 40.610639810562134,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0247-l1-1-2-3-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999944,
+      "runtime": 41.93160700798035,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0264-l1-1-2-3-r1-2-4-o1-2-4-8-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999998,
+      "runtime": 27.58186411857605,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0248-l1-1-2-3-r1-2-4-o1-2-4-7-15-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1666666666666652,
+      "runtime": 44.26771402359009,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0245-l1-1-2-3-r1-2-4-o1-2-4-6-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2666666666666643,
+      "runtime": 48.6021671295166,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0246-l1-1-2-3-r1-2-4-o1-2-4-7-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.249999999999999,
+      "runtime": 48.66675877571106,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0256-l1-1-2-3-r1-2-4-o1-2-4-8-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222027,
+      "runtime": 44.4321551322937,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0254-l1-1-2-3-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3076923076922996,
+      "runtime": 47.358548164367676,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0249-l1-1-2-3-r1-2-4-o1-2-4-8-12-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999903,
+      "runtime": 54.79629611968994,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0250-l1-1-2-3-r1-2-4-o1-2-4-8-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1999999999999985,
+      "runtime": 54.663825035095215,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0260-l1-1-2-3-r1-2-4-o1-2-4-7-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999984,
+      "runtime": 46.68171811103821,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0263-l1-1-2-3-r1-2-4-o1-2-4-8-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25,
+      "runtime": 43.513797998428345,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0267-l1-1-2-3-r1-2-4-o1-2-4-8-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17777777777777687,
+      "runtime": 41.68050003051758,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0253-l1-1-2-3-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285713969,
+      "runtime": 54.27974891662598,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0251-l1-1-2-3-r1-2-4-o1-2-4-8-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222221952,
+      "runtime": 57.419097900390625,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0261-l1-1-2-3-r1-2-4-o1-2-4-7-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999915,
+      "runtime": 47.91000318527222,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0257-l1-1-2-3-r1-2-4-o1-2-4-8-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222027,
+      "runtime": 52.091378927230835,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0276-l1-1-2-3-r1-2-4-o1-2-4-8-15-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09302325581395272,
+      "runtime": 36.53938102722168,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0268-l1-1-2-3-r1-2-4-o1-2-4-8-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894711,
+      "runtime": 40.99430584907532,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0273-l1-1-2-3-r1-2-4-o1-2-4-8-16-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222215,
+      "runtime": 41.04587388038635,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0274-l1-1-2-3-r1-2-4-o1-2-4-8-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11764705882352894,
+      "runtime": 42.76723289489746,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0265-l1-1-2-3-r1-2-4-o1-2-4-8-16-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814248,
+      "runtime": 55.116580963134766,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0289-l1-2-2-2-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894725,
+      "runtime": 41.55166697502136,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0423-l1-1-2-4-r1-2-4-o1-2-3-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363641,
+      "runtime": 32.44685888290405,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0422-l1-1-2-4-r1-2-4-o1-2-3-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636337,
+      "runtime": 33.820552110672,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0431-l1-1-2-4-r1-2-4-o1-2-4-6-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363627,
+      "runtime": 38.87565016746521,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0425-l1-1-2-4-r1-2-4-o1-2-3-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363643,
+      "runtime": 46.99331092834473,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0424-l1-1-2-4-r1-2-4-o1-2-3-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636358,
+      "runtime": 47.610764026641846,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0432-l1-1-2-4-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636453,
+      "runtime": 45.6222460269928,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0428-l1-1-2-4-r1-2-4-o1-2-4-6-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363608,
+      "runtime": 49.03492212295532,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0429-l1-1-2-4-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363622,
+      "runtime": 49.26397490501404,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0430-l1-1-2-4-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636364,
+      "runtime": 49.27989602088928,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0420-l1-1-2-4-r1-2-4-o1-2-3-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636553,
+      "runtime": 53.3482301235199,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0421-l1-1-2-4-r1-2-4-o1-2-3-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363662,
+      "runtime": 54.417365074157715,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0427-l1-1-2-4-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363646,
+      "runtime": 52.59756088256836,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0448-l1-1-2-4-r1-2-4-o1-2-3-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636404,
+      "runtime": 46.78564786911011,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0438-l1-1-2-4-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363688,
+      "runtime": 49.04153299331665,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0433-l1-1-2-4-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636365,
+      "runtime": 52.94191288948059,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0442-l1-1-2-4-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363625,
+      "runtime": 50.85042190551758,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0426-l1-1-2-4-r1-2-4-o1-2-4-5-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363648,
+      "runtime": 57.676968812942505,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0435-l1-1-2-4-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363633,
+      "runtime": 54.58949899673462,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0437-l1-1-2-4-r1-2-4-o1-2-4-7-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363622,
+      "runtime": 54.1866409778595,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0441-l1-1-2-4-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363643,
+      "runtime": 53.740381956100464,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0440-l1-1-2-4-r1-2-4-o1-2-4-8-11-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636315,
+      "runtime": 54.04257011413574,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0451-l1-1-2-4-r1-2-4-o1-2-4-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636426,
+      "runtime": 51.34027600288391,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0443-l1-1-2-4-r1-2-4-o1-2-4-8-14-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363625,
+      "runtime": 54.434370040893555,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0445-l1-1-2-4-r1-2-4-o1-2-4-8-16-18",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363626,
+      "runtime": 54.274763107299805,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0436-l1-1-2-4-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636364,
+      "runtime": 56.15482997894287,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0450-l1-1-2-4-r1-2-4-o1-2-4-5-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 52.85706686973572,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0446-l1-1-2-4-r1-2-4-o1-2-3-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363612,
+      "runtime": 54.197510957717896,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0434-l1-1-2-4-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363618,
+      "runtime": 57.585038900375366,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0447-l1-1-2-4-r1-2-4-o1-2-3-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363629,
+      "runtime": 54.95785117149353,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0439-l1-1-2-4-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363644,
+      "runtime": 58.009392976760864,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0449-l1-1-2-4-r1-2-4-o1-2-3-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636487,
+      "runtime": 58.509368896484375,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0444-l1-1-2-4-r1-2-4-o1-2-4-8-15-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 64.70159411430359,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0452-l1-1-2-4-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363628,
+      "runtime": 64.5001699924469,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0454-l1-1-2-4-r1-2-4-o1-2-4-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363624,
+      "runtime": 64.14549803733826,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0456-l1-1-2-4-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363693,
+      "runtime": 58.04211902618408,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0455-l1-1-2-4-r1-2-4-o1-2-4-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363624,
+      "runtime": 58.587993144989014,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0465-l1-1-2-4-r1-2-4-o1-2-4-8-16-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636304,
+      "runtime": 59.61535096168518,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0459-l1-1-2-4-r1-2-4-o1-2-4-8-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 63.57602286338806,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0474-l1-1-2-4-r1-2-4-o1-2-4-7-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363637186,
+      "runtime": 54.17160415649414,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0460-l1-1-2-4-r1-2-4-o1-2-4-8-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363622,
+      "runtime": 65.0474419593811,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0453-l1-1-2-4-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363619,
+      "runtime": 83.69207501411438,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0467-l1-1-2-4-r1-2-4-o1-2-3-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363651,
+      "runtime": 62.26682209968567,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0471-l1-1-2-4-r1-2-4-o1-2-4-6-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636487,
+      "runtime": 59.5823130607605,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0457-l1-1-2-4-r1-2-4-o1-2-4-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363642,
+      "runtime": 71.30564212799072,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0477-l1-1-2-4-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363675,
+      "runtime": 58.73325514793396,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0476-l1-1-2-4-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363629,
+      "runtime": 61.16694498062134,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0478-l1-1-2-4-r1-2-4-o1-2-4-7-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636363,
+      "runtime": 61.00583291053772,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0458-l1-1-2-4-r1-2-4-o1-2-4-7-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363635,
+      "runtime": 71.35510516166687,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0463-l1-1-2-4-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636215,
+      "runtime": 69.14399194717407,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0470-l1-1-2-4-r1-2-4-o1-2-4-5-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363638,
+      "runtime": 64.07418894767761,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0466-l1-1-2-4-r1-2-4-o1-2-3-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636265,
+      "runtime": 67.69404911994934,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0464-l1-1-2-4-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363612,
+      "runtime": 70.21701002120972,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0461-l1-1-2-4-r1-2-4-o1-2-4-8-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363638,
+      "runtime": 73.80312490463257,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0479-l1-1-2-4-r1-2-4-o1-2-4-8-10-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636465,
+      "runtime": 68.5546669960022,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0472-l1-1-2-4-r1-2-4-o1-2-4-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363634183,
+      "runtime": 71.89482092857361,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0480-l1-1-2-4-r1-2-4-o1-2-4-8-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636354,
+      "runtime": 71.04773712158203,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0469-l1-1-2-4-r1-2-4-o1-2-3-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363562,
+      "runtime": 74.8712809085846,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0462-l1-1-2-4-r1-2-4-o1-2-4-8-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363672,
+      "runtime": 81.39608979225159,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0482-l1-1-2-4-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636366,
+      "runtime": 69.67809915542603,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0473-l1-1-2-4-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363653,
+      "runtime": 75.47952914237976,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0468-l1-1-2-4-r1-2-4-o1-2-3-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363639,
+      "runtime": 78.87576293945312,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0475-l1-1-2-4-r1-2-4-o1-2-4-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363633,
+      "runtime": 79.24239706993103,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0483-l1-1-2-4-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363631,
+      "runtime": 69.29877400398254,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0481-l1-1-2-4-r1-2-4-o1-2-4-8-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363539,
+      "runtime": 79.18381905555725,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0484-l1-1-2-4-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636359,
+      "runtime": 71.34336400032043,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0485-l1-1-2-4-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363607,
+      "runtime": 65.29752898216248,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0494-l1-1-2-4-r1-2-4-o1-2-4-8-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636404,
+      "runtime": 53.23088002204895,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0486-l1-1-2-4-r1-2-4-o1-2-3-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363507,
+      "runtime": 75.31270694732666,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0490-l1-1-2-4-r1-2-4-o1-2-4-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636365,
+      "runtime": 67.55267906188965,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0488-l1-1-2-4-r1-2-4-o1-2-4-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363651,
+      "runtime": 69.03238701820374,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0491-l1-1-2-4-r1-2-4-o1-2-4-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636387,
+      "runtime": 68.69207787513733,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0489-l1-1-2-4-r1-2-4-o1-2-4-6-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363531,
+      "runtime": 70.42798900604248,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0502-l1-1-2-4-r1-2-4-o1-2-4-6-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 63.37125897407532,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0495-l1-1-2-4-r1-2-4-o1-2-4-8-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636553,
+      "runtime": 66.83983588218689,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0492-l1-1-2-4-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636315,
+      "runtime": 70.12850999832153,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0496-l1-1-2-4-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363651,
+      "runtime": 67.85965514183044,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0499-l1-1-2-4-r1-2-4-o1-2-4-8-16-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636087,
+      "runtime": 66.30719494819641,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0487-l1-1-2-4-r1-2-4-o1-2-3-7-14-25",
+      "returncode": 0,
+      "status": "timeout",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636653,
+      "runtime": 90.02881002426147,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0498-l1-1-2-4-r1-2-4-o1-2-4-8-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363619,
+      "runtime": 72.74561810493469,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0497-l1-1-2-4-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363651475,
+      "runtime": 74.81016302108765,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0503-l1-1-2-4-r1-2-4-o1-2-4-6-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363642,
+      "runtime": 72.1020998954773,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0500-l1-1-2-4-r1-2-4-o1-2-3-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363627,
+      "runtime": 74.4493339061737,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0506-l1-1-2-4-r1-2-4-o1-2-4-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363635965,
+      "runtime": 67.75916695594788,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0505-l1-1-2-4-r1-2-4-o1-2-4-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363644,
+      "runtime": 69.31929993629456,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0504-l1-1-2-4-r1-2-4-o1-2-4-7-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363636,
+      "runtime": 75.35052800178528,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0501-l1-1-2-4-r1-2-4-o1-2-3-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 78.64516687393188,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0509-l1-1-2-4-r1-2-4-o1-2-4-8-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363621,
+      "runtime": 72.79971814155579,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0493-l1-1-2-4-r1-2-4-o1-2-4-7-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636415,
+      "runtime": 87.36872291564941,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0513-l1-1-2-4-r1-2-4-o1-2-4-8-16-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636753,
+      "runtime": 69.89128804206848,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0508-l1-1-2-4-r1-2-4-o1-2-4-8-11-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363663,
+      "runtime": 78.07086110115051,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0512-l1-1-2-4-r1-2-4-o1-2-4-8-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636326,
+      "runtime": 75.45248794555664,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0511-l1-1-2-4-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636287,
+      "runtime": 76.76689291000366,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0515-l1-1-2-4-r1-2-4-o1-2-4-6-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363635,
+      "runtime": 70.58168482780457,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0510-l1-1-2-4-r1-2-4-o1-2-4-8-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636362,
+      "runtime": 78.88534498214722,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0507-l1-1-2-4-r1-2-4-o1-2-4-7-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 1.0188976201416396e-07,
+      "best_bound": 0.3636363636363726,
+      "runtime": 81.57129693031311,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0514-l1-1-2-4-r1-2-4-o1-2-3-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636337,
+      "runtime": 78.3103859424591,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0517-l1-1-2-4-r1-2-4-o1-2-4-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 56.53593683242798,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0516-l1-1-2-4-r1-2-4-o1-2-4-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636276,
+      "runtime": 63.54182195663452,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0524-l1-1-2-4-r1-2-4-o1-2-3-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636426,
+      "runtime": 54.822458028793335,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0522-l1-1-2-4-r1-2-4-o1-2-4-8-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 56.739866971969604,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0520-l1-1-2-4-r1-2-4-o1-2-4-8-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636426,
+      "runtime": 58.75102090835571,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0518-l1-1-2-4-r1-2-4-o1-2-4-7-15-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363636,
+      "runtime": 69.0392529964447,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0525-l1-1-2-4-r1-2-4-o1-2-4-6-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363633,
+      "runtime": 56.58308410644531,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0528-l1-1-2-4-r1-2-4-o1-2-4-7-15-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636354,
+      "runtime": 55.076093912124634,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0523-l1-1-2-4-r1-2-4-o1-2-4-8-16-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636363,
+      "runtime": 63.9679651260376,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0521-l1-1-2-4-r1-2-4-o1-2-4-8-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363635,
+      "runtime": 69.24924397468567,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0530-l1-1-2-4-r1-2-4-o1-2-4-8-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363632,
+      "runtime": 57.32195210456848,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0519-l1-1-2-4-r1-2-4-o1-2-4-8-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363637,
+      "runtime": 72.4646999835968,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0529-l1-1-2-4-r1-2-4-o1-2-4-8-12-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363628,
+      "runtime": 59.795608043670654,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0527-l1-1-2-4-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363637875,
+      "runtime": 66.53021001815796,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0526-l1-1-2-4-r1-2-4-o1-2-4-7-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636476,
+      "runtime": 69.90892696380615,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0531-l1-1-2-4-r1-2-4-o1-2-4-8-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636315,
+      "runtime": 60.3334801197052,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0537-l1-1-2-4-r1-2-4-o1-2-4-8-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636376,
+      "runtime": 56.36322093009949,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0542-l1-1-2-4-r1-2-4-o1-2-4-8-13-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 49.56541991233826,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0532-l1-1-2-4-r1-2-4-o1-2-4-8-15-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636387,
+      "runtime": 64.96774387359619,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0534-l1-1-2-4-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 61.24723815917969,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0536-l1-1-2-4-r1-2-4-o1-2-4-8-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636276,
+      "runtime": 63.40052795410156,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0533-l1-1-2-4-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 67.55086088180542,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0538-l1-1-2-4-r1-2-4-o1-2-4-8-15-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636515,
+      "runtime": 60.116450786590576,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0541-l1-1-2-4-r1-2-4-o1-2-4-7-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363649,
+      "runtime": 55.55029296875,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0535-l1-1-2-4-r1-2-4-o1-2-4-7-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363658,
+      "runtime": 67.58576011657715,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0540-l1-1-2-4-r1-2-4-o1-2-4-7-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636361,
+      "runtime": 58.49032688140869,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0546-l1-1-2-4-r1-2-4-o1-2-4-7-15-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636614,
+      "runtime": 54.88294291496277,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0539-l1-1-2-4-r1-2-4-o1-2-4-8-16-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636365,
+      "runtime": 63.82025384902954,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0543-l1-1-2-4-r1-2-4-o1-2-4-8-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636564,
+      "runtime": 60.45974278450012,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0545-l1-1-2-4-r1-2-4-o1-2-4-8-16-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636276,
+      "runtime": 60.90086603164673,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0544-l1-1-2-4-r1-2-4-o1-2-4-8-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363664,
+      "runtime": 62.447365045547485,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0547-l1-1-2-4-r1-2-4-o1-2-4-8-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.363636363636364,
+      "runtime": 57.80401587486267,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0548-l1-1-2-4-r1-2-4-o1-2-4-8-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 58.535990953445435,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0564-l1-1-3-3-r1-2-4-o1-2-3-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.05194805194805055,
+      "runtime": 27.90057682991028,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0559-l1-1-2-4-r1-2-4-o1-2-4-8-16-32",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363638,
+      "runtime": 33.95077991485596,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0554-l1-1-2-4-r1-2-4-o1-2-4-8-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363623,
+      "runtime": 49.888538122177124,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0549-l1-1-2-4-r1-2-4-o1-2-4-8-16-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636376,
+      "runtime": 61.636621952056885,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0551-l1-1-2-4-r1-2-4-o1-2-4-8-14-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363632,
+      "runtime": 52.698426961898804,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0550-l1-1-2-4-r1-2-4-o1-2-4-7-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363672,
+      "runtime": 53.72202706336975,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0558-l1-1-2-4-r1-2-4-o1-2-4-8-16-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363632,
+      "runtime": 42.31981086730957,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0556-l1-1-2-4-r1-2-4-o1-2-4-8-15-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363636315,
+      "runtime": 47.32173800468445,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0553-l1-1-2-4-r1-2-4-o1-2-4-8-16-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363632,
+      "runtime": 58.241284132003784,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0555-l1-1-2-4-r1-2-4-o1-2-4-8-16-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363655,
+      "runtime": 55.595064878463745,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0557-l1-1-2-4-r1-2-4-o1-2-4-8-16-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.3636363636363634,
+      "runtime": 52.478683948516846,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0563-l1-1-3-3-r1-2-4-o1-2-3-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1379310344827343,
+      "runtime": 49.185884952545166,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0552-l1-1-2-4-r1-2-4-o1-2-4-8-15-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.36363636363635776,
+      "runtime": 66.42062187194824,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0573-l1-1-3-3-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.18181818181818044,
+      "runtime": 42.38824391365051,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0575-l1-1-3-3-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11764705882352997,
+      "runtime": 40.51584792137146,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0574-l1-1-3-3-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1739130434782562,
+      "runtime": 41.96278214454651,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0582-l1-1-3-3-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09999999999999516,
+      "runtime": 39.75728702545166,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0588-l1-1-3-3-r1-2-4-o1-2-3-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09230769230769337,
+      "runtime": 37.91936993598938,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0576-l1-1-3-3-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0975609756097563,
+      "runtime": 49.743330001831055,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0587-l1-1-3-3-r1-2-4-o1-2-3-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0952380952380939,
+      "runtime": 40.90281701087952,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0581-l1-1-3-3-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999984,
+      "runtime": 46.29964804649353,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0602-l1-1-3-3-r1-2-4-o1-2-4-8-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09523809523809451,
+      "runtime": 27.808160066604614,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0580-l1-1-3-3-r1-2-4-o1-2-4-8-11-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814825,
+      "runtime": 49.28023290634155,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0579-l1-1-3-3-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615308,
+      "runtime": 52.9545578956604,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0597-l1-1-3-3-r1-2-4-o1-2-4-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09523809523809526,
+      "runtime": 33.5462749004364,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0595-l1-1-3-3-r1-2-4-o1-2-4-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347826447,
+      "runtime": 42.34694695472717,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0603-l1-1-3-3-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09523809523809537,
+      "runtime": 38.88284611701965,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0594-l1-1-3-3-r1-2-4-o1-2-4-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275834,
+      "runtime": 47.11293292045593,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0596-l1-1-3-3-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1111111111111123,
+      "runtime": 44.11750316619873,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0605-l1-1-3-3-r1-2-4-o1-2-4-8-16-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09999999999999926,
+      "runtime": 41.478240966796875,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0601-l1-1-3-3-r1-2-4-o1-2-4-8-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1739130434782605,
+      "runtime": 42.308491945266724,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0604-l1-1-3-3-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256409865,
+      "runtime": 43.88919401168823,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0600-l1-1-3-3-r1-2-4-o1-2-4-8-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347825853,
+      "runtime": 45.737821102142334,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0607-l1-1-3-3-r1-2-4-o1-2-3-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09638554216867465,
+      "runtime": 46.893335819244385,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0617-l1-1-3-3-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1000000000000045,
+      "runtime": 37.056954860687256,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0609-l1-1-3-3-r1-2-4-o1-2-3-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08791208791208538,
+      "runtime": 45.8997061252594,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0621-l1-1-3-3-r1-2-4-o1-2-4-8-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.173913043478261,
+      "runtime": 38.24064087867737,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0623-l1-1-3-3-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09638554216867484,
+      "runtime": 36.548845052719116,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0622-l1-1-3-3-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09917355371900555,
+      "runtime": 37.25187301635742,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0616-l1-1-3-3-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11428571428571499,
+      "runtime": 46.928431034088135,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0627-l1-1-3-3-r1-2-4-o1-2-3-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07692307692307654,
+      "runtime": 40.28912901878357,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0624-l1-1-3-3-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1025641025641012,
+      "runtime": 45.65021514892578,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0632-l1-1-3-3-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10958904109588813,
+      "runtime": 42.2942259311676,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0638-l1-1-3-3-r1-2-4-o1-2-4-8-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.045454545454544706,
+      "runtime": 38.8231999874115,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0625-l1-1-3-3-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0999999999999998,
+      "runtime": 48.32714295387268,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0633-l1-1-3-3-r1-2-4-o1-2-4-7-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04494382022471968,
+      "runtime": 47.69727897644043,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0641-l1-1-3-3-r1-2-4-o1-2-3-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.026490066225164886,
+      "runtime": 40.30236101150513,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0636-l1-1-3-3-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10958904109589088,
+      "runtime": 48.16917610168457,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0637-l1-1-3-3-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10958904109589107,
+      "runtime": 48.50818085670471,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0651-l1-1-3-3-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11188811188811071,
+      "runtime": 38.047760009765625,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0639-l1-1-3-3-r1-2-4-o1-2-4-8-16-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04545454545454507,
+      "runtime": 51.959059953689575,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0647-l1-1-3-3-r1-2-4-o1-2-4-7-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10526315789473537,
+      "runtime": 46.19295597076416,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0653-l1-1-3-3-r1-2-4-o1-2-4-8-16-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04494382022471832,
+      "runtime": 45.148619174957275,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0654-l1-1-3-3-r1-2-4-o1-2-3-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08163265306122496,
+      "runtime": 45.531973123550415,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0652-l1-1-3-3-r1-2-4-o1-2-4-8-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09523809523809484,
+      "runtime": 53.6358859539032,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0664-l1-1-3-3-r1-2-4-o1-2-3-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07476635514018641,
+      "runtime": 38.27766513824463,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0663-l1-1-3-3-r1-2-4-o1-2-4-8-16-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410291,
+      "runtime": 39.66485404968262,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0662-l1-1-3-3-r1-2-4-o1-2-4-8-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410195,
+      "runtime": 44.390202045440674,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0666-l1-1-3-3-r1-2-4-o1-2-4-7-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0888888888888875,
+      "runtime": 43.534104108810425,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0686-l1-1-3-3-r1-2-4-o1-2-4-7-15-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06504065040650356,
+      "runtime": 43.090222120285034,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0681-l1-1-3-3-r1-2-4-o1-2-4-7-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07142857142857056,
+      "runtime": 47.95049500465393,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0673-l1-1-3-3-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10256410256410245,
+      "runtime": 51.70262312889099,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0708-l1-2-2-3-r1-2-4-o1-2-4-6-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16666666666666452,
+      "runtime": 53.11146116256714,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0720-l1-2-2-3-r1-2-4-o1-2-4-8-11-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13333333333333242,
+      "runtime": 48.981492042541504,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0706-l1-2-2-3-r1-2-4-o1-2-4-5-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347825937,
+      "runtime": 60.676137924194336,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0709-l1-2-2-3-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.22222222222222193,
+      "runtime": 58.33709907531738,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0710-l1-2-2-3-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1739130434782611,
+      "runtime": 57.184454917907715,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0713-l1-2-2-3-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2222222222222184,
+      "runtime": 62.20730900764465,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0717-l1-2-2-3-r1-2-4-o1-2-4-7-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1818181818181701,
+      "runtime": 59.5251030921936,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0707-l1-2-2-3-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1904761904761887,
+      "runtime": 66.73658895492554,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0721-l1-2-2-3-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285714235,
+      "runtime": 60.00891900062561,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0718-l1-2-2-3-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12499999999999832,
+      "runtime": 62.989458084106445,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0725-l1-2-2-3-r1-2-4-o1-2-4-8-16-18",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285714193,
+      "runtime": 60.686705112457275,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0731-l1-2-2-3-r1-2-4-o1-2-4-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06451612903225737,
+      "runtime": 55.48494100570679,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0719-l1-2-2-3-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285714188,
+      "runtime": 63.8399920463562,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0711-l1-2-2-3-r1-2-4-o1-2-4-6-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894731,
+      "runtime": 69.5545859336853,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0712-l1-2-2-3-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347825978,
+      "runtime": 69.99995303153992,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0716-l1-2-2-3-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2222222222222204,
+      "runtime": 72.15987586975098,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0722-l1-2-2-3-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1428571428571418,
+      "runtime": 66.51776194572449,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0724-l1-2-2-3-r1-2-4-o1-2-4-8-15-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285714265,
+      "runtime": 66.81842398643494,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0715-l1-2-2-3-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947287,
+      "runtime": 74.14369201660156,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0723-l1-2-2-3-r1-2-4-o1-2-4-8-14-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14285714285714068,
+      "runtime": 68.85068798065186,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0734-l1-2-2-3-r1-2-4-o1-2-4-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275754,
+      "runtime": 61.39659404754639,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0714-l1-2-2-3-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578946934,
+      "runtime": 75.70842790603638,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0733-l1-2-2-3-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16666666666666516,
+      "runtime": 63.71417021751404,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0738-l1-2-2-3-r1-2-4-o1-2-4-7-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13333333333332953,
+      "runtime": 53.38975381851196,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0730-l1-2-2-3-r1-2-4-o1-2-4-5-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06666666666666532,
+      "runtime": 70.01475787162781,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0739-l1-2-2-3-r1-2-4-o1-2-4-8-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0851063829787229,
+      "runtime": 55.50356197357178,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0732-l1-2-2-3-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13333333333333064,
+      "runtime": 69.7066478729248,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0741-l1-2-2-3-r1-2-4-o1-2-4-8-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08163265306122414,
+      "runtime": 53.62418794631958,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0735-l1-2-2-3-r1-2-4-o1-2-4-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894735,
+      "runtime": 63.771952867507935,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0740-l1-2-2-3-r1-2-4-o1-2-4-8-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275618,
+      "runtime": 57.68422603607178,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0736-l1-2-2-3-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1333333333333298,
+      "runtime": 65.69327306747437,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0737-l1-2-2-3-r1-2-4-o1-2-4-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999782,
+      "runtime": 71.71899199485779,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0742-l1-2-2-3-r1-2-4-o1-2-4-8-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13333333333333172,
+      "runtime": 55.26992607116699,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0750-l1-2-2-3-r1-2-4-o1-2-4-5-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814675,
+      "runtime": 45.628466844558716,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0760-l1-2-2-3-r1-2-4-o1-2-4-8-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.014184397163120283,
+      "runtime": 42.74307179450989,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0754-l1-2-2-3-r1-2-4-o1-2-4-7-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12765957446808437,
+      "runtime": 48.69121599197388,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0755-l1-2-2-3-r1-2-4-o1-2-4-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1276595744680838,
+      "runtime": 51.512274980545044,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0743-l1-2-2-3-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275565,
+      "runtime": 69.09403491020203,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0774-l1-2-2-3-r1-2-4-o1-2-4-8-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.014134275618374548,
+      "runtime": 38.31135582923889,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0759-l1-2-2-3-r1-2-4-o1-2-4-8-10-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04878048780487665,
+      "runtime": 49.00324606895447,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0752-l1-2-2-3-r1-2-4-o1-2-4-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06557377049180249,
+      "runtime": 56.27238988876343,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0751-l1-2-2-3-r1-2-4-o1-2-4-6-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615308,
+      "runtime": 58.70320010185242,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0757-l1-2-2-3-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1999999999999982,
+      "runtime": 54.62905502319336,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0775-l1-2-2-3-r1-2-4-o1-2-4-8-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06896551724137806,
+      "runtime": 44.966383934020996,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0762-l1-2-2-3-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09756097560975474,
+      "runtime": 54.777873039245605,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0756-l1-2-2-3-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1999999999999974,
+      "runtime": 62.45362710952759,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0776-l1-2-2-3-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08438818565400813,
+      "runtime": 45.6660521030426,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0753-l1-2-2-3-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947173,
+      "runtime": 65.88714694976807,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0763-l1-2-2-3-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275862,
+      "runtime": 58.797821044921875,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0771-l1-2-2-3-r1-2-4-o1-2-4-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1311475409836057,
+      "runtime": 53.41348910331726,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0769-l1-2-2-3-r1-2-4-o1-2-4-6-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999653,
+      "runtime": 56.463528871536255,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0761-l1-2-2-3-r1-2-4-o1-2-4-8-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04999999999999971,
+      "runtime": 64.12818098068237,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0770-l1-2-2-3-r1-2-4-o1-2-4-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12903225806451368,
+      "runtime": 60.02943301200867,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0777-l1-2-2-3-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1333333333333324,
+      "runtime": 54.956671953201294,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0768-l1-2-2-3-r1-2-4-o1-2-4-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06557377049180294,
+      "runtime": 63.33084988594055,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0772-l1-2-2-3-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.20512820512820487,
+      "runtime": 63.53640389442444,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0783-l1-2-2-3-r1-2-4-o1-2-4-6-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19999999999999882,
+      "runtime": 48.42240810394287,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0782-l1-2-2-3-r1-2-4-o1-2-4-6-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12499999999999856,
+      "runtime": 52.55140495300293,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0784-l1-2-2-3-r1-2-4-o1-2-4-7-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.20000000000000007,
+      "runtime": 58.72363615036011,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0788-l1-2-2-3-r1-2-4-o1-2-4-8-11-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12121212121211868,
+      "runtime": 54.06303596496582,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0785-l1-2-2-3-r1-2-4-o1-2-4-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.18181818181817938,
+      "runtime": 59.40393781661987,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0786-l1-2-2-3-r1-2-4-o1-2-4-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1904761904761904,
+      "runtime": 57.9302499294281,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0799-l1-2-2-3-r1-2-4-o1-2-4-8-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07582938388625612,
+      "runtime": 42.574862003326416,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0789-l1-2-2-3-r1-2-4-o1-2-4-8-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04761904761904768,
+      "runtime": 58.045443058013916,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0790-l1-2-2-3-r1-2-4-o1-2-4-8-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08888888888888849,
+      "runtime": 57.42023420333862,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0791-l1-2-2-3-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12499999999999992,
+      "runtime": 56.33741283416748,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0801-l1-2-2-3-r1-2-4-o1-2-4-8-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12121212121212187,
+      "runtime": 55.040416955947876,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0795-l1-2-2-3-r1-2-4-o1-2-4-6-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16666666666666513,
+      "runtime": 61.4354989528656,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0800-l1-2-2-3-r1-2-4-o1-2-4-8-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08888888888888657,
+      "runtime": 59.78788900375366,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0806-l1-2-2-3-r1-2-4-o1-2-4-7-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947267,
+      "runtime": 53.40412712097168,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0797-l1-2-2-3-r1-2-4-o1-2-4-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.190476190476188,
+      "runtime": 64.87633490562439,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0807-l1-2-2-3-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.19047619047618763,
+      "runtime": 54.25091505050659,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0796-l1-2-2-3-r1-2-4-o1-2-4-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12903225806451374,
+      "runtime": 68.16853213310242,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0811-l1-2-2-3-r1-2-4-o1-2-4-8-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12499999999999939,
+      "runtime": 52.69953918457031,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0805-l1-2-2-3-r1-2-4-o1-2-4-6-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947315,
+      "runtime": 60.118260860443115,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0810-l1-2-2-3-r1-2-4-o1-2-4-8-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.12499999999999764,
+      "runtime": 58.474034786224365,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0809-l1-2-2-3-r1-2-4-o1-2-4-8-12-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1333333333333319,
+      "runtime": 61.0904221534729,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0821-l1-2-2-3-r1-2-4-o1-2-4-7-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16666666666666238,
+      "runtime": 49.92562913894653,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0817-l1-2-2-3-r1-2-4-o1-2-4-8-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275715,
+      "runtime": 57.403252840042114,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0824-l1-2-2-3-r1-2-4-o1-2-4-8-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10810810810810767,
+      "runtime": 43.74663496017456,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0816-l1-2-2-3-r1-2-4-o1-2-4-8-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275973,
+      "runtime": 59.51415205001831,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0827-l1-2-2-3-r1-2-4-o1-2-4-8-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.044444444444444266,
+      "runtime": 42.474414110183716,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0820-l1-2-2-3-r1-2-4-o1-2-4-7-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11428571428571341,
+      "runtime": 55.65795612335205,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0814-l1-2-2-3-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999965,
+      "runtime": 65.14959216117859,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0823-l1-2-2-3-r1-2-4-o1-2-4-8-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1481481481481473,
+      "runtime": 57.27345609664917,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0828-l1-2-2-3-r1-2-4-o1-2-4-8-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275817,
+      "runtime": 49.766374826431274,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0833-l1-2-2-3-r1-2-4-o1-2-4-8-16-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1249999999999977,
+      "runtime": 45.87680101394653,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0844-l1-1-2-5-r1-2-4-o1-2-3-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.05882352941176411,
+      "runtime": 40.1399610042572,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0834-l1-2-2-3-r1-2-4-o1-2-4-8-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09090909090908982,
+      "runtime": 58.085205078125,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0855-l1-1-2-5-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.055555555555555955,
+      "runtime": 36.88621497154236,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0850-l1-1-2-5-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.049382716049384254,
+      "runtime": 39.752601146698,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0856-l1-1-2-5-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09638554216866901,
+      "runtime": 48.99514603614807,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0851-l1-1-2-5-r1-2-4-o1-2-4-6-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14117647058823557,
+      "runtime": 50.513506174087524,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0862-l1-1-2-5-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1379310344827566,
+      "runtime": 43.60738706588745,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0857-l1-1-2-5-r1-2-4-o1-2-4-7-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13333333333333175,
+      "runtime": 49.83045983314514,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0847-l1-1-2-5-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11347517730496476,
+      "runtime": 56.7311110496521,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0872-l1-1-2-5-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10810810810810725,
+      "runtime": 43.43073391914368,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0863-l1-1-2-5-r1-2-4-o1-2-4-8-14-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.199999999999998,
+      "runtime": 48.52843117713928,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0876-l1-1-2-5-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0493827160493817,
+      "runtime": 46.17089319229126,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0865-l1-1-2-5-r1-2-4-o1-2-4-8-16-18",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2,
+      "runtime": 51.54629921913147,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0864-l1-1-2-5-r1-2-4-o1-2-4-8-15-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.17391304347825753,
+      "runtime": 55.83879208564758,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0873-l1-1-2-5-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08000000000000138,
+      "runtime": 54.19741988182068,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0882-l1-1-2-5-r1-2-4-o1-2-4-8-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.13793103448275826,
+      "runtime": 46.75349998474121,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0897-l1-1-2-5-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09523809523809408,
+      "runtime": 41.07613706588745,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0896-l1-1-2-5-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0487804878048822,
+      "runtime": 42.61174511909485,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0883-l1-1-2-5-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814764,
+      "runtime": 54.602328062057495,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0884-l1-1-2-5-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.21052631578947412,
+      "runtime": 53.930447816848755,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0885-l1-1-2-5-r1-2-4-o1-2-4-8-16-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1818181818181805,
+      "runtime": 58.358299016952515,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0902-l1-1-2-5-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11764705882353213,
+      "runtime": 44.51187777519226,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0903-l1-1-2-5-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814775,
+      "runtime": 47.40925717353821,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0893-l1-1-2-5-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.11764705882352873,
+      "runtime": 59.59340500831604,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0912-l1-1-2-5-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.041666666666665374,
+      "runtime": 41.777312994003296,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0904-l1-1-2-5-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615377,
+      "runtime": 49.11838412284851,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0905-l1-1-2-5-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2105263157894727,
+      "runtime": 52.83537316322327,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0918-l1-1-2-5-r1-2-4-o1-2-4-8-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615408,
+      "runtime": 43.43743109703064,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0916-l1-1-2-5-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.09090909090909136,
+      "runtime": 49.58682918548584,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0917-l1-1-2-5-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10810810810810983,
+      "runtime": 53.028789043426514,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0919-l1-1-2-5-r1-2-4-o1-2-4-8-16-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999914,
+      "runtime": 54.02301907539368,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0931-l1-1-2-5-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.10526315789473874,
+      "runtime": 44.80680203437805,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0932-l1-1-2-5-r1-2-4-o1-2-4-8-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814703,
+      "runtime": 48.461172103881836,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0940-l1-1-2-5-r1-2-4-o1-2-4-8-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0358744394618815,
+      "runtime": 40.75574278831482,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0947-l1-1-2-5-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.017857142857141045,
+      "runtime": 39.604077100753784,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0933-l1-1-2-5-r1-2-4-o1-2-4-8-16-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.16666666666666702,
+      "runtime": 53.00953412055969,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0951-l1-1-2-5-r1-2-4-o1-2-4-8-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0851063829787233,
+      "runtime": 41.13757014274597,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0942-l1-1-2-5-r1-2-4-o1-2-4-8-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615236,
+      "runtime": 53.15441393852234,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0943-l1-1-2-5-r1-2-4-o1-2-4-8-16-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15384615384615302,
+      "runtime": 51.2942008972168,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0963-l1-1-2-5-r1-2-4-o1-2-4-8-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08333333333333068,
+      "runtime": 37.832139015197754,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0953-l1-1-2-5-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.15999999999999484,
+      "runtime": 45.24667406082153,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0956-l1-1-2-5-r1-2-4-o1-2-4-8-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06201550387596886,
+      "runtime": 44.476062059402466,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0950-l1-1-2-5-r1-2-4-o1-2-4-8-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06666666666666715,
+      "runtime": 49.176856994628906,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0957-l1-1-2-5-r1-2-4-o1-2-4-8-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.051282051282051155,
+      "runtime": 45.821892976760864,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0954-l1-1-2-5-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.018604651162789254,
+      "runtime": 47.94617986679077,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0952-l1-1-2-5-r1-2-4-o1-2-4-8-15-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.1428571428571425,
+      "runtime": 53.01259207725525,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0969-l1-1-2-5-r1-2-4-o1-2-4-8-16-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07766990291261709,
+      "runtime": 43.935080766677856,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0965-l1-1-2-5-r1-2-4-o1-2-4-8-16-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08888888888888793,
+      "runtime": 47.442124128341675,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0959-l1-1-2-5-r1-2-4-o1-2-4-8-16-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.14814814814814758,
+      "runtime": 60.73702001571655,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0979-l1-1-2-5-r1-2-4-o1-2-4-8-16-32",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0769230769230772,
+      "runtime": 39.23965096473694,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0973-l1-1-2-5-r1-2-4-o1-2-4-8-16-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08888888888888725,
+      "runtime": 46.22722506523132,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0971-l1-1-2-5-r1-2-4-o1-2-4-8-14-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0816326530612238,
+      "runtime": 52.51524877548218,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0977-l1-1-2-5-r1-2-4-o1-2-4-8-16-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08695652173913021,
+      "runtime": 44.274312019348145,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0978-l1-1-2-5-r1-2-4-o1-2-4-8-16-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0869565217391311,
+      "runtime": 43.155165910720825,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0999-l1-1-3-4-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.056338028169013205,
+      "runtime": 28.74562406539917,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0975-l1-1-2-5-r1-2-4-o1-2-4-8-16-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08888888888888907,
+      "runtime": 57.843157052993774,
+      "nodes": 1.0
+    },
+    {
+      "name": "c0994-l1-1-3-4-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.049689440993787554,
+      "runtime": 38.366634130477905,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1135-l1-2-2-4-r1-2-4-o1-2-4-7-13-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25,
+      "runtime": 52.31878399848938,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1126-l1-2-2-4-r1-2-4-o1-2-4-5-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362632,
+      "runtime": 57.339215993881226,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1133-l1-2-2-4-r1-2-4-o1-2-4-7-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.250000000000002,
+      "runtime": 55.60382080078125,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1129-l1-2-2-4-r1-2-4-o1-2-4-6-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.263736263736263,
+      "runtime": 57.55379509925842,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1128-l1-2-2-4-r1-2-4-o1-2-4-6-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626474,
+      "runtime": 58.92892789840698,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1132-l1-2-2-4-r1-2-4-o1-2-4-7-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000001,
+      "runtime": 58.911428928375244,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1127-l1-2-2-4-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626347,
+      "runtime": 60.29666996002197,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1140-l1-2-2-4-r1-2-4-o1-2-4-8-11-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000044,
+      "runtime": 56.539501905441284,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1131-l1-2-2-4-r1-2-4-o1-2-4-6-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626385,
+      "runtime": 61.29917097091675,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1142-l1-2-2-4-r1-2-4-o1-2-4-8-13-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000044,
+      "runtime": 58.40864706039429,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1137-l1-2-2-4-r1-2-4-o1-2-4-7-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25,
+      "runtime": 60.814396142959595,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1130-l1-2-2-4-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626463,
+      "runtime": 65.12997794151306,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1144-l1-2-2-4-r1-2-4-o1-2-4-8-15-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999933,
+      "runtime": 57.55603814125061,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1136-l1-2-2-4-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999997,
+      "runtime": 64.31404709815979,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1134-l1-2-2-4-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999756,
+      "runtime": 65.29591393470764,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1141-l1-2-2-4-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000083,
+      "runtime": 62.344725131988525,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1143-l1-2-2-4-r1-2-4-o1-2-4-8-14-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000316,
+      "runtime": 60.90387797355652,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1138-l1-2-2-4-r1-2-4-o1-2-4-8-9-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000056,
+      "runtime": 64.63268995285034,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1153-l1-2-2-4-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362639,
+      "runtime": 54.902931928634644,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1151-l1-2-2-4-r1-2-4-o1-2-4-6-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626324,
+      "runtime": 55.636017084121704,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1145-l1-2-2-4-r1-2-4-o1-2-4-8-16-18",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 63.112491846084595,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1150-l1-2-2-4-r1-2-4-o1-2-4-5-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626347,
+      "runtime": 58.52139592170715,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1155-l1-2-2-4-r1-2-4-o1-2-4-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 53.80227303504944,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1139-l1-2-2-4-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999978,
+      "runtime": 69.59088397026062,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1154-l1-2-2-4-r1-2-4-o1-2-4-7-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999936,
+      "runtime": 58.86478805541992,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1152-l1-2-2-4-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362621,
+      "runtime": 64.72999691963196,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1156-l1-2-2-4-r1-2-4-o1-2-4-7-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999833,
+      "runtime": 61.9423770904541,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1157-l1-2-2-4-r1-2-4-o1-2-4-7-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999836,
+      "runtime": 66.16385102272034,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1161-l1-2-2-4-r1-2-4-o1-2-4-8-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999784,
+      "runtime": 61.48739695549011,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1160-l1-2-2-4-r1-2-4-o1-2-4-8-11-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999914,
+      "runtime": 64.72607493400574,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1159-l1-2-2-4-r1-2-4-o1-2-4-8-10-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999967,
+      "runtime": 67.77301907539368,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1158-l1-2-2-4-r1-2-4-o1-2-4-7-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999967,
+      "runtime": 69.34154796600342,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1170-l1-2-2-4-r1-2-4-o1-2-4-5-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.263736263736263,
+      "runtime": 51.22361993789673,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1164-l1-2-2-4-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000022,
+      "runtime": 55.742506980895996,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1163-l1-2-2-4-r1-2-4-o1-2-4-8-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000094,
+      "runtime": 60.99588108062744,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1171-l1-2-2-4-r1-2-4-o1-2-4-6-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362636,
+      "runtime": 56.5174720287323,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1165-l1-2-2-4-r1-2-4-o1-2-4-8-16-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999875,
+      "runtime": 64.44612503051758,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1173-l1-2-2-4-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362645,
+      "runtime": 55.82292294502258,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1175-l1-2-2-4-r1-2-4-o1-2-4-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999983,
+      "runtime": 58.277806997299194,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1179-l1-2-2-4-r1-2-4-o1-2-4-8-10-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999995,
+      "runtime": 56.018393993377686,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1172-l1-2-2-4-r1-2-4-o1-2-4-6-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626263,
+      "runtime": 62.062432050704956,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1176-l1-2-2-4-r1-2-4-o1-2-4-7-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999986,
+      "runtime": 62.154074907302856,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1177-l1-2-2-4-r1-2-4-o1-2-4-7-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 62.46684503555298,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1182-l1-2-2-4-r1-2-4-o1-2-4-8-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.250000000000001,
+      "runtime": 59.356853008270264,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1183-l1-2-2-4-r1-2-4-o1-2-4-8-14-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999922,
+      "runtime": 58.6719651222229,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1178-l1-2-2-4-r1-2-4-o1-2-4-7-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000333,
+      "runtime": 64.9530348777771,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1181-l1-2-2-4-r1-2-4-o1-2-4-8-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999734,
+      "runtime": 62.651763916015625,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1174-l1-2-2-4-r1-2-4-o1-2-4-7-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 69.22668886184692,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1188-l1-2-2-4-r1-2-4-o1-2-4-6-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362617,
+      "runtime": 57.3062481880188,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1180-l1-2-2-4-r1-2-4-o1-2-4-8-11-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000144,
+      "runtime": 69.33310914039612,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1184-l1-2-2-4-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999784,
+      "runtime": 67.03664898872375,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1190-l1-2-2-4-r1-2-4-o1-2-4-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999867,
+      "runtime": 59.142467975616455,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1185-l1-2-2-4-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999974,
+      "runtime": 68.48974895477295,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1193-l1-2-2-4-r1-2-4-o1-2-4-7-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999995,
+      "runtime": 58.086698055267334,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1189-l1-2-2-4-r1-2-4-o1-2-4-6-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626374,
+      "runtime": 68.1539101600647,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1192-l1-2-2-4-r1-2-4-o1-2-4-7-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000003,
+      "runtime": 69.07252597808838,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1191-l1-2-2-4-r1-2-4-o1-2-4-7-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999995,
+      "runtime": 70.87543892860413,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1194-l1-2-2-4-r1-2-4-o1-2-4-8-11-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000002,
+      "runtime": 60.95383810997009,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1198-l1-2-2-4-r1-2-4-o1-2-4-8-15-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999808,
+      "runtime": 60.007704973220825,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1199-l1-2-2-4-r1-2-4-o1-2-4-8-16-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.250000000000001,
+      "runtime": 59.97747588157654,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1195-l1-2-2-4-r1-2-4-o1-2-4-8-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999996,
+      "runtime": 62.541648864746094,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1196-l1-2-2-4-r1-2-4-o1-2-4-8-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000044,
+      "runtime": 63.780930042266846,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1197-l1-2-2-4-r1-2-4-o1-2-4-8-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 67.95962715148926,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1203-l1-2-2-4-r1-2-4-o1-2-4-6-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.263736263736264,
+      "runtime": 56.00516414642334,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1202-l1-2-2-4-r1-2-4-o1-2-4-6-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2637362637362644,
+      "runtime": 62.63537287712097,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1205-l1-2-2-4-r1-2-4-o1-2-4-7-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999883,
+      "runtime": 58.92022895812988,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1207-l1-2-2-4-r1-2-4-o1-2-4-7-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999928,
+      "runtime": 57.50721192359924,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1206-l1-2-2-4-r1-2-4-o1-2-4-7-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999958,
+      "runtime": 61.53029799461365,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1204-l1-2-2-4-r1-2-4-o1-2-4-7-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999983,
+      "runtime": 63.73663401603699,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1211-l1-2-2-4-r1-2-4-o1-2-4-8-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 54.57687497138977,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1208-l1-2-2-4-r1-2-4-o1-2-4-8-11-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000007,
+      "runtime": 59.45249009132385,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1215-l1-2-2-4-r1-2-4-o1-2-4-6-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626313,
+      "runtime": 58.93602800369263,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1213-l1-2-2-4-r1-2-4-o1-2-4-8-16-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999986,
+      "runtime": 60.77634906768799,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1210-l1-2-2-4-r1-2-4-o1-2-4-8-13-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000094,
+      "runtime": 63.2529079914093,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1218-l1-2-2-4-r1-2-4-o1-2-4-7-15-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999986,
+      "runtime": 57.08200788497925,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1217-l1-2-2-4-r1-2-4-o1-2-4-7-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000003,
+      "runtime": 59.576189041137695,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1221-l1-2-2-4-r1-2-4-o1-2-4-8-14-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999634,
+      "runtime": 54.186877965927124,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1220-l1-2-2-4-r1-2-4-o1-2-4-8-13-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000056,
+      "runtime": 59.43029594421387,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1222-l1-2-2-4-r1-2-4-o1-2-4-8-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000002,
+      "runtime": 58.6622200012207,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1216-l1-2-2-4-r1-2-4-o1-2-4-7-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000006,
+      "runtime": 68.56653904914856,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1209-l1-2-2-4-r1-2-4-o1-2-4-8-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999928,
+      "runtime": 75.01039505004883,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1225-l1-2-2-4-r1-2-4-o1-2-4-6-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.26373626373626313,
+      "runtime": 52.0620539188385,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1212-l1-2-2-4-r1-2-4-o1-2-4-8-15-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999695,
+      "runtime": 72.07931208610535,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1223-l1-2-2-4-r1-2-4-o1-2-4-8-16-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000133,
+      "runtime": 61.67324209213257,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1226-l1-2-2-4-r1-2-4-o1-2-4-7-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999833,
+      "runtime": 58.29292607307434,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1219-l1-2-2-4-r1-2-4-o1-2-4-8-12-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000018,
+      "runtime": 71.99568581581116,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1230-l1-2-2-4-r1-2-4-o1-2-4-8-13-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000001,
+      "runtime": 51.84964990615845,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1229-l1-2-2-4-r1-2-4-o1-2-4-8-12-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999983,
+      "runtime": 55.92601299285889,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1227-l1-2-2-4-r1-2-4-o1-2-4-7-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000094,
+      "runtime": 59.81898212432861,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1231-l1-2-2-4-r1-2-4-o1-2-4-8-14-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999983,
+      "runtime": 54.18450307846069,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1233-l1-2-2-4-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999997,
+      "runtime": 54.12398386001587,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1228-l1-2-2-4-r1-2-4-o1-2-4-7-15-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000007,
+      "runtime": 62.5574848651886,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1232-l1-2-2-4-r1-2-4-o1-2-4-8-15-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999947,
+      "runtime": 56.06762981414795,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1237-l1-2-2-4-r1-2-4-o1-2-4-8-14-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000017,
+      "runtime": 41.95177102088928,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1235-l1-2-2-4-r1-2-4-o1-2-4-7-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999995,
+      "runtime": 48.35955595970154,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1234-l1-2-2-4-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999997,
+      "runtime": 56.40338206291199,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1240-l1-2-2-4-r1-2-4-o1-2-4-7-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000008,
+      "runtime": 40.41843605041504,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1236-l1-2-2-4-r1-2-4-o1-2-4-8-13-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999958,
+      "runtime": 48.954840898513794,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1238-l1-2-2-4-r1-2-4-o1-2-4-8-15-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000244,
+      "runtime": 42.86660599708557,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1241-l1-2-2-4-r1-2-4-o1-2-4-7-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999983,
+      "runtime": 39.23627996444702,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1242-l1-2-2-4-r1-2-4-o1-2-4-8-13-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999983,
+      "runtime": 43.01123285293579,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1239-l1-2-2-4-r1-2-4-o1-2-4-8-16-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000021,
+      "runtime": 46.46050500869751,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1247-l1-2-2-4-r1-2-4-o1-2-4-8-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999944,
+      "runtime": 36.039915800094604,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1243-l1-2-2-4-r1-2-4-o1-2-4-8-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999964,
+      "runtime": 47.567620038986206,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1249-l1-2-2-4-r1-2-4-o1-2-4-8-16-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2499999999999999,
+      "runtime": 36.141298055648804,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1248-l1-2-2-4-r1-2-4-o1-2-4-8-15-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999803,
+      "runtime": 39.66974997520447,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1245-l1-2-2-4-r1-2-4-o1-2-4-8-16-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 41.416049003601074,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1244-l1-2-2-4-r1-2-4-o1-2-4-8-15-27",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000005,
+      "runtime": 42.616652965545654,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1246-l1-2-2-4-r1-2-4-o1-2-4-7-15-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000056,
+      "runtime": 42.51694297790527,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1251-l1-2-2-4-r1-2-4-o1-2-4-8-14-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999756,
+      "runtime": 33.32041001319885,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1255-l1-2-2-4-r1-2-4-o1-2-4-8-16-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000001,
+      "runtime": 34.84866404533386,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1250-l1-2-2-4-r1-2-4-o1-2-4-7-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999903,
+      "runtime": 38.590497970581055,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1258-l1-2-2-4-r1-2-4-o1-2-4-8-16-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000033,
+      "runtime": 27.734392881393433,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1254-l1-2-2-4-r1-2-4-o1-2-4-8-15-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999958,
+      "runtime": 35.435511112213135,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1259-l1-2-2-4-r1-2-4-o1-2-4-8-16-32",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.2500000000000032,
+      "runtime": 28.633125066757202,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1253-l1-2-2-4-r1-2-4-o1-2-4-8-16-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999978,
+      "runtime": 37.73863482475281,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1256-l1-2-2-4-r1-2-4-o1-2-4-8-15-31",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000044,
+      "runtime": 38.889561891555786,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1252-l1-2-2-4-r1-2-4-o1-2-4-8-15-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.24999999999999972,
+      "runtime": 41.08660292625427,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1257-l1-2-2-4-r1-2-4-o1-2-4-8-16-30",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.25000000000000067,
+      "runtime": 33.585509061813354,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1403-l1-1-3-5-r1-2-4-o1-2-3-7-12-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07920792079207847,
+      "runtime": 20.77555799484253,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1419-l1-1-3-5-r1-2-4-o1-2-4-8-10-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07843137254902055,
+      "runtime": 18.381644010543823,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1421-l1-1-3-5-r1-2-4-o1-2-4-8-12-22",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.05797101449275284,
+      "runtime": 20.159544944763184,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1414-l1-1-3-5-r1-2-4-o1-2-4-7-12-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08510638297872275,
+      "runtime": 22.62258815765381,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1447-l1-1-3-5-r1-2-4-o1-2-3-7-12-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.03305785123966934,
+      "runtime": 14.803047895431519,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1427-l1-1-3-5-r1-2-4-o1-2-3-7-12-25",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.07843137254901966,
+      "runtime": 26.31173801422119,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1416-l1-1-3-5-r1-2-4-o1-2-4-7-14-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04395604395604377,
+      "runtime": 28.534143209457397,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1459-l1-1-3-5-r1-2-4-o1-2-4-8-10-26",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.0347826086956515,
+      "runtime": 16.81180191040039,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1520-l1-1-3-5-r1-2-4-o1-2-4-7-14-29",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.021164021164021274,
+      "runtime": 16.85779905319214,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1509-l1-1-3-5-r1-2-4-o1-2-4-8-12-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06060606060606091,
+      "runtime": 26.92732310295105,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1514-l1-1-3-5-r1-2-4-o1-2-4-7-14-28",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.04494382022471761,
+      "runtime": 26.780274868011475,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1550-l1-2-2-5-r1-2-4-o1-2-4-6-13-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06349206349206328,
+      "runtime": 19.671719074249268,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1547-l1-2-2-5-r1-2-4-o1-2-4-5-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.08121827411167422,
+      "runtime": 25.45525097846985,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1584-l1-2-2-5-r1-2-4-o1-2-4-8-15-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06666666666666576,
+      "runtime": 14.665834903717041,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1572-l1-2-2-5-r1-2-4-o1-2-4-6-13-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.047337278106508285,
+      "runtime": 20.57463312149048,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1573-l1-2-2-5-r1-2-4-o1-2-4-6-14-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.043715846994535436,
+      "runtime": 22.776320934295654,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1585-l1-2-2-5-r1-2-4-o1-2-4-8-16-19",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06666666666666547,
+      "runtime": 20.121787071228027,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1604-l1-2-2-5-r1-2-4-o1-2-4-8-15-21",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.060606060606060774,
+      "runtime": 18.04303002357483,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1593-l1-2-2-5-r1-2-4-o1-2-4-6-14-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.048484848484847076,
+      "runtime": 21.807013988494873,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1605-l1-2-2-5-r1-2-4-o1-2-4-8-16-20",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06557377049180305,
+      "runtime": 22.820549964904785,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1627-l1-2-2-5-r1-2-4-o1-2-4-7-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.05194805194804919,
+      "runtime": 19.311016082763672,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1642-l1-2-2-5-r1-2-4-o1-2-4-8-15-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06349206349206353,
+      "runtime": 16.658400058746338,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1643-l1-2-2-5-r1-2-4-o1-2-4-8-16-23",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06349206349206374,
+      "runtime": 17.856431007385254,
+      "nodes": 1.0
+    },
+    {
+      "name": "c1653-l1-2-2-5-r1-2-4-o1-2-4-8-16-24",
+      "returncode": 0,
+      "status": "root_survivor",
+      "normalized_margin": 0.0,
+      "best_bound": 0.06153846153846167,
+      "runtime": 16.35291600227356,
+      "nodes": 1.0
+    }
+  ]
+}

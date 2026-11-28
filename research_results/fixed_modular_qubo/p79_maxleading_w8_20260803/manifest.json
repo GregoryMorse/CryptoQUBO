@@ -1,0 +1,44 @@
+{
+  "format": "cryptoqubo.maxleading-prime-core-probe.v1",
+  "modulus": 79,
+  "width": 8,
+  "leading_ones": 4,
+  "family_size": 1,
+  "active_lefts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "operand_swap_symmetry": false,
+  "completed": [
+    {
+      "candidate": 0,
+      "basis": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        10,
+        20,
+        40
+      ],
+      "returncode": 0,
+      "status": "core_sat",
+      "iterations": 1,
+      "active_semantics": 12,
+      "closure_size": 12,
+      "maximum_absolute_coefficient": 1765,
+      "checkpoint": "research_results/fixed_modular_qubo/p79_maxleading_w8_20260803/candidate000.json"
+    }
+  ]
+}

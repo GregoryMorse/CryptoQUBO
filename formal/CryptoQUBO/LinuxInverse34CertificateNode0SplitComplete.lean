@@ -1,0 +1,17 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0SplitData
+import all CryptoQUBO.LinuxInverse34CertificateNode0SplitLinks
+import all CryptoQUBO.LinuxInverse34CertificateNode0SplitProofPart4
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0Split : xagSparseSplit optimizedInverse34CertificateNode0Input = (optimizedInverse34CertificateNode1Input, optimizedInverse34CertificateNode32Input) := by
+  rw [optimizedInverse34CertificateNode0SplitInputWhole, optimizedInverse34CertificateNode0SplitSuffixProof0, optimizedInverse34CertificateNode0SplitLeftWhole, optimizedInverse34CertificateNode0SplitRightWhole]
+  rfl
+
+#print axioms optimizedInverse34CertificateNode0Split
+end CryptoQUBO

@@ -1,0 +1,45 @@
+{
+  "relation": "modular-product-semantic-core-growth",
+  "modulus": 79,
+  "target": 1,
+  "left_basis": [
+    1,
+    1,
+    1,
+    1,
+    5,
+    10,
+    20,
+    40
+  ],
+  "right_basis": [
+    1,
+    1,
+    1,
+    1,
+    5,
+    10,
+    20,
+    40
+  ],
+  "auxiliary_bits": 0,
+  "selection": "easiest",
+  "granularity": "left",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch03-add19.json",
+  "steps": [
+    {
+      "step": 1,
+      "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/p79_branch_core31_20260803/branch03-add19.json",
+      "output": "research_results/fixed_modular_qubo/p79_growth_from32_alt_20260803/step01-add64.json",
+      "added_left": 64,
+      "added_pair": null,
+      "added_gap": 36.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 33,
+      "closure_fibers": 33,
+      "iterations": 1
+    }
+  ],
+  "status": "running"
+}

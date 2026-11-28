@@ -1,0 +1,24 @@
+[
+  {
+    "bits": 512,
+    "method": "gradeschool",
+    "left_bits": 256,
+    "right_bits": 256,
+    "target_sha256": "37b4d766b01f6cc75f95263e38c02fd63767d830ff0916f1e70d3f39497287ce",
+    "status": "ok",
+    "peak_rss_bytes": 1424424960,
+    "wall_seconds": 41.17182740010321,
+    "variables": 69205,
+    "input_variables": 512,
+    "auxiliary_variables": 68693,
+    "linear_terms": 68693,
+    "quadratic_terms": 6814308,
+    "terms": 6883001,
+    "max_abs_coefficient": 16387,
+    "substitution_index": 69207,
+    "constant": 236,
+    "build_seconds": 36.44178839994129,
+    "witness_check_seconds": 1.7748125999933109,
+    "witness_verified": true
+  }
+]

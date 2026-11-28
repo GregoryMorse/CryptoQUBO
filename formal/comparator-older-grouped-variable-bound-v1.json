@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarOlderGroupedVariableBoundChallenge",
+  "solution_module": "PalomarOlderGroupedVariableBoundSolution",
+  "theorem_names": [
+    "CryptoQUBO.grouped_greedy_compiler_variable_bound"
+  ],
+  "definition_names": [
+    "CryptoQUBO.groupedChunksAuxiliaryCount",
+    "CryptoQUBO.groupedGreedyChunks"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -20,3 +20,22 @@ dist/
 artifacts/
 generated_qubos/
 *.zip
+ 
+# Local fixtures, staging, and recovery
+/*.ap
+/.patch_stage/
+/.pytest_tmp*/
+/.test_tmp*/
+/.tmp/
+/tmp/
+/output/
+/formal/remote/
+/formal/.lake/
+/formal/.repro/
+/formal/storage-index.json
+/formal/errata/.cache/
+
+# Released research and formal evidence are tracked individually.
+/research_results/
+/formal/plans/
+/formal/reports/

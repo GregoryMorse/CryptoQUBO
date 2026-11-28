@@ -1,0 +1,19 @@
+{
+  "relation": "modular-product-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/p73_growth_w8_20260803/step14-add21.json",
+  "source_closure": 27,
+  "candidates": 12,
+  "completed": [
+    {
+      "branch": 3,
+      "left": 71,
+      "gap": 1096.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 28,
+      "closure_fibers": 28,
+      "iterations": 12,
+      "checkpoint": "research_results/fixed_modular_qubo/p73_branch_core27_20260803/branch03-add71.json"
+    }
+  ]
+}

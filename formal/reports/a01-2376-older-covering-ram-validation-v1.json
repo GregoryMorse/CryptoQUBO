@@ -1,0 +1,737 @@
+{
+  "schema": "paper-older-validation-packets-continuation/v1",
+  "checkpoint": "A01 2376 / native2424",
+  "goal_status": "active",
+  "previous_packets": {
+    "path": "reports/a01-2375-older-gates-and-weighted-sparsity-v1.json",
+    "sha256": "c2a75131cb526ecfd31e878f3b727e4c038337c9682ea82932a21cb70e967ef7"
+  },
+  "source_selection": {
+    "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+    "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+  },
+  "selected_statement_manifest": {
+    "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json",
+    "sha256": "82db2ee5c26e87a21dd1047ac9f180722981404594685f17a07108e776ad9c53"
+  },
+  "older_selected_stock_fresh_count": 62,
+  "older_standalone_local_complete_count": 49,
+  "older_standalone_local_remaining_count": 13,
+  "exact_cumulative_covered_names": [
+    "CryptoQUBO.covering_ram_program_returned_sets",
+    "CryptoQUBO.covering_ram_program_runtime",
+    "CryptoQUBO.covering_ram_program_total_budget",
+    "CryptoQUBO.covering_ram_program_value",
+    "CryptoQUBO.current_grouping_complement_eval",
+    "CryptoQUBO.current_grouping_from_basis_eval",
+    "CryptoQUBO.current_method_binary_gate_clause_bound",
+    "CryptoQUBO.current_method_circuit_assertion_clauses_relation",
+    "CryptoQUBO.current_method_full_Tseitin_CNF",
+    "CryptoQUBO.current_method_presolve_equisatisfiable",
+    "CryptoQUBO.current_method_presolve_reconstruction",
+    "CryptoQUBO.older_binary_assertion_clause_arity",
+    "CryptoQUBO.older_binary_circuit_clause_arity",
+    "CryptoQUBO.older_covering_source_atom_eq_decompose",
+    "CryptoQUBO.older_depth_prefix_visit_bound",
+    "CryptoQUBO.older_eight_nonparity_gate_encodes",
+    "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries",
+    "CryptoQUBO.older_eight_nonparity_gate_relation",
+    "CryptoQUBO.older_gate_clause_literal_count",
+    "CryptoQUBO.older_iscount_restrict",
+    "CryptoQUBO.older_iscount_sum_iff",
+    "CryptoQUBO.older_joint_bounded_encoding_complete",
+    "CryptoQUBO.older_joint_model_encodes",
+    "CryptoQUBO.older_k_sat_four_to_ten_auxiliary_counts",
+    "CryptoQUBO.older_k_sat_manuscript_separate_clause_optimum",
+    "CryptoQUBO.older_nusslein_additive_saving_unbounded",
+    "CryptoQUBO.older_nusslein_family_strict_reduction",
+    "CryptoQUBO.older_nusslein_historical_counts_four_through_ten",
+    "CryptoQUBO.older_nusslein_same_order_count_bounds",
+    "CryptoQUBO.older_printed_count_range",
+    "CryptoQUBO.older_prior_binary_count_exact",
+    "CryptoQUBO.older_prior_binary_count_set_mem",
+    "CryptoQUBO.older_prior_binary_sets_are_not_single_intervals",
+    "CryptoQUBO.older_prior_signed_binary_square_contract",
+    "CryptoQUBO.older_pullback_family_auxiliary_count",
+    "CryptoQUBO.older_sparsity_family_eval",
+    "CryptoQUBO.older_sparsity_shared_weighted_maxsat",
+    "CryptoQUBO.older_substitution_table_assignment_count",
+    "CryptoQUBO.older_substitution_table_variable_count",
+    "CryptoQUBO.older_synthesis_bounded_minimum_exists",
+    "CryptoQUBO.older_synthesis_qubo_bounded_lex_optimum",
+    "CryptoQUBO.older_uniform_family_real_matrix_cost",
+    "CryptoQUBO.older_uniform_family_variable_count",
+    "CryptoQUBO.real_cubic_exact_minimum_one_auxiliary",
+    "CryptoQUBO.real_cubic_zero_auxiliary_iff",
+    "CryptoQUBO.real_negative_cubic_compared_to_traditional",
+    "CryptoQUBO.real_negative_cubic_fixed_and_optimal",
+    "CryptoQUBO.real_positive_cubic_compared_to_traditional",
+    "CryptoQUBO.real_positive_cubic_fixed_and_optimal"
+  ],
+  "packets": {
+    "covering-ram-values": {
+      "configuration": {
+        "path": "comparator-older-covering-ram-values-v1.json",
+        "sha256": "00b40cd4c8f51d8614a78c07c99a486bd1aa74c081ab8d037b412fc11b8aa756"
+      },
+      "Challenge": {
+        "path": "PalomarOlderCoveringRamValuesChallenge.lean",
+        "sha256": "392029740ad848890a1a0010fbd226d8d4b607e78f2b10fa3f4cb47382f1b3dd"
+      },
+      "Solution": {
+        "path": "PalomarOlderCoveringRamValuesSolution.lean",
+        "sha256": "18151d3007c70c8742ff830a7334665196230c6838d7c6792854e946fef659a1"
+      },
+      "selected_names": [
+        "CryptoQUBO.covering_ram_program_value",
+        "CryptoQUBO.covering_ram_program_returned_sets",
+        "CryptoQUBO.covering_ram_program_total_budget",
+        "CryptoQUBO.covering_ram_program_runtime"
+      ],
+      "Challenge_physical_lines": 1000,
+      "Challenge_bytes": 47410,
+      "Challenge_artifact": {
+        "path": ".lake/planning/a01-older-covering-ram-values-v1/PalomarOlderCoveringRamValuesChallenge.olean",
+        "sha256": "39a6314111a091ed9dbedcaedb2d371e9515e1b6734379bfb4b1a9c5fd3228c2"
+      },
+      "Solution_artifact": {
+        "path": ".lake/planning/a01-older-covering-ram-values-v1/PalomarOlderCoveringRamValuesSolution.olean",
+        "sha256": "cc6a72252eb568c8ba9f011170f73aaef0cab09177c58168aff84b3c07238970"
+      },
+      "Challenge_imports": {
+        "Lean": 1850,
+        "mathlib": 692,
+        "batteries": 75,
+        "importGraph": 35,
+        "aesop": 132,
+        "Qq": 14,
+        "plausible": 13,
+        "LeanSearchClient": 4,
+        "proofwidgets": 10
+      },
+      "exact_values_compared": 115,
+      "supporting_theorem_types_compared": 1,
+      "explicitly_checked_definitions_and_inductives": [
+        "CryptoQUBO.coveringRamProgram",
+        "CryptoQUBO.coveringRamSourceChoices",
+        "CryptoQUBO.olderCoveringSourceWeights",
+        "CryptoQUBO.olderCoveringSourceB",
+        "CryptoQUBO.olderCoveringSourceCounts",
+        "CryptoQUBO.olderCoveringSourceSs",
+        "CryptoQUBO.olderCoveringSourceSm",
+        "CryptoQUBO.olderCoveringSourceSc",
+        "CryptoQUBO.olderCoveringCachedScanChoice",
+        "CryptoQUBO.olderCoveringSourceSet",
+        "CryptoQUBO.olderCoveringCachedArithmeticBudget",
+        "CryptoQUBO.QTerm",
+        "CryptoQUBO.CoveringScalarExpr"
+      ],
+      "exports": [
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/CoveringRamValuesChallengeV3.export",
+          "sha256": "e530a7a479194ac52bae3132de5ba79403183de61932ef082e2526f89edd61b9"
+        },
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/CoveringRamValuesSolution.export",
+          "sha256": "1e26e01e6eed9f96ae6ce0de68d4fa03973a1f8df8fb378eed7ae539f43a98e7"
+        }
+      ],
+      "checks": {
+        "challenge-v9": {
+          "path": "reports/a01-2376-older-ram-challenge-v9.json",
+          "sha256": "5cf0b9603e48ce411d2d54b64192d423f46a515491ce8dba3a6aa7988e9ecd30"
+        },
+        "solution-v1": {
+          "path": "reports/a01-2376-older-ram-solution-v1.json",
+          "sha256": "34c486ffe9e23d66ace7a72f81bb36385ffd5808f6f7a56a8b798bd13b6b0cfb"
+        },
+        "export-v1": {
+          "path": "reports/a01-2376-older-ram-export-v1.json",
+          "sha256": "5737d29e67d937a8a5645764cfe6c2dfcace6a427326706fa5b9dc01954c4043"
+        },
+        "strict-v3": {
+          "path": "reports/a01-2376-older-ram-strict-v3.json",
+          "sha256": "e94e651bd013fa6a5c32d9360897ee909826d2c218a27a3cf76f8c440b75fe64"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2376-older-ram-comparator-v1.json",
+          "sha256": "6fdd06ecc657fdae6f4e24087a179c5562bffe782bc6dafbbd8fbc3097028ba6"
+        },
+        "own-v1": {
+          "path": "reports/a01-2376-older-ram-own-v1.json",
+          "sha256": "b59e5d52fcd37cb63f87dc5ca8dd14db15f32d7723c7dafc002cf2299dac260f"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2376-older-ram-audit-v1.json",
+          "sha256": "6666780f4d6eda4192c092e581a010c2636f0f9c5b4d36efeef838cc9389e8f9"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2376-older-ram-imports-v1.json",
+          "sha256": "1e212a0319a48744dc23592120936cf230e673a03a7a23cde109cb2c83b994fe"
+        },
+        "challenge-export-v3": {
+          "path": "reports/a01-2376-older-ram-challenge-export-v3.json",
+          "sha256": "7712e0eac328a531b19f98a7b3d0fb4e51346c7b0d34ac02aa1e61b2eb24300b"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/AuditCoveringRamValues.lean",
+          "sha256": "8bd31c08d660e48e1556819671ef51e941d5ebfa8029b6c1cb9e4c16356dca5a",
+          "exact_text": "import PalomarOlderCoveringRamValuesChallenge\n\n#print axioms CryptoQUBO.covering_ram_program_value\n#print axioms CryptoQUBO.covering_ram_program_returned_sets\n#print axioms CryptoQUBO.covering_ram_program_total_budget\n#print axioms CryptoQUBO.covering_ram_program_runtime\n#print axioms CryptoQUBO.coveringRamProgram\n#print axioms CryptoQUBO.coveringRamSourceChoices\n#print axioms CryptoQUBO.olderCoveringSourceWeights\n#print axioms CryptoQUBO.olderCoveringSourceB\n#print axioms CryptoQUBO.olderCoveringSourceCounts\n#print axioms CryptoQUBO.olderCoveringSourceSs\n#print axioms CryptoQUBO.olderCoveringSourceSm\n#print axioms CryptoQUBO.olderCoveringSourceSc\n#print axioms CryptoQUBO.olderCoveringCachedScanChoice\n#print axioms CryptoQUBO.olderCoveringSourceSet\n#print axioms CryptoQUBO.olderCoveringCachedArithmeticBudget\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/TraceCoveringRamValues.lean",
+          "sha256": "2d90cbc384874bfe5fb20cf99d01dab5fd1e77c3fd07c2d9c5f56c456e66ab58",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderCoveringRamValuesChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/theorems.txt",
+          "sha256": "3fb889a8bd36025218d38bc4f4f6d899f3b8a08e52c771ccb6cbc92100368c67",
+          "exact_text": "CryptoQUBO.covering_ram_program_value\nCryptoQUBO.covering_ram_program_returned_sets\nCryptoQUBO.covering_ram_program_total_budget\nCryptoQUBO.covering_ram_program_runtime\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-covering-ram-values-v1/definitions.txt",
+          "sha256": "c9fe02456e39a08f82f4ef6074bcbc02b451188c35431e99f7e20c48ba1fa510",
+          "exact_text": "CryptoQUBO.coveringRamProgram\nCryptoQUBO.coveringRamSourceChoices\nCryptoQUBO.olderCoveringSourceWeights\nCryptoQUBO.olderCoveringSourceB\nCryptoQUBO.olderCoveringSourceCounts\nCryptoQUBO.olderCoveringSourceSs\nCryptoQUBO.olderCoveringSourceSm\nCryptoQUBO.olderCoveringSourceSc\nCryptoQUBO.olderCoveringCachedScanChoice\nCryptoQUBO.olderCoveringSourceSet\nCryptoQUBO.olderCoveringCachedArithmeticBudget\nCryptoQUBO.QTerm\nCryptoQUBO.CoveringScalarExpr\n"
+        }
+      ]
+    }
+  },
+  "exact_new_older_coverage": {
+    "CryptoQUBO.covering_ram_program_value": {
+      "exact_full_statement": "theorem covering_ram_program_value (n : Nat) : (coveringRamProgram n).1 = (olderCoveringSourceWeights n,olderCoveringSourceB n, olderCoveringSourceCounts n (olderCoveringSourceWeights n), olderCoveringSourceSs n (olderCoveringSourceWeights n), olderCoveringSourceSm (olderCoveringSourceWeights n),olderCoveringSourceSc n, coveringRamSourceChoices n, (List.range (olderCoveringSourceWeights n).length).map (fun k => ((List.finRange n).filter (fun i => (olderCoveringCachedScanChoice n i &&& 2^k) \u2260 0)).map (fun i => i.val+1)))",
+      "owner": {
+        "path": "CryptoQUBO/OlderCoveringRamCost.lean",
+        "sha256": "48188a68165fc129f5f498805e8e33fe37d1b221c18a31294d44e90bb11fe299"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.covering_ram_program_returned_sets": {
+      "exact_full_statement": "theorem covering_ram_program_returned_sets (n : Nat) (k : Fin (olderCoveringSourceWeights n).length) : let sets := (coveringRamProgram n).1.2.2.2.2.2.2.2 (sets.getD k.val []).Nodup \u2227 (sets.getD k.val []).toFinset = olderCoveringSourceSet n (olderCoveringCachedScanChoice n) k",
+      "owner": {
+        "path": "CryptoQUBO/OlderCoveringRamCost.lean",
+        "sha256": "48188a68165fc129f5f498805e8e33fe37d1b221c18a31294d44e90bb11fe299"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.covering_ram_program_total_budget": {
+      "exact_full_statement": "theorem covering_ram_program_total_budget (n : Nat) (hn : 3 \u2264 n) : (coveringRamProgram n).2 \u2264 16*olderCoveringCachedArithmeticBudget n (olderCoveringSourceWeights n).length",
+      "owner": {
+        "path": "CryptoQUBO/OlderCoveringRamCost.lean",
+        "sha256": "48188a68165fc129f5f498805e8e33fe37d1b221c18a31294d44e90bb11fe299"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.covering_ram_program_runtime": {
+      "exact_full_statement": "theorem covering_ram_program_runtime (n : Nat) (hn : 3 \u2264 n) : (coveringRamProgram n).2 \u2264 4608*n*2^(n-1).log2",
+      "owner": {
+        "path": "CryptoQUBO/OlderCoveringRamCost.lean",
+        "sha256": "48188a68165fc129f5f498805e8e33fe37d1b221c18a31294d44e90bb11fe299"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+        "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "remaining_by_owner": {
+    "CryptoQUBO.CurrentCircuitTseitinQubo": [
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction"
+    ],
+    "CryptoQUBO.OlderGroupedCompiler": [
+      "CryptoQUBO.grouped_greedy_compiler_variable_bound"
+    ],
+    "CryptoQUBO.OlderGroupedReal": [
+      "CryptoQUBO.grouped_real_greedy_weighted_maxsat"
+    ],
+    "CryptoQUBO.OlderCircuitAuxiliaryCounts": [
+      "CryptoQUBO.older_binary_circuit_auxiliary_count",
+      "CryptoQUBO.older_binary_circuit_total_variables",
+      "CryptoQUBO.older_binary_gate_auxiliary_count"
+    ],
+    "CryptoQUBO.OlderCoveringSourceAtoms": [
+      "CryptoQUBO.older_covering_source_atom_card_le_two"
+    ],
+    "CryptoQUBO.OlderCoveringSourceRecords": [
+      "CryptoQUBO.older_covering_source_chosen_zero_iff",
+      "CryptoQUBO.older_covering_source_coverage",
+      "CryptoQUBO.older_covering_source_realizes_cost",
+      "CryptoQUBO.older_covering_source_selector_exists",
+      "CryptoQUBO.older_covering_source_signed_contract"
+    ]
+  },
+  "terminals": {
+    "ram-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-audit-v1.json",
+        "sha256": "6666780f4d6eda4192c092e581a010c2636f0f9c5b4d36efeef838cc9389e8f9"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-audit-v1.log",
+        "sha256": "6441faa859791edebadbbd93b31581fc9c1a3856c37ed1954928df347832fb73"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.1199373360723257,
+      "sampled_tool_bytes_max": 3290632192,
+      "termination_reason": null
+    },
+    "ram-challenge-export-v2": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-export-v2.json",
+        "sha256": "5b92b60c9fbc49f9a864bab930458c1d045029d0216259e8e28269146e9a7766"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-export-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.024678368121386,
+      "sampled_tool_bytes_max": 3508776960,
+      "termination_reason": null
+    },
+    "ram-challenge-export-v3": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-export-v3.json",
+        "sha256": "7712e0eac328a531b19f98a7b3d0fb4e51346c7b0d34ac02aa1e61b2eb24300b"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-export-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.026839459314942,
+      "sampled_tool_bytes_max": 3532197888,
+      "termination_reason": null
+    },
+    "ram-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v1.json",
+        "sha256": "1b99ded93dfb91c03926ad53f342a689d9fa4fb2e5873cf3694d18c67d994038"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v1.log",
+        "sha256": "851d0b0f6fe17ba32fa7f03b10b7fc3f0f103bad1e251d4b1b286981d0200711"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.2257701195776463,
+      "sampled_tool_bytes_max": 3038179328,
+      "termination_reason": null
+    },
+    "ram-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v2.json",
+        "sha256": "bac1ac4adeac05212b8e21ae1cb76102b7be26c71f25fc62029eb65c511230fa"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v2.log",
+        "sha256": "e5fd25a485db9387febed08f0ca0fe2395a605a5ca8d1b164aac92c98c3aa655"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 12.554702444002032,
+      "sampled_tool_bytes_max": 3224604672,
+      "termination_reason": null
+    },
+    "ram-challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v3.json",
+        "sha256": "4a73fc59947c07fbd6023ea85d60c9dc9f4f6a9328bb4df72f57816761e39ebb"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v3.log",
+        "sha256": "07fab40de8a53d97cf7507299cc6d43947c1249880b6496af74913bdba035eaf"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 12.044379509985447,
+      "sampled_tool_bytes_max": 3220389888,
+      "termination_reason": null
+    },
+    "ram-challenge-v4": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v4.json",
+        "sha256": "59b85e596409df30ee3afa25f6aa7e9c8d57748721662db8c6c5beeda6fa02e9"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v4.log",
+        "sha256": "317c4cd7ee7cf413e524396929c6a5a988808074fb3bdff3ffe9a5a877eaeb7d"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 12.146337376907468,
+      "sampled_tool_bytes_max": 3225907200,
+      "termination_reason": null
+    },
+    "ram-challenge-v5": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v5.json",
+        "sha256": "7a8bc24737700560aba048917416272cb155d3dae688a66911bdd3614f2c1357"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v5.log",
+        "sha256": "0336e617a8701787d32f1acaa6f58457a057936f79d96fb29b6b188d34a11197"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 12.261188715696335,
+      "sampled_tool_bytes_max": 3332730880,
+      "termination_reason": null
+    },
+    "ram-challenge-v6": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v6.json",
+        "sha256": "a26428e0effbcab22f201ef1662deb142e1d4a9ac374740a6a0ac08af5200d0a"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v6.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 12.656593283638358,
+      "sampled_tool_bytes_max": 3244748800,
+      "termination_reason": null
+    },
+    "ram-challenge-v7": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v7.json",
+        "sha256": "c8bf135a39ef313afd4f3c5e5068f2647bbc6a5a3f37a524a3568f1b6f73ef6b"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v7.log",
+        "sha256": "a4b2c6f2aa4605a4d3919b8e57d86c46ab572ff510f8a34282c08518a57eb6a3"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 12.26163038983941,
+      "sampled_tool_bytes_max": 3279949824,
+      "termination_reason": null
+    },
+    "ram-challenge-v8": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v8.json",
+        "sha256": "fbe3f6a98ea489b59987a959e86ac6c64fd3504a2b997555c6e94c876f1a506b"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 12.653392849490047,
+      "sampled_tool_bytes_max": 3306319872,
+      "termination_reason": null
+    },
+    "ram-challenge-v9": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-challenge-v9.json",
+        "sha256": "5cf0b9603e48ce411d2d54b64192d423f46a515491ce8dba3a6aa7988e9ecd30"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-challenge-v9.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 12.74609456770122,
+      "sampled_tool_bytes_max": 3318452224,
+      "termination_reason": null
+    },
+    "ram-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-comparator-v1.json",
+        "sha256": "6fdd06ecc657fdae6f4e24087a179c5562bffe782bc6dafbbd8fbc3097028ba6"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 6.425838440656662,
+      "sampled_tool_bytes_max": 3107463168,
+      "termination_reason": null
+    },
+    "ram-export-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-export-v1.json",
+        "sha256": "5737d29e67d937a8a5645764cfe6c2dfcace6a427326706fa5b9dc01954c4043"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-export-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 7.145033182576299,
+      "sampled_tool_bytes_max": 3487723520,
+      "termination_reason": null
+    },
+    "ram-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-imports-v1.json",
+        "sha256": "1e212a0319a48744dc23592120936cf230e673a03a7a23cde109cb2c83b994fe"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-imports-v1.log",
+        "sha256": "479d90a6fc28b0be223c54943311e5ecee8c9ddc70d1c55a72e5aacb87f4ad31"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.621911304071546,
+      "sampled_tool_bytes_max": 4051099648,
+      "termination_reason": null
+    },
+    "ram-own-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-own-v1.json",
+        "sha256": "b59e5d52fcd37cb63f87dc5ca8dd14db15f32d7723c7dafc002cf2299dac260f"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-own-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.937183283269405,
+      "sampled_tool_bytes_max": 3225702400,
+      "termination_reason": null
+    },
+    "ram-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-solution-v1.json",
+        "sha256": "34c486ffe9e23d66ace7a72f81bb36385ffd5808f6f7a56a8b798bd13b6b0cfb"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.8232199419289827,
+      "sampled_tool_bytes_max": 3155427328,
+      "termination_reason": null
+    },
+    "ram-strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-strict-v1.json",
+        "sha256": "28b90e5650320dc902a415d67da44377eebb81eef508d27f72b8336d4c3707b8"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-strict-v1.log",
+        "sha256": "d50a20765476d7a4d3756d92a0ee294c05ec8b1f13507181c758bdb961213ba7"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 3.5191082898527384,
+      "sampled_tool_bytes_max": 3159953408,
+      "termination_reason": null
+    },
+    "ram-strict-v2": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-strict-v2.json",
+        "sha256": "76369cb5e8020a6258a8624ff3f905d9f15c4df3a923941e8fc4488ebe966915"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-strict-v2.log",
+        "sha256": "ec9bde441de5b45f49a98670bcdecc3e63a099bcb42ea4eee57bfff7731fb857"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 3.5236829072237015,
+      "sampled_tool_bytes_max": 3185422336,
+      "termination_reason": null
+    },
+    "ram-strict-v3": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-strict-v3.json",
+        "sha256": "e94e651bd013fa6a5c32d9360897ee909826d2c218a27a3cf76f8c440b75fe64"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-strict-v3.log",
+        "sha256": "848cee2d438b91926c430c246f7b93f0a405428361966c2ce775f7eae5694375"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.6187389232218266,
+      "sampled_tool_bytes_max": 3209256960,
+      "termination_reason": null
+    },
+    "ram-width-probe-v1": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-width-probe-v1.json",
+        "sha256": "c35bb05bff8e1efed1ba29f18c3911df2745a3b6840dc5a7c4bd5a63757f57fd"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-width-probe-v1.log",
+        "sha256": "24f62b09011419012b5cbe8cc62f9271bfc3a4c1a32cb7ed6bfb0a034961d55a"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.8159959986805916,
+      "sampled_tool_bytes_max": 3140947968,
+      "termination_reason": null
+    },
+    "ram-width-probe-v2": {
+      "terminal": {
+        "path": "reports/a01-2376-older-ram-width-probe-v2.json",
+        "sha256": "c5c6968c62c7eb757634f620a1582dca97247b47f251eb3b848674942eca9c70"
+      },
+      "log": {
+        "path": "reports/a01-2376-older-ram-width-probe-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.8194914124906063,
+      "sampled_tool_bytes_max": 3140767744,
+      "termination_reason": null
+    }
+  },
+  "circuit_counts_draft": {
+    "files": [
+      {
+        "path": "plans/older-circuit-counts-v1/PalomarOlderCircuitCountsChallenge.lean.draft",
+        "sha256": "7e5add5b2f859c67b4d3d31543e8d1789a8f2576ed2b8485cd5fedf93b8b3fae"
+      },
+      {
+        "path": "plans/older-circuit-counts-v1/PalomarOlderCircuitCountsSolution.lean.draft",
+        "sha256": "ceb28f4dc2f7fcbf388f37ecb0b2882f90c49e94f138cb90e9fb980c21648443"
+      },
+      {
+        "path": "plans/older-circuit-counts-v1/comparator-older-circuit-counts-v1.json.draft",
+        "sha256": "8e7c512ed7ed05a6c3f6fd3b185c64be9c2d9819f01a24b65ba5f7185877777d"
+      }
+    ],
+    "challenge_physical_lines": 1588,
+    "challenge_bytes": 72738,
+    "compiled": false,
+    "standalone_credit": false,
+    "blocker": "The independent construction and arbitrary-arity gate witnesses exceed 1,000 physical lines."
+  },
+  "reused_exact_comparator_source": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "reused_standard_export_primitives": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "pins": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "installed_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "toolchain_version": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "snapshot_ci_inputs": {
+    "path": "plans/PUBLIC_SNAPSHOT_INPUTS_20261126.md",
+    "sha256": "9c8fbda682cdbb7dbfe9c5458002628d6b9efe28a8fa2875e6388dfd336251fd"
+  },
+  "staged_ci_receipt": {
+    "path": "reports/A01-staged-selected-paper-ci-local-v1.json",
+    "sha256": "9c2fb1e2a65ecdcab73aed01acc5d31d78e3c430fff5880f77750fbe8be25874"
+  },
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "current_aes_targets": {
+    "P07": [
+      "CryptoQUBO.paper_inverse34_cipher_merged_metrics",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_global_nonnegative",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_real_symmetric_maximum"
+    ],
+    "P20": [
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer"
+    ]
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "ledger_statuses": {
+    "lean_verified": 6751,
+    "source_verified": 60,
+    "pending": 35,
+    "claim_disputed": 1,
+    "proof_written": 0
+  },
+  "selected_stock_fresh_count": 247,
+  "new_stock_fresh_coverage": 0,
+  "new_mathematical_theorem_credit": 0,
+  "original_ids_closed": [],
+  "live_jobs": [],
+  "public_snapshot_committed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "next": "Finish the 13 remaining older standalone statements. Validate the exact grouped compiler variable count, reusing the checked greedy grouping and proving the sum of chunk auxiliary dimensions. Reuse the covering diagnostic, record and bit semantics for the covering selector, signed cost and two-root atom statements. Check real grouped MaxSAT via the exact matrix and integer witness, and assertion QUBO via the Tseitin encoding and reconstruction. The circuit-count draft exceeds the Challenge cap by 588 lines; its required statements need a shorter gate-support proof. Then use the already staged snapshot and CI inputs, checking short remaining P07 or independent AES outcomes before the full inverse cipher."
+}

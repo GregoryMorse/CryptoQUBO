@@ -1,0 +1,47 @@
+{
+  "relation": "modular-square-semantic-core-branch",
+  "source": "/home/morse/sat_qubo/research_results/fixed_modular_qubo/square29_aux3_growth_c013_20260803/step09-add21.json",
+  "source_closure": 21,
+  "candidates": 8,
+  "completed": [
+    {
+      "branch": 0,
+      "operand": 18,
+      "gap": 31.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 22,
+      "closure_fibers": 22,
+      "iterations": 261,
+      "maximum_absolute_coefficient": 885,
+      "nonzero_coefficients": 92,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_aux3_beam_c013_core21_20260803/branch00-add18.json"
+    },
+    {
+      "branch": 1,
+      "operand": 26,
+      "gap": 66.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 22,
+      "closure_fibers": 22,
+      "iterations": 30,
+      "maximum_absolute_coefficient": 246,
+      "nonzero_coefficients": 91,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_aux3_beam_c013_core21_20260803/branch01-add26.json"
+    },
+    {
+      "branch": 3,
+      "operand": 28,
+      "gap": 115.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 22,
+      "closure_fibers": 22,
+      "iterations": 102,
+      "maximum_absolute_coefficient": 1888,
+      "nonzero_coefficients": 92,
+      "checkpoint": "research_results/fixed_modular_qubo/square29_aux3_beam_c013_core21_20260803/branch03-add28.json"
+    }
+  ]
+}

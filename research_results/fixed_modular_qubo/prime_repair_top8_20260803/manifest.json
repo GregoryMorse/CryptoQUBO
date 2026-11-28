@@ -1,0 +1,106 @@
+{
+  "format": "cryptoqubo.prime-codebook-repair-ladder.v1",
+  "cache": "/home/morse/sat_qubo/sat_qubo/data/qubo_mod_n_eq_k.json",
+  "candidate_top_k": 8,
+  "structural_clause_batch": 16,
+  "balanced_flip_half_sizes": [
+    3,
+    4
+  ],
+  "jobs": 4,
+  "completed": [
+    {
+      "source_moduli": [
+        29
+      ],
+      "target": 31,
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 327,
+      "clauses": 1754,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 399,
+        "balanced_coordinate_flip_h4": 1273,
+        "cycle": 69,
+        "subcube": 13
+      },
+      "structural_clauses": 1754,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_repair_top8_20260803/p31.json"
+    },
+    {
+      "source_moduli": [
+        29,
+        31
+      ],
+      "target": 37,
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 246,
+      "clauses": 1553,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 466,
+        "balanced_coordinate_flip_h4": 955,
+        "cycle": 102,
+        "farkas": 3,
+        "subcube": 27
+      },
+      "structural_clauses": 1550,
+      "farkas_clauses": 3,
+      "structural_fraction_of_learned": 0.9980682549903412,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_repair_top8_20260803/p37.json"
+    },
+    {
+      "source_moduli": [
+        29,
+        31,
+        37
+      ],
+      "target": 41,
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 148,
+      "clauses": 1379,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 580,
+        "balanced_coordinate_flip_h4": 743,
+        "cycle": 46,
+        "farkas": 4,
+        "subcube": 6
+      },
+      "structural_clauses": 1375,
+      "farkas_clauses": 4,
+      "structural_fraction_of_learned": 0.9970993473531544,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_repair_top8_20260803/p41.json"
+    },
+    {
+      "source_moduli": [
+        43
+      ],
+      "target": 47,
+      "variables": 14,
+      "status": "timeout",
+      "iterations": 36,
+      "clauses": 155,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 26,
+        "balanced_coordinate_flip_h4": 113,
+        "cycle": 2,
+        "farkas": 4,
+        "subcube": 10
+      },
+      "structural_clauses": 151,
+      "farkas_clauses": 4,
+      "structural_fraction_of_learned": 0.9741935483870968,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_repair_top8_20260803/p47.json"
+    }
+  ],
+  "status_counts": {
+    "timeout": 4
+  }
+}

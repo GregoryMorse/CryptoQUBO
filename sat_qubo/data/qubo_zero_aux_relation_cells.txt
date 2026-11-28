@@ -1,0 +1,18 @@
+# Exact zero-hidden-auxiliary multi-output QUBO cells
+# id inputs outputs status maxQ nnz L1 gap
+id=and inputs=2 outputs=1 status=sat maxQ=3 nnz=4 L1=8 gap=1
+id=and_duplicate inputs=2 outputs=2 status=sat maxQ=2 nnz=8 L1=10 gap=1
+id=majority inputs=3 outputs=1 status=sat maxQ=3 nnz=7 L1=12 gap=1
+id=majority_duplicate inputs=3 outputs=2 status=sat maxQ=2 nnz=12 L1=14 gap=1
+id=half_adder inputs=2 outputs=2 status=sat maxQ=4 nnz=10 L1=25 gap=1
+id=full_adder inputs=3 outputs=2 status=sat maxQ=4 nnz=15 L1=36 gap=1
+id=full_adder_duplicate_carry inputs=3 outputs=3 status=sat maxQ=2 nnz=20 L1=36 gap=1
+id=parity_companions_0_142_178 inputs=3 outputs=3 status=sat maxQ=2 nnz=16 L1=28 gap=1
+id=parity_companions_0_142_232 inputs=3 outputs=3 status=sat maxQ=2 nnz=16 L1=28 gap=1
+id=parity_companions_0_142_142 inputs=3 outputs=3 status=sat maxQ=2 nnz=20 L1=36 gap=1
+id=parity_companions_0_232_232 inputs=3 outputs=3 status=sat maxQ=2 nnz=20 L1=36 gap=1
+id=parity_companions_1_43_212 inputs=3 outputs=3 status=sat maxQ=2 nnz=19 L1=33 gap=1
+id=popcount_4_binary inputs=4 outputs=3 status=sat maxQ=16 nnz=28 L1=118 gap=1
+id=popcount_5_binary inputs=5 outputs=3 status=sat maxQ=16 nnz=36 L1=144 gap=1
+id=popcount_6_binary inputs=6 outputs=3 status=sat maxQ=16 nnz=45 L1=169 gap=1
+id=mux_counter_with_exposed_selected_product inputs=5 outputs=3 status=sat maxQ=8 nnz=29 L1=106 gap=1

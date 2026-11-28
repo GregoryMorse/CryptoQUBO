@@ -1,0 +1,37 @@
+{
+  "relation": "solver-free-exposed-partial-product-radix",
+  "construction": "sum over z_ij = x_i*y_j of xy - 2xz - 2yz + 3z",
+  "auxiliary_variables": 0,
+  "maximum_coefficient": 3,
+  "formulae": {
+    "total_variables": "m + n + m*n",
+    "quadratic_and_linear_nonzeros": "4*m*n"
+  },
+  "instances": [
+    {
+      "widths": [2, 3],
+      "output_basis": [1, 2, 2, 4, 4, 8],
+      "total_variables": 11,
+      "nonzero_terms": 24
+    },
+    {
+      "widths": [3, 3],
+      "output_basis": [1, 2, 2, 4, 4, 4, 8, 8, 16],
+      "total_variables": 15,
+      "nonzero_terms": 36
+    },
+    {
+      "widths": [3, 4],
+      "output_basis": [1, 2, 2, 4, 4, 4, 8, 8, 8, 16, 16, 32],
+      "total_variables": 19,
+      "nonzero_terms": 48
+    },
+    {
+      "widths": [4, 4],
+      "output_basis": [1, 2, 2, 4, 4, 4, 8, 8, 8, 8, 16, 16, 16, 32, 32, 64],
+      "total_variables": 24,
+      "nonzero_terms": 64
+    }
+  ],
+  "verification": "construction is algebraic; 2x3 and 3x3 are exhaustively tested"
+}

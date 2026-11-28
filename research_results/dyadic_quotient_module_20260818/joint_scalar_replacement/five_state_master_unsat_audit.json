@@ -1,0 +1,19 @@
+{
+  "format": "cryptoqubo.dyadic-five-state-master-unsat-audit.v1",
+  "verified": true,
+  "solver": "cadical195",
+  "variables": 512,
+  "imported_compact_cuts": 260,
+  "terminal_compact_cuts": 9,
+  "relation_affine_automorphisms": 64,
+  "imported_orbit_cuts": 15232,
+  "terminal_orbit_cuts": 512,
+  "distinct_cnf_clauses": 15744,
+  "satisfiable": false,
+  "statistics": {
+    "restarts": 0,
+    "conflicts": 1962,
+    "decisions": 2123,
+    "propagations": 20558
+  }
+}

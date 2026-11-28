@@ -1,0 +1,1000 @@
+module
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Finset.Range
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+/-! The returned sets supply a zero-energy witness exactly on
+satisfying inputs of the compiled covering QUBO. The auxiliary
+coefficient lists and the source selector are part of the statement. -/
+
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+namespace CryptoQUBO
+abbrev Assignment (n : Nat) := Fin n → Bool
+
+local notation "coreIntSum" =>
+  @List.sum Int Int.instAdd (@Zero.ofOfNat0 Int (@instOfNat (nat_lit 0)))
+local notation "powTwo" =>
+  @HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) 2
+def bit (b : Bool) : Int := if b then 1 else 0
+
+structure Quadratic (n : Nat) where
+  constant : Int
+  linear : Fin n → Int
+  pair : Fin n → Fin n → Int
+def Quadratic.eval {n : Nat} (q : Quadratic n) (x : Assignment n) : Int :=
+  q.constant + coreIntSum (List.ofFn fun i => q.linear i * bit (x i)) +
+    coreIntSum (List.ofFn fun i => coreIntSum (List.ofFn fun j =>
+      if i.val < j.val then q.pair i j * bit (x i) * bit (x j) else 0))
+
+def quadZero (n : Nat) : Quadratic n := ⟨0, fun _ => 0, fun _ _ => 0⟩
+def quadAdd {n : Nat} (a b : Quadratic n) : Quadratic n :=
+  ⟨a.constant + b.constant, fun i => a.linear i + b.linear i,
+    fun i j => a.pair i j + b.pair i j⟩
+def quadConstant (n : Nat) (value : Int) : Quadratic n :=
+  ⟨value, fun _ => 0, fun _ _ => 0⟩
+def quadLinear {n : Nat} (value : Int) (i : Fin n) : Quadratic n :=
+  ⟨0, fun j => if j = i then value else 0, fun _ _ => 0⟩
+def quadPair {n : Nat} (value : Int) (i j : Fin n) : Quadratic n :=
+  ⟨0, fun _ => 0, fun u v => if u = i ∧ v = j then value else 0⟩
+inductive QTerm (n : Nat) where
+  | constant (value : Int)
+  | linear (value : Int) (i : Fin n)
+  | product (value : Int) (i j : Fin n)
+deriving Repr
+def termEval {n : Nat} (x : Assignment n) : QTerm n → Int
+  | .constant value => value
+  | .linear value i => value * bit (x i)
+  | .product value i j => value * bit (x i) * bit (x j)
+def termsEval {n : Nat} (ts : List (QTerm n)) (x : Assignment n) : Int :=
+  coreIntSum (ts.map (termEval x))
+def sumFn (n : Nat) (f : Fin n → Int) : Int := coreIntSum (List.ofFn f)
+def termCompile {n : Nat} : QTerm n → Quadratic n
+  | .constant value => quadConstant n value
+  | .linear value i => quadLinear value i
+  | .product value i j =>
+    if i = j then quadLinear value i
+    else if i.val < j.val then quadPair value i j else quadPair value j i
+def termsCompile {n : Nat} : List (QTerm n) → Quadratic n
+  | [] => quadZero n
+  | t :: ts => quadAdd (termCompile t) (termsCompile ts)
+
+theorem sumFn_zero (n : Nat) : sumFn n (fun _ => 0) = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simpa only [sumFn, List.ofFn_succ, List.sum_cons, Int.zero_mul, Int.zero_add] using ih
+theorem quadZero_eval (n : Nat) (x : Assignment n) : (quadZero n).eval x = 0 := by
+  change 0 + sumFn n (fun i => 0 * bit (x i)) +
+    sumFn n (fun i => sumFn n (fun j =>
+      if i.val < j.val then 0 * bit (x i) * bit (x j) else 0)) = 0
+  simp [sumFn_zero]
+theorem sumFn_add (n : Nat) (f g : Fin n → Int) : sumFn n (fun i => f i + g i) = sumFn n f + sumFn n g := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [sumFn, List.ofFn_succ, List.sum_cons]
+    have ht := ih (fun i => f i.succ) (fun i => g i.succ)
+    unfold sumFn at ht
+    rw [ht]
+    omega
+theorem quadAdd_eval {n : Nat} (a b : Quadratic n) (x : Assignment n) : (quadAdd a b).eval x = a.eval x + b.eval x := by
+  have hp : ∀ i j : Fin n,
+      (if i.val < j.val then (a.pair i j + b.pair i j) * bit (x i) * bit (x j) else 0) =
+      (if i.val < j.val then a.pair i j * bit (x i) * bit (x j) else 0) +
+      (if i.val < j.val then b.pair i j * bit (x i) * bit (x j) else 0) := by
+    intro i j
+    by_cases h : i.val < j.val <;> simp [h, Int.add_mul]
+  change (a.constant + b.constant) +
+    sumFn n (fun i => (a.linear i + b.linear i) * bit (x i)) +
+    sumFn n (fun i => sumFn n (fun j =>
+      if i.val < j.val then (a.pair i j + b.pair i j) * bit (x i) * bit (x j) else 0)) = _
+  simp only [hp]
+  simp only [Int.add_mul, sumFn_add]
+  change (a.constant + b.constant) + (_ + _) + (_ + _) =
+    (a.constant + _) + _ + ((b.constant + _) + _)
+  unfold sumFn
+  omega
+theorem bit_idempotent (b : Bool) : bit b * bit b = bit b := by cases b <;> decide
+theorem quadConstant_eval (n : Nat) (value : Int) (x : Assignment n) : (quadConstant n value).eval x = value := by
+  change value + sumFn n (fun i => 0 * bit (x i)) +
+    sumFn n (fun i => sumFn n (fun j =>
+      if i.val < j.val then 0 * bit (x i) * bit (x j) else 0)) = value
+  simp [sumFn_zero]
+theorem sumFn_single (n : Nat) (i : Fin n) (value : Int) : sumFn n (fun j => if j = i then value else 0) = value := by
+  induction n with
+  | zero => exact Fin.elim0 i
+  | succ n ih =>
+    refine Fin.cases ?_ ?_ i
+    · simp only [sumFn, List.ofFn_succ, List.sum_cons, Fin.succ_ne_zero, ↓reduceIte]
+      change value + sumFn n (fun _ => 0) = value
+      rw [sumFn_zero, Int.add_zero]
+    · intro j
+      have hz : (0 : Fin (n + 1)) ≠ j.succ := fun h => Fin.succ_ne_zero j h.symm
+      simp only [sumFn, List.ofFn_succ, List.sum_cons, hz,
+        Fin.succ_inj, ↓reduceIte, Int.zero_add]
+      exact ih j
+theorem quadLinear_eval {n : Nat} (value : Int) (i : Fin n) (x : Assignment n) : (quadLinear value i).eval x = value * bit (x i) := by
+  have hl : (fun j => (if j = i then value else 0) * bit (x j)) =
+      (fun j => if j = i then value * bit (x i) else 0) := by
+    funext j
+    by_cases h : j = i <;> simp [h]
+  change 0 + sumFn n (fun j => (if j = i then value else 0) * bit (x j)) +
+    sumFn n (fun u => sumFn n (fun v =>
+      if u.val < v.val then 0 * bit (x u) * bit (x v) else 0)) = _
+  rw [hl, sumFn_single]
+  simp [sumFn_zero]
+theorem quadPair_eval {n : Nat} (value : Int) (i j : Fin n) (hij : i.val < j.val) (x : Assignment n) : (quadPair value i j).eval x = value * bit (x i) * bit (x j) := by
+  have hp : ∀ u v : Fin n,
+      (if u.val < v.val then (if u = i ∧ v = j then value else 0) *
+        bit (x u) * bit (x v) else 0) =
+      (if u = i then (if v = j then value * bit (x i) * bit (x j) else 0) else 0) := by
+    intro u v
+    by_cases hu : u = i <;> by_cases hv : v = j <;> simp [hu, hv, hij]
+  have hr : ∀ u : Fin n, sumFn n (fun v =>
+      if u = i then (if v = j then value * bit (x i) * bit (x j) else 0) else 0) =
+      (if u = i then value * bit (x i) * bit (x j) else 0) := by
+    intro u
+    by_cases hu : u = i <;> simp [hu, sumFn_single, sumFn_zero]
+  change 0 + sumFn n (fun u => 0 * bit (x u)) +
+    sumFn n (fun u => sumFn n (fun v =>
+      if u.val < v.val then (if u = i ∧ v = j then value else 0) *
+        bit (x u) * bit (x v) else 0)) = _
+  simp only [hp, hr]
+  simp [sumFn_zero, sumFn_single]
+theorem termCompile_correct {n : Nat} (t : QTerm n) (x : Assignment n) : (termCompile t).eval x = termEval x t := by
+  cases t with
+  | constant value => exact quadConstant_eval n value x
+  | linear value i => exact quadLinear_eval value i x
+  | product value i j =>
+    by_cases he : i = j
+    · subst j
+      simp [termCompile, quadLinear_eval, termEval, Int.mul_assoc, bit_idempotent]
+    · by_cases ho : i.val < j.val
+      · simp [termCompile, he, ho, quadPair_eval, termEval]
+      · have hne : i.val ≠ j.val := fun h => he (Fin.ext h)
+        have hr : j.val < i.val := by omega
+        simp [termCompile, he, ho, quadPair_eval, hr, termEval,
+          Int.mul_comm, Int.mul_left_comm]
+theorem termsCompile_correct {n : Nat} (ts : List (QTerm n)) (x : Assignment n) : (termsCompile ts).eval x = termsEval ts x := by
+  induction ts with
+  | nil => simp [termsCompile, termsEval, quadZero_eval]
+  | cons t ts ih =>
+    simp [termsCompile, termsEval, quadAdd_eval, termCompile_correct, ih]
+def inputIndex (arity aux : Nat) (i : Fin arity) : Fin (arity + aux) :=
+  ⟨i.val, by omega⟩
+def auxIndex (arity aux : Nat) (i : Fin aux) : Fin (arity + aux) :=
+  ⟨arity + i.val, by omega⟩
+def joinAssignment {arity aux : Nat} (x : Assignment arity) (s : Assignment aux) : Assignment (arity + aux) := fun i =>
+  if h : i.val < arity then x ⟨i.val, h⟩ else
+    s ⟨i.val - arity, by have hi := i.isLt; omega⟩
+theorem joinAssignment_input {arity aux : Nat} (x : Assignment arity) (s : Assignment aux) (i : Fin arity) : joinAssignment x s (inputIndex arity aux i) = x i := by
+  simp [joinAssignment, inputIndex, i.isLt]
+theorem joinAssignment_aux {arity aux : Nat} (x : Assignment arity) (s : Assignment aux)
+    (i : Fin aux) : joinAssignment x s (auxIndex arity aux i) = s i := by
+  have h : ¬ arity + i.val < arity := by omega
+  simp [joinAssignment, auxIndex, h]
+set_option bootstrap.genMatcherCode false in
+def reindexTerm {n m : Nat} (index : Fin n → Fin m) : QTerm n → QTerm m
+  | .constant v => .constant v
+  | .linear v i => .linear v (index i)
+  | .product v i j => .product v (index i) (index j)
+def reindexTerms {n m : Nat} (index : Fin n → Fin m) (ts : List (QTerm n)) : List (QTerm m) :=
+  ts.map (reindexTerm index)
+theorem reindex_term_eval {n m : Nat} (index : Fin n → Fin m)
+    (t : QTerm n) (x : Assignment m) :
+    termEval x (reindexTerm index t) = termEval (fun i => x (index i)) t := by
+  cases t <;> rfl
+theorem reindex_terms_eval {n m : Nat} (index : Fin n → Fin m)
+    (ts : List (QTerm n)) (x : Assignment m) :
+    termsEval (reindexTerms index ts) x = termsEval ts (fun i => x (index i)) := by
+  unfold termsEval reindexTerms
+  rw [List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro t _
+  exact reindex_term_eval index t x
+theorem sumFn_congr (n : Nat) (f g : Fin n → Int) (h : ∀ i, f i = g i) :
+    sumFn n f = sumFn n g := congrArg (sumFn n) (funext h)
+theorem termsEval_append {n : Nat} (a b : List (QTerm n)) (x : Assignment n) :
+    termsEval (a ++ b) x = termsEval a x + termsEval b x := by
+  simp [termsEval, List.sum_append]
+theorem sumFn_left_mul (n : Nat) (v : Int) (f : Fin n → Int) :
+    sumFn n (fun i => v * f i) = v * sumFn n f := by
+  induction n with
+  | zero => simp [sumFn]
+  | succ n ih =>
+    simp only [sumFn,List.ofFn_succ,List.sum_cons]
+    have ht := ih (fun i => f i.succ)
+    unfold sumFn at ht
+    rw [ht,Int.mul_add]
+def natBit (b : Bool) : Nat := if b then 1 else 0
+
+inductive LTerm (n : Nat) where
+  | constant (value : Int)
+  | linear (value : Int) (i : Fin n)
+deriving Repr
+abbrev Affine (n : Nat) := List (LTerm n)
+def linearTermEval {n : Nat} (x : Assignment n) : LTerm n → Int
+  | .constant value => value
+  | .linear value i => value * bit (x i)
+def affineEval {n : Nat} (a : Affine n) (x : Assignment n) : Int :=
+  coreIntSum (a.map (linearTermEval x))
+theorem affineEval_append {n : Nat} (a b : Affine n) (x : Assignment n) :
+    affineEval (a ++ b) x = affineEval a x + affineEval b x := by
+  simp [affineEval, List.sum_append]
+def multiplyLinearTerms {n : Nat} : LTerm n → LTerm n → QTerm n
+  | .constant a, .constant b => .constant (a * b)
+  | .constant a, .linear b j => .linear (a * b) j
+  | .linear a i, .constant b => .linear (a * b) i
+  | .linear a i, .linear b j => .product (a * b) i j
+theorem multiplyLinearTerms_correct {n : Nat} (a b : LTerm n) (x : Assignment n) :
+    termEval x (multiplyLinearTerms a b) = linearTermEval x a * linearTermEval x b := by
+  cases a <;> cases b <;>
+    simp [multiplyLinearTerms, termEval, linearTermEval,
+      Int.mul_comm, Int.mul_left_comm]
+theorem affineProduct_row {n : Nat} (a : LTerm n) (b : Affine n) (x : Assignment n) :
+    termsEval (b.map (multiplyLinearTerms a)) x = linearTermEval x a * affineEval b x := by
+  induction b with
+  | nil => simp [termsEval, affineEval]
+  | cons t ts ih =>
+    change termEval x (multiplyLinearTerms a t) +
+      termsEval (ts.map (multiplyLinearTerms a)) x =
+      linearTermEval x a * (linearTermEval x t + affineEval ts x)
+    rw [multiplyLinearTerms_correct, ih, Int.mul_add]
+def affineProduct {n : Nat} : Affine n → Affine n → List (QTerm n)
+  | [], _ => []
+  | a :: ts, b => b.map (multiplyLinearTerms a) ++ affineProduct ts b
+theorem affineProduct_eval {n : Nat} (a b : Affine n) (x : Assignment n) :
+    termsEval (affineProduct a b) x = affineEval a x * affineEval b x := by
+  induction a with
+  | nil => simp [affineProduct, termsEval, affineEval]
+  | cons t ts ih =>
+    change termsEval (b.map (multiplyLinearTerms t) ++ affineProduct ts b) x =
+      (linearTermEval x t + affineEval ts x) * affineEval b x
+    rw [termsEval_append, affineProduct_row, ih, Int.add_mul]
+
+def population : (arity : Nat) → Assignment arity → Nat
+  | 0, _ => 0
+  | arity + 1, x => natBit (x 0) + population arity (fun i => x i.succ)
+def disjunction : (arity : Nat) → Assignment arity → Bool
+  | 0, _ => false
+  | arity + 1, x => x 0 || disjunction arity (fun i => x i.succ)
+theorem natBit_cast (b : Bool) : (natBit b : Int) = bit b := by
+  cases b <;> rfl
+theorem population_positive_iff (arity : Nat) (x : Assignment arity) :
+    0 < population arity x ↔ disjunction arity x = true := by
+  induction arity with
+  | zero => simp [population, disjunction]
+  | succ arity ih =>
+    have ht := ih (fun i => x i.succ)
+    cases hb : x 0 <;> cases hp : disjunction arity (fun i => x i.succ) <;>
+      simp [population, disjunction, natBit, hb, hp] at ht ⊢ <;> omega
+theorem affineEval_nil (n : Nat) (x : Assignment n) : affineEval ([] : Affine n) x = 0 := rfl
+theorem affineEval_cons {n : Nat} (t : LTerm n) (ts : Affine n) (x : Assignment n) :
+    affineEval (t :: ts) x = linearTermEval x t + affineEval ts x := rfl
+def populationAffine {total : Nat} : (arity : Nat) → (Fin arity → Fin total) → Affine total
+  | 0, _ => []
+  | arity + 1, embed => .linear 1 (embed 0) ::
+      populationAffine arity (fun i => embed i.succ)
+theorem populationAffine_correct {total : Nat} (arity : Nat) (embed : Fin arity → Fin total)
+    (x : Assignment total) :
+    affineEval (populationAffine arity embed) x =
+      (population arity (fun i => x (embed i)) : Int) := by
+  induction arity with
+  | zero => rfl
+  | succ arity ih =>
+    simp only [populationAffine, affineEval_cons, linearTermEval, Int.one_mul]
+    change bit (x (embed 0)) + affineEval (populationAffine arity (fun i => embed i.succ)) x =
+      (natBit (x (embed 0)) : Int) + (population arity (fun i => x (embed i.succ)) : Int)
+    rw [ih, natBit_cast]
+set_option bootstrap.genMatcherCode false in
+def populationPairTerms {total : Nat} :
+    (n : Nat) → (Fin n → Fin total) → List (QTerm total)
+  | 0,_ => []
+  | n+1,embed =>
+    affineProduct [.linear 1 (embed 0)]
+      (populationAffine n (fun i => embed i.succ)) ++
+        populationPairTerms n (fun i => embed i.succ)
+theorem population_pair_terms_choose_two {total : Nat} (n : Nat)
+    (embed : Fin n → Fin total) (x : Assignment total) :
+    termsEval (populationPairTerms n embed) x =
+      (population n (fun i => x (embed i)) : Int) *
+        ((population n (fun i => x (embed i)) : Int)-1)/2 := by
+  suffices doubled : 2 * termsEval (populationPairTerms n embed) x =
+      (population n (fun i => x (embed i)) : Int) *
+        ((population n (fun i => x (embed i)) : Int)-1) by omega
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [populationPairTerms,termsEval_append,affineProduct_eval,populationAffine_correct]
+    have tail := ih (fun i => embed i.succ)
+    simp only [population,Int.natCast_add,natBit_cast,affineEval_cons,affineEval_nil,
+      linearTermEval,Int.one_mul,Int.add_zero]
+    cases x (embed 0) <;>
+      simp [bit,Int.add_mul,Int.mul_add,Int.mul_sub] at tail ⊢ <;> omega
+def weightedAffine {total : Nat} :
+    (m : Nat) → (Fin m → Int) → (Fin m → Fin total) → Affine total
+  | 0,_,_ => []
+  | m+1,w,embed => .linear (w 0) (embed 0) ::
+      weightedAffine m (fun i => w i.succ) (fun i => embed i.succ)
+theorem weighted_affine_eval {total : Nat} (m : Nat) (w : Fin m → Int)
+    (embed : Fin m → Fin total) (x : Assignment total) :
+    affineEval (weightedAffine m w embed) x =
+      sumFn m (fun i => w i * bit (x (embed i))) := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    simp only [weightedAffine,affineEval_cons,linearTermEval,
+      sumFn,List.ofFn_succ,List.sum_cons]
+    have ht := ih (fun i => w i.succ) (fun i => embed i.succ)
+    unfold sumFn at ht
+    rw [ht]
+def olderKSatTerms (n m : Nat) (w : Fin m → Int)
+    (auxiliary : List (QTerm m)) (offset : Int) : List (QTerm (n+m)) :=
+  affineProduct
+    ([.constant (1-(n : Int))] ++ weightedAffine m w (auxIndex n m))
+    (populationAffine n (inputIndex n m)) ++
+  populationPairTerms n (inputIndex n m) ++
+  reindexTerms (auxIndex n m) auxiliary ++ [.constant offset]
+def olderKSatQubo (n m : Nat) (w : Fin m → Int)
+    (auxiliary : List (QTerm m)) (offset : Int) : Quadratic (n+m) :=
+  termsCompile (olderKSatTerms n m w auxiliary offset)
+def olderKSatPopulationEnergy (n m : Nat) (w : Fin m → Int)
+    (auxiliary : List (QTerm m)) (offset p : Int) (s : Assignment m) : Int :=
+  (1-(n : Int)+sumFn m (fun i => w i * bit (s i))) * p +
+    p*(p-1)/2 + termsEval auxiliary s + offset
+theorem older_k_sat_qubo_population (n m : Nat) (w : Fin m → Int)
+    (auxiliary : List (QTerm m)) (offset : Int)
+    (x : Assignment n) (s : Assignment m) :
+    (olderKSatQubo n m w auxiliary offset).eval (joinAssignment x s) =
+      olderKSatPopulationEnergy n m w auxiliary offset (population n x : Int) s := by
+  simp only [olderKSatQubo,termsCompile_correct,olderKSatTerms,termsEval_append,
+    affineProduct_eval,affineEval_append,weighted_affine_eval,populationAffine_correct,
+    population_pair_terms_choose_two,reindex_terms_eval,
+    joinAssignment_input,joinAssignment_aux]
+  simp only [affineEval,linearTermEval,termsEval,List.map_cons,List.map_nil,
+    List.sum_cons,List.sum_nil,Int.add_zero]
+  rfl
+theorem population_bound (arity : Nat) (x : Assignment arity) : population arity x ≤ arity := by
+  induction arity with
+  | zero => simp [population]
+  | succ arity ih =>
+    have ht := ih (fun i => x i.succ)
+    cases hb : x 0 <;> simp [population, natBit, hb] <;> omega
+theorem power_two_positive (width : Nat) : 0 < 2 ^ width := by
+  induction width with
+  | zero => decide
+  | succ width ih => simp only [Nat.pow_succ]; omega
+theorem log2_power_bracket (value : Nat) (hv : 0 < value) :
+    2 ^ value.log2 ≤ value ∧ value < 2 ^ (value.log2 + 1) := by
+  by_cases htwo : 2 ≤ value
+  · have hq : 0 < value / 2 := by omega
+    obtain ⟨hl, hu⟩ := log2_power_bracket (value / 2) hq
+    have he : value.log2 = (value / 2).log2 + 1 := by
+      rw [Nat.log2_def, ite_eq_left htwo]
+    rw [he]
+    simp only [Nat.pow_succ] at hu ⊢
+    omega
+  · have h1 : value = 1 := by omega
+    subst value
+    decide
+decreasing_by exact Nat.log2_terminates _ htwo
+def doublingWeights : Nat → Nat → List Nat
+  | 0,_ => []
+  | m+1,w => w :: doublingWeights m (2*w)
+def correctedCoveringWeights : Nat → Nat → Nat → List Nat
+  | 0,_,_ => []
+  | m+1,w,c =>
+    if c ≤ w then (w+c) :: doublingWeights m (2*w)
+    else (2*w) :: correctedCoveringWeights m (2*w) (c-w)
+theorem doubling_weights_length (m w : Nat) :
+    (doublingWeights m w).length = m := by
+  induction m generalizing w with
+  | zero => rfl
+  | succ m ih => simp [doublingWeights,ih]
+theorem doubling_weights_sum (m w : Nat) :
+    (doublingWeights m w).sum = w*(2^m-1) := by
+  induction m generalizing w with
+  | zero => simp [doublingWeights]
+  | succ m ih =>
+    simp only [doublingWeights,List.sum_cons,ih]
+    have hp := power_two_positive m
+    have hk : 1+2*(2^m-1) = 2^(m+1)-1 := by
+      rw [Nat.pow_succ]
+      omega
+    calc
+      w+(2*w)*(2^m-1) = w*(1+2*(2^m-1)) := by
+        simp [Nat.mul_add,Nat.mul_assoc,Nat.mul_comm]
+      _ = w*(2^(m+1)-1) := by rw [hk]
+theorem corrected_covering_capacity_after_carry (m w c : Nat)
+    (hc : c ≤ w*(2^(m+1)-1)) :
+    c-w ≤ (2*w)*(2^m-1) := by
+  have hpos := power_two_positive m
+  simp only [Nat.pow_succ] at hc
+  rw [Nat.mul_sub] at hc ⊢
+  simp only [Nat.mul_one,Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] at hc ⊢
+  omega
+def olderComputedCoveringWeights (n : Nat) : List Nat :=
+  correctedCoveringWeights (n-1).log2 1 (n-1-powTwo (n-1).log2)
+
+def OlderCoveringSourceState := List Nat × Nat × Nat
+def olderCoveringSourceStep (s : OlderCoveringSourceState) : OlderCoveringSourceState :=
+  if s.2.2 = 0 then s else
+    let w := s.1.getD s.2.1 0
+    if w < s.2.2 then
+      (s.1.set s.2.1 (2*w), s.2.1-1, s.2.2-w)
+    else
+      (s.1.set s.2.1 (w+s.2.2), s.2.1, 0)
+def olderCoveringSourceRun : Nat → OlderCoveringSourceState → OlderCoveringSourceState
+  | 0,s => s
+  | fuel+1,s =>
+    if s.2.2 = 0 then s else olderCoveringSourceRun fuel (olderCoveringSourceStep s)
+def olderCoveringSourceInitial (n : Nat) : OlderCoveringSourceState :=
+  (((List.range (n-1).log2).reverse.map (fun i => powTwo i)),
+    (n-1).log2-1, n-1-powTwo (n-1).log2)
+def olderCoveringSourceWeights (n : Nat) : List Nat :=
+  (olderCoveringSourceRun (n-1).log2 (olderCoveringSourceInitial n)).1
+theorem older_covering_doubling_power_range (m w : Nat) :
+    doublingWeights m w = (List.range m).map (fun i => w*2^i) := by
+  induction m generalizing w with
+  | zero => rfl
+  | succ m ih =>
+    simp only [doublingWeights, ih, List.range_succ_eq_map, List.map_cons,
+      List.map_map, Nat.pow_zero, Nat.mul_one]
+    congr 1
+    apply List.map_congr_left
+    intro i _
+    simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_comm]
+theorem older_covering_source_run_stopped (fuel : Nat) (s : OlderCoveringSourceState)
+    (hs : s.2.2 = 0) : olderCoveringSourceRun fuel s = s := by
+  cases fuel <;> simp [olderCoveringSourceRun, hs]
+theorem covering_source_run_weights (m w c : Nat) (tail : List Nat)
+    (hw : 0 < w) (hc : c ≤ w*(2^m-1)) :
+    (olderCoveringSourceRun m ((doublingWeights m w).reverse ++ tail, m-1, c)).1 =
+      (correctedCoveringWeights m w c).reverse ++ tail := by
+  induction m generalizing w c tail with
+  | zero => rfl
+  | succ m ih =>
+    let xs := (doublingWeights m (2*w)).reverse
+    let state : OlderCoveringSourceState := (xs ++ w::tail, m, c)
+    have entry : ((doublingWeights (m+1) w).reverse ++ tail, m+1-1, c) = state := by
+      simp [state,xs,doublingWeights,List.append_assoc]
+    rw [entry]
+    by_cases done : c = 0
+    · subst c
+      simp [olderCoveringSourceRun,state,xs,correctedCoveringWeights,List.append_assoc]
+    · have len : xs.length = m := by simp [xs,doubling_weights_length]
+      by_cases last : c ≤ w
+      · let next : OlderCoveringSourceState := (xs ++ (w+c)::tail,m,0)
+        have step : olderCoveringSourceStep state = next := by
+          simp [olderCoveringSourceStep,state,next,done,show ¬ w < c by omega,← len]
+          rfl
+        have run : olderCoveringSourceRun (m+1) state = next := by
+          change (if c = 0 then state else olderCoveringSourceRun m (olderCoveringSourceStep state)) = next
+          rw [ite_eq_right done,step,older_covering_source_run_stopped m next rfl]
+        simp [run,next,xs,correctedCoveringWeights,last,List.append_assoc]
+      · let next : OlderCoveringSourceState := (xs ++ (2*w)::tail,m-1,c-w)
+        have step : olderCoveringSourceStep state = next := by
+          simp [olderCoveringSourceStep,state,next,done,show w < c by omega,← len]
+          rfl
+        have run : olderCoveringSourceRun (m+1) state = olderCoveringSourceRun m next := by
+          change (if c = 0 then state else olderCoveringSourceRun m (olderCoveringSourceStep state)) = _
+          rw [ite_eq_right done,step]
+        simpa [run,next,xs,correctedCoveringWeights,last,List.append_assoc] using
+          ih (2*w) (c-w) ((2*w)::tail) (by omega) (corrected_covering_capacity_after_carry _ _ _ hc)
+theorem older_covering_source_initial_reverse (n : Nat) :
+    olderCoveringSourceInitial n =
+      ((doublingWeights (n-1).log2 1).reverse, (n-1).log2-1, n-1-2^(n-1).log2) := by
+  simp [olderCoveringSourceInitial, older_covering_doubling_power_range, List.map_reverse]
+  rfl
+theorem covering_source_weights_reverse (n : Nat) (hn : 3 ≤ n) :
+    olderCoveringSourceWeights n = (olderComputedCoveringWeights n).reverse := by
+  obtain ⟨_,hu⟩ := log2_power_bracket (n-1) (by omega)
+  have cap : n-1-2^(n-1).log2 ≤ 1*(2^(n-1).log2-1) := by
+    simp only [Nat.pow_succ] at hu
+    omega
+  simpa [olderCoveringSourceWeights,older_covering_source_initial_reverse,
+    olderComputedCoveringWeights] using
+    covering_source_run_weights (n-1).log2 1 (n-1-2^(n-1).log2) [] (by omega) cap
+def weightedSum (m : Nat) (w : Fin m → Int) (s : Assignment m) : Int :=
+  sumFn m (fun i => w i * bit (s i))
+def weightedPairs (m : Nat) (w : Fin m → Int) (s : Assignment m) : Int :=
+  sumFn m (fun i => sumFn m (fun j =>
+    if i.val < j.val then w i * w j * bit (s i) * bit (s j) else 0))
+theorem weighted_sum_succ (m : Nat) (w : Fin (m+1) → Int) (s : Assignment (m+1)) :
+    weightedSum (m+1) w s = w 0 * bit (s 0) +
+      weightedSum m (fun i => w i.succ) (fun i => s i.succ) := by
+  simp [weightedSum,sumFn,List.ofFn_succ]
+theorem weighted_pairs_succ (m : Nat) (w : Fin (m+1) → Int) (s : Assignment (m+1)) :
+    weightedPairs (m+1) w s =
+      w 0 * bit (s 0) * weightedSum m (fun i => w i.succ) (fun i => s i.succ) +
+      weightedPairs m (fun i => w i.succ) (fun i => s i.succ) := by
+  simp only [weightedPairs,sumFn,List.ofFn_succ,List.sum_cons]
+  simp only [Fin.val_zero,Fin.val_succ,Nat.lt_irrefl,Nat.not_lt_zero,
+    Nat.zero_lt_succ,Nat.add_lt_add_iff_right,ite_true,ite_false,
+    Int.zero_add]
+  have hmul := sumFn_left_mul m (w 0 * bit (s 0))
+    (fun i => w i.succ * bit (s i.succ))
+  unfold sumFn at hmul
+  simp only [Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at hmul ⊢
+  rw [hmul]
+  rfl
+theorem integer_adjacent_coefficient_even (w n : Int) :
+    2 * (w * (w-(2*n-1)) / 2) = w * (w-(2*n-1)) := by
+  have hodd : (2*n-1)%2 = 1 := by omega
+  have hrem : w % 2 = 0 ∨ w % 2 = 1 := by omega
+  have heven : (w*(w-(2*n-1)))%2 = 0 := by
+    rw [Int.mul_emod,Int.sub_emod,hodd]
+    rcases hrem with hr | hr <;> rw [hr] <;> decide
+  have h := Int.ediv_mul_add_emod (w*(w-(2*n-1))) 2
+  omega
+theorem integer_choose_two_twice (p : Int) : 2*(p*(p-1)/2) = p*(p-1) := by
+  have he := integer_adjacent_coefficient_even p 1
+  simpa using he
+theorem covering_weighted_cost_twice (n : Int) (m : Nat)
+    (w : Fin m → Int) (s : Assignment m) :
+    2*sumFn m (fun i => (w i*(w i-(2*n-1))/2)*bit (s i)) +
+      2*weightedPairs m w s =
+      weightedSum m w s * weightedSum m w s - (2*n-1)*weightedSum m w s := by
+  induction m with
+  | zero => simp [sumFn,weightedPairs,weightedSum]
+  | succ m ih =>
+    have tail := ih (fun i => w i.succ) (fun i => s i.succ)
+    have head := integer_adjacent_coefficient_even (w 0) n
+    rw [weighted_pairs_succ,weighted_sum_succ]
+    unfold sumFn at tail ⊢
+    simp only [List.ofFn_succ,List.sum_cons]
+    cases s 0 <;>
+      simp [bit,Int.two_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,
+        Int.mul_assoc,Int.mul_left_comm,Int.mul_comm] at tail head ⊢ <;> omega
+def adjacentPenalty (population target : Int) : Int :=
+  (population - target) * (population - target - 1)
+theorem adjacentPenalty_zero_iff (p t : Int) :
+    adjacentPenalty p t = 0 ↔ p = t ∨ p = t + 1 := by
+  simp only [adjacentPenalty, Int.mul_eq_zero]
+  omega
+def coveringSourceBits (m j : Nat) : Assignment m := fun i => Nat.testBit j i.val
+theorem covering_source_bitmask_iff (j i : Nat) :
+    (j &&& 2^i) ≠ 0 ↔ Nat.testBit j i = true := by
+  constructor
+  · intro hn
+    cases hb : Nat.testBit j i with
+    | true => rfl
+    | false =>
+      exfalso
+      apply hn
+      apply Nat.eq_of_testBit_eq
+      intro k
+      rw [Nat.testBit_and,Nat.testBit_two_pow,Nat.zero_testBit]
+      by_cases hk : i = k
+      · subst k; simp [hb]
+      · simp [hk]
+  · intro hb he
+    have ht := congrArg (fun v => Nat.testBit v i) he
+    simp [Nat.testBit_and,Nat.zero_testBit,hb] at ht
+theorem older_covering_source_get_current (xs tail : List Nat) (w : Nat) :
+    (xs ++ w::tail).getD xs.length 0 = w := by
+  simp
+def coveringNextCounts : Nat → Int → List Nat → List Int
+  | _,_,[] => []
+  | previous,p,next::rest =>
+    let q := p - (max 1 (next-previous) : Nat)
+    q :: coveringNextCounts next q rest
+def coveringUpperCounts (n : Int) : List Nat → List Int
+  | [] => []
+  | w::ws => (n-(w : Int)) :: coveringNextCounts w (n-(w : Int)) ws
+def coveringPrintedCounts (n : Int) : List Nat → List Int
+  | [] => []
+  | w::ws => (n-2) :: coveringNextCounts w (n-2) ws
+def CoveringCountRoots (n : Int) : List Nat → List Int → Prop
+  | [],[] => True
+  | w::ws,p::ps => (p = n-(w : Int) ∨ p = n-(w : Int)-1) ∧ CoveringCountRoots n ws ps
+  | _,_ => False
+theorem covering_strict_step (n p : Int) (previous next : Nat)
+    (hw : previous < next)
+    (hp : p = n-(previous : Int) ∨ p = n-(previous : Int)-1) :
+    p-(max 1 (next-previous) : Nat) = n-(next : Int) ∨
+      p-(max 1 (next-previous) : Nat) = n-(next : Int)-1 := by
+  have hg : 1 ≤ next-previous := by omega
+  rw [Nat.max_eq_right hg]
+  rcases hp with hp | hp <;> omega
+theorem covering_next_upper (n : Int) (a b : Nat) (h : a < b) :
+    n-(a : Int)-(max 1 (b-a) : Nat) = n-(b : Int) := by
+  rw [Nat.max_eq_right (by omega)]
+  omega
+theorem doubling_count_roots (n p : Int) (m a w : Nat) (hw : 0 < w) (ha : a ≤ w)
+    (hp : p = n-(a : Int) ∨ p = n-(a : Int)-1) (upper : a = w → p = n-(a : Int)) :
+    CoveringCountRoots n (doublingWeights m w) (coveringNextCounts a p (doublingWeights m w)) := by
+  induction m generalizing a p w with
+  | zero => trivial
+  | succ m ih =>
+    have step : p-(max 1 (w-a) : Nat) = n-(w : Int) ∨
+        p-(max 1 (w-a) : Nat) = n-(w : Int)-1 := by
+      by_cases eq : a = w
+      · subst a
+        exact Or.inr (by rw [upper rfl]; simp)
+      · exact covering_strict_step n p a w (by omega) hp
+    simp only [doublingWeights,coveringNextCounts,CoveringCountRoots]
+    exact ⟨step,ih _ w (2*w) (by omega) (by omega) step (by omega)⟩
+theorem covering_isolated_coefficient_at_roots (n : Nat) (w p : Int)
+    (hp : p = (n : Int)-w ∨ p = (n : Int)-w-1) :
+    -((1-(n : Int))*p + p*(p-1)/2 + (n : Int)*((n : Int)-1)/2 + p*w) =
+      w*(w-(2*(n : Int)-1))/2 := by
+  have hn := integer_choose_two_twice (n : Int)
+  have hpop := integer_choose_two_twice p
+  have hw := integer_adjacent_coefficient_even w (n : Int)
+  rcases hp with hp | hp <;> subst p <;>
+    simp only [Int.two_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,
+      Int.one_mul,Int.mul_one] at hn hpop hw ⊢ <;>
+    simp only [Int.mul_comm] at hn hpop hw ⊢ <;> omega
+theorem corrected_covering_next_roots (n : Int) (m a w c : Nat)
+    (hw : 0 < w) (ha : a ≤ w) (gap : a < w ∨ 0 < c)
+    (cap : c ≤ w*(2^m-1)) :
+    CoveringCountRoots n (correctedCoveringWeights m w c)
+      (coveringNextCounts a (n-(a : Int)) (correctedCoveringWeights m w c)) := by
+  induction m generalizing a w c with
+  | zero => trivial
+  | succ m ih =>
+    by_cases last : c ≤ w
+    · have first := covering_next_upper n a (w+c) (by omega)
+      simp only [correctedCoveringWeights,last,ite_true,coveringNextCounts,first,CoveringCountRoots]
+      exact ⟨Or.inl trivial,doubling_count_roots n _ m (w+c) (2*w)
+        (by omega) (by omega) (Or.inl rfl) (fun _ => rfl)⟩
+    · have first := covering_next_upper n a (2*w) (by omega)
+      simp only [correctedCoveringWeights,last,ite_false,coveringNextCounts,first,CoveringCountRoots]
+      exact ⟨Or.inl trivial,ih (2*w) (2*w) (c-w)
+        (by omega) (by omega) (Or.inr (by omega))
+        (corrected_covering_capacity_after_carry _ _ _ cap)⟩
+theorem corrected_covering_zero_surplus_roots (n : Int) (m : Nat) :
+    CoveringCountRoots n (correctedCoveringWeights m 1 0)
+      (coveringPrintedCounts n (correctedCoveringWeights m 1 0)) := by
+  cases m with
+  | zero => trivial
+  | succ m =>
+    simp only [correctedCoveringWeights,Nat.zero_le,ite_true,Nat.add_zero,
+      coveringPrintedCounts,CoveringCountRoots]
+    exact ⟨Or.inr (by omega),doubling_count_roots n (n-2) m 1 2
+      (by decide) (by decide) (Or.inr (by omega)) (by omega)⟩
+theorem corrected_covering_positive_first_two (m c : Nat) (hc : 0 < c)
+    (v : Nat) (ws : List Nat) (he : correctedCoveringWeights m 1 c = v::ws) :
+    v = 2 := by
+  cases m with
+  | zero => simp [correctedCoveringWeights] at he
+  | succ m =>
+    by_cases hcw : c ≤ 1
+    · have hce : c = 1 := by omega
+      subst c
+      simp [correctedCoveringWeights] at he
+      omega
+    · simp [correctedCoveringWeights,hcw] at he
+      omega
+theorem corrected_covering_printed_count_roots (n m c : Nat)
+    (hc : c ≤ 2^m-1) :
+    CoveringCountRoots (n : Int) (correctedCoveringWeights m 1 c)
+      (coveringPrintedCounts (n : Int) (correctedCoveringWeights m 1 c)) := by
+  by_cases hz : c = 0
+  · subst c
+    exact corrected_covering_zero_surplus_roots (n : Int) m
+  · have roots := corrected_covering_next_roots (n : Int) m 0 1 c
+      (by decide) (by decide) (Or.inl (by decide)) (by simpa using hc)
+    cases hws : correctedCoveringWeights m 1 c with
+    | nil => trivial
+    | cons v vs =>
+      have first := corrected_covering_positive_first_two m c (by omega) v vs hws
+      subst v
+      simpa [hws,coveringNextCounts,coveringPrintedCounts] using roots
+theorem older_corrected_covering_count_roots (n : Nat) (hn : 3 ≤ n) :
+    CoveringCountRoots (n : Int)
+      (correctedCoveringWeights (n-1).log2 1 (n-1-2^(n-1).log2))
+      (coveringPrintedCounts (n : Int)
+        (correctedCoveringWeights (n-1).log2 1 (n-1-2^(n-1).log2))) := by
+  obtain ⟨hl,hu⟩ := log2_power_bracket (n-1) (by omega)
+  apply corrected_covering_printed_count_roots
+  simp only [Nat.pow_succ] at hu
+  omega
+def coveringComputedLinears (n : Nat) (weights : List Nat) (counts : List Int) :
+    List Int :=
+  List.zipWith (fun (w : Nat) (p : Int) =>
+    -((1-(n : Int))*p + p*(p-1)/2 + (n : Int)*((n : Int)-1)/2 + p*(w : Int)))
+    weights counts
+def coveringIdealLinears (n : Nat) (weights : List Nat) : List Int :=
+  weights.map (fun (w : Nat) => (w : Int)*((w : Int)-(2*(n : Int)-1))/2)
+theorem covering_computed_linears_eq_ideal (n : Nat) (ws : List Nat) (ps : List Int)
+    (h : CoveringCountRoots (n : Int) ws ps) :
+    coveringComputedLinears n ws ps = coveringIdealLinears n ws := by
+  induction ws generalizing ps with
+  | nil => cases ps <;> simp_all [CoveringCountRoots,coveringComputedLinears,coveringIdealLinears]
+  | cons w ws ih =>
+    cases ps with
+    | nil => simp [CoveringCountRoots] at h
+    | cons p ps =>
+      change _ :: coveringComputedLinears n ws ps = _ :: coveringIdealLinears n ws
+      exact congr (congrArg List.cons
+        (covering_isolated_coefficient_at_roots n (w : Int) p h.1)) (ih ps h.2)
+def olderCoveringSourceCountLoop (ws : List Nat) : Nat → List Int → List Int
+  | 0, acc => acc
+  | fuel+1, acc => olderCoveringSourceCountLoop ws fuel
+      ((acc.headD 0 - (max 1 (ws.getD fuel 0 - ws.getD (fuel+1) 0) : Nat)) :: acc)
+def olderCoveringSourceCounts (n : Nat) (ws : List Nat) : List Int :=
+  if ws.length = 0 then [] else
+    olderCoveringSourceCountLoop ws (ws.length-1) [(n : Int)-2]
+def olderCoveringSourceB (n : Nat) : List Int :=
+  [1-(n : Int), 1, (n : Int)*((n : Int)-1)/2]
+def olderCoveringSourceSs (n : Nat) (ws : List Nat) : List Int :=
+  List.zipWith (fun (w : Nat) (p : Int) =>
+    -((olderCoveringSourceB n).getD 0 0*p +
+      (olderCoveringSourceB n).getD 1 0*p*(p-1)/2 +
+      (olderCoveringSourceB n).getD 2 0 + p*(w : Int)))
+    ws (olderCoveringSourceCounts n ws)
+def olderCoveringSourcePairs (m : Nat) : List (Fin m × Fin m) :=
+  (List.finRange m).flatMap (fun j =>
+    ((List.finRange m).filter (fun k => j.val < k.val)).map (fun k => (j,k)))
+def olderCoveringSourceSm (ws : List Nat) : List Int :=
+  (olderCoveringSourcePairs ws.length).map
+    (fun ij => (ws.get ij.1 : Int)*(ws.get ij.2 : Int))
+def olderCoveringSourcePairTerms (m : Nat) (coeffs : List Int) : List (QTerm m) :=
+  List.zipWith (fun (ij : Fin m × Fin m) (c : Int) => QTerm.product c ij.1 ij.2)
+    (olderCoveringSourcePairs m) coeffs
+def olderCoveringSourceLinearTerms (m : Nat) (coeffs : List Int) : List (QTerm m) :=
+  List.ofFn (fun i => QTerm.linear (coeffs.getD i.val 0) i)
+def olderCoveringSourceAux (n : Nat) (ws : List Nat) : List (QTerm ws.length) :=
+  olderCoveringSourceLinearTerms ws.length (olderCoveringSourceSs n ws) ++
+    olderCoveringSourcePairTerms ws.length (olderCoveringSourceSm ws)
+def olderCoveringSourceDiagnostic (n p j : Nat) : Int :=
+  let ws := olderCoveringSourceWeights n
+  let s := coveringSourceBits ws.length j;
+  -((olderCoveringSourceB n).getD 0 0*(p : Int) +
+    (olderCoveringSourceB n).getD 1 0*(p : Int)*((p : Int)-1)/2 +
+    (olderCoveringSourceB n).getD 2 0 +
+    (p : Int)*weightedSum ws.length (fun i => (ws.get i : Int)) s +
+    termsEval (olderCoveringSourceAux n ws) s)
+def olderCoveringSourceSet (n : Nat) (choose : Fin n → Nat)
+    (k : Fin (olderCoveringSourceWeights n).length) : Finset Nat :=
+  ((Finset.univ : Finset (Fin n)).filter
+    (fun i => (choose i &&& powTwo k.val) ≠ 0)).image (fun i => i.val+1)
+def OlderCoveringSourceSelector (n : Nat) (choose : Fin n → Nat) : Prop :=
+  ∀ i, choose i < powTwo (olderCoveringSourceWeights n).length ∧
+    olderCoveringSourceDiagnostic n (i.val+1) (choose i) = 0
+def olderCoveringSourceAssignment (n : Nat) (choose : Fin n → Nat)
+    (p : Nat) : Assignment (olderCoveringSourceWeights n).length :=
+  fun k => decide (p ∈ olderCoveringSourceSet n choose k)
+theorem older_covering_source_count_loop_model (pending : List Nat)
+    (previous : Nat) (saved : List Nat) (p : Int) (tail : List Int) :
+    olderCoveringSourceCountLoop (pending.reverse ++ previous::saved)
+      pending.length (p::tail) =
+      (coveringNextCounts previous p pending).reverse ++ p::tail := by
+  induction pending generalizing previous saved p tail with
+  | nil => rfl
+  | cons w ws ih =>
+    simp only [List.reverse_cons, List.append_assoc, List.singleton_append,
+      List.length_cons, olderCoveringSourceCountLoop, List.headD_cons,
+      coveringNextCounts, List.reverse_cons]
+    have h0 := older_covering_source_get_current ws.reverse (previous::saved) w
+    have h1 : (ws.reverse ++ w::previous::saved).getD (ws.length+1) 0 = previous := by
+      simp
+    simp only [List.length_reverse] at h0
+    rw [h0, h1, ih]
+theorem older_covering_source_counts_reverse (n : Nat) (ws : List Nat) :
+    olderCoveringSourceCounts n ws.reverse = (coveringPrintedCounts (n : Int) ws).reverse := by
+  cases ws with
+  | nil => simp [olderCoveringSourceCounts, coveringPrintedCounts]
+  | cons w ws =>
+    simpa [olderCoveringSourceCounts, coveringPrintedCounts] using
+      older_covering_source_count_loop_model ws w [] ((n : Int)-2) []
+theorem covering_count_roots_append (n : Int) (ws vs : List Nat) (ps qs : List Int)
+    (h : CoveringCountRoots n ws ps) (k : CoveringCountRoots n vs qs) :
+    CoveringCountRoots n (ws++vs) (ps++qs) := by
+  induction ws generalizing ps with
+  | nil => cases ps <;> simp_all [CoveringCountRoots]
+  | cons w ws ih =>
+    cases ps with
+    | nil => simp [CoveringCountRoots] at h
+    | cons p ps => exact ⟨h.1, ih ps h.2⟩
+theorem covering_count_roots_reverse (n : Int) (ws : List Nat) (ps : List Int)
+    (h : CoveringCountRoots n ws ps) : CoveringCountRoots n ws.reverse ps.reverse := by
+  induction ws generalizing ps with
+  | nil => cases ps <;> simp_all [CoveringCountRoots]
+  | cons w ws ih =>
+    cases ps with
+    | nil => simp [CoveringCountRoots] at h
+    | cons p ps =>
+      simp only [List.reverse_cons]
+      exact covering_count_roots_append n _ _ _ _ (ih ps h.2) ⟨h.1, trivial⟩
+theorem older_covering_source_count_roots (n : Nat) (hn : 3 ≤ n) :
+    CoveringCountRoots (n : Int) (olderCoveringSourceWeights n)
+      (olderCoveringSourceCounts n (olderCoveringSourceWeights n)) := by
+  rw [covering_source_weights_reverse n hn,
+    older_covering_source_counts_reverse]
+  exact covering_count_roots_reverse _ _ _ (older_corrected_covering_count_roots n hn)
+theorem older_covering_source_ss_contract (n : Nat) (hn : 3 ≤ n) :
+    olderCoveringSourceSs n (olderCoveringSourceWeights n) =
+      coveringIdealLinears n (olderCoveringSourceWeights n) := by
+  simpa [olderCoveringSourceSs, olderCoveringSourceB, coveringComputedLinears] using
+    covering_computed_linears_eq_ideal n _ _ (older_covering_source_count_roots n hn)
+theorem older_covering_source_pairs_eval (m : Nat) (w : Fin m → Int) (s : Assignment m) :
+    termsEval (olderCoveringSourcePairTerms m
+      ((olderCoveringSourcePairs m).map (fun ij => w ij.1*w ij.2))) s =
+      weightedPairs m w s := by
+  simp only [olderCoveringSourcePairTerms, List.zipWith_map_right,
+    List.zipWith_self, termsEval, List.map_map, Function.comp_def, termEval]
+  have hfilter : ∀ (i : Fin m) (xs : List (Fin m)),
+      ((xs.filter (fun j => i.val < j.val)).map
+        (fun j => (w i*w j)*bit (s i)*bit (s j))).sum =
+      (xs.map (fun j => if i.val < j.val then w i*w j*bit (s i)*bit (s j) else 0)).sum := by
+    intro i xs
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => by_cases h : i.val < x.val <;> simp [h, ih, -Fin.val_fin_lt]
+  have hflat : ∀ xs : List (Fin m),
+      ((xs.flatMap (fun i => ((List.finRange m).filter
+        (fun j => i.val < j.val)).map (fun j => (i,j)))).map
+        (fun ij => w ij.1*w ij.2*bit (s ij.1)*bit (s ij.2))).sum =
+      (xs.map (fun i => sumFn m (fun j =>
+        if i.val < j.val then w i*w j*bit (s i)*bit (s j) else 0))).sum := by
+    intro xs
+    induction xs with
+    | nil => rfl
+    | cons i xs ih =>
+      simp only [List.flatMap_cons, List.map_append, List.sum_append,
+        List.map_cons, List.sum_cons, List.map_map, Function.comp_def]
+      rw [hfilter, ih]
+      simp only [List.finRange, List.map_ofFn, Function.comp_def, sumFn]
+  simpa only [olderCoveringSourcePairs, weightedPairs, sumFn, List.finRange,
+    List.map_ofFn, Function.comp_def] using hflat (List.finRange m)
+theorem older_covering_source_linear_eval (m : Nat) (coeffs : List Int) (s : Assignment m) :
+    termsEval (olderCoveringSourceLinearTerms m coeffs) s =
+      sumFn m (fun i => coeffs.getD i.val 0*bit (s i)) := by
+  simp [olderCoveringSourceLinearTerms, termsEval, sumFn, List.map_ofFn, Function.comp_def, termEval]
+
+theorem covering_source_auxiliary_twice (n : Nat) (hn : 3 ≤ n)
+    (s : Assignment (olderCoveringSourceWeights n).length) :
+    let ws := olderCoveringSourceWeights n
+    let w := fun i : Fin ws.length => (ws.get i : Int)
+    2*termsEval (olderCoveringSourceAux n ws) s =
+      weightedSum ws.length w s * weightedSum ws.length w s -
+        (2*(n : Int)-1)*weightedSum ws.length w s := by
+  let ws := olderCoveringSourceWeights n
+  let w := fun i : Fin ws.length => (ws.get i : Int)
+  change 2*termsEval (olderCoveringSourceAux n ws) s =
+    weightedSum ws.length w s * weightedSum ws.length w s -
+      (2*(n : Int)-1)*weightedSum ws.length w s
+  have hlinear : olderCoveringSourceSs n ws = coveringIdealLinears n ws :=
+    older_covering_source_ss_contract n hn
+  rw [olderCoveringSourceAux, termsEval_append, older_covering_source_linear_eval, hlinear]
+  unfold olderCoveringSourceSm
+  rw [older_covering_source_pairs_eval _ w]
+  have hcoeff :
+      sumFn ws.length (fun i => (coveringIdealLinears n ws).getD i.val 0 * bit (s i)) =
+      sumFn ws.length (fun i => (w i*(w i-(2*(n : Int)-1))/2)*bit (s i)) := by
+    apply sumFn_congr
+    intro i
+    simp [coveringIdealLinears,w,i.isLt]
+  rw [hcoeff, Int.mul_add, covering_weighted_cost_twice]
+
+def olderCoveringSourceQubo (n : Nat) : Quadratic (n+(olderCoveringSourceWeights n).length) :=
+  olderKSatQubo n (olderCoveringSourceWeights n).length
+    (fun i => ((olderCoveringSourceWeights n).get i : Int))
+    (olderCoveringSourceAux n (olderCoveringSourceWeights n))
+    ((olderCoveringSourceB n).getD 2 0)
+theorem older_covering_source_assignment_at (n : Nat)
+    (choose : Fin n → Nat) (i : Fin n) :
+    olderCoveringSourceAssignment n choose (i.val+1) =
+      coveringSourceBits (olderCoveringSourceWeights n).length (choose i) := by
+  funext k
+  change decide ((i.val+1) ∈ olderCoveringSourceSet n choose k) =
+    Nat.testBit (choose i) k.val
+  have h : (i.val+1) ∈ olderCoveringSourceSet n choose k ↔
+      Nat.testBit (choose i) k.val = true := by
+    simp only [olderCoveringSourceSet, Finset.mem_image, Finset.mem_filter,
+      Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨a,ha,he⟩
+      have hai : a = i := Fin.ext (by omega)
+      subst a
+      exact (covering_source_bitmask_iff _ _).mp ha
+    · intro hbit
+      exact ⟨i,(covering_source_bitmask_iff _ _).mpr hbit,rfl⟩
+  cases hb : Nat.testBit (choose i) k.val <;> simp_all
+theorem covering_weights_sum (m w c : Nat) (cap : c ≤ w*(2^m-1)) :
+    (correctedCoveringWeights m w c).sum = w*(2^m-1)+c := by
+  induction m generalizing w c with
+  | zero =>
+    have h : c = 0 := by simpa using cap
+    simp [h,correctedCoveringWeights]
+  | succ m ih =>
+    have pow : 1+2*(2^m-1) = 2^(m+1)-1 := by
+      have := power_two_positive m
+      rw [Nat.pow_succ]
+      omega
+    have balance : w+(2*w)*(2^m-1) = w*(2^(m+1)-1) := by
+      rw [← pow,Nat.mul_add,Nat.mul_one]
+      ac_rfl
+    by_cases h : c ≤ w
+    · simp only [correctedCoveringWeights,h,ite_true,List.sum_cons,doubling_weights_sum]
+      omega
+    · have next := ih (2*w) (c-w) (corrected_covering_capacity_after_carry _ _ _ cap)
+      simp only [correctedCoveringWeights,h,ite_false,List.sum_cons,next]
+      omega
+theorem covering_source_sum (n : Nat) (hn : 3 ≤ n) :
+    (olderCoveringSourceWeights n).sum = n-2 := by
+  have bracket := log2_power_bracket (n-1) (by omega)
+  have hi := bracket.2
+  rw [Nat.pow_succ] at hi
+  rw [covering_source_weights_reverse n hn,List.sum_reverse]
+  unfold olderComputedCoveringWeights
+  have cap : n-1-2^(n-1).log2 ≤ 1*(2^(n-1).log2-1) := by omega
+  rw [covering_weights_sum _ _ _ cap]
+  omega
+theorem covering_weighted_sum_le_total (ws : List Nat) (s : Assignment ws.length) :
+    weightedSum ws.length (fun i => (ws.get i : Int)) s ≤ (ws.sum : Int) := by
+  induction ws with
+  | nil => simp [weightedSum,sumFn]
+  | cons w ws ih =>
+    have tail := ih (fun i => s i.succ)
+    simp only [List.length_cons,weighted_sum_succ,List.sum_cons,Int.natCast_add]
+    change (w : Int)*bit (s 0) + weightedSum ws.length (fun i => (ws.get i : Int))
+      (fun i => s i.succ) ≤ (w : Int)+(ws.sum : Int)
+    simp only [List.get_eq_getElem] at tail ⊢
+    cases s 0 <;> simp [bit] <;> omega
+theorem covering_sum_eval (m : Nat) (w : Fin m → Int) (s : Assignment m) :
+    sumFn m (fun i => w i * bit (s i)) = weightedSum m w s := rfl
+theorem covering_source_qubo_twice (n : Nat) (hn : 3 ≤ n)
+    (x : Assignment n) (s : Assignment (olderCoveringSourceWeights n).length) :
+    let ws := olderCoveringSourceWeights n
+    2 * (olderCoveringSourceQubo n).eval (joinAssignment x s) =
+      adjacentPenalty (population n x : Int)
+        ((n : Int)-1-weightedSum ws.length (fun i => (ws.get i : Int)) s) := by
+  have hl := covering_source_auxiliary_twice n hn s
+  have hp := integer_choose_two_twice (population n x : Int)
+  have hb := integer_choose_two_twice (n : Int)
+  dsimp
+  rw [olderCoveringSourceQubo,older_k_sat_qubo_population]
+  simp only [olderKSatPopulationEnergy,covering_sum_eval,olderCoveringSourceB,List.getD_cons_zero,
+    List.getD_cons_succ,adjacentPenalty]
+  simp only [Int.two_mul,Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,
+    Int.mul_one,Int.one_mul] at hl hp hb ⊢
+  simp only [Int.mul_comm, List.get_eq_getElem] at hl hp hb ⊢
+  omega
+theorem covering_source_qubo_diagnostic (n j : Nat) (x : Assignment n) :
+    (olderCoveringSourceQubo n).eval
+        (joinAssignment x (coveringSourceBits (olderCoveringSourceWeights n).length j)) =
+      -olderCoveringSourceDiagnostic n (population n x) j := by
+  rw [olderCoveringSourceQubo,older_k_sat_qubo_population]
+  simp only [olderKSatPopulationEnergy,olderCoveringSourceDiagnostic,List.getD_cons_zero,
+    List.getD_cons_succ,olderCoveringSourceB,Int.neg_neg,covering_sum_eval]
+  rw [Int.add_mul]
+  simp [Int.mul_comm]
+  omega
+
+theorem older_covering_source_chosen_zero_iff (n : Nat) (hn : 3 ≤ n)
+    (choose : Fin n → Nat) (hc : OlderCoveringSourceSelector n choose) (x : Assignment n) :
+    (olderCoveringSourceQubo n).eval
+      (joinAssignment x (olderCoveringSourceAssignment n choose (population n x))) = 0 ↔
+      disjunction n x = true := by
+  constructor
+  · intro zero
+    have h := covering_source_qubo_twice n hn x
+      (olderCoveringSourceAssignment n choose (population n x))
+    simp only [zero,Int.mul_zero] at h
+    have roots := (adjacentPenalty_zero_iff _ _).mp h.symm
+    apply (population_positive_iff n x).mp
+    have cap := covering_weighted_sum_le_total (olderCoveringSourceWeights n)
+      (olderCoveringSourceAssignment n choose (population n x))
+    rw [covering_source_sum n hn] at cap
+    omega
+  · intro hx
+    have pos := (population_positive_iff n x).mpr hx
+    have bound := population_bound n x
+    let i : Fin n := ⟨population n x-1, by omega⟩
+    have hi : i.val+1 = population n x := by dsimp [i]; omega
+    have hz := (hc i).2
+    rw [hi] at hz
+    have mask : olderCoveringSourceAssignment n choose (population n x) =
+        coveringSourceBits (olderCoveringSourceWeights n).length (choose i) := by
+      rw [← hi,older_covering_source_assignment_at]
+    rw [mask,covering_source_qubo_diagnostic,hz,Int.neg_zero]
+end CryptoQUBO

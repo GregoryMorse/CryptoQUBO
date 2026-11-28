@@ -1,0 +1,1171 @@
+@Article{a15020033,
+AUTHOR = {Pakhomchik, Aleksey I. and Voloshinov, Vladimir V. and Vinokur, Valerii M. and Lesovik, Gordey B.},
+TITLE = {Converting of Boolean Expression to Linear Equations, Inequalities and QUBO Penalties for Cryptanalysis},
+JOURNAL = {Algorithms},
+VOLUME = {15},
+YEAR = {2022},
+NUMBER = {2},
+ARTICLE-NUMBER = {33},
+URL = {https://www.mdpi.com/1999-4893/15/2/33},
+ISSN = {1999-4893},
+ABSTRACT = {There exists a wide range of constraint programming (CP) problems defined on Boolean functions depending on binary variables. One of the approaches to solving CP problems is using specific appropriate solvers, e.g., SAT solvers. An alternative is using the generic solvers for mixed-integer linear programming problems (MILP), but they require transforming expressions with Boolean functions to linear equations or inequalities. Here, we present two methods of such a transformation which applies to any Boolean function defined by explicit rules giving values of the Boolean function for all combinations of its Boolean variables. The first method represents the Boolean function as a linear equation in the original binary variables and, possibly, binary ancillaries, which become additional variables of the MILP problem being composed. The second method represents the Boolean function as a set of linear inequalities in the original binary variables and one additional continuous variable (representing the value of the function). The choice between the first or second method is a trade-off between the number of binary variables and number of linear constraints in the emerging MP problem. The advantage of the proposed approach is that both methods reduce important cryptanalysis problems, such as the preimaging of hash functions or breaking symmetric ciphers as the MILP problems, which are solved by the generic MILP solvers. Furthermore, the first method enables to reduce the binary linear equations to quadratic unconstrained binary optimization (QUBO), by the quantum annealer, e.g., D-Wave.},
+DOI = {10.3390/a15020033}
+}
+
+@InProceedings{10.1007/11545262_32,
+author="Canright, D.",
+editor="Rao, Josyula R.
+and Sunar, Berk",
+title="A Very Compact S-Box for AES",
+booktitle="Cryptographic Hardware and Embedded Systems -- CHES 2005",
+year="2005",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="441--455",
+abstract="A key step in the Advanced Encryption Standard (AES) algorithm is the ``S-box.'' Many implementations of AES have been proposed, for various goals, that effect the S-box in various ways. In particular, the most compact implementations to date of Satoh et al.[14] and Mentens et al.[6] perform the 8-bit Galois field inversion of the S-box using subfields of 4 bits and of 2 bits. Our work refines this approach to achieve a more compact S-box. We examined many choices of basis for each subfield, not only polynomial bases as in previous work, but also normal bases, giving 432 cases. The isomorphism bit matrices are fully optimized, improving on the ``greedy algorithm.'' Introducing some NOR gates gives further savings. The best case improves on [14] by 20{\%}. This decreased size could help for area-limited hardware implementations, e.g., smart cards, and to allow more copies of the S-box for parallelism and/or pipelining of AES.",
+isbn="978-3-540-31940-5"
+}
+
+@ARTICLE{9690063,
+  author={Burek, Elżbieta and Wroński, Michał and Mańk, Krzysztof and Misztal, Michał},
+  journal={IEEE Transactions on Emerging Topics in Computing}, 
+  title={Algebraic Attacks on Block Ciphers Using Quantum Annealing}, 
+  year={2022},
+  volume={10},
+  number={2},
+  pages={678-689},
+  doi={10.1109/TETC.2022.3143152}}
+
+@InProceedings{10.1007/978-3-642-30436-1_24,
+author="Boyar, Joan
+and Peralta, Ren{\'e}",
+editor="Gritzalis, Dimitris
+and Furnell, Steven
+and Theoharidou, Marianthi",
+title="A Small Depth-16 Circuit for the AES S-Box",
+booktitle="Information Security and Privacy Research",
+year="2012",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="287--298",
+abstract="New techniques for reducing the depth of circuits for cryptographic applications are described. These techniques also keep the number of gates quite small. The result, when applied to the AES S-Box, is a circuit with depth 16 and only 128 gates. For the inverse, it is also depth 16 and has only 127 gates. There is a shared middle part, common to both the S-Box and its inverse, consisting of 63 gates. The best previous comparable design for the AES S-Box has depth 22 and size 148 [12].",
+isbn="978-3-642-30436-1"
+}
+
+@article{Reyhani-Masoleh_Taha_Ashmawy_2018, title={Smashing the Implementation Records of AES S-box}, volume={2018}, url={https://tches.iacr.org/index.php/TCHES/article/view/884}, DOI={10.13154/tches.v2018.i2.298-336}, abstractNote={&amp;lt;p&amp;gt;Canright S-box has been known as the most compact S-box design since its introduction back in CHES’05. Boyar-Peralta proposed logic-minimization heuristics that could reduce the gate count of Canright S-box from 120 gates to 113 gates, however synthesis results did not reflect much improvement. In CHES’15, Ueno et al. proposed an S-box that has a slightly higher area, but significantly faster than the previous designs, hence it was the most efficient (measured by area×delay) S-box implementation to date. In this paper, we propose two new designs for the AES S-box. One design has a smaller implementation area than both Canright and the 113-gate S-boxes. Hence, our first design is the smallest AES S-box to date, breaking the 13 years implementation record of Canright. The second design is faster &amp;lt;em&amp;gt;and&amp;lt;/em&amp;gt; smaller than the Ueno S-box. Hence, our second design is both the fastest and the most efficient S-box design to date. While doing so, we also propose new logicminimization heuristics that outperform the previous algorithms of Boyar-Peralta. Finally, we conduct an exhaustive evaluation of each and every block in the S-box circuit, using both structural and behavioral HDL modeling, to reach the optimum synergy between theoretical algorithms and technology-supported optimization tools. We show that involving the technology-supported CAD tools in the analysis results in several counter-intuitive results.&amp;lt;/p&amp;gt;}, number={2}, journal={IACR Transactions on Cryptographic Hardware and Embedded Systems}, author={Reyhani-Masoleh, Arash and Taha, Mostafa and Ashmawy, Doaa}, year={2018}, month={May}, pages={298–336} }
+
+@inproceedings{10.1145/3520304.3533952,
+author = {N\"{u}\ss{}lein, Jonas and Gabor, Thomas and Linnhoff-Popien, Claudia and Feld, Sebastian},
+title = {Algorithmic QUBO Formulations for K-SAT and Hamiltonian Cycles},
+year = {2022},
+isbn = {9781450392686},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3520304.3533952},
+doi = {10.1145/3520304.3533952},
+abstract = {Quadratic Unconstrained Binary Optimization (QUBO) can be seen as a generic language for optimization problems. QUBOs attract particular attention since they can be solved with quantum hardware, like quantum annealers or quantum gate computers running QAOA. In this paper, we present two novel QUBO formulations for k-SAT and Hamiltonian Cycles that scale significantly better than existing approaches. For k-SAT we reduce the growth of the QUBO matrix from O(k) to O(log(k)). For Hamiltonian Cycles the matrix no longer grows quadratically in the number of nodes, as currently, but linearly in the number of edges and logarithmically in the number of nodes.We present these two formulations not as mathematical expressions, as most QUBO formulations are, but as meta-algorithms that facilitate the design of more complex QUBO formulations and allow easy reuse in larger and more complex QUBO formulations.},
+booktitle = {Proceedings of the Genetic and Evolutionary Computation Conference Companion},
+pages = {2240–2246},
+numpages = {7},
+keywords = {ising, QUBO, satisfiability, hamiltonian cycle, k-SAT},
+location = {Boston, Massachusetts},
+series = {GECCO '22}
+}
+
+@inproceedings{DBLP:conf/sat/SoosNC09,
+  author       = {Mate Soos and
+                  Karsten Nohl and
+                  Claude Castelluccia},
+  editor       = {Oliver Kullmann},
+  title        = {Extending {SAT} Solvers to Cryptographic Problems},
+  booktitle    = {Theory and Applications of Satisfiability Testing - {SAT} 2009, 12th
+                  International Conference, {SAT} 2009, Swansea, UK, June 30 - July
+                  3, 2009. Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  volume       = {5584},
+  pages        = {244--257},
+  publisher    = {Springer},
+  year         = {2009},
+  url          = {https://doi.org/10.1007/978-3-642-02777-2\_24},
+  doi          = {10.1007/978-3-642-02777-2\_24},
+  timestamp    = {Tue, 14 May 2019 10:00:41 +0200},
+  biburl       = {https://dblp.org/rec/conf/sat/SoosNC09.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@INPROCEEDINGS{8715061,
+  author={Choo, Davin and Soos, Mate and Chai, Kian Ming A. and Meel, Kuldeep S.},
+  booktitle={2019 Design, Automation \& Test in Europe Conference \& Exhibition (DATE)}, 
+  title={Bosphorus: Bridging ANF and CNF Solvers}, 
+  year={2019},
+  volume={},
+  number={},
+  pages={468-473},
+  keywords={Benchmark testing;Memory management;Data structures;Boolean algebra;Bridge circuits;Tools;Encoding},
+  doi={10.23919/DATE.2019.8715061}}
+
+
+@Article{electronics12163492,
+AUTHOR = {Zielinski, Sebastian and Nüßlein, Jonas and Stein, Jonas and Gabor, Thomas and Linnhoff-Popien, Claudia and Feld, Sebastian},
+TITLE = {Pattern QUBOs: Algorithmic Construction of 3SAT-to-QUBO Transformations},
+JOURNAL = {Electronics},
+VOLUME = {12},
+YEAR = {2023},
+NUMBER = {16},
+ARTICLE-NUMBER = {3492},
+URL = {https://www.mdpi.com/2079-9292/12/16/3492},
+ISSN = {2079-9292},
+ABSTRACT = {One way of solving 3sat instances on a quantum computer is to transform the 3sat instances into instances of Quadratic Unconstrained Binary Optimizations (QUBOs), which can be used as an input for the QAOA algorithm on quantum gate systems or as an input for quantum annealers. This mapping is performed by a 3sat-to-QUBO transformation. Recently, it has been shown that the choice of the 3sat-to-QUBO transformation can significantly impact the solution quality of quantum annealing. It has been shown that the solution quality can vary up to an order of magnitude difference in the number of correct solutions received, depending solely on the 3sat-to-QUBO transformation. An open question is: what causes these differences in the solution quality when solving 3sat-instances with different 3sat-to-QUBO transformations? To be able to conduct meaningful studies that assess the reasons for the differences in the performance, a larger number of different 3sat-to-QUBO transformations would be needed. However, currently, there are only a few known 3sat-to-QUBO transformations, and all of them were created manually by experts, who used time and clever reasoning to create these transformations. In this paper, we will solve this problem by proposing an algorithmic method that is able to create thousands of new and different 3sat-to-QUBO transformations, and thus enables researchers to systematically study the reasons for the significant difference in the performance of different 3sat-to-QUBO transformations. Our algorithmic method is an exhaustive search procedure that exploits properties of 4&times;4 dimensional pattern QUBOs, a concept which has been used implicitly in the creation of 3sat-to-QUBO transformations before, but was never described explicitly. We will thus also formally and explicitly introduce the concept of pattern QUBOs in this paper.},
+DOI = {10.3390/electronics12163492}
+}
+
+@ARTICLE{10.3389/fphy.2014.00005,  
+AUTHOR={Lucas, Andrew},   	 
+TITLE={Ising formulations of many NP problems},  
+JOURNAL={Frontiers in Physics},      
+VOLUME={2},           
+YEAR={2014},      
+URL={https://www.frontiersin.org/articles/10.3389/fphy.2014.00005},       
+DOI={10.3389/fphy.2014.00005},      
+ISSN={2296-424X},   
+ABSTRACT={We provide Ising formulations for many NP-complete and NP-hard problems, including all of Karp's 21 NP-complete problems. This collects and extends mappings to the Ising model from partitioning, covering, and satisfiability. In each case, the required number of spins is at most cubic in the size of the problem. This work may be useful in designing adiabatic quantum optimization algorithms.}
+}
+
+@misc{cryptoeprint:2020/530,
+      author = {Mathias Soeken},
+      title = {Determining the Multiplicative Complexity of Boolean Functions using SAT},
+      howpublished = {Cryptology ePrint Archive, Paper 2020/530},
+      year = {2020},
+      note = {\url{https://eprint.iacr.org/2020/530}},
+      url = {https://eprint.iacr.org/2020/530}
+}
+
+
+
+
+@book{applegate2011traveling,
+  title={The Traveling Salesman Problem: A Computational Study},
+  author={Applegate, D.L. and Bixby, R.E. and Chv{\'a}tal, V. and Cook, W.J.},
+  isbn={9781400841103},
+  lccn={2006931528},
+  series={Princeton Series in Applied Mathematics},
+  url={https://books.google.hu/books?id=zfIm94nNqPoC},
+  year={2011},
+  publisher={Princeton University Press}
+}
+
+
+@misc{chang2020integer,
+      title={Integer Programming from Quantum Annealing and Open Quantum Systems}, 
+      author={Chia Cheng Chang and Chih-Chieh Chen and Christopher Koerber and Travis S. Humble and Jim Ostrowski},
+      year={2020},
+      eprint={2009.11970},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+@article{BLUM1992117,
+title = {Training a 3-node neural network is NP-complete},
+journal = {Neural Networks},
+volume = {5},
+number = {1},
+pages = {117-127},
+year = {1992},
+issn = {0893-6080},
+doi = {https://doi.org/10.1016/S0893-6080(05)80010-3},
+url = {https://www.sciencedirect.com/science/article/pii/S0893608005800103},
+author = {Avrim L. Blum and Ronald L. Rivest},
+keywords = {Neural networks, Computational complexity, NP-completeness, Intractability, Learning, Training, Multilayer perceptron, Representation},
+abstract = {We consider a 2-layer, 3-node, n-input neural network whose nodes compute linear threshold functions of their inputs. We show that it is NP-complete to decide whether there exist weights and thresholds for this network so that it produces output consistent with a given set of training examples. We extend the result to other simple networks. We also present a network for which training is hard but where switching to a more powerful representation makes training easier. These results suggest that those looking for perfect training algorithms cannot escape inherent computational difficulties just by considering only simple or very regular networks. They also suggest the importance, given a training problem, of finding an appropriate network and input encoding for that problem. It is left as an open problem to extend our result to nodes with nonlinear functions such as sigmoids.}
+}
+
+
+@book{dasgupta2008hardness,
+  title={The Hardness of K-means Clustering},
+  author={Dasgupta, S.},
+  series={Technical report (University of California, San Diego. Department of Computer Science and Engineering)},
+  url={https://books.google.hu/books?id=riJuAQAACAAJ},
+  year={2008},
+  publisher={Department of Computer Science and Engineering, University of California, San Diego}
+}
+
+
+
+@article{FINNILA1994343,
+title = {Quantum annealing: A new method for minimizing multidimensional functions},
+journal = {Chemical Physics Letters},
+volume = {219},
+number = {5},
+pages = {343-348},
+year = {1994},
+issn = {0009-2614},
+doi = {https://doi.org/10.1016/0009-2614(94)00117-0},
+url = {https://www.sciencedirect.com/science/article/pii/0009261494001170},
+author = {A.B. Finnila and M.A. Gomez and C. Sebenik and C. Stenson and J.D. Doll},
+abstract = {Quantum annealing is a new method for finding extrema of multidimensional functions. Based on an extension of classical, simulated annealing, this approach appears robust with respect to avoiding local minima. Further, unlike some of its predecessors, it does not require an approximation to a wavefunction. We apply the technique to the problem of finding the lowest energy configurations of Lennard-Jones clusters of up to 19 particles (roughly 105 local minima). This early success suggests that this method may complement the widely implemented technique of simulated annealing.}
+}
+
+
+@inproceedings{McGeoch2014AdiabaticQC,
+  title={Adiabatic Quantum Computation and Quantum Annealing: Theory and Practice},
+  author={Catherine C. McGeoch},
+  booktitle={Adiabatic Quantum Computation and Quantum Annealing},
+  year={2014},
+  url={https://api.semanticscholar.org/CorpusID:13341621}
+}
+
+
+@misc{glover2019tutorial,
+      title={A Tutorial on Formulating and Using QUBO Models}, 
+      author={Fred Glover and Gary Kochenberger and Yu Du},
+      year={2019},
+      eprint={1811.11538},
+      archivePrefix={arXiv},
+      primaryClass={cs.DS}
+}
+
+
+@Article{Kochenberger2014,
+author={Kochenberger, Gary
+and Hao, Jin-Kao
+and Glover, Fred
+and Lewis, Mark
+and L{\"u}, Zhipeng
+and Wang, Haibo
+and Wang, Yang},
+title={The unconstrained binary quadratic programming problem: a survey},
+journal={Journal of Combinatorial Optimization},
+year={2014},
+month={Jul},
+day={01},
+volume={28},
+number={1},
+pages={58-81},
+abstract={In recent years the unconstrained binary quadratic program (UBQP) has grown in importance in the field of combinatorial optimization due to its application potential and its computational challenge. Research on UBQP has generated a wide range of solution techniques for this basic model that encompasses a rich collection of problem types. In this paper we survey the literature on this important model, providing an overview of the applications and solution methods.},
+issn={1573-2886},
+doi={10.1007/s10878-014-9734-0},
+url={https://doi.org/10.1007/s10878-014-9734-0}
+}
+
+﻿@Article{Glover2022,
+author={Glover, Fred
+and Kochenberger, Gary
+and Hennig, Rick
+and Du, Yu},
+title={Quantum bridge analytics I: a tutorial on formulating and using QUBO models},
+journal={Annals of Operations Research},
+year={2022},
+month={Jul},
+day={01},
+volume={314},
+number={1},
+pages={141-183},
+abstract={Quantum Bridge Analytics relates generally to methods and systems for hybrid classical-quantum computing, and more particularly is devoted to developing tools for bridging classical and quantum computing to gain the benefits of their alliance in the present and enable enhanced practical application of quantum computing in the future. This is the first of a two-part tutorial that surveys key elements of Quantum Bridge Analytics and its applications, with an emphasis on supplementing models with numerical illustrations. In Part 1 (the present paper) we focus on the Quadratic Unconstrained Binary Optimization model which is presently the most widely applied optimization model in the quantum computing area, and which unifies a rich variety of combinatorial optimization problems. This document extends an original version published in 4OR to include a section on advanced models related to quantum optimization and a section reporting comparative computational results on challenging combinatorial applications.},
+issn={1572-9338},
+doi={10.1007/s10479-022-04634-2},
+url={https://doi.org/10.1007/s10479-022-04634-2}
+}
+
+
+
+
+
+@article{Mooney2019MappingNP,
+  title={Mapping NP-Hard Problems to Restricted Adiabatic Quantum Architectures},
+  author={Gary J. Mooney and Sam U.Y. Tonetto and Charles D. Hill and Lloyd C. L. Hollenberg},
+  journal={arXiv: Quantum Physics},
+  year={2019},
+  url={https://api.semanticscholar.org/CorpusID:207863414}
+}
+
+
+@article{Choi2010AdiabaticQA,
+  title={Adiabatic Quantum Algorithms for the NP-Complete Maximum-Weight Independent Set, Exact Cover and 3SAT Problems},
+  author={Vicky Siu-Ngan Choi},
+  journal={ArXiv},
+  year={2010},
+  volume={abs/1004.2226},
+  url={https://api.semanticscholar.org/CorpusID:18906380}
+}
+
+
+
+@article{
+doi:10.1126/science.1057726,
+author = {Edward Farhi  and Jeffrey Goldstone  and Sam Gutmann  and Joshua Lapan  and Andrew Lundgren  and Daniel Preda },
+title = {A Quantum Adiabatic Evolution Algorithm Applied to Random Instances of an NP-Complete Problem},
+journal = {Science},
+volume = {292},
+number = {5516},
+pages = {472-475},
+year = {2001},
+doi = {10.1126/science.1057726},
+URL = {https://www.science.org/doi/abs/10.1126/science.1057726},
+eprint = {https://www.science.org/doi/pdf/10.1126/science.1057726},
+abstract = {A quantum system will stay near its instantaneous ground state if the Hamiltonian that governs its evolution varies slowly enough. This quantum adiabatic behavior is the basis of a new class of algorithms for quantum computing. We tested one such algorithm by applying it to randomly generated hard instances of an NP-complete problem. For the small examples that we could simulate, the quantum adiabatic algorithm worked well, providing evidence that quantum computers (if large ones can be built) may be able to outperform ordinary computers on hard sets of instances of NP-complete problems.}}
+
+
+@ARTICLE{Gras2016-st,
+  title    = "Quantum annealing for the number-partitioning problem using a
+              tunable spin glass of ions",
+  author   = "Gra{\ss}, Tobias and Ravent{\'o}s, David and Juli{\'a}-D{\'\i}az,
+              Bruno and Gogolin, Christian and Lewenstein, Maciej",
+  abstract = "Exploiting quantum properties to outperform classical ways of
+              information processing is an outstanding goal of modern physics.
+              A promising route is quantum simulation, which aims at
+              implementing relevant and computationally hard problems in
+              controllable quantum systems. Here we demonstrate that in a
+              trapped ion setup, with present day technology, it is possible to
+              realize a spin model of the Mattis-type that exhibits spin glass
+              phases. Our method produces the glassy behaviour without the need
+              for any disorder potential, just by controlling the detuning of
+              the spin-phonon coupling. Applying a transverse field, the system
+              can be used to benchmark quantum annealing strategies which aim
+              at reaching the ground state of the spin glass starting from the
+              paramagnetic phase. In the vicinity of a phonon resonance, the
+              problem maps onto number partitioning, and instances which are
+              difficult to address classically can be implemented.",
+  journal  = "Nat Commun",
+  volume   =  7,
+  pages    = "11524",
+  month    =  may,
+  year     =  2016,
+  address  = "England",
+  language = "en"
+}
+
+
+
+@inproceedings{10.1145/800157.805047,
+author = {Cook, Stephen A.},
+title = {The complexity of theorem-proving procedures},
+year = {1971},
+isbn = {9781450374644},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/800157.805047},
+doi = {10.1145/800157.805047},
+abstract = {It is shown that any recognition problem solved by a polynomial time-bounded nondeterministic Turing machine can be “reduced” to the problem of determining whether a given propositional formula is a tautology. Here “reduced” means, roughly speaking, that the first problem can be solved deterministically in polynomial time provided an oracle is available for solving the second. From this notion of reducible, polynomial degrees of difficulty are defined, and it is shown that the problem of determining tautologyhood has the same polynomial degree as the problem of determining whether the first of two given graphs is isomorphic to a subgraph of the second. Other examples are discussed. A method of measuring the complexity of proof procedures for the predicate calculus is introduced and discussed.},
+booktitle = {Proceedings of the Third Annual ACM Symposium on Theory of Computing},
+pages = {151–158},
+numpages = {8},
+location = {Shaker Heights, Ohio, USA},
+series = {STOC '71}
+}
+
+  
+
+@article{
+doi:10.1126/science.264.5163.1297,
+author = {Scott Kirkpatrick  and Bart Selman },
+title = {Critical Behavior in the Satisfiability of Random Boolean Expressions},
+journal = {Science},
+volume = {264},
+number = {5163},
+pages = {1297-1301},
+year = {1994},
+doi = {10.1126/science.264.5163.1297},
+URL = {https://www.science.org/doi/abs/10.1126/science.264.5163.1297},
+eprint = {https://www.science.org/doi/pdf/10.1126/science.264.5163.1297},
+abstract = {Determining the satisfiability of randomly generated Boolean expressions with k variables per clause is a popular test for the performance of search algorithms in artificial intelligence and computer science. It is known that for k = 2, formulas are almost always satisfiable when the ratio of clauses to variables is less than 1; for ratios larger than 1, the formulas are almost never satisfiable. Similar sharp threshold behavior is observed for higher values of k. Finite-size scaling, a method from statistical physics, can be used to characterize size-dependent effects near the threshold. A relationship can be drawn between thresholds and computational complexity.}}
+
+
+@misc{djidjev2018efficient,
+      title={Efficient Combinatorial Optimization Using Quantum Annealing}, 
+      author={Hristo N. Djidjev and Guillaume Chapuis and Georg Hahn and Guillaume Rizk},
+      year={2018},
+      eprint={1801.08653},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+@article{Bianco_Beck_2022, title={Solving Job-Shop Scheduling Problems with QUBO-Based Specialized Hardware}, volume={32}, url={https://ojs.aaai.org/index.php/ICAPS/article/view/19826}, DOI={10.1609/icaps.v32i1.19826}, abstractNote={The emergence of specialized hardware, such as quantum computers and Digital/CMOS annealers, and the slowing of performance growth of general-purpose hardware raises an important question for our community: how can the high-performance, specialized solvers be used for planning and scheduling problems? In this work, we focus on the job-shop scheduling problem (JSP) and Quadratic Unconstrained Binary Optimization (QUBO) models, the mathematical formulation shared by a number of novel hardware platforms. We study two direct QUBO models of JSP and propose a novel large neighborhood search (LNS) approach, that hybridizes a QUBO model with constraint programming (CP). Empirical results show that our LNS approach significantly outperforms classical CP-based LNS methods and a mixed integer programming model, while being competitive with CP for large problem instances. This work is the first approach that we are aware of that can solve non-trivial JSPs using QUBO hardware, albeit as part of a hybrid algorithm.}, number={1}, journal={Proceedings of the International Conference on Automated Planning and Scheduling}, author={Zhang, Jiachen and Lo Bianco, Giovanni and Beck, J. Christopher}, year={2022}, month={Jun.}, pages={404-412} }
+
+
+
+@misc{djidjev2023quantum,
+      title={Quantum annealing with inequality constraints: the set cover problem}, 
+      author={Hristo N. Djidjev},
+      year={2023},
+      eprint={2302.11185},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+
+@article{Kurin2019ImprovingSS,
+  title={Improving SAT Solver Heuristics with Graph Networks and Reinforcement Learning},
+  author={Vitaly Kurin and Saad Godil and Shimon Whiteson and Bryan Catanzaro},
+  journal={ArXiv},
+  year={2019},
+  volume={abs/1909.11830},
+  url={https://api.semanticscholar.org/CorpusID:202888711}
+}
+
+
+@INPROCEEDINGS{365700,
+  author={Shor, P.W.},
+  booktitle={Proceedings 35th Annual Symposium on Foundations of Computer Science}, 
+  title={Algorithms for quantum computation: discrete logarithms and factoring}, 
+  year={1994},
+  volume={},
+  number={},
+  pages={124-134},
+  keywords={Quantum computing;Quantum mechanics;Polynomials;Computational modeling;Physics computing;Computer simulation;Costs;Mechanical factors;Cryptography;Circuit simulation},
+  doi={10.1109/SFCS.1994.365700}}
+
+
+
+@inproceedings{10.1145/3583133.3596330,
+author = {Zielinski, Sebastian and N\"{u}\ss{}lein, Jonas and Stein, Jonas and Gabor, Thomas and Linnhoff-Popien, Claudia and Feld, Sebastian},
+title = {Influence of Different 3SAT-to-QUBO Transformations on the Solution Quality of Quantum Annealing: A Benchmark Study},
+year = {2023},
+isbn = {9798400701207},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3583133.3596330},
+doi = {10.1145/3583133.3596330},
+abstract = {To solve 3sat instances on quantum annealers they need to be transformed to an instance of Quadratic Unconstrained Binary Optimization (QUBO). When there are multiple transformations available, the question arises whether different transformations lead to differences in the obtained solution quality. Thus, in this paper we conduct an empirical benchmark study, in which we compare four structurally different QUBO transformations for the 3sat problem with regards to the solution quality on D-Wave's Advantage_system4.1. We show that the choice of QUBO transformation can significantly impact the number of correct solutions the quantum annealer returns. Furthermore, we show that the size of a QUBO instance (i.e., the dimension of the QUBO matrix) is not a sufficient predictor for solution quality, as larger QUBO instances may produce better results than smaller QUBO instances for the same problem. We also empirically show that the number of different quadratic values of a QUBO instance, combined with their range, can significantly impact the solution quality.},
+booktitle = {Proceedings of the Companion Conference on Genetic and Evolutionary Computation},
+pages = {2263–2271},
+numpages = {9},
+keywords = {quantum annealing, QUBO, Ising, satisfiability, 3sat},
+location = {Lisbon, Portugal},
+series = {GECCO '23 Companion}
+}
+
+
+@inproceedings{10.1145/3631908.3631929,
+author = {Morse, Gregory and Kozsik, Tam\'{a}s},
+title = {On Optimal QUBO Encoding of Boolean Logic, (Max-)3-SAT and (Max-)k-SAT with Integer Programming},
+year = {2024},
+isbn = {9798400709098},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3631908.3631929},
+doi = {10.1145/3631908.3631929},
+abstract = {We present an asymptotic improvement in the number of variables (n + m⌊log 2(k − 1)⌋) required for state-of-the-art formulation of (max-)k-SAT problems when encoded as a quadratic unconstrained binary optimization (QUBO) problem. We further show a variable reduction technique (max-)3-SAT formula which achieves the optimal number of substitution variables. We show optimality empirically by presenting an integer linear programming (ILP) construction for arbitrary Boolean formulas. We show how various goals can be encoded, and this model can be generalized to searching for arbitrary substitution variable functions. Lastly, we show the optimal high-order substitution reduction in cubic QUBO equations which has smaller coefficients than the typical construction used.},
+booktitle = {Proceedings of the 7th International Conference on Algorithms, Computing and Systems},
+pages = {145–153},
+numpages = {9},
+keywords = {ILP, Max-SAT, NP-complete, QUBO, SAT},
+location = {, Larissa, Greece, },
+series = {ICACS '23}
+}
+
+
+@Article{Chancellor2016,
+author={Chancellor, N.
+and Zohren, S.
+and Warburton, P. A.
+and Benjamin, S. C.
+and Roberts, S.},
+title={A Direct Mapping of Max k-SAT and High Order Parity Checks to a Chimera Graph},
+journal={Scientific Reports},
+year={2016},
+month={Nov},
+day={18},
+volume={6},
+number={1},
+pages={37107},
+abstract={We demonstrate a direct mapping of max k-SAT problems (and weighted max k-SAT) to a Chimera graph, which is the non-planar hardware graph of the devices built by D-Wave Systems Inc. We further show that this mapping can be used to map a similar class of maximum satisfiability problems where the clauses are replaced by parity checks over potentially large numbers of bits. The latter is of specific interest for applications in decoding for communication. We discuss an example in which the decoding of a turbo code, which has been demonstrated to perform near the Shannon limit, can be mapped to a Chimera graph. The weighted max k-SAT problem is the most general class of satisfiability problems, so our result effectively demonstrates how any satisfiability problem may be directly mapped to a Chimera graph. Our methods faithfully reproduce the low energy spectrum of the target problems, so therefore may also be used for maximum entropy inference.},
+issn={2045-2322},
+doi={10.1038/srep37107},
+url={https://doi.org/10.1038/srep37107}
+}
+
+
+
+@InProceedings{10.1007/978-3-031-36030-5_3,
+author="N{\"u}{\ss}lein, Jonas
+and Zielinski, Sebastian
+and Gabor, Thomas
+and Linnhoff-Popien, Claudia
+and Feld, Sebastian",
+editor="Miky{\v{s}}ka, Ji{\v{r}}{\'i}
+and de Mulatier, Cl{\'e}lia
+and Paszynski, Maciej
+and Krzhizhanovskaya, Valeria V.
+and Dongarra, Jack J.
+and Sloot, Peter M.A.",
+title="Solving (Max) 3-SAT via Quadratic Unconstrained Binary Optimization",
+booktitle="Computational Science -- ICCS 2023",
+year="2023",
+publisher="Springer Nature Switzerland",
+address="Cham",
+pages="34--47",
+abstract="We introduce a novel approach to translate arbitrary 3-sat instances to Quadratic Unconstrained Binary Optimization (qubo) as they are used by quantum annealing (QA) or the quantum approximate optimization algorithm (QAOA). Our approach requires fewer couplings and fewer physical qubits than the current state-of-the-art, which results in higher solution quality. We verified the practical applicability of the approach by testing it on a D-Wave quantum annealer.",
+isbn="978-3-031-36030-5"
+}
+
+
+@inproceedings{10.1145/3583133.3596394,
+author = {Codognet, Philippe},
+title = {Encoding the At-Most-One Constraint for QUBO and Quantum Annealing: Experiments with the N-Queens problem},
+year = {2023},
+isbn = {9798400701207},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3583133.3596394},
+doi = {10.1145/3583133.3596394},
+abstract = {We present experiments in solving constrained optimization and constraint satisfaction problems by means of Quantum Annealing in terms of QUBO (Quadratic Unconstrained Binary Optimization). We investigate different QUBO formulations for the encoding of integers into Booleans and for the encoding of the At-Most-One constraint, which is used in combinatorial problems requiring capacity constraints. We compare four different QUBO models and report experiments done on the D-Wave annealing computer and the "quantum-inspired" Fixstars Amplify Annealing Engine. For this, we consider a simple example taken from the domain of Constraint Satisfaction Problems (CSP), the N-queens problem, as its formulation involves multiple instances of the At-Most-One constraints.},
+booktitle = {Proceedings of the Companion Conference on Genetic and Evolutionary Computation},
+pages = {2195–2202},
+numpages = {8},
+location = {Lisbon, Portugal},
+series = {GECCO '23 Companion}
+}
+
+
+@article{BIAN2020104609,
+title = {Solving SAT (and MaxSAT) with a quantum annealer: Foundations, encodings, and preliminary results},
+journal = {Information and Computation},
+volume = {275},
+pages = {104609},
+year = {2020},
+issn = {0890-5401},
+doi = {https://doi.org/10.1016/j.ic.2020.104609},
+url = {https://www.sciencedirect.com/science/article/pii/S0890540120300973},
+author = {Zhengbing Bian and Fabian Chudak and William Macready and Aidan Roy and Roberto Sebastiani and Stefano Varotti},
+keywords = {Quantum annealing (QA), Quadratic unconstrained binary optimization (QUBO), Ising model, Satisfiability modulo theories, Optimization modulo theories, SAT, MaxSAT, Chimera graph},
+abstract = {Quantum annealers (QAs) are specialized quantum computers that minimize objective functions over discrete variables by physically exploiting quantum effects. Current QA platforms allow for the optimization of quadratic objectives defined over binary variables (qubits), also known as Ising problems. In the last decade, QA systems as implemented by D-Wave have scaled with Moore-like growth. Current architectures provide 2048 sparsely-connected qubits, and continued exponential growth is anticipated, together with increased connectivity. We explore the feasibility of such architectures for solving SAT and MaxSAT problems as QA systems scale. We develop techniques for effectively encoding SAT –and, with some limitations, MaxSAT– into Ising problems compatible with sparse QA architectures. We provide the theoretical foundations for this mapping, and present encoding techniques that combine offline Satisfiability and Optimization Modulo Theories with on-the-fly placement and routing. Preliminary empirical tests on a current generation 2048-qubit D-Wave system support the feasibility of the approach for certain SAT and MaxSAT problems.}
+}
+
+
+@article{Karimi2017PracticalIM,
+  title={Practical integer-to-binary mapping for quantum annealers},
+  author={Sahar Karimi and Pooya Ronagh},
+  journal={Quantum Information Processing},
+  year={2017},
+  volume={18},
+  url={https://api.semanticscholar.org/CorpusID:22888234}
+}
+
+
+@article{Verma2021VariableRF,
+  title={Variable Reduction For Quadratic Unconstrained Binary Optimization},
+  author={Amit Verma and Mark W. Lewis},
+  journal={ArXiv},
+  year={2021},
+  volume={abs/2105.07032},
+  url={https://api.semanticscholar.org/CorpusID:234741995}
+}
+
+
+@article{Kucera2017ALB,
+  title={A Lower Bound on CNF Encodings of the At-Most-One Constraint},
+  author={P. Kucera and Petr Savick{\'y} and Vojtech Vorel},
+  journal={Theor. Comput. Sci.},
+  year={2017},
+  volume={762},
+  pages={51-73},
+  url={https://api.semanticscholar.org/CorpusID:5910836}
+}
+
+
+@misc{wolf2023automatic,
+      title={Automatic Conversion of MiniZinc Programs to QUBO}, 
+      author={Armin Wolf and Cristian Grozea},
+      year={2023},
+      eprint={2307.10032},
+      archivePrefix={arXiv},
+      primaryClass={cs.MS}
+}
+
+
+@article{GLOVER1986533,
+title = {Future paths for integer programming and links to artificial intelligence},
+journal = {Computers \& Operations Research},
+volume = {13},
+number = {5},
+pages = {533-549},
+year = {1986},
+note = {Applications of Integer Programming},
+issn = {0305-0548},
+doi = {https://doi.org/10.1016/0305-0548(86)90048-1},
+url = {https://www.sciencedirect.com/science/article/pii/0305054886900481},
+author = {Fred Glover},
+abstract = {Integer programming has benefited from many innovations in models and methods. Some of the promising directions for elaborating these innovations in the future may be viewed from a framework that links the perspectives of artificial intelligence and operations research. To demonstrate this, four key areas are examined: 1.(1) controlled randomization,2.(2) learning strategies,3.(3) induced decomposition and4.(4) tabu search. Each of these is shown to have characteristics that appear usefully relevant to developments on the horizon.}
+}
+
+
+@book{tabusearch_glover,
+  author       = {Fred Glover and Manuel Laguna},
+  title        = {\erratareplace{Extending {SAT} Solvers to Cryptographic Problems}{Tabu Search}},
+  publisher    = {Springer New York, NY},
+  year         = {1997},
+  url          = {https://doi.org/10.1007/978-1-4615-6089-0},
+  doi          = {doi.org/10.1007/978-1-4615-6089-0},
+  biburl       = {https://doi.org/10.1007/978-1-4615-6089-0},
+}
+
+
+@inbook{doi:10.1142/9789812778215_0008,
+year = {\erratareplace{????}{2002}},
+author = { Fred   Glover  and  Gary   Kochenberger  and  Bahram   Alidaee  and  Mohammad   Amini },
+title = {Solving Quadratic Knapsack Problems by Reformulation and Tabu Search: Single Constraint Case},
+booktitle = {Combinatorial and Global Optimization},
+chapter = {},
+pages = {111-121},
+doi = {10.1142/9789812778215_0008},
+URL = {https://www.worldscientific.com/doi/abs/10.1142/9789812778215_0008},
+eprint = {https://www.worldscientific.com/doi/pdf/10.1142/9789812778215_0008},
+    abstract = { Abstract Several recent papers have presented new approaches to special cases of the quadratic knapsack (QK) problem. Despite the advances reported, these problems remain, in general, very challenging to solve. Models containing more than 100 variables tax current methods to their limits. Moreover, current methods can only handle special instances of quadratic objective functions, leaving a large range of important problems unconsidered. In this paper, we show that it is possible to handle quadratic knapsack problems of dramatically greater size than those within the capacity of previous methods, and in addition to handle entirely general quadratic objectives. This outcome results by the device of reformulating the QK problem as an unconstrained binary quadratic problem, and applying a recently developed metaheuristic to this latter version. We report computational experience that discloses the viability of our approach. }
+}
+
+
+@article{VERMA2022100594,
+title = {Penalty and partitioning techniques to improve performance of QUBO solvers},
+journal = {Discrete Optimization},
+volume = {44},
+pages = {100594},
+year = {2022},
+note = {Quadratic Combinatorial Optimization Problems},
+issn = {1572-5286},
+doi = {https://doi.org/10.1016/j.disopt.2020.100594},
+url = {https://www.sciencedirect.com/science/article/pii/S1572528620300281},
+author = {Amit Verma and Mark Lewis},
+keywords = {Quadratic Unconstrained Binary Optimization, Nonlinear optimization, Pseudo-Boolean optimization, Equality constraint, Inequality constraint},
+abstract = {Quadratic Unconstrained Binary Optimization (QUBO) modeling has become a unifying framework for solving a wide variety of both unconstrained as well as constrained optimization problems. More recently, QUBO (or equivalent −1/+1 Ising Spin) models are a requirement for quantum annealing computers. Noisy Intermediate-Scale Quantum (NISQ) computing refers to classical computing preparing or compiling problem instances for compatibility with quantum hardware architectures. The process of converting a constrained problem to a QUBO compatible quantum annealing problem is an important part of the quantum compiler architecture and specifically when converting constrained models to unconstrained the choice of penalty magnitude is not trivial because using a large penalty to enforce constraints can overwhelm the solution landscape, while having too small a penalty allows infeasible optimal solutions. In this paper we present NISQ approaches to bound the magnitude of the penalty scalar M and demonstrate efficacy on a benchmark set of problems having a single equality constraint and present a QUBO partitioning approach validated by experimentation.}
+}
+
+
+@misc{verma2021variable,
+      title={Variable Reduction For Quadratic Unconstrained Binary Optimization}, 
+      author={Amit Verma and Mark Lewis},
+      year={2021},
+      eprint={2105.07032},
+      archivePrefix={arXiv},
+      primaryClass={math.OC}
+}
+
+
+
+@InProceedings{10.1007/11814948_13,
+author="Mironov, Ilya
+and Zhang, Lintao",
+editor="Biere, Armin
+and Gomes, Carla P.",
+title="Applications of SAT Solvers to Cryptanalysis of Hash Functions",
+booktitle="Theory and Applications of Satisfiability Testing - SAT 2006",
+year="2006",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="102--115",
+abstract="Several standard cryptographic hash functions were broken in 2005. Some essential building blocks of these attacks lend themselves well to automation by encoding them as CNF formulas, which are within reach of modern SAT solvers. In this paper we demonstrate effectiveness of this approach. In particular, we are able to generate full collisions for MD4 and MD5 given only the differential path and applying a (minimally modified) off-the-shelf SAT solver. To the best of our knowledge, this is the first example of a SAT-solver-aided cryptanalysis of a non-trivial cryptographic primitive. We expect SAT solvers to find new applications as a validation and testing tool of practicing cryptanalysts.",
+isbn="978-3-540-37207-3"
+}
+
+
+@Article{Massacci2000,
+author={Massacci, Fabio
+and Marraro, Laura},
+title={Logical Cryptanalysis as a SAT Problem},
+journal={Journal of Automated Reasoning},
+year={2000},
+month={Feb},
+day={01},
+volume={24},
+number={1},
+pages={165-203},
+abstract={Cryptographic algorithms play a key role in computer security and the formal analysis of their robustness is of utmost importance. Yet, logic and automated reasoning tools are seldom used in the analysis of a cipher, and thus one cannot often get the desired formal assurance that the cipher is free from unwanted properties that may weaken its strength.},
+issn={1573-0670},
+doi={10.1023/A:1006326723002},
+url={https://doi.org/10.1023/A:1006326723002}
+}
+
+
+@Article{Lafitte2014,
+author={Lafitte, Fr{\'e}d{\'e}ric
+and Nakahara Jr, Jorge
+and Van Heule, Dirk},
+title={Applications of SAT Solvers in Cryptanalysis: Finding Weak Keys and Preimages},
+journal={Journal on Satisfiability, Boolean Modeling and Computation},
+year={2014},
+publisher={IOS Press},
+volume={9},
+pages={1-25},
+keywords={SAT solvers; weak keys; preimage attacks; automated cryptanalysis; algebraic cryptanalysis},
+abstract={This paper investigates the power of SAT solvers in cryptanalysis. The contributions are two-fold and are relevant to both theory and practice. First, we introduce an efficient, generic and automated method for generating SAT instances encoding a wide range of cryptographic computations. This method can be used to automate the first step of algebraic attacks, i.e. the generation of a system of algebraic equations. Second, we illustrate the limits of SAT solvers when attacking cryptographic algorithms, with the aim of finding weak keys in block ciphers and preimages in hash functions. SAT solvers allowed us to find, or prove the absence of, weak-key classes under both differential and linear attacks of full-round block ciphers based on the International Data Encryption Algorithm (IDEA), namely, WIDEA-n for n ∈ {\{} 4 , 8 {\}} , and MESH-64(8). In summary: (i) we have found several classes of weak keys for WIDEA-n and (ii) proved that a particular class of weak keys does not exist in MESH-64(8). SAT solvers provided answers to two complementary open problems (presented in Fast Software Encryption 2009): the existence and non-existence of such weak keys. Although these problems were supposed to be difficult to answer, SAT solvers provided an efficient solution. We also report on experimental results about the performance of a modern SAT solver as the encoded cryptanalytic tasks become increasingly hard. The tasks correspond to preimage attacks on reduced MD4 algorithm.},
+note={1},
+issn={1574-0617},
+doi={10.3233/SAT190099},
+url={https://doi.org/10.3233/SAT190099}
+}
+
+
+@article{iet-ifs.2017.0176,
+author = {Lafitte, Frédéric},
+title = {CryptoSAT: a tool for SAT-based cryptanalysis},
+journal = {IET Information Security},
+volume = {12},
+number = {6},
+pages = {463-474},
+keywords = {software tools, cryptography, public domain software, computability, CryptoSAT, symmetric key primitives, public scrutiny, competitions, advanced encryption standard, secure hash algorithm-3, CAESAR, automated tools, SAT solvers, automated analysis, free open-source tool, public domain, SAT-based cryptanalysis, SAT-based analysis},
+doi = {https://doi.org/10.1049/iet-ifs.2017.0176},
+url = {https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/iet-ifs.2017.0176},
+eprint = {https://ietresearch.onlinelibrary.wiley.com/doi/pdf/10.1049/iet-ifs.2017.0176},
+abstract = {The security of symmetric key primitives comes from their exposure to public scrutiny in the context of competitions such as Advanced Encryption Standard, Secure Hash Algorithm 3, or currently CAESAR. However, due to the increasing number of primitives subjected to these competitions, the quality of the scrutiny relies on the availability of automated tools. Although SAT solvers have already proved useful for the automated analysis of these primitives, there is a lack of practical software tools for this purpose. This study describes a framework that aims to make SAT-based analyses accessible to cryptographers. The framework is implemented in a free open-source tool called CryptoSAT which is available in the public domain.},
+year = {2018}
+}
+
+
+
+@misc{venturelli2016quantum,
+      title={Quantum Annealing Implementation of Job-Shop Scheduling}, 
+      author={Davide Venturelli and Dominic J. J. Marchand and Galo Rojo},
+      year={2016},
+      eprint={1506.08479},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+@inproceedings{10.1145/2830556.2830563,
+author = {Rosenberg, Gili and Haghnegahdar, Poya and Goddard, Phil and Carr, Peter and Wu, Kesheng and de Prado, Marcos L\'{o}pez},
+title = {Solving the optimal trading trajectory problem using a quantum annealer},
+year = {2015},
+isbn = {9781450340151},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/2830556.2830563},
+doi = {10.1145/2830556.2830563},
+abstract = {We solve a multi-period portfolio optimization problem using D-Wave Systems' quantum annealer. We derive a formulation of the problem, discuss several possible integer encoding schemes, and present numerical examples that show high success rates. The formulation incorporates transaction costs (including permanent and temporary market impact), and, significantly, the solution does not require the inversion of a covariance matrix. The discrete multi-period portfolio optimization problem we solve is significantly harder than the continuous variable problem. We present insight into how results may be improved using suitable software enhancements, and why current quantum annealing technology limits the size of problem that can be successfully solved today. The formulation presented is specifically designed to be scalable, with the expectation that as quantum annealing technology improves, larger problems will be solvable using the same techniques.},
+booktitle = {Proceedings of the 8th Workshop on High Performance Computational Finance},
+articleno = {7},
+numpages = {7},
+keywords = {quantum annealing, portfolio optimization, optimal trading trajectory},
+location = {Austin, Texas},
+series = {WHPCF '15}
+}
+
+  
+
+
+@Article{Dridi2017,
+author={Dridi, Raouf
+and Alghassi, Hedayat},
+title={Prime factorization using quantum annealing and computational algebraic geometry},
+journal={Scientific Reports},
+year={2017},
+month={Feb},
+day={21},
+volume={7},
+number={1},
+pages={43048},
+abstract={We investigate prime factorization from two perspectives: quantum annealing and computational algebraic geometry, specifically Gr{\"o}bner bases. We present a novel autonomous algorithm which combines the two approaches and leads to the factorization of all bi-primes up to just over 200000, the largest number factored to date using a quantum processor. We also explain how Gr{\"o}bner bases can be used to reduce the degree of Hamiltonians.},
+issn={2045-2322},
+doi={10.1038/srep43048},
+url={https://doi.org/10.1038/srep43048}
+}
+
+﻿@Article{Perdomo-Ortiz2015,
+author={Perdomo-Ortiz, A.
+and Fluegemann, J.
+and Narasimhan, S.
+and Biswas, R.
+and Smelyanskiy, V. N.},
+title={A quantum annealing approach for fault detection and diagnosis of graph-based systems},
+journal={The European Physical Journal Special Topics},
+year={2015},
+month={Feb},
+day={01},
+volume={224},
+number={1},
+pages={131-148},
+abstract={Diagnosing the minimal set of faults capable of explaining a set of given observations, e.g., from sensor readouts, is a hard combinatorial optimization problem usually tackled with artificial intelligence techniques. We present the mapping of this combinatorial problem to quadratic unconstrained binary optimization (QUBO), and the experimental results of instances embedded onto a quantum annealing device with 509 quantum bits. Besides being the first time a quantum approach has been proposed for problems in the advanced diagnostics community, to the best of our knowledge this work is also the first research utilizing the route Problem {\textrightarrow} QUBO {\textrightarrow} Direct embedding into quantum hardware, where we are able to implement and tackle problem instances with sizes that go beyond previously reported toy-model proof-of-principle quantum annealing implementations; this is a significant leap in the solution of problems via direct-embedding adiabatic quantum optimization. We discuss some of the programmability challenges in the current generation of the quantum device as well as a few possible ways to extend this work to more complex arbitrary network graphs.},
+issn={1951-6401},
+doi={10.1140/epjst/e2015-02347-y},
+url={https://doi.org/10.1140/epjst/e2015-02347-y}
+}
+
+@misc{jiang2018quantum,
+      title={Quantum Annealing for Prime Factorization}, 
+      author={Shuxian Jiang and Keith A. Britt and Alexander J. McCaskey and Travis S. Humble and Sabre Kais},
+      year={2018},
+      eprint={1804.02733},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+@article{10.1145/2699915,
+author = {Sebastiani, Roberto and Tomasi, Silvia},
+title = {Optimization Modulo Theories with Linear Rational Costs},
+year = {2015},
+issue_date = {March 2015},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {16},
+number = {2},
+issn = {1529-3785},
+url = {https://doi.org/10.1145/2699915},
+doi = {10.1145/2699915},
+abstract = {In the contexts of automated reasoning (AR) and formal verification (FV), important decision problems are effectively encoded into Satisfiability Modulo Theories (SMT). In the last decade, efficient SMT solvers have been developed for several theories of practical interest (e.g., linear arithmetic, arrays, and bit vectors). Surprisingly, little work has been done to extend SMT to deal with optimization problems; in particular, we are not aware of any previous work on SMT solvers able to produce solutions that minimize cost functions over arithmetical variables. This is unfortunate, since some problems of interest require this functionality.In the work described in this article we start filling this gap. We present and discuss two general procedures for leveraging SMT to handle the minimization of linear rational cost functions, combining SMT with standard minimization techniques. We have implemented the procedures within the MathSAT SMT solver. Due to the absence of competitors in the AR, FV, and SMT domains, we have experimentally evaluated our implementation against state-of-the-art tools for the domain of Linear Generalized Disjunctive Programming (LGDP), which is closest in spirit to our domain, on sets of problems that have been previously proposed as benchmarks for the latter tools. The results show that our tool is very competitive with, and often outperforms, these tools on these problems, clearly demonstrating the potential of the approach.},
+journal = {ACM Trans. Comput. Logic},
+month = {feb},
+articleno = {12},
+numpages = {43},
+keywords = {optimization, automated reasoning, Satisfiability modulo theories}
+}
+
+
+@InProceedings{10.1007/978-3-642-12002-2_8,
+author="Cimatti, Alessandro
+and Franz{\'e}n, Anders
+and Griggio, Alberto
+and Sebastiani, Roberto
+and Stenico, Cristian",
+editor="Esparza, Javier
+and Majumdar, Rupak",
+title="Satisfiability Modulo the Theory of Costs: Foundations and Applications",
+booktitle="Tools and Algorithms for the Construction and Analysis of Systems",
+year="2010",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="99--113",
+abstract="We extend the setting of Satisfiability Modulo Theories (SMT) by introducing a theory of costs {\$}{\{}{\backslash}mathcal{\{}C{\}}{\}}{\$}, where it is possible to model and reason about resource consumption and multiple cost functions, e.g., battery, time, and space. We define a decision procedure that has all the features required for the integration withint the lazy SMT schema: incrementality, backtrackability, construction of conflict sets, and deduction. This naturally results in an SMT solver for the disjoint union of {\$}{\{}{\backslash}mathcal{\{}C{\}}{\}}{\$}and any other theory {\$}{\{}{\backslash}mathcal{\{}T{\}}{\}}{\$}.",
+isbn="978-3-642-12002-2"
+}
+
+
+
+@misc{otpuschennikov2016encoding,
+      title={Encoding Cryptographic Functions to SAT Using Transalg System}, 
+      author={Ilya Otpuschennikov and Alexander Semenov and Irina Gribanova and Oleg Zaikin and Stepan Kochemazov},
+      year={2016},
+      eprint={1607.00888},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI}
+}
+
+@article{Cook1971TheCO,
+  title={The complexity of theorem-proving procedures},
+  author={Stephen A. Cook},
+  journal={Proceedings of the third annual ACM symposium on Theory of computing},
+  year={1971},
+  url={https://api.semanticscholar.org/CorpusID:7573663}
+}
+
+
+@misc{cryptoeprint:2014/239,
+      author = {Florian Legendre and Gilles Dequen and Michaël Krajecki},
+      title = {Logical Reasoning to Detect Weaknesses About SHA-1 and MD4/5},
+      howpublished = {Cryptology ePrint Archive, Paper 2014/239},
+      year = {2014},
+      note = {\url{https://eprint.iacr.org/2014/239}},
+      url = {https://eprint.iacr.org/2014/239}
+}
+
+
+@InProceedings{10.1007/978-3-540-72788-0_36,
+author="De, Debapratim
+and Kumarasubramanian, Abishek
+and Venkatesan, Ramarathnam",
+editor="Marques-Silva, Jo{\~a}o
+and Sakallah, Karem A.",
+title="Inversion Attacks on Secure Hash Functions Using sat Solvers",
+booktitle="Theory and Applications of Satisfiability Testing -- SAT 2007",
+year="2007",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="377--382",
+abstract="Inverting a function f at a given point y in its range involves finding any x in the domain such that f(x){\thinspace}={\thinspace}y. This is a general problem. We wish to find a heuristic for inverting those functions which satisfy certain statistical properties similar to those of random functions. As an example, we choose popular secure hash functions which are expected to be hard to invert and any successful strategy to do so will be quite useful. This provides an excellent challenge for sat solvers. We first find the limits of inverting via direct encoding of these functions as SAT: for md4 this is one round and twelve steps and for md5 it is one round and ten steps. Then, we show that by adding customized constraints obtained by modifying an earlier attack by Dobbertin, we can invert md4 up to 2 rounds and 7 steps in <{\thinspace}8 hours.",
+isbn="978-3-540-72788-0"
+}
+
+
+@misc{mandal2020compressed,
+      title={Compressed Quadratization of Higher Order Binary Optimization Problems}, 
+      author={Avradip Mandal and Arnab Roy and Sarvagya Upadhyay and Hayato Ushijima-Mwesigwa},
+      year={2020},
+      eprint={2001.00658},
+      archivePrefix={arXiv},
+      primaryClass={quant-ph}
+}
+
+
+﻿@Article{Domino2022,
+author={Domino, Krzysztof
+and Kundu, Akash
+and Salehi, {\"O}zlem
+and Krawiec, Krzysztof},
+title={Quadratic and higher-order unconstrained binary optimization of railway rescheduling for quantum computing},
+journal={Quantum Information Processing},
+year={2022},
+month={Sep},
+day={29},
+volume={21},
+number={9},
+pages={337},
+abstract={As consequences of disruptions in railway traffic affect passenger experience and satisfaction, appropriate rerouting and/or rescheduling is necessary. These problems are known to be NP-hard, given the numerous restrictions of traffic nature. With the recent advances in quantum technologies, quantum annealing has become an alternative method to solve such optimization problems. To use quantum annealing, the problem needs to be encoded in quadratic unconstrained binary optimization (QUBO) or higher-order binary optimization (HOBO) formulation that can be recast as a QUBO. This paper introduces QUBO and HOBO representations for rescheduling problems of railway traffic management; the latter is a new approach up to our knowledge. This new approach takes into account not only the single-track lines but also the double- and multi-track lines, as well as stations composed of tracks and switches. We consider the conditions of minimal headway between trains, minimal stay on stations, track occupation, and rolling stock circulation. Furthermore, a hybrid quantum-classical procedure is presented that includes rerouting. We demonstrate the proof of concept implementation on the D-Wave Quantum Processing Unit and D-Wave hybrid solver.},
+issn={1573-1332},
+doi={10.1007/s11128-022-03670-y},
+url={https://doi.org/10.1007/s11128-022-03670-y}
+}
+
+
+
+﻿@Article{Peng2019,
+author={Peng, WangChun
+and Wang, BaoNan
+and Hu, Feng
+and Wang, YunJiang
+and Fang, XianJin
+and Chen, XingYuan
+and Wang, Chao},
+title={Factoring larger integers with fewer qubits via quantum annealing with optimized parameters},
+journal={Science China Physics, Mechanics {\&} Astronomy},
+year={2019},
+month={Jan},
+day={21},
+volume={62},
+number={6},
+pages={60311},
+abstract={RSA cryptography is based on the difficulty of factoring large integers, which is an NP-hard (and hence intractable) problem for a classical computer. However, Shor's algorithm shows that its complexity is polynomial for a quantum computer, although technical difficulties mean that practical quantum computers that can tackle integer factorizations of meaningful size are still a long way away. Recently, Jiang et al. proposed a transformation that maps the integer factorization problem onto the quadratic unconstrained binary optimization (QUBO) model. They tested their algorithm on a D-Wave 2000Q quantum annealing machine, raising the record for a quantum factorized integer to 376289 with only 94 qubits. In this study, we optimize the problem Hamiltonian to reduce the number of qubits involved in the final Hamiltonian while maintaining the QUBO coefficients in a reasonable range, enabling the improved algorithm to factorize larger integers with fewer qubits. Tests of our improved algorithm using D-Wave's hybrid quantum/classical simulator qbsolv confirmed that performance was improved, and we were able to factorize 1005973, a new record for quantum factorized integers, with only 89 qubits. In addition, our improved algorithm can tolerate more errors than the original one. Factoring 1005973 using Shor's algorithm would require about 41 universal qubits, which current universal quantum computers cannot reach with acceptable accuracy. In theory, the latest IBM Q System OneTM (Jan. 2019) can only factor up to 10-bit integers, while the D-Wave have a thousand-fold advantage on the factoring scale. This shows that quantum annealing machines, such as those by D-Wave, may be close to cracking practical RSA codes, while universal quantum-circuit-based computers may be many years away from attacking RSA.},
+issn={1869-1927},
+doi={10.1007/s11433-018-9307-1},
+url={https://doi.org/10.1007/s11433-018-9307-1}
+}
+
+
+
+@Article{Rosenberg,
+      title={Reduction of Bivalent Maximization to the Quadratic Case}, 
+      author={I. G. Rosenberg},
+      year={\erratareplace{2020}{1975}},
+      journal={Cahiers du
+Centre d’Etudes de Recherche Operationnelle},
+      volume={17},
+     pages={71-74}
+}
+
+
+
+@misc{soeken2020determining,
+      title={Determining the Multiplicative Complexity of Boolean Functions using SAT}, 
+      author={Mathias Soeken},
+      year={2020},
+      eprint={2005.01778},
+      archivePrefix={arXiv},
+      primaryClass={cs.DS}
+}
+
+
+
+
+@inproceedings{Tseitin1983OnTC,
+  title={On the Complexity of Derivation in Propositional Calculus},
+  author={G. S. Tseitin},
+  year={1983},
+  url={https://api.semanticscholar.org/CorpusID:123007433}
+}
+
+
+
+
+
+@book{daemen02,
+  added-at = {2008-12-09T15:51:39.000+0100},
+  asin = {3540425802},
+  author = {Daemen, Joan and Rijmen, Vincent},
+  biburl = {https://www.bibsonomy.org/bibtex/2716b7b3def9fb67898e7c80a4f3bf834/igorp},
+  description = {Amazon.com: The Design of Rijndael: AES - The Advanced Encryption Standard (Information Security and Cryptography): Joan Daemen, Vincent Rijmen: Books},
+  dewey = {005.8},
+  ean = {9783540425809},
+  edition = 1,
+  interhash = {34c298af9a9b61c11d64e726e6d6777f},
+  intrahash = {716b7b3def9fb67898e7c80a4f3bf834},
+  isbn = {3540425802},
+  keywords = {aes cryptography rijndael},
+  publisher = {Springer},
+  timestamp = {2008-12-09T15:51:39.000+0100},
+  title = {The Design of Rijndael: AES - The Advanced Encryption Standard (Information Security and Cryptography)},
+  year = 2002
+}
+
+
+
+@InProceedings{10.1007/10721064_26,
+author="Daemen, Joan
+and Rijmen, Vincent",
+editor="Quisquater, Jean-Jacques
+and Schneier, Bruce",
+title="The Block Cipher Rijndael",
+booktitle="Smart Card Research and Applications",
+year="2000",
+publisher="Springer Berlin Heidelberg",
+address="Berlin, Heidelberg",
+pages="277--284",
+abstract="In this paper we present the block cipher Rijndael, which is one of the fifteen candidate algorithms for the Advanced Encryption Standard (AES). We show that the cipher can be implemented very efficiently on Smart Cards.",
+isbn="978-3-540-44534-0"
+}
+
+
+@article{Burek_Mank_Wronski_2023, title={Searching for an Efficient System of Equations Defining the AES Sbox for the QUBO Problem}, volume={4}, url={https://jtit.pl/jtit/article/view/1340}, DOI={10.26636/jtit.2023.4.1340}, abstractNote={&amp;lt;p&amp;gt;The time complexity of solving the QUBO problem depends mainly on the number of logical variables in the problem. This paper focuses mainly on finding a system of equations that uniquely defines the Sbox of the AES cipher and simultaneously allows us to obtain the smallest known optimization problem in the QUBO form for the algebraic attack on the AES cipher. A novel method of searching for an efficient system of equations using linear-feedback shift registers has been presented in order to perform that task efficiently. Transformation of the AES cipher to the QUBO problem, using the identified efficient system, is presented in this paper as well. This method allows us to reduce the target QUBO problem for AES-128 by almost 500 logical variables, compared to our previous results, and allows us to perform the algebraic attack using quantum annealing four times faster.&amp;lt;/p&amp;gt;}, number={4}, journal={Journal of Telecommunications and Information Technology}, author={Burek, Elżbieta and Mańk, Krzysztof and Wroński, Michał}, year={2023}, month={Oct.}, pages={30–37} }
+
+
+@misc{cryptoeprint:2006/104,
+      author = {Marc Stevens},
+      title = {Fast Collision Attack on {MD5}},
+      howpublished = {Cryptology ePrint Archive, Paper 2006/104},
+      year = {2006},
+      note = {\url{https://eprint.iacr.org/2006/104}},
+      url = {https://eprint.iacr.org/2006/104}
+}
+
+
+@misc{md5attack,
+      author = {Jie Liang, Xue-Jia Lai},
+      title = {Improved Collision Attack on Hash Function MD5[J]},
+      publisher = "Journal of Computer Science and Technology",
+      year = {2007},
+      pages="79--87",
+      volume={22},
+}
+
+
+@InProceedings{10.1007/978-3-319-63688-7_19,
+author="Stevens, Marc
+and Bursztein, Elie
+and Karpman, Pierre
+and Albertini, Ange
+and Markov, Yarik",
+editor="Katz, Jonathan
+and Shacham, Hovav",
+title="The First Collision for Full SHA-1",
+booktitle="Advances in Cryptology -- CRYPTO 2017",
+year="2017",
+publisher="Springer International Publishing",
+address="Cham",
+pages="570--596",
+abstract="SHA-1 is a widely used 1995 NIST cryptographic hash function standard that was officially deprecated by NIST in 2011 due to fundamental security weaknesses demonstrated in various analyses and theoretical attacks.",
+isbn="978-3-319-63688-7"
+}
+
+
+@misc{rfc1321,
+    series =    {Request for Comments},
+    number =    1321,
+    howpublished =  {RFC 1321},
+    publisher = {RFC Editor},
+    doi =       {10.17487/RFC1321},
+    url =       {https://www.rfc-editor.org/info/rfc1321},
+    author =    {Ronald L. Rivest},
+    title =     {{The MD5 Message-Digest Algorithm}},
+    pagetotal = 21,
+    year =      1992,
+    month =     apr,
+    day =       1,
+    abstract =  {This document describes the MD5 message-digest algorithm. The algorithm takes as input a message of arbitrary length and produces as output a 128-bit "fingerprint" or "message digest" of the input. This memo provides information for the Internet community. It does not specify an Internet standard.},
+}
+
+@Inbook{Handschuh2005,
+author="Handschuh, Helena",
+editor="van Tilborg, Henk C. A.",
+title="SHA Family (Secure Hash Algorithm)",
+bookTitle="Encyclopedia of Cryptography and Security",
+year="2005",
+publisher="Springer US",
+address="Boston, MA",
+pages="565--567",
+isbn="978-0-387-23483-0",
+doi="10.1007/0-387-23483-7_388",
+url="https://doi.org/10.1007/0-387-23483-7_388"
+}
+
+
+@article{SUCHA20085770,
+title = {Scheduling of a LQ Control Algorithm for Efficient FPGA Implementation},
+journal = {IFAC Proceedings Volumes},
+volume = {41},
+number = {2},
+pages = {5770-5775},
+year = {2008},
+note = {17th IFAC World Congress},
+issn = {1474-6670},
+doi = {https://doi.org/10.3182/20080706-5-KR-1001.00973},
+url = {https://www.sciencedirect.com/science/article/pii/S1474667016398652},
+author = {Přemysl Šůcha and Zdeněk Hanzálek},
+abstract = {This paper deals with the speed optimization of iterative algorithms with matrix operations or nested loops for hardware implementation in Field Programmable Gate Arrays (FPGA). The presented scheduling algorithm use Integer Linear Programming (ILP) while complex algorithm structure is modeled by system of linear inequalities. The method is demonstrated on a LQ control algorithm. An advantage of the presented scheduling method is its suitability for algorithms with longer iteration period.}
+}
+
+
+@inproceedings{10.1145/1120725.1121016,
+author = {Mak, Wai-Kei},
+title = {Modern FPGA constrained placement},
+year = {2005},
+isbn = {0780387376},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/1120725.1121016},
+doi = {10.1145/1120725.1121016},
+abstract = {We consider the placement of FPGA designs with multiple I/O standards on modern FPGAs that support multiple I/O standards. We propose an efficient approach to solve the constrained I/O placement problem by 0-1 integer linear programming within a high performance placement flow. We derive an elegant 0-1 integer linear program formulation which is applicable not only for devices with symmetric I/O banks but also for devices with asymmetric I/O banks (i.e., different banks may have different sizes and/or support different subsets of I/O standards). Moreover, it is capable of handling user's pre-locked I/Os. We also show that additional restrictions such as conditional usage of Vref pins can be easily incorporated. Our formulation involves only a small number of 0-1 integer variables independent of the device size or the number of I/O objects, hence our approach can comfortably handle very large problem instances. Extensive experimentation showed that the 0-1 integer linear program corresponding to a feasible instance of the constrained I/O placement problem can be solved in seconds.},
+booktitle = {Proceedings of the 2005 Asia and South Pacific Design Automation Conference},
+pages = {779–784},
+numpages = {6},
+location = {Shanghai, China},
+series = {ASP-DAC '05}
+}
+
+
+@INPROCEEDINGS{5722305,
+  author={Rakhshanfar, Alireza and Anderson, Jason H.},
+  booktitle={16th Asia and South Pacific Design Automation Conference (ASP-DAC 2011)}, 
+  title={An integer programming placement approach to FPGA clock power reduction}, 
+  year={2011},
+  volume={},
+  number={},
+  pages={831-836},
+  keywords={Clocks;Field programmable gate arrays;Optimization;Routing;Capacitance;Annealing;Solid modeling},
+  doi={10.1109/ASPDAC.2011.5722305}}
+
+@INPROCEEDINGS{9138986,
+  author={Abts, Dennis and Ross, Jonathan and Sparling, Jonathan and Wong-VanHaren, Mark and Baker, Max and Hawkins, Tom and Bell, Andrew and Thompson, John and Kahsai, Temesghen and Kimmell, Garrin and Hwang, Jennifer and Leslie-Hurd, Rebekah and Bye, Michael and Creswick, E.R. and Boyd, Matthew and Venigalla, Mahitha and Laforge, Evan and Purdy, Jon and Kamath, Purushotham and Maheshwari, Dinesh and Beidler, Michael and Rosseel, Geert and Ahmad, Omar and Gagarin, Gleb and Czekalski, Richard and Rane, Ashay and Parmar, Sahil and Werner, Jeff and Sproch, Jim and Macias, Adrian and Kurtz, Brian},
+  booktitle={2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture (ISCA)}, 
+  title={Think Fast: A Tensor Streaming Processor (TSP) for Accelerating Deep Learning Workloads}, 
+  year={2020},
+  volume={},
+  number={},
+  pages={145-158},
+  keywords={},
+  doi={10.1109/ISCA45697.2020.00023}}
+
+
+
+@inproceedings{10.1145/3470496.3527405,
+author = {Abts, Dennis and Kimmell, Garrin and Ling, Andrew and Kim, John and Boyd, Matt and Bitar, Andrew and Parmar, Sahil and Ahmed, Ibrahim and DiCecco, Roberto and Han, David and Thompson, John and Bye, Michael and Hwang, Jennifer and Fowers, Jeremy and Lillian, Peter and Murthy, Ashwin and Mehtabuddin, Elyas and Tekur, Chetan and Sohmers, Thomas and Kang, Kris and Maresh, Stephen and Ross, Jonathan},
+title = {A software-defined tensor streaming multiprocessor for large-scale machine learning},
+year = {2022},
+isbn = {9781450386104},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3470496.3527405},
+doi = {10.1145/3470496.3527405},
+abstract = {We describe our novel commercial software-defined approach for large-scale interconnection networks of tensor streaming processing (TSP) elements. The system architecture includes packaging, routing, and flow control of the interconnection network of TSPs. We describe the communication and synchronization primitives of a bandwidth-rich substrate for global communication. This scalable communication fabric provides the backbone for large-scale systems based on a software-defined Dragonfly topology, ultimately yielding a parallel machine learning system with elasticity to support a variety of workloads, both training and inference. We extend the TSP's producer-consumer stream programming model to include global memory which is implemented as logically shared, but physically distributed SRAM on-chip memory. Each TSP contributes 220 MiBytes to the global memory capacity, with the maximum capacity limited only by the network's scale --- the maximum number of endpoints in the system. The TSP acts as both a processing element (endpoint) and network switch for moving tensors across the communication links. We describe a novel software-controlled networking approach that avoids the latency variation introduced by dynamic contention for network links. We describe the topology, routing and flow control to characterize the performance of the network that serves as the fabric for a large-scale parallel machine learning system with up to 10,440 TSPs and more than 2 TeraBytes of global memory accessible in less than 3 microseconds of end-to-end system latency.},
+booktitle = {Proceedings of the 49th Annual International Symposium on Computer Architecture},
+pages = {567–580},
+numpages = {14},
+keywords = {tensor streaming processor, software scheduling, machine learning, dragonfly},
+location = {New York, New York},
+series = {ISCA '22}
+}
+
+
+@misc{QUBO_github,
+      title={QUBO instances of cryptography constructions}, 
+      year={2024},
+      howpublished = {https://github.com/GregoryMorse/CryptoQUBO},
+      url = {https://github.com/GregoryMorse/CryptoQUBO}
+}
+
+
+@article{10.21203/rs.3.rs-3471221/v1,
+  author = {Barr, R. S. and Huskinson, T.},
+  title = {Binary integer reformulations for adiabatic quantum annealing hardware},
+  year = {2023},
+  doi = {10.21203/rs.3.rs-3471221/v1}
+}

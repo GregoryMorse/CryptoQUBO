@@ -1,0 +1,254 @@
+# Bounded symmetric-gate QUBO technology catalog (generated)
+# K: accepted popcounts; proven=minimum aux in the declared symmetric model
+n=1 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=1 mask=1 K=(0,) | Q<=1:aux=1,Q=1,nnz=5,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=3,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=3,proven=1,source=exact symmetric synthesis
+n=1 mask=2 K=(1,) | Q<=1:aux=1,Q=1,nnz=5,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=3,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=3,proven=1,source=exact symmetric synthesis
+n=1 mask=3 K=(0, 1) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=2 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=2 mask=1 K=(0,) | Q<=1:aux=1,Q=1,nnz=8,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis
+n=2 mask=2 K=(1,) | Q<=1:none/unknown; Q<=2:aux=2,Q=2,nnz=13,proven=1,source=solver-free incumbent; Q<=4:aux=1,Q=4,nnz=10,proven=1,source=exact symmetric synthesis
+n=2 mask=3 K=(0, 1) | Q<=1:aux=1,Q=1,nnz=8,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis
+n=2 mask=4 K=(2,) | Q<=1:aux=1,Q=1,nnz=8,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis
+n=2 mask=5 K=(0, 2) | Q<=1:none/unknown; Q<=2:aux=2,Q=2,nnz=13,proven=1,source=solver-free incumbent; Q<=4:aux=1,Q=4,nnz=10,proven=1,source=exact symmetric synthesis
+n=2 mask=6 K=(1, 2) | Q<=1:aux=1,Q=1,nnz=8,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=5,proven=1,source=exact symmetric synthesis
+n=2 mask=7 K=(0, 1, 2) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=3 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=3 mask=1 K=(0,) | Q<=1:aux=2,Q=1,nnz=16,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis
+n=3 mask=2 K=(1,) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=3 K=(0, 1) | Q<=1:aux=1,Q=1,nnz=13,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=9,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=9,proven=1,source=exact symmetric synthesis
+n=3 mask=4 K=(2,) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=5 K=(0, 2) | Q<=1:none/unknown; Q<=2:aux=2,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=4,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=6 K=(1, 2) | Q<=1:aux=4,Q=1,nnz=24,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=15,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=7 K=(0, 1, 2) | Q<=1:aux=2,Q=1,nnz=16,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis
+n=3 mask=8 K=(3,) | Q<=1:aux=2,Q=1,nnz=16,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis
+n=3 mask=9 K=(0, 3) | Q<=1:aux=4,Q=1,nnz=24,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=15,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=10 K=(1, 3) | Q<=1:none/unknown; Q<=2:aux=2,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=4,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=11 K=(0, 1, 3) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=12 K=(2, 3) | Q<=1:aux=1,Q=1,nnz=13,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=2,nnz=9,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=2,nnz=9,proven=1,source=exact symmetric synthesis
+n=3 mask=13 K=(0, 2, 3) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=15,proven=1,source=exact symmetric synthesis
+n=3 mask=14 K=(1, 2, 3) | Q<=1:aux=2,Q=1,nnz=16,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=12,proven=1,source=exact symmetric synthesis
+n=3 mask=15 K=(0, 1, 2, 3) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=4 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=4 mask=1 K=(0,) | Q<=1:aux=3,Q=1,nnz=28,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis
+n=4 mask=2 K=(1,) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=3 K=(0, 1) | Q<=1:aux=2,Q=1,nnz=23,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis
+n=4 mask=4 K=(2,) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=30,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=22,proven=1,source=exact symmetric synthesis
+n=4 mask=5 K=(0, 2) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=29,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=24,proven=1,source=exact symmetric synthesis
+n=4 mask=6 K=(1, 2) | Q<=1:aux=4,Q=1,nnz=31,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis
+n=4 mask=7 K=(0, 1, 2) | Q<=1:aux=2,Q=1,nnz=23,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis
+n=4 mask=8 K=(3,) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=9 K=(0, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=35,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=29,proven=1,source=exact symmetric synthesis
+n=4 mask=10 K=(1, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=27,proven=1,source=exact symmetric synthesis
+n=4 mask=11 K=(0, 1, 3) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=29,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=24,proven=1,source=exact symmetric synthesis
+n=4 mask=12 K=(2, 3) | Q<=1:aux=4,Q=1,nnz=32,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis
+n=4 mask=13 K=(0, 2, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=28,proven=1,source=exact symmetric synthesis
+n=4 mask=14 K=(1, 2, 3) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=15 K=(0, 1, 2, 3) | Q<=1:aux=3,Q=1,nnz=28,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis
+n=4 mask=16 K=(4,) | Q<=1:aux=3,Q=1,nnz=28,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis
+n=4 mask=17 K=(0, 4) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=18 K=(1, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=28,proven=1,source=exact symmetric synthesis
+n=4 mask=19 K=(0, 1, 4) | Q<=1:aux=4,Q=1,nnz=32,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis
+n=4 mask=20 K=(2, 4) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=29,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=24,proven=1,source=exact symmetric synthesis
+n=4 mask=21 K=(0, 2, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=27,proven=1,source=exact symmetric synthesis
+n=4 mask=22 K=(1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=36,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=29,proven=1,source=exact symmetric synthesis
+n=4 mask=23 K=(0, 1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=24 K=(3, 4) | Q<=1:aux=2,Q=1,nnz=23,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis
+n=4 mask=25 K=(0, 3, 4) | Q<=1:aux=4,Q=1,nnz=31,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=20,proven=1,source=exact symmetric synthesis
+n=4 mask=26 K=(1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=29,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=24,proven=1,source=exact symmetric synthesis
+n=4 mask=27 K=(0, 1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=3,Q=2,nnz=30,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=22,proven=1,source=exact symmetric synthesis
+n=4 mask=28 K=(2, 3, 4) | Q<=1:aux=2,Q=1,nnz=23,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=18,proven=1,source=exact symmetric synthesis
+n=4 mask=29 K=(0, 2, 3, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=30,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=26,proven=1,source=exact symmetric synthesis
+n=4 mask=30 K=(1, 2, 3, 4) | Q<=1:aux=3,Q=1,nnz=28,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=19,proven=1,source=exact symmetric synthesis
+n=4 mask=31 K=(0, 1, 2, 3, 4) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=5 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=5 mask=1 K=(0,) | Q<=1:aux=4,Q=1,nnz=44,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis
+n=5 mask=2 K=(1,) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=49,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=3 K=(0, 1) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=4 K=(2,) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=5 K=(0, 2) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=6 K=(1, 2) | Q<=1:aux=5,Q=1,nnz=48,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=7 K=(0, 1, 2) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=30,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=3,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=8 K=(3,) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=47,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=9 K=(0, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=10 K=(1, 3) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=51,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=11 K=(0, 1, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=12 K=(2, 3) | Q<=1:aux=4,Q=1,nnz=40,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=27,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=27,proven=1,source=exact symmetric synthesis
+n=5 mask=13 K=(0, 2, 3) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=45,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=14 K=(1, 2, 3) | Q<=1:aux=5,Q=1,nnz=47,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=15 K=(0, 1, 2, 3) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=16 K=(4,) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=55,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=17 K=(0, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=53,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=39,proven=1,source=exact symmetric synthesis
+n=5 mask=18 K=(1, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=57,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=42,proven=1,source=exact symmetric synthesis
+n=5 mask=19 K=(0, 1, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=20 K=(2, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=54,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=21 K=(0, 2, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=5 mask=22 K=(1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=58,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=48,proven=0,source=exact symmetric synthesis
+n=5 mask=23 K=(0, 1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=24 K=(3, 4) | Q<=1:aux=5,Q=1,nnz=49,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=25 K=(0, 3, 4) | Q<=1:aux=5,Q=1,nnz=61,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=38,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=28,proven=1,source=exact symmetric synthesis
+n=5 mask=26 K=(1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=55,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=48,proven=0,source=exact symmetric synthesis
+n=5 mask=27 K=(0, 1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=28 K=(2, 3, 4) | Q<=1:aux=5,Q=1,nnz=47,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=29 K=(0, 2, 3, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=57,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=39,proven=1,source=exact symmetric synthesis
+n=5 mask=30 K=(1, 2, 3, 4) | Q<=1:aux=6,Q=1,nnz=65,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=36,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=31 K=(0, 1, 2, 3, 4) | Q<=1:aux=4,Q=1,nnz=44,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis
+n=5 mask=32 K=(5,) | Q<=1:aux=4,Q=1,nnz=44,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis
+n=5 mask=33 K=(0, 5) | Q<=1:aux=6,Q=1,nnz=65,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=36,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=34 K=(1, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=57,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=39,proven=1,source=exact symmetric synthesis
+n=5 mask=35 K=(0, 1, 5) | Q<=1:aux=5,Q=1,nnz=47,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=36 K=(2, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=37 K=(0, 2, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=55,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=48,proven=0,source=exact symmetric synthesis
+n=5 mask=38 K=(1, 2, 5) | Q<=1:aux=5,Q=1,nnz=61,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=38,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=28,proven=1,source=exact symmetric synthesis
+n=5 mask=39 K=(0, 1, 2, 5) | Q<=1:aux=5,Q=1,nnz=49,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=40 K=(3, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=41 K=(0, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=58,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=48,proven=0,source=exact symmetric synthesis
+n=5 mask=42 K=(1, 3, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=5 mask=43 K=(0, 1, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=54,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=44 K=(2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=45 K=(0, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=57,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=42,proven=1,source=exact symmetric synthesis
+n=5 mask=46 K=(1, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=53,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=39,proven=1,source=exact symmetric synthesis
+n=5 mask=47 K=(0, 1, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=55,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=48 K=(4, 5) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=49 K=(0, 4, 5) | Q<=1:aux=5,Q=1,nnz=47,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=34,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=50 K=(1, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=45,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=51 K=(0, 1, 4, 5) | Q<=1:aux=4,Q=1,nnz=40,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=27,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=27,proven=1,source=exact symmetric synthesis
+n=5 mask=52 K=(2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=53 K=(0, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=51,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=54 K=(1, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=37,proven=1,source=exact symmetric synthesis
+n=5 mask=55 K=(0, 1, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=47,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=56 K=(3, 4, 5) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=30,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=3,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=57 K=(0, 3, 4, 5) | Q<=1:aux=5,Q=1,nnz=48,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=58 K=(1, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=33,proven=1,source=exact symmetric synthesis
+n=5 mask=59 K=(0, 1, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=46,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=34,proven=1,source=exact symmetric synthesis
+n=5 mask=60 K=(2, 3, 4, 5) | Q<=1:aux=3,Q=1,nnz=37,proven=1,source=exact symmetric synthesis; Q<=2:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis; Q<=4:aux=1,Q=2,nnz=26,proven=1,source=exact symmetric synthesis
+n=5 mask=61 K=(0, 2, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=49,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=36,proven=1,source=exact symmetric synthesis
+n=5 mask=62 K=(1, 2, 3, 4, 5) | Q<=1:aux=4,Q=1,nnz=44,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=32,proven=1,source=exact symmetric synthesis
+n=5 mask=63 K=(0, 1, 2, 3, 4, 5) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=6 mask=0 K=() | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis
+n=6 mask=1 K=(0,) | Q<=1:aux=5,Q=1,nnz=64,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=43,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=40,proven=1,source=exact symmetric synthesis
+n=6 mask=2 K=(1,) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=84,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=53,proven=1,source=exact symmetric synthesis
+n=6 mask=3 K=(0, 1) | Q<=1:aux=4,Q=1,nnz=55,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=4 K=(2,) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=65,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=46,proven=1,source=exact symmetric synthesis
+n=6 mask=5 K=(0, 2) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=6 K=(1, 2) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=7 K=(0, 1, 2) | Q<=1:aux=4,Q=1,nnz=54,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=8 K=(3,) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=50,proven=1,source=exact symmetric synthesis
+n=6 mask=9 K=(0, 3) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=72,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=60,proven=0,source=exact symmetric synthesis
+n=6 mask=10 K=(1, 3) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=3,Q=4,nnz=52,proven=1,source=exact symmetric synthesis
+n=6 mask=11 K=(0, 1, 3) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=65,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=47,proven=1,source=exact symmetric synthesis
+n=6 mask=12 K=(2, 3) | Q<=1:aux=5,Q=1,nnz=59,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=13 K=(0, 2, 3) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=69,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=14 K=(1, 2, 3) | Q<=1:aux=6,Q=1,nnz=76,proven=0,source=exact symmetric synthesis; Q<=2:aux=4,Q=2,nnz=53,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=15 K=(0, 1, 2, 3) | Q<=1:aux=4,Q=1,nnz=54,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=16 K=(4,) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=17 K=(0, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=74,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=51,proven=1,source=exact symmetric synthesis
+n=6 mask=18 K=(1, 4) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=88,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=4,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=19 K=(0, 1, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=71,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=20 K=(2, 4) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=87,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=21 K=(0, 2, 4) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=77,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=22 K=(1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=23 K=(0, 1, 2, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=24 K=(3, 4) | Q<=1:aux=5,Q=1,nnz=59,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=25 K=(0, 3, 4) | Q<=1:aux=5,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=6 mask=26 K=(1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=27 K=(0, 1, 3, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=71,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=28 K=(2, 3, 4) | Q<=1:aux=5,Q=1,nnz=58,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=29 K=(0, 2, 3, 4) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=30 K=(1, 2, 3, 4) | Q<=1:aux=6,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=31 K=(0, 1, 2, 3, 4) | Q<=1:aux=4,Q=1,nnz=56,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=32 K=(5,) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=78,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=53,proven=1,source=exact symmetric synthesis
+n=6 mask=33 K=(0, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=120,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=34 K=(1, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=35 K=(0, 1, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=75,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=61,proven=0,source=exact symmetric synthesis
+n=6 mask=36 K=(2, 5) | Q<=1:none/unknown; Q<=2:aux=8,Q=2,nnz=119,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=62,proven=0,source=exact symmetric synthesis
+n=6 mask=37 K=(0, 2, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=38 K=(1, 2, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=39 K=(0, 1, 2, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=72,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=40 K=(3, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=3,Q=4,nnz=50,proven=1,source=exact symmetric synthesis
+n=6 mask=41 K=(0, 3, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=42 K=(1, 3, 5) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=88,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=43 K=(0, 1, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=76,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=44 K=(2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=45 K=(0, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=64,proven=1,source=exact symmetric synthesis
+n=6 mask=46 K=(1, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=47 K=(0, 1, 2, 3, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=48 K=(4, 5) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=49 K=(0, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=68,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=50 K=(1, 4, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=51 K=(0, 1, 4, 5) | Q<=1:aux=5,Q=1,nnz=73,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=6 mask=52 K=(2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=53 K=(0, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=1,source=exact symmetric synthesis
+n=6 mask=54 K=(1, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=56,proven=0,source=exact symmetric synthesis
+n=6 mask=55 K=(0, 1, 2, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=67,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=56 K=(3, 4, 5) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=4,Q=2,nnz=55,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=47,proven=1,source=exact symmetric synthesis
+n=6 mask=57 K=(0, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=58 K=(1, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=60,proven=0,source=exact symmetric synthesis
+n=6 mask=59 K=(0, 1, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=75,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=51,proven=1,source=exact symmetric synthesis
+n=6 mask=60 K=(2, 3, 4, 5) | Q<=1:aux=6,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=61 K=(0, 2, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=87,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=62 K=(1, 2, 3, 4, 5) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=56,proven=1,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=51,proven=0,source=exact symmetric synthesis
+n=6 mask=63 K=(0, 1, 2, 3, 4, 5) | Q<=1:aux=5,Q=1,nnz=64,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=43,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=40,proven=1,source=exact symmetric synthesis
+n=6 mask=64 K=(6,) | Q<=1:aux=5,Q=1,nnz=64,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=43,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=40,proven=1,source=exact symmetric synthesis
+n=6 mask=65 K=(0, 6) | Q<=1:none/unknown; Q<=2:aux=4,Q=2,nnz=56,proven=1,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=51,proven=0,source=exact symmetric synthesis
+n=6 mask=66 K=(1, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=87,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=67 K=(0, 1, 6) | Q<=1:aux=6,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=68 K=(2, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=75,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=51,proven=1,source=exact symmetric synthesis
+n=6 mask=69 K=(0, 2, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=60,proven=0,source=exact symmetric synthesis
+n=6 mask=70 K=(1, 2, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=71 K=(0, 1, 2, 6) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=4,Q=2,nnz=55,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=47,proven=1,source=exact symmetric synthesis
+n=6 mask=72 K=(3, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=67,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=73 K=(0, 3, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=56,proven=0,source=exact symmetric synthesis
+n=6 mask=74 K=(1, 3, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=1,source=exact symmetric synthesis
+n=6 mask=75 K=(0, 1, 3, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=76 K=(2, 3, 6) | Q<=1:aux=5,Q=1,nnz=73,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=6 mask=77 K=(0, 2, 3, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=78 K=(1, 2, 3, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=68,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=79 K=(0, 1, 2, 3, 6) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=80 K=(4, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=81 K=(0, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=82 K=(1, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=64,proven=1,source=exact symmetric synthesis
+n=6 mask=83 K=(0, 1, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=84 K=(2, 4, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=76,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=85 K=(0, 2, 4, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=88,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=86 K=(1, 2, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=87 K=(0, 1, 2, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=3,Q=4,nnz=50,proven=1,source=exact symmetric synthesis
+n=6 mask=88 K=(3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=72,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=89 K=(0, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=90 K=(1, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=129,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=91 K=(0, 1, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=8,Q=2,nnz=119,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=62,proven=0,source=exact symmetric synthesis
+n=6 mask=92 K=(2, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=75,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=61,proven=0,source=exact symmetric synthesis
+n=6 mask=93 K=(0, 2, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=94 K=(1, 2, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=120,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=95 K=(0, 1, 2, 3, 4, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=78,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=53,proven=1,source=exact symmetric synthesis
+n=6 mask=96 K=(5, 6) | Q<=1:aux=4,Q=1,nnz=56,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=97 K=(0, 5, 6) | Q<=1:aux=6,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=98 K=(1, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=63,proven=0,source=exact symmetric synthesis
+n=6 mask=99 K=(0, 1, 5, 6) | Q<=1:aux=5,Q=1,nnz=58,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=100 K=(2, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=71,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=101 K=(0, 2, 5, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=4,nnz=59,proven=0,source=exact symmetric synthesis
+n=6 mask=102 K=(1, 2, 5, 6) | Q<=1:aux=5,Q=1,nnz=70,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=4,nnz=35,proven=1,source=exact symmetric synthesis
+n=6 mask=103 K=(0, 1, 2, 5, 6) | Q<=1:aux=5,Q=1,nnz=59,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=104 K=(3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=105 K=(0, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=4,Q=3,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=106 K=(1, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=77,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=107 K=(0, 1, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=87,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=58,proven=0,source=exact symmetric synthesis
+n=6 mask=108 K=(2, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=71,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=109 K=(0, 2, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=88,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=4,nnz=57,proven=0,source=exact symmetric synthesis
+n=6 mask=110 K=(1, 2, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=74,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=51,proven=1,source=exact symmetric synthesis
+n=6 mask=111 K=(0, 1, 2, 3, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=73,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=44,proven=1,source=exact symmetric synthesis
+n=6 mask=112 K=(4, 5, 6) | Q<=1:aux=4,Q=1,nnz=54,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=113 K=(0, 4, 5, 6) | Q<=1:aux=6,Q=1,nnz=76,proven=0,source=exact symmetric synthesis; Q<=2:aux=4,Q=2,nnz=53,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=3,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=114 K=(1, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=69,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=115 K=(0, 1, 4, 5, 6) | Q<=1:aux=5,Q=1,nnz=58,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=42,proven=1,source=exact symmetric synthesis
+n=6 mask=116 K=(2, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=65,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=47,proven=1,source=exact symmetric synthesis
+n=6 mask=117 K=(0, 2, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=18,Q=2,nnz=124,proven=0,source=solver-free incumbent; Q<=4:aux=3,Q=4,nnz=52,proven=1,source=exact symmetric synthesis
+n=6 mask=118 K=(1, 2, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=72,proven=0,source=exact symmetric synthesis; Q<=4:aux=4,Q=3,nnz=60,proven=0,source=exact symmetric synthesis
+n=6 mask=119 K=(0, 1, 2, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=50,proven=1,source=exact symmetric synthesis
+n=6 mask=120 K=(3, 4, 5, 6) | Q<=1:aux=4,Q=1,nnz=54,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=121 K=(0, 3, 4, 5, 6) | Q<=1:aux=6,Q=1,nnz=77,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis; Q<=4:aux=3,Q=2,nnz=49,proven=1,source=exact symmetric synthesis
+n=6 mask=122 K=(1, 3, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=70,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=48,proven=1,source=exact symmetric synthesis
+n=6 mask=123 K=(0, 1, 3, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=5,Q=2,nnz=65,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=46,proven=1,source=exact symmetric synthesis
+n=6 mask=124 K=(2, 3, 4, 5, 6) | Q<=1:aux=4,Q=1,nnz=55,proven=1,source=exact symmetric synthesis; Q<=2:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=2,nnz=41,proven=1,source=exact symmetric synthesis
+n=6 mask=125 K=(0, 2, 3, 4, 5, 6) | Q<=1:none/unknown; Q<=2:aux=6,Q=2,nnz=84,proven=0,source=exact symmetric synthesis; Q<=4:aux=3,Q=4,nnz=53,proven=1,source=exact symmetric synthesis
+n=6 mask=126 K=(1, 2, 3, 4, 5, 6) | Q<=1:aux=5,Q=1,nnz=64,proven=0,source=exact symmetric synthesis; Q<=2:aux=3,Q=2,nnz=43,proven=1,source=exact symmetric synthesis; Q<=4:aux=2,Q=3,nnz=40,proven=1,source=exact symmetric synthesis
+n=6 mask=127 K=(0, 1, 2, 3, 4, 5, 6) | Q<=1:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=2:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis; Q<=4:aux=0,Q=1,nnz=1,proven=1,source=exact symmetric synthesis

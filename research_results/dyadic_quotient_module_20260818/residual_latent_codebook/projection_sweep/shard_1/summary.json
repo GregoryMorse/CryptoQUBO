@@ -1,0 +1,15 @@
+{
+  "format": "cryptoqubo.dyadic-residual-codebook-projection-sweep.v1",
+  "catalog": "sat_qubo/data/qubo_dyadic_r10_residual_codebooks.json",
+  "target": "research_results/dyadic_quotient_module_20260818/r10_i9_residual_capture/root_17_second_0_residual.json",
+  "source_count": 5,
+  "target_count": 3,
+  "shard_index": 1,
+  "shard_count": 8,
+  "task_count": 3,
+  "stage1_sat": 0,
+  "stage2_sat": 0,
+  "distinct_sat_charts": 0,
+  "elapsed_seconds": 90.06893191899871,
+  "records": []
+}

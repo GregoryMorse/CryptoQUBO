@@ -1,0 +1,32 @@
+name: Manuscript proof evidence
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'formal/**'
+      - '.github/workflows/manuscript-proofs.yml'
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact event commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Match selected paper evidence to the exact event commit
+        working-directory: formal
+        run: |
+          mkdir -p reports/ci
+          python3 -B ci/validate_selected_delivery_v2.py \
+            --manifest plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json \
+            --expected-commit "$GITHUB_SHA" > "reports/ci/selected-evidence-$GITHUB_SHA.json"
+      - name: Retain the selected-scope CI result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: proof-evidence-${{ github.sha }}
+          path: formal/reports/ci/selected-evidence-${{ github.sha }}.json
+          if-no-files-found: error

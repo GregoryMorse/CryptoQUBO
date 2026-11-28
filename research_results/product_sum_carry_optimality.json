@@ -1,0 +1,62 @@
+{
+  "construction": {
+    "auxiliaries": "term_count - 1",
+    "formula": "3*L^2 + 2*L*(c+d) + c*d + sum(AND(a_r,b_r,z_r))",
+    "linear_form": "L = sum(z_r) - Y",
+    "solver_free": true
+  },
+  "exact_minima": [
+    {
+      "term_count": 1,
+      "minimum_auxiliaries": 0,
+      "lower_bound": "trivial"
+    },
+    {
+      "term_count": 2,
+      "minimum_auxiliaries": 1,
+      "lower_bound": "nonempty exact octahedral trade catalogue"
+    },
+    {
+      "term_count": 3,
+      "minimum_auxiliaries": 2,
+      "lower_bound": "width-1 trade syndromes are GF(2) Gaussian-inconsistent",
+      "trade_hyperedges": 1176
+    },
+    {
+      "term_count": 4,
+      "minimum_auxiliaries": 3,
+      "lower_bound": "exact pair-syndrome K5",
+      "clique_size": 5,
+      "certificate_function": "four_product_trade_clique_certificate",
+      "cross_check": {
+        "solver": "cadical195",
+        "status": "unsat",
+        "width": 2,
+        "trade_hyperedges": 92784,
+        "sat_variables": 557216,
+        "sat_clauses": 2319602,
+        "solve_seconds": 68.06072044372559
+      }
+    },
+    {
+      "term_count": 5,
+      "minimum_auxiliaries": 4,
+      "lower_bound": "exact pair-syndrome K9",
+      "clique_size": 9,
+      "certificate_function": "five_product_trade_clique_certificate"
+    },
+    {
+      "term_count": 6,
+      "minimum_auxiliaries": 5,
+      "lower_bound": "exact pair-syndrome K17",
+      "clique_size": 17,
+      "certificate_function": "six_product_trade_clique_certificate"
+    }
+  ],
+  "conjecture": {
+    "statement": "The minimum auxiliary count is term_count - 1 for every term_count.",
+    "sufficient_clique_family": "K_(2^(term_count-2)+1)",
+    "verified_through": 6,
+    "status": "open beyond the checked certificates"
+  }
+}

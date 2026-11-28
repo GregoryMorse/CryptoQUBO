@@ -1,0 +1,4078 @@
+{
+  "format": "cryptoqubo.symmetric-vector-cell-census.v1",
+  "input_count": 4,
+  "output_count": 2,
+  "coefficient_bound": null,
+  "total_functions": 1024,
+  "total_output_alias_classes": 136,
+  "shard_index": 0,
+  "shard_count": 1,
+  "records": [
+    {
+      "canonical_code": 0,
+      "output_words_by_weight": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0031213000183925033,
+      "coefficient_vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maximum_absolute_coefficient": 1,
+      "nnz": 2,
+      "L1": 2,
+      "orbit_members": [
+        0,
+        341,
+        682,
+        1023
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 1,
+      "output_words_by_weight": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0019961000070907176,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        1,
+        2,
+        340,
+        343,
+        680,
+        683,
+        1021,
+        1022
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 3,
+      "output_words_by_weight": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0015435999957844615,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        3,
+        342,
+        681,
+        1020
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 4,
+      "output_words_by_weight": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0016428999952040613,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        4,
+        8,
+        337,
+        349,
+        674,
+        686,
+        1015,
+        1019
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 5,
+      "output_words_by_weight": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0015904000028967857,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        5,
+        10,
+        336,
+        351,
+        672,
+        687,
+        1013,
+        1018
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 6,
+      "output_words_by_weight": [
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0023213999811559916,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        6,
+        9,
+        339,
+        348,
+        675,
+        684,
+        1014,
+        1017
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 7,
+      "output_words_by_weight": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0016985000111162663,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        7,
+        11,
+        338,
+        350,
+        673,
+        685,
+        1012,
+        1016
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 12,
+      "output_words_by_weight": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0017253999831154943,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        12,
+        345,
+        678,
+        1011
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 13,
+      "output_words_by_weight": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011030000168830156,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        13,
+        14,
+        344,
+        347,
+        676,
+        679,
+        1009,
+        1010
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 15,
+      "output_words_by_weight": [
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010509000276215374,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        15,
+        346,
+        677,
+        1008
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 16,
+      "output_words_by_weight": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009831000352278352,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        16,
+        32,
+        325,
+        373,
+        650,
+        698,
+        991,
+        1007
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 17,
+      "output_words_by_weight": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010242999996989965,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        17,
+        34,
+        324,
+        375,
+        648,
+        699,
+        989,
+        1006
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 18,
+      "output_words_by_weight": [
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001386400021146983,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        18,
+        33,
+        327,
+        372,
+        651,
+        696,
+        990,
+        1005
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 19,
+      "output_words_by_weight": [
+        3,
+        0,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0013262999709695578,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        19,
+        35,
+        326,
+        374,
+        649,
+        697,
+        988,
+        1004
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 20,
+      "output_words_by_weight": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012584999785758555,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        20,
+        40,
+        321,
+        381,
+        642,
+        702,
+        983,
+        1003
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 21,
+      "output_words_by_weight": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011358000338077545,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        21,
+        42,
+        320,
+        383,
+        640,
+        703,
+        981,
+        1002
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 22,
+      "output_words_by_weight": [
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0017464000266045332,
+      "coefficient_vector": [
+        6,
+        -3,
+        -3,
+        -3,
+        -3,
+        -5,
+        -6,
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        1,
+        2,
+        4,
+        1,
+        2,
+        4,
+        2,
+        4,
+        6
+      ],
+      "maximum_absolute_coefficient": 6,
+      "nnz": 22,
+      "L1": 65,
+      "orbit_members": [
+        22,
+        41,
+        323,
+        380,
+        643,
+        700,
+        982,
+        1001
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 23,
+      "output_words_by_weight": [
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.001672099984716624,
+      "coefficient_vector": [
+        6,
+        -3,
+        -3,
+        -3,
+        -3,
+        -5,
+        -5,
+        1,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        3,
+        4
+      ],
+      "maximum_absolute_coefficient": 6,
+      "nnz": 22,
+      "L1": 58,
+      "orbit_members": [
+        23,
+        43,
+        322,
+        382,
+        641,
+        701,
+        980,
+        1000
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 24,
+      "output_words_by_weight": [
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011421999661251903,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        24,
+        36,
+        333,
+        369,
+        654,
+        690,
+        987,
+        999
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 25,
+      "output_words_by_weight": [
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011410000151954591,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        25,
+        38,
+        332,
+        371,
+        652,
+        691,
+        985,
+        998
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 26,
+      "output_words_by_weight": [
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0017449000151827931,
+      "coefficient_vector": [
+        12,
+        -6,
+        -6,
+        -6,
+        -6,
+        -8,
+        -12,
+        2,
+        2,
+        2,
+        3,
+        6,
+        2,
+        2,
+        3,
+        6,
+        2,
+        3,
+        6,
+        3,
+        6,
+        9
+      ],
+      "maximum_absolute_coefficient": 12,
+      "nnz": 22,
+      "L1": 113,
+      "orbit_members": [
+        26,
+        37,
+        335,
+        368,
+        655,
+        688,
+        986,
+        997
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 27,
+      "output_words_by_weight": [
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.001747500034980476,
+      "coefficient_vector": [
+        12,
+        -6,
+        -6,
+        -6,
+        -6,
+        -8,
+        -11,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        5,
+        3,
+        5,
+        7
+      ],
+      "maximum_absolute_coefficient": 12,
+      "nnz": 22,
+      "L1": 106,
+      "orbit_members": [
+        27,
+        39,
+        334,
+        370,
+        653,
+        689,
+        984,
+        996
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 28,
+      "output_words_by_weight": [
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0013007000088691711,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        28,
+        44,
+        329,
+        377,
+        646,
+        694,
+        979,
+        995
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 29,
+      "output_words_by_weight": [
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012595999869517982,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        29,
+        46,
+        328,
+        379,
+        644,
+        695,
+        977,
+        994
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 30,
+      "output_words_by_weight": [
+        2,
+        3,
+        1,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001338500005658716,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        30,
+        45,
+        331,
+        376,
+        647,
+        692,
+        978,
+        993
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 31,
+      "output_words_by_weight": [
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0017790000420063734,
+      "coefficient_vector": [
+        12,
+        -6,
+        -6,
+        -6,
+        -6,
+        -8,
+        -7,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "maximum_absolute_coefficient": 12,
+      "nnz": 22,
+      "L1": 90,
+      "orbit_members": [
+        31,
+        47,
+        330,
+        378,
+        645,
+        693,
+        976,
+        992
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 48,
+      "output_words_by_weight": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010035000159405172,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        48,
+        357,
+        666,
+        975
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 49,
+      "output_words_by_weight": [
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010093000018969178,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        49,
+        50,
+        356,
+        359,
+        664,
+        667,
+        973,
+        974
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 51,
+      "output_words_by_weight": [
+        3,
+        0,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010023000068031251,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        51,
+        358,
+        665,
+        972
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 52,
+      "output_words_by_weight": [
+        0,
+        1,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010194999631494284,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        52,
+        56,
+        353,
+        365,
+        658,
+        670,
+        967,
+        971
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 53,
+      "output_words_by_weight": [
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.001666500000283122,
+      "coefficient_vector": [
+        12,
+        -6,
+        -6,
+        -6,
+        -6,
+        -12,
+        13,
+        2,
+        2,
+        2,
+        6,
+        -3,
+        2,
+        2,
+        6,
+        -3,
+        2,
+        6,
+        -3,
+        6,
+        -3,
+        -9
+      ],
+      "maximum_absolute_coefficient": 13,
+      "nnz": 22,
+      "L1": 118,
+      "orbit_members": [
+        53,
+        58,
+        352,
+        367,
+        656,
+        671,
+        965,
+        970
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 54,
+      "output_words_by_weight": [
+        2,
+        1,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012391000054776669,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        54,
+        57,
+        355,
+        364,
+        659,
+        668,
+        966,
+        969
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 55,
+      "output_words_by_weight": [
+        3,
+        1,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012103000190109015,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        55,
+        59,
+        354,
+        366,
+        657,
+        669,
+        964,
+        968
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 60,
+      "output_words_by_weight": [
+        0,
+        3,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010181000106967986,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        60,
+        361,
+        662,
+        963
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 61,
+      "output_words_by_weight": [
+        1,
+        3,
+        3,
+        0,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0015292000025510788,
+      "coefficient_vector": [
+        6,
+        -3,
+        -3,
+        -3,
+        -3,
+        -6,
+        9,
+        1,
+        1,
+        1,
+        4,
+        -2,
+        1,
+        1,
+        4,
+        -2,
+        1,
+        4,
+        -2,
+        4,
+        -2,
+        -8
+      ],
+      "maximum_absolute_coefficient": 9,
+      "nnz": 22,
+      "L1": 71,
+      "orbit_members": [
+        61,
+        62,
+        360,
+        363,
+        660,
+        663,
+        961,
+        962
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 63,
+      "output_words_by_weight": [
+        3,
+        3,
+        3,
+        0,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010708000045269728,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        63,
+        362,
+        661,
+        960
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 64,
+      "output_words_by_weight": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009800000116229057,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        64,
+        128,
+        277,
+        469,
+        554,
+        746,
+        895,
+        959
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 65,
+      "output_words_by_weight": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009780999971553683,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        65,
+        130,
+        276,
+        471,
+        552,
+        747,
+        893,
+        958
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 66,
+      "output_words_by_weight": [
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009305000421591103,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        66,
+        129,
+        279,
+        468,
+        555,
+        744,
+        894,
+        957
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 67,
+      "output_words_by_weight": [
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009731000172905624,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        67,
+        131,
+        278,
+        470,
+        553,
+        745,
+        892,
+        956
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 68,
+      "output_words_by_weight": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009876000112853944,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        68,
+        136,
+        273,
+        477,
+        546,
+        750,
+        887,
+        955
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 69,
+      "output_words_by_weight": [
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009231999865733087,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        69,
+        138,
+        272,
+        479,
+        544,
+        751,
+        885,
+        954
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 70,
+      "output_words_by_weight": [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009827999747358263,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        70,
+        137,
+        275,
+        476,
+        547,
+        748,
+        886,
+        953
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 71,
+      "output_words_by_weight": [
+        3,
+        1,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010083999950438738,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        71,
+        139,
+        274,
+        478,
+        545,
+        749,
+        884,
+        952
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 72,
+      "output_words_by_weight": [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001011400017887354,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        72,
+        132,
+        285,
+        465,
+        558,
+        738,
+        891,
+        951
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 73,
+      "output_words_by_weight": [
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001043700031004846,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        73,
+        134,
+        284,
+        467,
+        556,
+        739,
+        889,
+        950
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 74,
+      "output_words_by_weight": [
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011410000151954591,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        74,
+        133,
+        287,
+        464,
+        559,
+        736,
+        890,
+        949
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 75,
+      "output_words_by_weight": [
+        3,
+        2,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001236799987964332,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        75,
+        135,
+        286,
+        466,
+        557,
+        737,
+        888,
+        948
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 76,
+      "output_words_by_weight": [
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001243299979250878,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        76,
+        140,
+        281,
+        473,
+        550,
+        742,
+        883,
+        947
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 77,
+      "output_words_by_weight": [
+        1,
+        3,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012176999589428306,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        77,
+        142,
+        280,
+        475,
+        548,
+        743,
+        881,
+        946
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 78,
+      "output_words_by_weight": [
+        2,
+        3,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012444999883882701,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        78,
+        141,
+        283,
+        472,
+        551,
+        740,
+        882,
+        945
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 79,
+      "output_words_by_weight": [
+        3,
+        3,
+        0,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012083999463357031,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        79,
+        143,
+        282,
+        474,
+        549,
+        741,
+        880,
+        944
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 80,
+      "output_words_by_weight": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009689999860711396,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        80,
+        160,
+        261,
+        501,
+        522,
+        762,
+        863,
+        943
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 81,
+      "output_words_by_weight": [
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010025000083260238,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        81,
+        162,
+        260,
+        503,
+        520,
+        763,
+        861,
+        942
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 82,
+      "output_words_by_weight": [
+        2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.000989499967545271,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        82,
+        161,
+        263,
+        500,
+        523,
+        760,
+        862,
+        941
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 83,
+      "output_words_by_weight": [
+        3,
+        0,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001018200011458248,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        83,
+        163,
+        262,
+        502,
+        521,
+        761,
+        860,
+        940
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 84,
+      "output_words_by_weight": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009932999964803457,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        84,
+        168,
+        257,
+        509,
+        514,
+        766,
+        855,
+        939
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 85,
+      "output_words_by_weight": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009288000292144716,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        85,
+        170,
+        256,
+        511,
+        512,
+        767,
+        853,
+        938
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 86,
+      "output_words_by_weight": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009768999880179763,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        86,
+        169,
+        259,
+        508,
+        515,
+        764,
+        854,
+        937
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 87,
+      "output_words_by_weight": [
+        3,
+        1,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009855999960564077,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        87,
+        171,
+        258,
+        510,
+        513,
+        765,
+        852,
+        936
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 88,
+      "output_words_by_weight": [
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010584000265225768,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        88,
+        164,
+        269,
+        497,
+        526,
+        754,
+        859,
+        935
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 89,
+      "output_words_by_weight": [
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010358000290580094,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        89,
+        166,
+        268,
+        499,
+        524,
+        755,
+        857,
+        934
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 90,
+      "output_words_by_weight": [
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0014431000454351306,
+      "coefficient_vector": [
+        10,
+        -4,
+        -4,
+        -4,
+        -4,
+        -7,
+        -10,
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        1,
+        2,
+        4,
+        1,
+        2,
+        4,
+        2,
+        4,
+        8
+      ],
+      "maximum_absolute_coefficient": 10,
+      "nnz": 22,
+      "L1": 81,
+      "orbit_members": [
+        90,
+        165,
+        271,
+        496,
+        527,
+        752,
+        858,
+        933
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 91,
+      "output_words_by_weight": [
+        3,
+        2,
+        1,
+        1,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0016222000122070312,
+      "coefficient_vector": [
+        16,
+        -7,
+        -7,
+        -7,
+        -7,
+        -10,
+        -15,
+        2,
+        2,
+        2,
+        3,
+        6,
+        2,
+        2,
+        3,
+        6,
+        2,
+        3,
+        6,
+        3,
+        6,
+        9
+      ],
+      "maximum_absolute_coefficient": 16,
+      "nnz": 22,
+      "L1": 126,
+      "orbit_members": [
+        91,
+        167,
+        270,
+        498,
+        525,
+        753,
+        856,
+        932
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 92,
+      "output_words_by_weight": [
+        0,
+        3,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001248300017323345,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        92,
+        172,
+        265,
+        505,
+        518,
+        758,
+        851,
+        931
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 93,
+      "output_words_by_weight": [
+        1,
+        3,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001284400001168251,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        93,
+        174,
+        264,
+        507,
+        516,
+        759,
+        849,
+        930
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 94,
+      "output_words_by_weight": [
+        2,
+        3,
+        1,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012387000024318695,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        94,
+        173,
+        267,
+        504,
+        519,
+        756,
+        850,
+        929
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 95,
+      "output_words_by_weight": [
+        3,
+        3,
+        1,
+        1,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0016249000327661633,
+      "coefficient_vector": [
+        10,
+        -4,
+        -4,
+        -4,
+        -4,
+        -7,
+        -6,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "maximum_absolute_coefficient": 10,
+      "nnz": 22,
+      "L1": 64,
+      "orbit_members": [
+        95,
+        175,
+        266,
+        506,
+        517,
+        757,
+        848,
+        928
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 96,
+      "output_words_by_weight": [
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009696999914012849,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        96,
+        144,
+        309,
+        453,
+        570,
+        714,
+        879,
+        927
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 97,
+      "output_words_by_weight": [
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010308999917469919,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        97,
+        146,
+        308,
+        455,
+        568,
+        715,
+        877,
+        926
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 98,
+      "output_words_by_weight": [
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010361999738961458,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        98,
+        145,
+        311,
+        452,
+        571,
+        712,
+        878,
+        925
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 99,
+      "output_words_by_weight": [
+        3,
+        0,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012425999739207327,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        99,
+        147,
+        310,
+        454,
+        569,
+        713,
+        876,
+        924
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 100,
+      "output_words_by_weight": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010427000233903527,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        100,
+        152,
+        305,
+        461,
+        562,
+        718,
+        871,
+        923
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 101,
+      "output_words_by_weight": [
+        1,
+        1,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009435000247322023,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        101,
+        154,
+        304,
+        463,
+        560,
+        719,
+        869,
+        922
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 102,
+      "output_words_by_weight": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010158999939449131,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        102,
+        153,
+        307,
+        460,
+        563,
+        716,
+        870,
+        921
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 103,
+      "output_words_by_weight": [
+        3,
+        1,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012668999843299389,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        103,
+        155,
+        306,
+        462,
+        561,
+        717,
+        868,
+        920
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 104,
+      "output_words_by_weight": [
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010205000289715827,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        104,
+        148,
+        317,
+        449,
+        574,
+        706,
+        875,
+        919
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 105,
+      "output_words_by_weight": [
+        1,
+        2,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010303999879397452,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        105,
+        150,
+        316,
+        451,
+        572,
+        707,
+        873,
+        918
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 106,
+      "output_words_by_weight": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009618999902158976,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        106,
+        149,
+        319,
+        448,
+        575,
+        704,
+        874,
+        917
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 107,
+      "output_words_by_weight": [
+        3,
+        2,
+        2,
+        1,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0016519000055268407,
+      "coefficient_vector": [
+        20,
+        -8,
+        -8,
+        -8,
+        -8,
+        -11,
+        -18,
+        2,
+        2,
+        2,
+        3,
+        6,
+        2,
+        2,
+        3,
+        6,
+        2,
+        3,
+        6,
+        3,
+        6,
+        9
+      ],
+      "maximum_absolute_coefficient": 20,
+      "nnz": 22,
+      "L1": 138,
+      "orbit_members": [
+        107,
+        151,
+        318,
+        450,
+        573,
+        705,
+        872,
+        916
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 108,
+      "output_words_by_weight": [
+        0,
+        3,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012456000549718738,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        108,
+        156,
+        313,
+        457,
+        566,
+        710,
+        867,
+        915
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 109,
+      "output_words_by_weight": [
+        1,
+        3,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012268000282347202,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        109,
+        158,
+        312,
+        459,
+        564,
+        711,
+        865,
+        914
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 110,
+      "output_words_by_weight": [
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012336000218056142,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        110,
+        157,
+        315,
+        456,
+        567,
+        708,
+        866,
+        913
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 111,
+      "output_words_by_weight": [
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0017028999864123762,
+      "coefficient_vector": [
+        20,
+        -8,
+        -8,
+        -8,
+        -8,
+        -11,
+        -16,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        5,
+        3,
+        5,
+        7
+      ],
+      "maximum_absolute_coefficient": 20,
+      "nnz": 22,
+      "L1": 130,
+      "orbit_members": [
+        111,
+        159,
+        314,
+        458,
+        565,
+        709,
+        864,
+        912
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 112,
+      "output_words_by_weight": [
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009897000272758305,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        112,
+        176,
+        293,
+        485,
+        538,
+        730,
+        847,
+        911
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 113,
+      "output_words_by_weight": [
+        1,
+        0,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011993999942205846,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        113,
+        178,
+        292,
+        487,
+        536,
+        731,
+        845,
+        910
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 114,
+      "output_words_by_weight": [
+        2,
+        0,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012089000083506107,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        114,
+        177,
+        295,
+        484,
+        539,
+        728,
+        846,
+        909
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 115,
+      "output_words_by_weight": [
+        3,
+        0,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010599000379443169,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        115,
+        179,
+        294,
+        486,
+        537,
+        729,
+        844,
+        908
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 116,
+      "output_words_by_weight": [
+        0,
+        1,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010519999777898192,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        116,
+        184,
+        289,
+        493,
+        530,
+        734,
+        839,
+        907
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 117,
+      "output_words_by_weight": [
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009315999923273921,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        117,
+        186,
+        288,
+        495,
+        528,
+        735,
+        837,
+        906
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 118,
+      "output_words_by_weight": [
+        2,
+        1,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001250100031029433,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        118,
+        185,
+        291,
+        492,
+        531,
+        732,
+        838,
+        905
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 119,
+      "output_words_by_weight": [
+        3,
+        1,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010762999881990254,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        119,
+        187,
+        290,
+        494,
+        529,
+        733,
+        836,
+        904
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 120,
+      "output_words_by_weight": [
+        0,
+        2,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010236999951303005,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        120,
+        180,
+        301,
+        481,
+        542,
+        722,
+        843,
+        903
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 121,
+      "output_words_by_weight": [
+        1,
+        2,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0013691000058315694,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        121,
+        182,
+        300,
+        483,
+        540,
+        723,
+        841,
+        902
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 122,
+      "output_words_by_weight": [
+        2,
+        2,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001240900019183755,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        122,
+        181,
+        303,
+        480,
+        543,
+        720,
+        842,
+        901
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 123,
+      "output_words_by_weight": [
+        3,
+        2,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012660999782383442,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        123,
+        183,
+        302,
+        482,
+        541,
+        721,
+        840,
+        900
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 124,
+      "output_words_by_weight": [
+        0,
+        3,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012546000070869923,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        124,
+        188,
+        297,
+        489,
+        534,
+        726,
+        835,
+        899
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 125,
+      "output_words_by_weight": [
+        1,
+        3,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011201000306755304,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        125,
+        190,
+        296,
+        491,
+        532,
+        727,
+        833,
+        898
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 126,
+      "output_words_by_weight": [
+        2,
+        3,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012271999730728567,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        126,
+        189,
+        299,
+        488,
+        535,
+        724,
+        834,
+        897
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 127,
+      "output_words_by_weight": [
+        3,
+        3,
+        3,
+        1,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009668000275269151,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        127,
+        191,
+        298,
+        490,
+        533,
+        725,
+        832,
+        896
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 192,
+      "output_words_by_weight": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009571000118739903,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        192,
+        405,
+        618,
+        831
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 193,
+      "output_words_by_weight": [
+        1,
+        0,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009811000199988484,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        193,
+        194,
+        404,
+        407,
+        616,
+        619,
+        829,
+        830
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 195,
+      "output_words_by_weight": [
+        3,
+        0,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009473999962210655,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        195,
+        406,
+        617,
+        828
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 196,
+      "output_words_by_weight": [
+        0,
+        1,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009994999854825437,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        196,
+        200,
+        401,
+        413,
+        610,
+        622,
+        823,
+        827
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 197,
+      "output_words_by_weight": [
+        1,
+        1,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011734000290744007,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        197,
+        202,
+        400,
+        415,
+        608,
+        623,
+        821,
+        826
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 198,
+      "output_words_by_weight": [
+        2,
+        1,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0014535000082105398,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        198,
+        201,
+        403,
+        412,
+        611,
+        620,
+        822,
+        825
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 199,
+      "output_words_by_weight": [
+        3,
+        1,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011620000004768372,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        199,
+        203,
+        402,
+        414,
+        609,
+        621,
+        820,
+        824
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 204,
+      "output_words_by_weight": [
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010229000472463667,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        204,
+        409,
+        614,
+        819
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 205,
+      "output_words_by_weight": [
+        1,
+        3,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.002139299991540611,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        205,
+        206,
+        408,
+        411,
+        612,
+        615,
+        817,
+        818
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 207,
+      "output_words_by_weight": [
+        3,
+        3,
+        0,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0019410999957472086,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        207,
+        410,
+        613,
+        816
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 208,
+      "output_words_by_weight": [
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001311599975451827,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        208,
+        224,
+        389,
+        437,
+        586,
+        634,
+        799,
+        815
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 209,
+      "output_words_by_weight": [
+        1,
+        0,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001348900026641786,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        209,
+        226,
+        388,
+        439,
+        584,
+        635,
+        797,
+        814
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 210,
+      "output_words_by_weight": [
+        2,
+        0,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0014359999913722277,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        210,
+        225,
+        391,
+        436,
+        587,
+        632,
+        798,
+        813
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 211,
+      "output_words_by_weight": [
+        3,
+        0,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0020286000217311084,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        211,
+        227,
+        390,
+        438,
+        585,
+        633,
+        796,
+        812
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 212,
+      "output_words_by_weight": [
+        0,
+        1,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001269600004889071,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        212,
+        232,
+        385,
+        445,
+        578,
+        638,
+        791,
+        811
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 213,
+      "output_words_by_weight": [
+        1,
+        1,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001138299994636327,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        213,
+        234,
+        384,
+        447,
+        576,
+        639,
+        789,
+        810
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 214,
+      "output_words_by_weight": [
+        2,
+        1,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001420399989001453,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        214,
+        233,
+        387,
+        444,
+        579,
+        636,
+        790,
+        809
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 215,
+      "output_words_by_weight": [
+        3,
+        1,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001119400025345385,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        215,
+        235,
+        386,
+        446,
+        577,
+        637,
+        788,
+        808
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 216,
+      "output_words_by_weight": [
+        0,
+        2,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001112000027205795,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        216,
+        228,
+        397,
+        433,
+        590,
+        626,
+        795,
+        807
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 217,
+      "output_words_by_weight": [
+        1,
+        2,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001306299993302673,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        217,
+        230,
+        396,
+        435,
+        588,
+        627,
+        793,
+        806
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 218,
+      "output_words_by_weight": [
+        2,
+        2,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0013657000381499529,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        218,
+        229,
+        399,
+        432,
+        591,
+        624,
+        794,
+        805
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 219,
+      "output_words_by_weight": [
+        3,
+        2,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001306299993302673,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        219,
+        231,
+        398,
+        434,
+        589,
+        625,
+        792,
+        804
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 220,
+      "output_words_by_weight": [
+        0,
+        3,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001278500014450401,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        220,
+        236,
+        393,
+        441,
+        582,
+        630,
+        787,
+        803
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 221,
+      "output_words_by_weight": [
+        1,
+        3,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0011498000239953399,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        221,
+        238,
+        392,
+        443,
+        580,
+        631,
+        785,
+        802
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 222,
+      "output_words_by_weight": [
+        2,
+        3,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0014681000029668212,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        222,
+        237,
+        395,
+        440,
+        583,
+        628,
+        786,
+        801
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 223,
+      "output_words_by_weight": [
+        3,
+        3,
+        1,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010666000307537615,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        223,
+        239,
+        394,
+        442,
+        581,
+        629,
+        784,
+        800
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 240,
+      "output_words_by_weight": [
+        0,
+        0,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009751999750733376,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        240,
+        421,
+        602,
+        783
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 241,
+      "output_words_by_weight": [
+        1,
+        0,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.00121189997298643,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        241,
+        242,
+        420,
+        423,
+        600,
+        603,
+        781,
+        782
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 243,
+      "output_words_by_weight": [
+        3,
+        0,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010905999806709588,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        243,
+        422,
+        601,
+        780
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 244,
+      "output_words_by_weight": [
+        0,
+        1,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.001064100011717528,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        244,
+        248,
+        417,
+        429,
+        594,
+        606,
+        775,
+        779
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 245,
+      "output_words_by_weight": [
+        1,
+        1,
+        3,
+        3,
+        0
+      ],
+      "status": "sat",
+      "verified": true,
+      "seconds": 0.0015110999811440706,
+      "coefficient_vector": [
+        10,
+        -4,
+        -4,
+        -4,
+        -4,
+        -10,
+        9,
+        1,
+        1,
+        1,
+        4,
+        -2,
+        1,
+        1,
+        4,
+        -2,
+        1,
+        4,
+        -2,
+        4,
+        -2,
+        -6
+      ],
+      "maximum_absolute_coefficient": 10,
+      "nnz": 22,
+      "L1": 81,
+      "orbit_members": [
+        245,
+        250,
+        416,
+        431,
+        592,
+        607,
+        773,
+        778
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 246,
+      "output_words_by_weight": [
+        2,
+        1,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0012472000089474022,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        246,
+        249,
+        419,
+        428,
+        595,
+        604,
+        774,
+        777
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 247,
+      "output_words_by_weight": [
+        3,
+        1,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010633000056259334,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        247,
+        251,
+        418,
+        430,
+        593,
+        605,
+        772,
+        776
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 252,
+      "output_words_by_weight": [
+        0,
+        3,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0010068999836221337,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        252,
+        425,
+        598,
+        771
+      ],
+      "orbit_size": 4
+    },
+    {
+      "canonical_code": 253,
+      "output_words_by_weight": [
+        1,
+        3,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009774999925866723,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        253,
+        254,
+        424,
+        427,
+        596,
+        599,
+        769,
+        770
+      ],
+      "orbit_size": 8
+    },
+    {
+      "canonical_code": 255,
+      "output_words_by_weight": [
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "status": "unsat",
+      "verified": false,
+      "seconds": 0.0009673000313341618,
+      "coefficient_vector": [],
+      "maximum_absolute_coefficient": null,
+      "nnz": null,
+      "L1": null,
+      "orbit_members": [
+        255,
+        426,
+        597,
+        768
+      ],
+      "orbit_size": 4
+    }
+  ]
+}

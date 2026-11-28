@@ -1,0 +1,1000 @@
+{
+  "schema": "paper-older-validation-packets-continuation/v1",
+  "checkpoint": "A01 2375 / native2423",
+  "goal_status": "active",
+  "previous_packets": {
+    "path": "reports/a01-2374-older-bounded-and-joint-search-v1.json",
+    "sha256": "ce1e1b3bacbc21ba020c390c44a6d328164d4e0b9c74288ac6423dc879d22159"
+  },
+  "source_selection": {
+    "path": "plans/PAPER_FINAL_ROOTS_OLDER_CLOSEOUTS_20261117_v1.json",
+    "sha256": "6eb18262327b9eb400906cae12e2a318e7bb12f856f53e5b813a26feec4e1657"
+  },
+  "selected_statement_manifest": {
+    "path": "plans/PAPER_REQUIRED_STATEMENT_MANIFEST_20261117_v172.json",
+    "sha256": "82db2ee5c26e87a21dd1047ac9f180722981404594685f17a07108e776ad9c53"
+  },
+  "older_selected_stock_fresh_count": 62,
+  "older_standalone_local_complete_count": 45,
+  "older_standalone_local_remaining_count": 17,
+  "exact_cumulative_covered_names": [
+    "CryptoQUBO.current_grouping_complement_eval",
+    "CryptoQUBO.current_grouping_from_basis_eval",
+    "CryptoQUBO.current_method_binary_gate_clause_bound",
+    "CryptoQUBO.current_method_circuit_assertion_clauses_relation",
+    "CryptoQUBO.current_method_full_Tseitin_CNF",
+    "CryptoQUBO.current_method_presolve_equisatisfiable",
+    "CryptoQUBO.current_method_presolve_reconstruction",
+    "CryptoQUBO.older_binary_assertion_clause_arity",
+    "CryptoQUBO.older_binary_circuit_clause_arity",
+    "CryptoQUBO.older_covering_source_atom_eq_decompose",
+    "CryptoQUBO.older_depth_prefix_visit_bound",
+    "CryptoQUBO.older_eight_nonparity_gate_encodes",
+    "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries",
+    "CryptoQUBO.older_eight_nonparity_gate_relation",
+    "CryptoQUBO.older_gate_clause_literal_count",
+    "CryptoQUBO.older_iscount_restrict",
+    "CryptoQUBO.older_iscount_sum_iff",
+    "CryptoQUBO.older_joint_bounded_encoding_complete",
+    "CryptoQUBO.older_joint_model_encodes",
+    "CryptoQUBO.older_k_sat_four_to_ten_auxiliary_counts",
+    "CryptoQUBO.older_k_sat_manuscript_separate_clause_optimum",
+    "CryptoQUBO.older_nusslein_additive_saving_unbounded",
+    "CryptoQUBO.older_nusslein_family_strict_reduction",
+    "CryptoQUBO.older_nusslein_historical_counts_four_through_ten",
+    "CryptoQUBO.older_nusslein_same_order_count_bounds",
+    "CryptoQUBO.older_printed_count_range",
+    "CryptoQUBO.older_prior_binary_count_exact",
+    "CryptoQUBO.older_prior_binary_count_set_mem",
+    "CryptoQUBO.older_prior_binary_sets_are_not_single_intervals",
+    "CryptoQUBO.older_prior_signed_binary_square_contract",
+    "CryptoQUBO.older_pullback_family_auxiliary_count",
+    "CryptoQUBO.older_sparsity_family_eval",
+    "CryptoQUBO.older_sparsity_shared_weighted_maxsat",
+    "CryptoQUBO.older_substitution_table_assignment_count",
+    "CryptoQUBO.older_substitution_table_variable_count",
+    "CryptoQUBO.older_synthesis_bounded_minimum_exists",
+    "CryptoQUBO.older_synthesis_qubo_bounded_lex_optimum",
+    "CryptoQUBO.older_uniform_family_real_matrix_cost",
+    "CryptoQUBO.older_uniform_family_variable_count",
+    "CryptoQUBO.real_cubic_exact_minimum_one_auxiliary",
+    "CryptoQUBO.real_cubic_zero_auxiliary_iff",
+    "CryptoQUBO.real_negative_cubic_compared_to_traditional",
+    "CryptoQUBO.real_negative_cubic_fixed_and_optimal",
+    "CryptoQUBO.real_positive_cubic_compared_to_traditional",
+    "CryptoQUBO.real_positive_cubic_fixed_and_optimal"
+  ],
+  "packets": {
+    "nonparity-gates": {
+      "configuration": {
+        "path": "comparator-older-nonparity-gates-v1.json",
+        "sha256": "3af7ab5c9e1a41ceb2239fe2c9330af0ba013245fb5c8e931f32b55adefc9d7c"
+      },
+      "Challenge": {
+        "path": "PalomarOlderNonparityGatesChallenge.lean",
+        "sha256": "bece4bde5c42f56a53d7259aed77bf2c0eb453783c3e5ef41193ebea21f0189a"
+      },
+      "Solution": {
+        "path": "PalomarOlderNonparityGatesSolution.lean",
+        "sha256": "ceb28f4dc2f7fcbf388f37ecb0b2882f90c49e94f138cb90e9fb980c21648443"
+      },
+      "selected_names": [
+        "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries",
+        "CryptoQUBO.older_eight_nonparity_gate_relation",
+        "CryptoQUBO.older_eight_nonparity_gate_encodes",
+        "CryptoQUBO.older_pullback_family_auxiliary_count"
+      ],
+      "Challenge_physical_lines": 547,
+      "Challenge_bytes": 23725,
+      "Challenge_artifact": {
+        "path": ".lake/planning/a01-older-nonparity-gates-v1/PalomarOlderNonparityGatesChallenge.olean",
+        "sha256": "f6fa904cd34a00d65897c909d0ccb75412a886435b8f44d247f232cf88a6d57e"
+      },
+      "Solution_artifact": {
+        "path": ".lake/planning/a01-older-nonparity-gates-v1/PalomarOlderNonparityGatesSolution.olean",
+        "sha256": "cccb6c0b933428c0ee6ce318f79c4bafbb17a412782ea060f736f803825acf36"
+      },
+      "Challenge_imports": {
+        "Lean": 1998,
+        "mathlib": 300,
+        "batteries": 69,
+        "importGraph": 35,
+        "Qq": 14,
+        "aesop": 132,
+        "plausible": 13,
+        "LeanSearchClient": 4,
+        "proofwidgets": 10
+      },
+      "exact_values_compared": 71,
+      "supporting_theorem_types_compared": 9,
+      "explicitly_checked_definitions_and_inductives": [
+        "CryptoQUBO.Assignment",
+        "CryptoQUBO.bit",
+        "CryptoQUBO.Quadratic.eval",
+        "CryptoQUBO.Nonnegative",
+        "CryptoQUBO.joinAssignment",
+        "CryptoQUBO.booleanGateValue",
+        "CryptoQUBO.constraintFamilyAuxiliaryCount",
+        "CryptoQUBO.pullbackCompiledConstraint",
+        "CryptoQUBO.flipCompiledConstraint",
+        "CryptoQUBO.circuitBinaryAndConstraint",
+        "CryptoQUBO.olderCircuitOperatorFlags",
+        "CryptoQUBO.olderCircuitOperatorValue",
+        "CryptoQUBO.olderCircuitOperatorConstraint",
+        "CryptoQUBO.Quadratic",
+        "CryptoQUBO.Encodes",
+        "CryptoQUBO.QTerm",
+        "CryptoQUBO.BooleanGateKind",
+        "CryptoQUBO.CompiledConstraint"
+      ],
+      "exports": [
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/NonparityGatesChallengeV3.export",
+          "sha256": "9ec8aa0a2ba5579f00be2cf4ac9c356cb5db1c7bc30932a080cd79cddeed554a"
+        },
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/NonparityGatesSolution.export",
+          "sha256": "e124eedd0e492da4fdbfd30f946389bf5dc519eec9957933acfd5e3b0df9dfbe"
+        }
+      ],
+      "checks": {
+        "challenge-v8": {
+          "path": "reports/a01-2375-older-nonparity-challenge-v8.json",
+          "sha256": "d31c9a1925fcd0f1509b73d64f45b5ebe7dab2a0cc359651102890b4bba28e9d"
+        },
+        "solution-v1": {
+          "path": "reports/a01-2375-older-nonparity-solution-v1.json",
+          "sha256": "a75afaf361bdca820c0ff53ebca46908003b2b5dfc3b99feb3e2b40a734ab720"
+        },
+        "export-v1": {
+          "path": "reports/a01-2375-older-nonparity-export-v1.json",
+          "sha256": "81058514ec1036a75f895b0b3961be22c4beb09a453f83c27ab21342921f1287"
+        },
+        "challenge-export-v3": {
+          "path": "reports/a01-2375-older-nonparity-challenge-export-v3.json",
+          "sha256": "3c8811e282e4c4a47736e07a2acc9094da7bb7c1c7d69ee6f5827884a138d690"
+        },
+        "strict-v3": {
+          "path": "reports/a01-2375-older-nonparity-strict-v3.json",
+          "sha256": "eaff3598d64241206680ea28ca6edef4ea252f4a64d14817bb18c754ee36138b"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2375-older-nonparity-comparator-v1.json",
+          "sha256": "9cd0cebb07fb01c162fccf6ff6a783fffb2c36fc59200175fda464c79aea2a25"
+        },
+        "own-v1": {
+          "path": "reports/a01-2375-older-nonparity-own-v1.json",
+          "sha256": "1aa9c29f5178517b63dd6e19f3ad0abd0ae304d5dfa734b750bc5a9fcf68157e"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2375-older-nonparity-audit-v1.json",
+          "sha256": "4e0ded3145c104b3111b1ab34d2c488241b6a1ba64d83fff1990acc906878e81"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2375-older-nonparity-imports-v1.json",
+          "sha256": "b5b69aff3bdc5c1abdd9d1c8deedac1d0fd9013608c1251b5e37c40441b78577"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/AuditNonparityGates.lean",
+          "sha256": "df5f16ef99b7263c69202fdedd5dd375de7b45de4f594b21aa59e489a9d8dbb8",
+          "exact_text": "import PalomarOlderNonparityGatesChallenge\n\n#print axioms CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries\n#print axioms CryptoQUBO.older_eight_nonparity_gate_relation\n#print axioms CryptoQUBO.older_eight_nonparity_gate_encodes\n#print axioms CryptoQUBO.older_pullback_family_auxiliary_count\n#print axioms CryptoQUBO.Assignment\n#print axioms CryptoQUBO.bit\n#print axioms CryptoQUBO.Quadratic.eval\n#print axioms CryptoQUBO.Nonnegative\n#print axioms CryptoQUBO.joinAssignment\n#print axioms CryptoQUBO.booleanGateValue\n#print axioms CryptoQUBO.constraintFamilyAuxiliaryCount\n#print axioms CryptoQUBO.pullbackCompiledConstraint\n#print axioms CryptoQUBO.flipCompiledConstraint\n#print axioms CryptoQUBO.circuitBinaryAndConstraint\n#print axioms CryptoQUBO.olderCircuitOperatorFlags\n#print axioms CryptoQUBO.olderCircuitOperatorValue\n#print axioms CryptoQUBO.olderCircuitOperatorConstraint\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/TraceNonparityGates.lean",
+          "sha256": "2617296e91f1b685936e185262659fd602fda06bd93d19912f40aea8f6a058ef",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderNonparityGatesChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/theorems.txt",
+          "sha256": "5a21d7f002cbd6f517e9a0e2f59d110528638c460785ec2d034a946bfc163f6b",
+          "exact_text": "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries\nCryptoQUBO.older_eight_nonparity_gate_relation\nCryptoQUBO.older_eight_nonparity_gate_encodes\nCryptoQUBO.older_pullback_family_auxiliary_count\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-nonparity-gates-v1/definitions.txt",
+          "sha256": "cac2e13520dedffc456a374405e63867545e1ef0008d0fdac97a2d0f2de8c885",
+          "exact_text": "CryptoQUBO.Assignment\nCryptoQUBO.bit\nCryptoQUBO.Quadratic.eval\nCryptoQUBO.Nonnegative\nCryptoQUBO.joinAssignment\nCryptoQUBO.booleanGateValue\nCryptoQUBO.constraintFamilyAuxiliaryCount\nCryptoQUBO.pullbackCompiledConstraint\nCryptoQUBO.flipCompiledConstraint\nCryptoQUBO.circuitBinaryAndConstraint\nCryptoQUBO.olderCircuitOperatorFlags\nCryptoQUBO.olderCircuitOperatorValue\nCryptoQUBO.olderCircuitOperatorConstraint\nCryptoQUBO.Quadratic\nCryptoQUBO.Encodes\nCryptoQUBO.QTerm\nCryptoQUBO.BooleanGateKind\nCryptoQUBO.CompiledConstraint\n"
+        }
+      ]
+    },
+    "weighted-sparsity": {
+      "configuration": {
+        "path": "comparator-older-weighted-sparsity-v1.json",
+        "sha256": "801334fa4cc771530988f43a6902676ef6d3c2a1b9bfa9c7bdd516674c87194f"
+      },
+      "Challenge": {
+        "path": "PalomarOlderWeightedSparsityChallenge.lean",
+        "sha256": "6ca24217953c3979c6f267a922e33cac0ae3fdc50f59e84f397cb9ae1c4efa7c"
+      },
+      "Solution": {
+        "path": "PalomarOlderWeightedSparsitySolution.lean",
+        "sha256": "0d4a8d172805bc3adc93b03a1b823636498763d7c25326443015125173d677f7"
+      },
+      "selected_names": [
+        "CryptoQUBO.older_sparsity_family_eval",
+        "CryptoQUBO.older_sparsity_shared_weighted_maxsat"
+      ],
+      "Challenge_physical_lines": 522,
+      "Challenge_bytes": 23530,
+      "Challenge_artifact": {
+        "path": ".lake/planning/a01-older-weighted-sparsity-v1/PalomarOlderWeightedSparsityChallenge.olean",
+        "sha256": "f9b9aab4dd6a29501223938d469880073478cfd9781d14b096eff7ac0dc9c70c"
+      },
+      "Solution_artifact": {
+        "path": ".lake/planning/a01-older-weighted-sparsity-v1/PalomarOlderWeightedSparsitySolution.olean",
+        "sha256": "66d3062a074d98f08b58a70a45d8109daa069778072868e4ffc3b15365a71dd2"
+      },
+      "Challenge_imports": {
+        "Lean": 1147
+      },
+      "exact_values_compared": 68,
+      "supporting_theorem_types_compared": 1,
+      "explicitly_checked_definitions_and_inductives": [
+        "CryptoQUBO.Assignment",
+        "CryptoQUBO.bit",
+        "CryptoQUBO.Quadratic.eval",
+        "CryptoQUBO.termsCompile",
+        "CryptoQUBO.extendSharedAssignment",
+        "CryptoQUBO.sharedClauseIndex",
+        "CryptoQUBO.ternaryAuxiliaryAssignment",
+        "CryptoQUBO.olderSparsityOrbitTerms",
+        "CryptoQUBO.olderSparsityOrbitQubo",
+        "CryptoQUBO.olderSparsityOrbitPredicate",
+        "CryptoQUBO.olderSparsityFamilyTerms",
+        "CryptoQUBO.sharedWeightedEnergy",
+        "CryptoQUBO.sharedWeightedCost",
+        "CryptoQUBO.Quadratic",
+        "CryptoQUBO.RealizesCost",
+        "CryptoQUBO.QTerm",
+        "CryptoQUBO.SharedTernaryClause"
+      ],
+      "exports": [
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/WeightedSparsityChallenge.export",
+          "sha256": "983383b7f7f2fb4995b7cc4e7521e3f3a24d3b8cdd3135f284e89c6c9d436e85"
+        },
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/WeightedSparsitySolution.export",
+          "sha256": "8a54faeb219dde5b4e504c9586365fa36bbd78ac73249f6f56092993a6f60cea"
+        }
+      ],
+      "checks": {
+        "challenge-v2": {
+          "path": "reports/a01-2375-older-sparsity-challenge-v2.json",
+          "sha256": "afd45389be17eccb04200b78e3c6c5d1164e5c6879198bcb5b38a639ba5ff0bd"
+        },
+        "solution-v1": {
+          "path": "reports/a01-2375-older-sparsity-solution-v1.json",
+          "sha256": "d31932c7295baa9c98cc26dca04b06561348879717d1c379a249e8e6def3bcc0"
+        },
+        "export-v1": {
+          "path": "reports/a01-2375-older-sparsity-export-v1.json",
+          "sha256": "a9bf44e8e25f15898b18661e80999803ca9a8752c46c036395bb0c4438917d29"
+        },
+        "strict-v1": {
+          "path": "reports/a01-2375-older-sparsity-strict-v1.json",
+          "sha256": "b0c856bec7213da36f6cf59ad8e299ba65b8c8fb842c5c9d04c9dd2c6e268a68"
+        },
+        "comparator-v1": {
+          "path": "reports/a01-2375-older-sparsity-comparator-v1.json",
+          "sha256": "b14f8c9a9c6ecd14fdad7f4e49b103900722a3938cd0b6b4164b255cc4e580f6"
+        },
+        "own-v1": {
+          "path": "reports/a01-2375-older-sparsity-own-v1.json",
+          "sha256": "d638f10545d41da86f9f35f3402b8c063f9505b884f475b10ed06ed3e23c610a"
+        },
+        "audit-v1": {
+          "path": "reports/a01-2375-older-sparsity-audit-v1.json",
+          "sha256": "ae32eff42f25a09dae447850ab7703737955bc7dd653b679486d8f8884ad488f"
+        },
+        "imports-v1": {
+          "path": "reports/a01-2375-older-sparsity-imports-v1.json",
+          "sha256": "6d01a94e669c506bb95b3455fd337e385980ea3a334f461e77de1e3afc50cfb4"
+        }
+      },
+      "checker_input_recovery": [
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/AuditWeightedSparsity.lean",
+          "sha256": "833dc107b2cce68e8623e3a6e11cfceb58a6a5edfc58eefd93d537f5b3d659b9",
+          "exact_text": "import PalomarOlderWeightedSparsityChallenge\n\n#print axioms CryptoQUBO.older_sparsity_family_eval\n#print axioms CryptoQUBO.older_sparsity_shared_weighted_maxsat\n#print axioms CryptoQUBO.Assignment\n#print axioms CryptoQUBO.bit\n#print axioms CryptoQUBO.Quadratic.eval\n#print axioms CryptoQUBO.termsCompile\n#print axioms CryptoQUBO.extendSharedAssignment\n#print axioms CryptoQUBO.sharedClauseIndex\n#print axioms CryptoQUBO.ternaryAuxiliaryAssignment\n#print axioms CryptoQUBO.olderSparsityOrbitTerms\n#print axioms CryptoQUBO.olderSparsityOrbitQubo\n#print axioms CryptoQUBO.olderSparsityOrbitPredicate\n#print axioms CryptoQUBO.olderSparsityFamilyTerms\n#print axioms CryptoQUBO.sharedWeightedEnergy\n#print axioms CryptoQUBO.sharedWeightedCost\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/TraceWeightedSparsity.lean",
+          "sha256": "0edf6748ecd8f13ec4aa0097b80d4da0ab33ee481d5b7b447b339b871c33a2f8",
+          "exact_text": "import Lean.Elab.Command\n\nopen Lean Elab Command\n\nrun_cmd do\n  for root in [`PalomarOlderWeightedSparsityChallenge] do\n    let (owner, _) \u2190 readModuleData (\u2190 findOLean root)\n    let (_, state) \u2190 importModulesCore owner.imports |>.run\n    let env \u2190 finalizeImport state owner.imports {} 0 false false (isModule := true)\n    for name in env.header.moduleNames do\n      IO.println s!\"OWNER_IMPORT {root} {name} {\u2190 findOLean name}\"\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/theorems.txt",
+          "sha256": "f049d116f88b10907e5d153153142ee8c75f5b37aeecd85a5396ba4406bd8861",
+          "exact_text": "CryptoQUBO.older_sparsity_family_eval\nCryptoQUBO.older_sparsity_shared_weighted_maxsat\n"
+        },
+        {
+          "path": ".lake/planning/a01-older-weighted-sparsity-v1/definitions.txt",
+          "sha256": "50592b26967c91350457dd752dac8df93ba8e322d573b0369d7e058437129566",
+          "exact_text": "CryptoQUBO.Assignment\nCryptoQUBO.bit\nCryptoQUBO.Quadratic.eval\nCryptoQUBO.termsCompile\nCryptoQUBO.extendSharedAssignment\nCryptoQUBO.sharedClauseIndex\nCryptoQUBO.ternaryAuxiliaryAssignment\nCryptoQUBO.olderSparsityOrbitTerms\nCryptoQUBO.olderSparsityOrbitQubo\nCryptoQUBO.olderSparsityOrbitPredicate\nCryptoQUBO.olderSparsityFamilyTerms\nCryptoQUBO.sharedWeightedEnergy\nCryptoQUBO.sharedWeightedCost\nCryptoQUBO.Quadratic\nCryptoQUBO.RealizesCost\nCryptoQUBO.QTerm\nCryptoQUBO.SharedTernaryClause\n"
+        }
+      ]
+    }
+  },
+  "exact_new_older_coverage": {
+    "CryptoQUBO.older_eight_nonparity_gate_no_auxiliaries": {
+      "exact_full_statement": "theorem older_eight_nonparity_gate_no_auxiliaries (op : Fin 8) : (olderCircuitOperatorConstraint op).auxiliaryCount = 0",
+      "owner": {
+        "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+        "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.older_eight_nonparity_gate_relation": {
+      "exact_full_statement": "theorem older_eight_nonparity_gate_relation (op : Fin 8) (z : Assignment 3) : (olderCircuitOperatorConstraint op).relation z \u2194 z 0 = olderCircuitOperatorValue op (z 1) (z 2)",
+      "owner": {
+        "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+        "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.older_eight_nonparity_gate_encodes": {
+      "exact_full_statement": "theorem older_eight_nonparity_gate_encodes (op : Fin 8) : Encodes (fun (z : Assignment 3) (s : Assignment 0) => (olderCircuitOperatorConstraint op).qubo.eval (joinAssignment z s)) (fun z => z 0 = olderCircuitOperatorValue op (z 1) (z 2))",
+      "owner": {
+        "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+        "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.older_pullback_family_auxiliary_count": {
+      "exact_full_statement": "theorem older_pullback_family_auxiliary_count {n m : Nat} (w : Fin n \u2192 Fin m) (cs : List (CompiledConstraint n)) : constraintFamilyAuxiliaryCount (cs.map (pullbackCompiledConstraint w)) = constraintFamilyAuxiliaryCount cs",
+      "owner": {
+        "path": "CryptoQUBO/OlderCircuitAuxiliaryCounts.lean",
+        "sha256": "74991b1bd85ae81e4629e9c7d0cc5613d7081f85533a1932ac1c8f22c4117e1b"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.older_sparsity_family_eval": {
+      "exact_full_statement": "theorem older_sparsity_family_eval {n : Nat} (fa fb fs : Bool) (a b : Fin n) (cs : List (SharedTernaryClause n)) (x : Assignment n) (s : Bool) : (termsCompile (olderSparsityFamilyTerms fa fb fs a b cs)).eval (extendSharedAssignment x s) = sharedWeightedEnergy SharedTernaryClause.weight (fun x c s => (olderSparsityOrbitQubo c.tag fa fb fs).eval (ternaryAuxiliaryAssignment (x a) (x b) (x c.third) s)) cs x s",
+      "owner": {
+        "path": "CryptoQUBO/OlderBinarySparsityOrbit.lean",
+        "sha256": "259cec0b38d5bfceae9c03c2919bc05a0227c7ae437c1077a2f2ab59796ea1be"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CryptoQUBO.older_sparsity_shared_weighted_maxsat": {
+      "exact_full_statement": "theorem older_sparsity_shared_weighted_maxsat {n : Nat} (fa fb fs : Bool) (a b : Fin n) (cs : List (SharedTernaryClause n)) (hw : \u2200 c \u2208 cs, 0 \u2264 c.weight) : RealizesCost (fun x s => (termsCompile (olderSparsityFamilyTerms fa fb fs a b cs)).eval (extendSharedAssignment x s)) (sharedWeightedCost SharedTernaryClause.weight (fun x c => if olderSparsityOrbitPredicate c.tag fa fb (x a) (x b) (x c.third) then 0 else 1) cs)",
+      "owner": {
+        "path": "CryptoQUBO/OlderBinarySparsityOrbit.lean",
+        "sha256": "259cec0b38d5bfceae9c03c2919bc05a0227c7ae437c1077a2f2ab59796ea1be"
+      },
+      "accepted_receipt": {
+        "path": "reports/A01-OP036-full-original-closeout-v1-validated.json",
+        "sha256": "152c8984a4e03d790b567db9754e511408653daf737822458dd277b648ff07a5"
+      },
+      "exact_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "remaining_by_owner": {
+    "CryptoQUBO.OlderCoveringRamCost": [
+      "CryptoQUBO.covering_ram_program_returned_sets",
+      "CryptoQUBO.covering_ram_program_runtime",
+      "CryptoQUBO.covering_ram_program_total_budget",
+      "CryptoQUBO.covering_ram_program_value"
+    ],
+    "CryptoQUBO.CurrentCircuitTseitinQubo": [
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction"
+    ],
+    "CryptoQUBO.OlderGroupedCompiler": [
+      "CryptoQUBO.grouped_greedy_compiler_variable_bound"
+    ],
+    "CryptoQUBO.OlderGroupedReal": [
+      "CryptoQUBO.grouped_real_greedy_weighted_maxsat"
+    ],
+    "CryptoQUBO.OlderCircuitAuxiliaryCounts": [
+      "CryptoQUBO.older_binary_circuit_auxiliary_count",
+      "CryptoQUBO.older_binary_circuit_total_variables",
+      "CryptoQUBO.older_binary_gate_auxiliary_count"
+    ],
+    "CryptoQUBO.OlderCoveringSourceAtoms": [
+      "CryptoQUBO.older_covering_source_atom_card_le_two"
+    ],
+    "CryptoQUBO.OlderCoveringSourceRecords": [
+      "CryptoQUBO.older_covering_source_chosen_zero_iff",
+      "CryptoQUBO.older_covering_source_coverage",
+      "CryptoQUBO.older_covering_source_realizes_cost",
+      "CryptoQUBO.older_covering_source_selector_exists",
+      "CryptoQUBO.older_covering_source_signed_contract"
+    ]
+  },
+  "terminals": {
+    "nonparity-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-audit-v1.json",
+        "sha256": "4e0ded3145c104b3111b1ab34d2c488241b6a1ba64d83fff1990acc906878e81"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-audit-v1.log",
+        "sha256": "35888c115f640632d28b4d30db8216b784527d1811682d0eeaa8e6f7c9e74d88"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.9232666734606028,
+      "sampled_tool_bytes_max": 3185479680,
+      "termination_reason": null
+    },
+    "nonparity-canonical-names-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-canonical-names-v1.json",
+        "sha256": "709818362eaa40c2754aa8c592172cc513d007bf02e4d55211f7f338fd85191e"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-canonical-names-v1.log",
+        "sha256": "f38a276d1c0ef88338c1c02dc8e8691f7d88c39394b4d0196193da7c1c7268b2"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.914340727031231,
+      "sampled_tool_bytes_max": 3142410240,
+      "termination_reason": null
+    },
+    "nonparity-challenge-export-v2": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-export-v2.json",
+        "sha256": "0804dee1494d0a86327125e8a63b9f5aa5437a2b74f7f9fa5c0c4b0c1072125f"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-export-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.016606491059065,
+      "sampled_tool_bytes_max": 3406557184,
+      "termination_reason": null
+    },
+    "nonparity-challenge-export-v3": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-export-v3.json",
+        "sha256": "3c8811e282e4c4a47736e07a2acc9094da7bb7c1c7d69ee6f5827884a138d690"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-export-v3.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.0240049101412296,
+      "sampled_tool_bytes_max": 3412819968,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v1.json",
+        "sha256": "0cb6c7106b4e139c59dfe930fc2533102637fdf0b1fcb5d2a62b9b3bebe37952"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v1.log",
+        "sha256": "8b4642138c117ecfb1d1261eeb95beddf358d8a4f87081f57923a8a1f2b94a45"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.018506271764636,
+      "sampled_tool_bytes_max": 3144237056,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v2.json",
+        "sha256": "62728131306034fc343d2a5909e6ecdb44ce246dacec3bd8a631d99269c68e0e"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v2.log",
+        "sha256": "e926a192fad73993c3b5d4f3d763fa5c81b7d035534d582656057b81f6b9167a"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.020040800794959,
+      "sampled_tool_bytes_max": 3148144640,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v3.json",
+        "sha256": "eb48bd75ace5fed21141bb499bcfc82276e36c281cc5401d27d6b5c094750fb0"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v3.log",
+        "sha256": "dca17382ef4014159c3c688e23334c41a68faaf92a1a1cdf88d43f213b807e12"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.0264802649617195,
+      "sampled_tool_bytes_max": 3152904192,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v4": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v4.json",
+        "sha256": "1dffd1b8a00094efa3c58934cb35f54f361e5680f5cce3e3a02423c087ceb8ba"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.019821863621473,
+      "sampled_tool_bytes_max": 3165822976,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v5": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v5.json",
+        "sha256": "5552bd1cd91399d3b4258fcb638e1dd984a6f0e8b2473a0a106ed012541f935a"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v5.log",
+        "sha256": "8d94955a9983033f0b04bd4bdf29a58f7d946a7a0d5f6c45dd4616501421a5a2"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 3.9249290749430656,
+      "sampled_tool_bytes_max": 3165757440,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v6": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v6.json",
+        "sha256": "c3507211f840951180b06a75b582ecb5b66b0738a88c51d8346ca8dcd1e987c2"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v6.log",
+        "sha256": "84f7cbfe743cfb71b14b1c4f44e1928529a080dd88f1d2ee3e11f03a2dfc404f"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.020005313679576,
+      "sampled_tool_bytes_max": 3165831168,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v7": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v7.json",
+        "sha256": "fea26471bea8183a796258bd886152dc57750ba2342f3f04bf57338769cb2690"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v7.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.119119111448526,
+      "sampled_tool_bytes_max": 3166142464,
+      "termination_reason": null
+    },
+    "nonparity-challenge-v8": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v8.json",
+        "sha256": "d31c9a1925fcd0f1509b73d64f45b5ebe7dab2a0cc359651102890b4bba28e9d"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-challenge-v8.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.118227725848556,
+      "sampled_tool_bytes_max": 3171487744,
+      "termination_reason": null
+    },
+    "nonparity-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-comparator-v1.json",
+        "sha256": "9cd0cebb07fb01c162fccf6ff6a783fffb2c36fc59200175fda464c79aea2a25"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 1.7104982268065214,
+      "sampled_tool_bytes_max": 2939928576,
+      "termination_reason": null
+    },
+    "nonparity-export-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-export-v1.json",
+        "sha256": "81058514ec1036a75f895b0b3961be22c4beb09a453f83c27ab21342921f1287"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-export-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.822225950658321,
+      "sampled_tool_bytes_max": 3400060928,
+      "termination_reason": null
+    },
+    "nonparity-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-imports-v1.json",
+        "sha256": "b5b69aff3bdc5c1abdd9d1c8deedac1d0fd9013608c1251b5e37c40441b78577"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-imports-v1.log",
+        "sha256": "ddee3f9ddbc524805dbc804ab8b30c20d96cb71e12dd7a6358544716fcce08b7"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.323363857343793,
+      "sampled_tool_bytes_max": 3942715392,
+      "termination_reason": null
+    },
+    "nonparity-own-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-own-v1.json",
+        "sha256": "1aa9c29f5178517b63dd6e19f3ad0abd0ae304d5dfa734b750bc5a9fcf68157e"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-own-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.334861740469933,
+      "sampled_tool_bytes_max": 3119423488,
+      "termination_reason": null
+    },
+    "nonparity-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-solution-v1.json",
+        "sha256": "a75afaf361bdca820c0ff53ebca46908003b2b5dfc3b99feb3e2b40a734ab720"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.3187286611646414,
+      "sampled_tool_bytes_max": 3108687872,
+      "termination_reason": null
+    },
+    "nonparity-strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-strict-v1.json",
+        "sha256": "acba7067aca06ef80ef78ad45c666e864353c495e4891aaf3468dac65dd3ac05"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-strict-v1.log",
+        "sha256": "e18a72304d61cebd79232921f2e4437220c2a28143cfca3c8e4cfe6b4dd9bb00"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.112171420827508,
+      "sampled_tool_bytes_max": 3052056576,
+      "termination_reason": null
+    },
+    "nonparity-strict-v2": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-strict-v2.json",
+        "sha256": "ad69684636091c478b3cb08864ec6fdc85831e9fbe03d6e6fba0ec4155701e1e"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-strict-v2.log",
+        "sha256": "139e53c1df8bd4b5c443994e98971b60b120f35d1b44b62579fb28f8e72e02d4"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 2.1197906732559204,
+      "sampled_tool_bytes_max": 3059470336,
+      "termination_reason": null
+    },
+    "nonparity-strict-v3": {
+      "terminal": {
+        "path": "reports/a01-2375-older-nonparity-strict-v3.json",
+        "sha256": "eaff3598d64241206680ea28ca6edef4ea252f4a64d14817bb18c754ee36138b"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-nonparity-strict-v3.log",
+        "sha256": "c97aa7f6d13f4f2f935280a468c4318ac11f450c8d494fcd8565760cd39143a4"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.213042726740241,
+      "sampled_tool_bytes_max": 3065004032,
+      "termination_reason": null
+    },
+    "sparsity-audit-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-audit-v1.json",
+        "sha256": "ae32eff42f25a09dae447850ab7703737955bc7dd653b679486d8f8884ad488f"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-audit-v1.log",
+        "sha256": "ae6778b214d188a937d7ddf1f3e72bb113b304ad5567cb244cd7663c9ce9f8ae"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 1.820650015026331,
+      "sampled_tool_bytes_max": 3059630080,
+      "termination_reason": null
+    },
+    "sparsity-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-challenge-v1.json",
+        "sha256": "3198948462ffb450161e22218063e413e878f2aa3d7857ad92fb0e6ab1ee0f5f"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-challenge-v1.log",
+        "sha256": "011590137ce814c18972521d6e80cf94b075f5a1c57018a843319176e76c963c"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 4.6238849479705095,
+      "sampled_tool_bytes_max": 3248181248,
+      "termination_reason": null
+    },
+    "sparsity-challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-challenge-v2.json",
+        "sha256": "afd45389be17eccb04200b78e3c6c5d1164e5c6879198bcb5b38a639ba5ff0bd"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-challenge-v2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.9262451287359,
+      "sampled_tool_bytes_max": 3246825472,
+      "termination_reason": null
+    },
+    "sparsity-comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-comparator-v1.json",
+        "sha256": "b14f8c9a9c6ecd14fdad7f4e49b103900722a3938cd0b6b4164b255cc4e580f6"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.0237814504653215,
+      "sampled_tool_bytes_max": 3066515456,
+      "termination_reason": null
+    },
+    "sparsity-export-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-export-v1.json",
+        "sha256": "a9bf44e8e25f15898b18661e80999803ca9a8752c46c036395bb0c4438917d29"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-export-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.323433117941022,
+      "sampled_tool_bytes_max": 3440812032,
+      "termination_reason": null
+    },
+    "sparsity-imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-imports-v1.json",
+        "sha256": "6d01a94e669c506bb95b3455fd337e385980ea3a334f461e77de1e3afc50cfb4"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-imports-v1.log",
+        "sha256": "cee643f1cf0bb913a46819af4e01a59945b629617102e4fa57ad5fc42c4eaf11"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.019274367019534,
+      "sampled_tool_bytes_max": 3576750080,
+      "termination_reason": null
+    },
+    "sparsity-own-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-own-v1.json",
+        "sha256": "d638f10545d41da86f9f35f3402b8c063f9505b884f475b10ed06ed3e23c610a"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-own-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.43584205582738,
+      "sampled_tool_bytes_max": 3188330496,
+      "termination_reason": null
+    },
+    "sparsity-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-solution-v1.json",
+        "sha256": "d31932c7295baa9c98cc26dca04b06561348879717d1c379a249e8e6def3bcc0"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.5263785123825073,
+      "sampled_tool_bytes_max": 3151187968,
+      "termination_reason": null
+    },
+    "sparsity-strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2375-older-sparsity-strict-v1.json",
+        "sha256": "b0c856bec7213da36f6cf59ad8e299ba65b8c8fb842c5c9d04c9dd2c6e268a68"
+      },
+      "log": {
+        "path": "reports/a01-2375-older-sparsity-strict-v1.log",
+        "sha256": "f1f5b5aad0b8b8f73311aa66de0d44529c937f14839bc97fb6b387cddaac62b2"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.213281773030758,
+      "sampled_tool_bytes_max": 3089108992,
+      "termination_reason": null
+    }
+  },
+  "reused_exact_comparator_source": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "reused_standard_export_primitives": {
+    "path": "reports/a01-2372-older-validation-packets-v1.json",
+    "sha256": "01029fde50985a916ec9fd48f22453818f9c7099d4a6e3c3b187773c977dcbea"
+  },
+  "preliminary_patches": {
+    "older-nonparity-gates-challenge-v1.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v1.patch",
+      "sha256": "9d71c68edea83e976e6d096fa1f513efc253065b4e4373b28b2463a36783133e"
+    },
+    "older-nonparity-gates-challenge-v2.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v2.patch",
+      "sha256": "4d68c791661c41558e48c236a1db17607261d858d235cc7794d2aa9e10e498af"
+    },
+    "older-nonparity-gates-challenge-v3.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v3.patch",
+      "sha256": "65160af710b2e725eac8dff402be7c7c819f66b1c59a75dad388bd8f7d44b765"
+    },
+    "older-nonparity-gates-challenge-v4.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v4.patch",
+      "sha256": "6c0c8277e6a31a9b1a7e50b8977cf909e8339006aabeaa3229016b12725dc254"
+    },
+    "older-nonparity-gates-challenge-v5.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v5.patch",
+      "sha256": "39136cd8c81e250b8b774e72f0186ae02ff4c4728822ba9bec24f19aa89152dc"
+    },
+    "older-nonparity-gates-challenge-v6.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v6.patch",
+      "sha256": "7016940e9d9acfa52cf829d3b9836463c8778160d0020c8f7f56d4e9e7ef72e1"
+    },
+    "older-nonparity-gates-challenge-v7.patch": {
+      "path": "plans/older-nonparity-gates-challenge-v7.patch",
+      "sha256": "c4f01e40f261d517027d6d5d2797349dda2ed766f6f061f180739cdb1bd3aca2"
+    },
+    "older-weighted-sparsity-challenge-v1.patch": {
+      "path": "plans/older-weighted-sparsity-challenge-v1.patch",
+      "sha256": "f0053336cd75ce4f9c4cd8a8f20df64f2181feaf2cddf200a724c1a0d6bfb834"
+    }
+  },
+  "pins": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "installed_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "toolchain_version": "Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)",
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "snapshot_ci_inputs": {
+    "path": "plans/PUBLIC_SNAPSHOT_INPUTS_20261126.md",
+    "sha256": "9c8fbda682cdbb7dbfe9c5458002628d6b9efe28a8fa2875e6388dfd336251fd"
+  },
+  "staged_ci_receipt": {
+    "path": "reports/A01-staged-selected-paper-ci-local-v1.json",
+    "sha256": "9c2fb1e2a65ecdcab73aed01acc5d31d78e3c430fff5880f77750fbe8be25874"
+  },
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "current_aes_targets": {
+    "P07": [
+      "CryptoQUBO.paper_inverse34_cipher_merged_metrics",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_qubo_global_nonnegative",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_decrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_encrypt",
+      "CryptoQUBO.paper_inverse34_cipher_real_encodes_trace",
+      "CryptoQUBO.paper_inverse34_cipher_real_symmetric_maximum"
+    ],
+    "P20": [
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_bound_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_diagonal_maximum_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_direct_metrics_composed_generic_layer",
+      "CryptoQUBO.aes_structural_selected_inverse34_polynomial_symmetric_maximum_composed_generic_layer"
+    ]
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "ledger_statuses": {
+    "lean_verified": 6751,
+    "source_verified": 60,
+    "pending": 35,
+    "claim_disputed": 1,
+    "proof_written": 0
+  },
+  "selected_stock_fresh_count": 247,
+  "new_stock_fresh_coverage": 0,
+  "new_mathematical_theorem_credit": 0,
+  "original_ids_closed": [],
+  "live_jobs": [],
+  "public_snapshot_committed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false,
+  "next": "Finish the 17 remaining older standalone statements. Next check the three binary circuit-count statements using the existing signed gate, auxiliary family and gate certificate proofs. Compare the actual arbitrary-arity gate definitions that appear in those statements. Reuse the relevant definitions for the assertion-QUBO encoding and reconstruction and the two grouped-compiler outcomes. Check the covering selector, atom capacity and RAM statements. Each packet needs exact construction, Comparator, Lean and NanoDa. Preserve the staged snapshot and defer the full inverse-cipher packets until easier validations are closed."
+}

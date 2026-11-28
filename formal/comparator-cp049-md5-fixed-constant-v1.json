@@ -1,0 +1,17 @@
+{
+  "challenge_module": "CryptoQUBO.Palomar.CP049FixedPrimaryChallenge",
+  "solution_module": "CryptoQUBO.Md5OperationQubo",
+  "theorem_names": [
+    "CryptoQUBO.restrict_primary_encodes",
+    "CryptoQUBO.joinAssignment._proof_2",
+    "CryptoQUBO.restrictPrimaryWires._proof_2",
+    "CryptoQUBO.restrictPrimaryWires._proof_4",
+    "CryptoQUBO.restrictPrimaryWires._proof_6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

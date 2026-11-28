@@ -1,0 +1,361 @@
+[
+  {
+    "exponent": 9,
+    "modulus_bits": 9,
+    "truth_table_values": 256,
+    "working_array_bytes": 2048,
+    "support": 19,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 8,
+      "2": 8,
+      "3": 2
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 28,
+    "raw_maximum_radix_coefficient": 480,
+    "seconds": 0.00023659993894398212
+  },
+  {
+    "exponent": 10,
+    "modulus_bits": 10,
+    "truth_table_values": 512,
+    "working_array_bytes": 4096,
+    "support": 25,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 9,
+      "2": 11,
+      "3": 4
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 35,
+    "raw_maximum_radix_coefficient": 992,
+    "seconds": 0.00010439998004585505
+  },
+  {
+    "exponent": 11,
+    "modulus_bits": 11,
+    "truth_table_values": 1024,
+    "working_array_bytes": 8192,
+    "support": 33,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 10,
+      "2": 15,
+      "3": 7
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 44,
+    "raw_maximum_radix_coefficient": 1984,
+    "seconds": 0.00011339993216097355
+  },
+  {
+    "exponent": 12,
+    "modulus_bits": 12,
+    "truth_table_values": 2048,
+    "working_array_bytes": 16384,
+    "support": 42,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 11,
+      "2": 19,
+      "3": 11
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 54,
+    "raw_maximum_radix_coefficient": 4032,
+    "seconds": 0.0001647999742999673
+  },
+  {
+    "exponent": 13,
+    "modulus_bits": 13,
+    "truth_table_values": 4096,
+    "working_array_bytes": 32768,
+    "support": 53,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 12,
+      "2": 24,
+      "3": 16
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 66,
+    "raw_maximum_radix_coefficient": 8064,
+    "seconds": 0.00020920007955282927
+  },
+  {
+    "exponent": 14,
+    "modulus_bits": 14,
+    "truth_table_values": 8192,
+    "working_array_bytes": 65536,
+    "support": 66,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 13,
+      "2": 29,
+      "3": 23
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 80,
+    "raw_maximum_radix_coefficient": 16256,
+    "seconds": 0.0004339999286457896
+  },
+  {
+    "exponent": 15,
+    "modulus_bits": 15,
+    "truth_table_values": 16384,
+    "working_array_bytes": 131072,
+    "support": 81,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 14,
+      "2": 35,
+      "3": 31
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 96,
+    "raw_maximum_radix_coefficient": 32512,
+    "seconds": 0.0005964000010862947
+  },
+  {
+    "exponent": 16,
+    "modulus_bits": 16,
+    "truth_table_values": 32768,
+    "working_array_bytes": 262144,
+    "support": 98,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 15,
+      "2": 41,
+      "3": 41
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 114,
+    "raw_maximum_radix_coefficient": 65280,
+    "seconds": 0.0009758999804034829
+  },
+  {
+    "exponent": 17,
+    "modulus_bits": 17,
+    "truth_table_values": 65536,
+    "working_array_bytes": 524288,
+    "support": 118,
+    "maximum_degree": 3,
+    "degree_histogram": {
+      "0": 1,
+      "1": 16,
+      "2": 48,
+      "3": 53
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 135,
+    "raw_maximum_radix_coefficient": 130560,
+    "seconds": 0.0029946999857202172
+  },
+  {
+    "exponent": 18,
+    "modulus_bits": 18,
+    "truth_table_values": 131072,
+    "working_array_bytes": 1048576,
+    "support": 145,
+    "maximum_degree": 4,
+    "degree_histogram": {
+      "0": 1,
+      "1": 17,
+      "2": 55,
+      "3": 67,
+      "4": 5
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 163,
+    "raw_maximum_radix_coefficient": 261632,
+    "seconds": 0.005755399935878813
+  },
+  {
+    "exponent": 19,
+    "modulus_bits": 19,
+    "truth_table_values": 262144,
+    "working_array_bytes": 2097152,
+    "support": 175,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 18,
+      "2": 63,
+      "3": 83,
+      "4": 9,
+      "5": 1
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 194,
+    "raw_maximum_radix_coefficient": 523264,
+    "seconds": 0.011486600036732852
+  },
+  {
+    "exponent": 20,
+    "modulus_bits": 20,
+    "truth_table_values": 524288,
+    "working_array_bytes": 4194304,
+    "support": 211,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 19,
+      "2": 71,
+      "3": 102,
+      "4": 16,
+      "5": 2
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 231,
+    "raw_maximum_radix_coefficient": 1047552,
+    "seconds": 0.023520899936556816
+  },
+  {
+    "exponent": 21,
+    "modulus_bits": 21,
+    "truth_table_values": 1048576,
+    "working_array_bytes": 8388608,
+    "support": 253,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 20,
+      "2": 80,
+      "3": 123,
+      "4": 25,
+      "5": 4
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 274,
+    "raw_maximum_radix_coefficient": 2095104,
+    "seconds": 0.05346359999384731
+  },
+  {
+    "exponent": 22,
+    "modulus_bits": 22,
+    "truth_table_values": 2097152,
+    "working_array_bytes": 16777216,
+    "support": 303,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 21,
+      "2": 89,
+      "3": 147,
+      "4": 38,
+      "5": 7
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 325,
+    "raw_maximum_radix_coefficient": 4192256,
+    "seconds": 0.11297390004619956
+  },
+  {
+    "exponent": 23,
+    "modulus_bits": 23,
+    "truth_table_values": 4194304,
+    "working_array_bytes": 33554432,
+    "support": 361,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 22,
+      "2": 99,
+      "3": 174,
+      "4": 53,
+      "5": 12
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 384,
+    "raw_maximum_radix_coefficient": 8384512,
+    "seconds": 0.24688880005851388
+  },
+  {
+    "exponent": 24,
+    "modulus_bits": 24,
+    "truth_table_values": 8388608,
+    "working_array_bytes": 67108864,
+    "support": 430,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 23,
+      "2": 109,
+      "3": 204,
+      "4": 74,
+      "5": 19
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 454,
+    "raw_maximum_radix_coefficient": 16773120,
+    "seconds": 0.6000976000213996
+  },
+  {
+    "exponent": 25,
+    "modulus_bits": 25,
+    "truth_table_values": 16777216,
+    "working_array_bytes": 134217728,
+    "support": 509,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 24,
+      "2": 120,
+      "3": 237,
+      "4": 98,
+      "5": 29
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 534,
+    "raw_maximum_radix_coefficient": 33546240,
+    "seconds": 1.2217794999014586
+  },
+  {
+    "exponent": 26,
+    "modulus_bits": 26,
+    "truth_table_values": 33554432,
+    "working_array_bytes": 268435456,
+    "support": 602,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 25,
+      "2": 131,
+      "3": 274,
+      "4": 129,
+      "5": 42
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 628,
+    "raw_maximum_radix_coefficient": 67100672,
+    "seconds": 2.5299174999818206
+  }
+]

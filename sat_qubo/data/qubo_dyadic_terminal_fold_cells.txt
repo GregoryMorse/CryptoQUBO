@@ -1,0 +1,5 @@
+# Finite collectively folded dyadic inverse cells; coefficient vectors are in JSON.
+# Local order: raw y0..y7, parent M0..M10, F; parent outputs start at local index8.
+# F=Maj(y0,y3,y5)+M8-Maj(y0,y3,M8). Integer audit: all2^20 cell words, 256 zeros, gap>=1.
+n=4096 k=1 cell_vars=20 affine_vars=34 wrapped_vars=36 aux=0 max|Q|=8 max|h|=0 max|J|=2 affine_edges=128 affine_nnz=162
+# Finite verified constructor, not a uniform linear family or a minimality proof.

@@ -1,0 +1,6 @@
+# Existing-port multi-output ternary relations, independently integer verified
+inputs=5 outputs=3 aux=0 relation=(1-2a)*(b+c-1)*(d+e-1)=u+v+w mod3 maxQ=6 nnz=30 L1=97 minimum_output_ports=3 status=exact-fixed-ALL32-input-decoder-family
+inputs=5 outputs=3 reused_majorities=2 new_radix_ports=1 aux=0 semantic_trit_groups=18 raw_zeros=22 ANY_input_alias=true relation=s*t*u=1+a-c-e+2Mt+2Mu+Z mod3 maxQ=7 nnz=29 L1=86 status=integer-verified-fixed-original-chart
+inputs=5 outputs=4 reused_majorities=2 new_radix_ports=2 aux=0 semantic_trit_groups=18 raw_zeros=22 ANY_input_alias=true H=Maj(a,Mt,Mu) relation=s*t*u=1-2a-c-e-Mt-Mu+Z+3H EXACT_INTEGER maxQ=7 nnz=33 L1=92 status=solver-free-circuit-and-entire-integer-cube-verified shared-alias-compatibility=NOT-automatic
+inputs=7 outputs=5 reused_low_product_ports=3 new_radix_ports=2 aux=0 semantic_trit_groups=54 raw_zeros=64 ANY_input_alias=true relation=W=s*(2tu+3u^2+6tv)_mod9 maxQ=16 nnz=66 L1=257 status=integer-entire4096-cube-verified jointly-encodes-243-inverse-correction
+inputs=7 outputs=5 reused_low_product_ports=3 new_radix_ports=2 aux=0 semantic_trit_groups=54 raw_zeros=64 ANY_input_alias=true state_rechart=H1'=H1+c-Mt maxQ=12 nnz=65 L1=243 status=integer-entire4096-cube-verified recharted-243-inverse-correction

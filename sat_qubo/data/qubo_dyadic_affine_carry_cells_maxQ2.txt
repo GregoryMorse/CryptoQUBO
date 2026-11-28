@@ -1,0 +1,20 @@
+# Verified 3-input affine dyadic carry classes; NOT modular leaves or observable-output XOR gates.
+# All256truth tables covered modulo affine input/offset correction;16classes;at most2new radix states;cell maxQ<=2.
+# Equal output weights m implement parity modulo2m; assembled coefficients may accumulate.
+# Q order: constant,a,b,c,s,t,ab,ac,as,at,bc,bs,bt,cs,ct,st.
+class=00 xor=00 states=0 maxQ=1 nnz=2 L1=2 affine_mask=0 outputs=(3, 3, 3, 3, 3, 3, 3, 3) Q=(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1)
+class=01 xor=ab states=2 maxQ=2 nnz=12 L1=16 affine_mask=2 outputs=(2, 2, 0, 1, 0, 1, 0, 1) Q=(1, 1, -1, -1, 1, -1, 0, 0, -2, -1, 1, 0, 2, 0, 2, 2)
+class=02 xor=ce states=2 maxQ=2 nnz=10 L1=14 affine_mask=4 outputs=(0, 2, 1, 2, 0, 0, 1, 1) Q=(0, 1, 1, 0, 1, 1, 0, -1, 0, -2, 0, -2, -1, 0, 2, 2)
+class=03 xor=f3 states=1 maxQ=2 nnz=8 L1=13 affine_mask=8 outputs=(1, 1, 3, 3, 1, 1, 1, 1) Q=(2, 0, 2, 0, -2, 0, 0, 0, 0, 0, -1, -1, -2, 0, 2, 1)
+class=04 xor=ae states=2 maxQ=2 nnz=10 L1=14 affine_mask=2 outputs=(0, 1, 2, 2, 0, 1, 0, 1) Q=(0, 1, 1, 0, 1, 1, 0, 0, -2, -1, -1, 0, -2, 0, 2, 2)
+class=05 xor=f5 states=1 maxQ=2 nnz=8 L1=13 affine_mask=8 outputs=(1, 3, 1, 3, 1, 1, 1, 1) Q=(2, 2, 0, 0, -2, 0, 0, -1, -1, -2, 0, 0, 0, 0, 2, 1)
+class=06 xor=60 states=2 maxQ=2 nnz=9 L1=14 affine_mask=6 outputs=(0, 0, 0, 0, 3, 2, 1, 0) Q=(0, 0, 0, 2, 1, 1, 0, -1, 2, 0, -1, 0, 2, -2, -2, 0)
+class=07 xor=3b states=2 maxQ=2 nnz=10 L1=14 affine_mask=c outputs=(1, 2, 0, 2, 1, 1, 0, 0) Q=(1, 1, -1, 0, -1, 0, 0, -1, 0, -2, 0, 2, 1, 0, 2, 2)
+class=10 xor=ba states=2 maxQ=2 nnz=10 L1=14 affine_mask=2 outputs=(0, 1, 0, 1, 2, 2, 0, 1) Q=(0, 1, 0, 1, 1, 1, 0, 0, -2, -1, -1, 0, 2, 0, -2, 2)
+class=11 xor=dd states=1 maxQ=2 nnz=8 L1=13 affine_mask=4 outputs=(1, 3, 1, 1, 1, 3, 1, 1) Q=(2, 2, 0, 0, -2, 0, -1, 0, -1, -2, 0, 0, 2, 0, 0, 1)
+class=12 xor=48 states=2 maxQ=2 nnz=9 L1=14 affine_mask=a outputs=(0, 0, 3, 2, 0, 0, 1, 0) Q=(0, 0, 2, 0, 1, 1, -1, 0, 2, 0, -1, -2, -2, 0, 2, 0)
+class=13 xor=2f states=2 maxQ=2 nnz=10 L1=14 affine_mask=c outputs=(2, 1, 2, 2, 0, 1, 0, 0) Q=(1, 1, 0, -1, 0, -1, -1, 0, -2, 0, 0, 2, 0, 1, 2, 2)
+class=14 xor=28 states=2 maxQ=2 nnz=9 L1=14 affine_mask=c outputs=(0, 3, 0, 2, 0, 1, 0, 0) Q=(0, 2, 0, 0, 1, 1, -1, -1, -2, -2, 0, 2, 0, 0, 2, 0)
+class=15 xor=4f states=2 maxQ=2 nnz=10 L1=14 affine_mask=a outputs=(2, 2, 1, 2, 0, 0, 1, 0) Q=(1, 0, 1, -1, 0, -1, -1, 0, 2, 0, 0, -2, 0, 1, 2, 2)
+class=16 xor=8f states=2 maxQ=2 nnz=10 L1=15 affine_mask=7 outputs=(2, 2, 2, 1, 0, 0, 0, 1) Q=(1, 0, 0, -1, 2, -1, 1, 0, -2, 0, 0, -2, 0, 1, 2, 2)
+class=17 xor=71 states=1 maxQ=2 nnz=13 L1=18 affine_mask=6 outputs=(1, 3, 3, 3, 1, 1, 1, 3) Q=(1, 2, 2, 0, -1, 0, 1, -1, -1, -2, -1, -1, -2, 0, 2, 1)

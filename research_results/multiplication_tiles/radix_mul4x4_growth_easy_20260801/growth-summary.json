@@ -1,0 +1,378 @@
+{
+  "relation": "radix-multiplication-semantic-core-growth",
+  "source": "/home/morse/sat_qubo/research_results/multiplication_tiles/radix_mul4x4_small_cores_20260801/diagonal.json",
+  "selection": "easiest",
+  "first_basis": [
+    1,
+    1,
+    2,
+    4,
+    7
+  ],
+  "second_basis": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "output_basis": [
+    1,
+    2,
+    4,
+    8,
+    14,
+    28,
+    56,
+    112
+  ],
+  "auxiliary_bits": 0,
+  "steps": [
+    {
+      "step": 1,
+      "source": "/home/morse/sat_qubo/research_results/multiplication_tiles/radix_mul4x4_small_cores_20260801/diagonal.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step01-add2x0.json",
+      "added_pair": [
+        2,
+        0
+      ],
+      "added_gap": 828.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 19,
+      "closure_fibers": 21,
+      "iterations": 1
+    },
+    {
+      "step": 2,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step01-add2x0.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step02-add7x5.json",
+      "added_pair": [
+        7,
+        5
+      ],
+      "added_gap": 395.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 22,
+      "closure_fibers": 22,
+      "iterations": 1
+    },
+    {
+      "step": 3,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step02-add7x5.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step03-add15x14.json",
+      "added_pair": [
+        15,
+        14
+      ],
+      "added_gap": 53.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 23,
+      "closure_fibers": 23,
+      "iterations": 1
+    },
+    {
+      "step": 4,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step03-add15x14.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step04-add10x8.json",
+      "added_pair": [
+        10,
+        8
+      ],
+      "added_gap": 16912.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 24,
+      "closure_fibers": 25,
+      "iterations": 2
+    },
+    {
+      "step": 5,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step04-add10x8.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step05-add7x6.json",
+      "added_pair": [
+        7,
+        6
+      ],
+      "added_gap": 84.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 26,
+      "closure_fibers": 27,
+      "iterations": 1
+    },
+    {
+      "step": 6,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step05-add7x6.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step06-add8x6.json",
+      "added_pair": [
+        8,
+        6
+      ],
+      "added_gap": 65.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 28,
+      "closure_fibers": 28,
+      "iterations": 1
+    },
+    {
+      "step": 7,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step06-add8x6.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step07-add7x4.json",
+      "added_pair": [
+        7,
+        4
+      ],
+      "added_gap": 6408.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 29,
+      "closure_fibers": 29,
+      "iterations": 1
+    },
+    {
+      "step": 8,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step07-add7x4.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step08-add2x4.json",
+      "added_pair": [
+        2,
+        4
+      ],
+      "added_gap": 21221.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 30,
+      "closure_fibers": 30,
+      "iterations": 1
+    },
+    {
+      "step": 9,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step08-add2x4.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step09-add6x7.json",
+      "added_pair": [
+        6,
+        7
+      ],
+      "added_gap": 588.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 31,
+      "closure_fibers": 31,
+      "iterations": 1
+    },
+    {
+      "step": 10,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step09-add6x7.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step10-add4x5.json",
+      "added_pair": [
+        4,
+        5
+      ],
+      "added_gap": 364.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 32,
+      "closure_fibers": 32,
+      "iterations": 1
+    },
+    {
+      "step": 11,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step10-add4x5.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step11-add8x9.json",
+      "added_pair": [
+        8,
+        9
+      ],
+      "added_gap": 480.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 33,
+      "closure_fibers": 33,
+      "iterations": 1
+    },
+    {
+      "step": 12,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step11-add8x9.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step12-add3x5.json",
+      "added_pair": [
+        3,
+        5
+      ],
+      "added_gap": 921.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 34,
+      "closure_fibers": 35,
+      "iterations": 1
+    },
+    {
+      "step": 13,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step12-add3x5.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step13-add4x2.json",
+      "added_pair": [
+        4,
+        2
+      ],
+      "added_gap": 13.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 36,
+      "closure_fibers": 36,
+      "iterations": 1
+    },
+    {
+      "step": 14,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step13-add4x2.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step14-add4x3.json",
+      "added_pair": [
+        4,
+        3
+      ],
+      "added_gap": 273.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 37,
+      "closure_fibers": 37,
+      "iterations": 1
+    },
+    {
+      "step": 15,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step14-add4x3.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step15-add3x0.json",
+      "added_pair": [
+        3,
+        0
+      ],
+      "added_gap": 465.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 38,
+      "closure_fibers": 38,
+      "iterations": 1
+    },
+    {
+      "step": 16,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step15-add3x0.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step16-add0x2.json",
+      "added_pair": [
+        0,
+        2
+      ],
+      "added_gap": 9.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 39,
+      "closure_fibers": 39,
+      "iterations": 1
+    },
+    {
+      "step": 17,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step16-add0x2.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step17-add7x0.json",
+      "added_pair": [
+        7,
+        0
+      ],
+      "added_gap": 6.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 40,
+      "closure_fibers": 40,
+      "iterations": 1
+    },
+    {
+      "step": 18,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step17-add7x0.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step18-add4x0.json",
+      "added_pair": [
+        4,
+        0
+      ],
+      "added_gap": 1344.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 41,
+      "closure_fibers": 41,
+      "iterations": 1
+    },
+    {
+      "step": 19,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step18-add4x0.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step19-add11x4.json",
+      "added_pair": [
+        11,
+        4
+      ],
+      "added_gap": 10.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 42,
+      "closure_fibers": 42,
+      "iterations": 1
+    },
+    {
+      "step": 20,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step19-add11x4.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step20-add7x1.json",
+      "added_pair": [
+        7,
+        1
+      ],
+      "added_gap": 3.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 43,
+      "closure_fibers": 43,
+      "iterations": 1
+    },
+    {
+      "step": 21,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step20-add7x1.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step21-add8x7.json",
+      "added_pair": [
+        8,
+        7
+      ],
+      "added_gap": 186.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 44,
+      "closure_fibers": 45,
+      "iterations": 1
+    },
+    {
+      "step": 22,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step21-add8x7.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step22-add0x4.json",
+      "added_pair": [
+        0,
+        4
+      ],
+      "added_gap": 16.0,
+      "returncode": 0,
+      "status": "core_sat",
+      "active_fibers": 46,
+      "closure_fibers": 46,
+      "iterations": 1
+    },
+    {
+      "step": 23,
+      "source": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step22-add0x4.json",
+      "output": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step23-add4x7.json",
+      "added_pair": [
+        4,
+        7
+      ],
+      "added_gap": 13.0,
+      "returncode": 0,
+      "status": "timeout",
+      "active_fibers": 47,
+      "closure_fibers": 0,
+      "iterations": 6
+    }
+  ],
+  "status": "stopped:timeout",
+  "result": "research_results/multiplication_tiles/radix_mul4x4_growth_easy_20260801/step23-add4x7.json"
+}

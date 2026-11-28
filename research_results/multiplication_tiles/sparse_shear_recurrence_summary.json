@@ -1,0 +1,69 @@
+{
+  "format": "cryptoqubo.sparse-shear-recurrence-summary.v1",
+  "date": "2026-08-01",
+  "robust_state": {
+    "classes": [48, 15, 1],
+    "threshold": "b1 & majority(a0, not a1, not b0)",
+    "puncture": "(a == 5) & (b == 3)",
+    "evidence": "intrinsic to every zero-energy label of the q4 certificate and both exact q7 certificates in a consistent low-boundary orientation",
+    "transformation_audit": "only the direct low-boundary member survived all 64 tested swap, reversal, complement, and adjacent-window variants"
+  },
+  "improved_q4_certificate": {
+    "source": "mul3_q4_shear_72_c02.json",
+    "event": [7, 2],
+    "coordinates": [0, 2],
+    "status": "sat",
+    "auxiliaries": 4,
+    "maximum_absolute_coefficient": 268,
+    "nonzero_coefficients": 119,
+    "previous_maximum_absolute_coefficient": 280,
+    "previous_nonzero_coefficients": 121,
+    "anf_degrees": [5, 5, 5, 3],
+    "verification": "exact exhaustive global verification of all 2^16 lifted rows",
+    "catalog_action": "installed as compiler.multiplication_qubo.three_by_three_four_aux_qubo"
+  },
+  "other_exact_tests": [
+    {
+      "source": "mul3_q4_shear_77_c02.json",
+      "event": [7, 7],
+      "coordinates": [0, 2],
+      "status": "sat",
+      "maximum_absolute_coefficient": 660,
+      "nonzero_coefficients": 121
+    },
+    {
+      "source": "mul3x4_q7_shear_77_c236.json",
+      "event": [7, 7],
+      "coordinates": [2, 3, 6],
+      "status": "infeasible"
+    },
+    {
+      "source": "mul3x4_q7_shear_72_c236.json",
+      "event": [7, 2],
+      "coordinates": [2, 3, 6],
+      "status": "infeasible"
+    },
+    {
+      "source": "mul3x4_q7_drop4_shear_7_2_c14.json",
+      "event": [7, 2],
+      "coordinates": [1, 4],
+      "status": "infeasible"
+    },
+    {
+      "source": "mul3x4_q7_drop4_shear_1_15_c14.json",
+      "event": [1, 15],
+      "coordinates": [1, 4],
+      "status": "unknown",
+      "iterations": 3000
+    }
+  ],
+  "active_campaign": {
+    "server": "157.181.172.80",
+    "path": "research_results/multiplication_tiles/mul3x4_q6_sparse_shear",
+    "workers": 40,
+    "cpu_threads_per_worker": 1,
+    "events": [[7, 2], [5, 4], [4, 2], [6, 6], [4, 6], [7, 6], [5, 6], [7, 7]],
+    "projection_omissions_per_event": [0, 1, 2, 3, 4],
+    "status": "running"
+  }
+}

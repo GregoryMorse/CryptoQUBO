@@ -1,0 +1,220 @@
+{
+  "format": "cryptoqubo.prime-structural-cegar-ladder.v1",
+  "cache": "/home/morse/sat_qubo/sat_qubo/data/qubo_mod_n_eq_k.json",
+  "minimum_prime": 29,
+  "maximum_prime": 47,
+  "balanced_flip_half_sizes": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "jobs": 6,
+  "completed": [
+    {
+      "modulus": 29,
+      "left_basis": [
+        1,
+        1,
+        1,
+        4,
+        7,
+        14
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        4,
+        7,
+        14
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 372,
+      "clauses": 372,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 155,
+        "balanced_coordinate_flip_h4": 164,
+        "balanced_coordinate_flip_h5": 11,
+        "cycle": 42
+      },
+      "structural_clauses": 372,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p29.json"
+    },
+    {
+      "modulus": 31,
+      "left_basis": [
+        1,
+        1,
+        1,
+        4,
+        8,
+        15
+      ],
+      "right_basis": [
+        1,
+        2,
+        2,
+        4,
+        6,
+        15
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 329,
+      "clauses": 329,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 214,
+        "balanced_coordinate_flip_h4": 53,
+        "cycle": 62
+      },
+      "structural_clauses": 329,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p31.json"
+    },
+    {
+      "modulus": 37,
+      "left_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "right_basis": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        18
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 211,
+      "clauses": 211,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 136,
+        "balanced_coordinate_flip_h4": 15,
+        "cycle": 60
+      },
+      "structural_clauses": 211,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p37.json"
+    },
+    {
+      "modulus": 41,
+      "left_basis": [
+        1,
+        2,
+        3,
+        6,
+        10,
+        19
+      ],
+      "right_basis": [
+        1,
+        1,
+        3,
+        5,
+        10,
+        21
+      ],
+      "variables": 12,
+      "status": "timeout",
+      "iterations": 142,
+      "clauses": 142,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 108,
+        "balanced_coordinate_flip_h4": 2,
+        "cycle": 32
+      },
+      "structural_clauses": 142,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p41.json"
+    },
+    {
+      "modulus": 43,
+      "left_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "right_basis": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        10,
+        21
+      ],
+      "variables": 14,
+      "status": "timeout",
+      "iterations": 112,
+      "clauses": 112,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 72,
+        "balanced_coordinate_flip_h4": 4,
+        "cycle": 36
+      },
+      "structural_clauses": 112,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p43.json"
+    },
+    {
+      "modulus": 47,
+      "left_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "right_basis": [
+        1,
+        1,
+        1,
+        3,
+        6,
+        12,
+        23
+      ],
+      "variables": 14,
+      "status": "timeout",
+      "iterations": 79,
+      "clauses": 79,
+      "clause_kind_counts": {
+        "balanced_coordinate_flip_h3": 57,
+        "cycle": 22
+      },
+      "structural_clauses": 79,
+      "farkas_clauses": 0,
+      "structural_fraction_of_learned": 1.0,
+      "returncode": 0,
+      "checkpoint": "research_results/fixed_modular_qubo/prime_structural_ladder_20260803/p47.json"
+    }
+  ],
+  "status_counts": {
+    "timeout": 6
+  }
+}

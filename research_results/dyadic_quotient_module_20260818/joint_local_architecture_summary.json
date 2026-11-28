@@ -1,0 +1,39 @@
+{
+  "format": "cryptoqubo.dyadic-local-multioutput-architecture-summary.v1",
+  "exponent": 10,
+  "modulus": 1024,
+  "source_radix_variables": 24,
+  "target_radix_variables": 23,
+  "four_to_three": {
+    "dependency_closed_removal_sets": 15,
+    "survivor_windows_per_removal": 330,
+    "total_windows": 4950,
+    "exact_affine_master_unsat": 4950,
+    "affine_survivors": 0,
+    "unknown": 0
+  },
+  "five_to_four": {
+    "dependency_closed_removal_sets": 6,
+    "survivor_windows_per_removal": 252,
+    "total_windows": 1512,
+    "exact_affine_master_unsat": 1511,
+    "affine_survivors": 1,
+    "unresolved_window": {
+      "removal_index": 1,
+      "removed_source_indices": [6, 8, 10, 11, 14],
+      "survivor_input_indices": [0, 1, 2, 3, 4]
+    }
+  },
+  "focused_window": {
+    "direct_joint_q_bound": 64,
+    "direct_joint_seconds": 600.0080709549366,
+    "direct_joint_nodes": 152897,
+    "direct_joint_status": "unknown",
+    "certified_shrunk_benders_seconds": 600.0196586720413,
+    "certified_shrunk_benders_iterations": 9,
+    "certified_shrunk_core_sizes": [11, 4, 9, 5, 6, 4, 4, 4, 4],
+    "certified_shrunk_benders_status": "unknown"
+  },
+  "verified_23_variable_leaf": false,
+  "best_verified_leaf_variables": 24
+}

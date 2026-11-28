@@ -1,0 +1,86 @@
+[
+  {
+    "exponent": 27,
+    "modulus_bits": 27,
+    "truth_table_values": 67108864,
+    "working_array_bytes": 536870912,
+    "support": 709,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 26,
+      "2": 143,
+      "3": 314,
+      "4": 165,
+      "5": 60
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 736,
+    "raw_maximum_radix_coefficient": 134201344,
+    "seconds": 4.776580590754747
+  },
+  {
+    "exponent": 28,
+    "modulus_bits": 28,
+    "truth_table_values": 134217728,
+    "working_array_bytes": 1073741824,
+    "support": 833,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 27,
+      "2": 155,
+      "3": 358,
+      "4": 209,
+      "5": 83
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 861,
+    "raw_maximum_radix_coefficient": 268419072,
+    "seconds": 9.584683410823345
+  },
+  {
+    "exponent": 29,
+    "modulus_bits": 29,
+    "truth_table_values": 268435456,
+    "working_array_bytes": 2147483648,
+    "support": 975,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 28,
+      "2": 168,
+      "3": 406,
+      "4": 259,
+      "5": 113
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 1004,
+    "raw_maximum_radix_coefficient": 536838144,
+    "seconds": 19.405613478273153
+  },
+  {
+    "exponent": 30,
+    "modulus_bits": 30,
+    "truth_table_values": 536870912,
+    "working_array_bytes": 4294967296,
+    "support": 1139,
+    "maximum_degree": 5,
+    "degree_histogram": {
+      "0": 1,
+      "1": 29,
+      "2": 181,
+      "3": 458,
+      "4": 320,
+      "5": 150
+    },
+    "downward_connected": true,
+    "disconnected_count": 0,
+    "raw_aux0_qubo_variables": 1169,
+    "raw_maximum_radix_coefficient": 1073709056,
+    "seconds": 39.33964242786169
+  }
+]

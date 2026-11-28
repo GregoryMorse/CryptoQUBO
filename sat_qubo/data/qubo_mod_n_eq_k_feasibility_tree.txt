@@ -1,0 +1,732 @@
+# CryptoQUBO modular feasibility master tree (generated; do not edit)
+# source=research_results/compact_campaign_20261001/round1378_inputs/qubo_mod_n_eq_k_feasibility_tree.json
+# grammar=recorded-source-grammar frontier=4096 nodes=120 edges=0 unresolved_edges=0
+# Minimum-width frontier only; exact radix symmetries and inferior duplicate certificates are quotiented.
+# IMPORTANT: chart counts are observed verified certificate orbits, not exhaustive feasible populations.
+# lineage=root or linked-generated is established by retained SAT edges; unlinked-verified-certificate is valid but NOT tree-generated.
+# modulus summaries
+n=2 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=2 bestmaxQ=1
+n=3 observed-charts=3 radix-orbits=3 q2charts=3 bestvars=4 bestmaxQ=1
+n=4 observed-charts=3 radix-orbits=3 q2charts=3 bestvars=4 bestmaxQ=1
+n=5 observed-charts=8 radix-orbits=8 q2charts=8 bestvars=6 bestmaxQ=1
+n=7 observed-charts=7 radix-orbits=7 q2charts=1 bestvars=6 bestmaxQ=2
+n=8 observed-charts=8 radix-orbits=8 q2charts=8 bestvars=6 bestmaxQ=1
+n=9 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=6 bestmaxQ=2
+n=11 observed-charts=8 radix-orbits=8 q2charts=4 bestvars=8 bestmaxQ=2
+n=13 observed-charts=8 radix-orbits=8 q2charts=2 bestvars=8 bestmaxQ=2
+n=16 observed-charts=6 radix-orbits=6 q2charts=6 bestvars=8 bestmaxQ=2
+n=17 observed-charts=8 radix-orbits=8 q2charts=6 bestvars=10 bestmaxQ=2
+n=19 observed-charts=8 radix-orbits=8 q2charts=0 bestvars=10 bestmaxQ=7
+n=23 observed-charts=8 radix-orbits=8 q2charts=0 bestvars=10 bestmaxQ=4
+n=25 observed-charts=8 radix-orbits=8 q2charts=0 bestvars=10 bestmaxQ=4
+n=27 observed-charts=8 radix-orbits=8 q2charts=0 bestvars=10 bestmaxQ=4
+n=29 observed-charts=3 radix-orbits=3 q2charts=0 bestvars=11 bestmaxQ=8
+n=31 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=11 bestmaxQ=18
+n=32 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=10 bestmaxQ=2
+n=37 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=12 bestmaxQ=23
+n=41 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=12 bestmaxQ=61
+n=43 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=14 bestmaxQ=16
+n=47 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=14 bestmaxQ=16
+n=49 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=14 bestmaxQ=39
+n=53 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=16 bestmaxQ=46
+n=59 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=18 bestmaxQ=98
+n=61 observed-charts=2 radix-orbits=2 q2charts=0 bestvars=18 bestmaxQ=36
+n=64 observed-charts=1 radix-orbits=1 q2charts=1 bestvars=12 bestmaxQ=2
+n=67 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=18 bestmaxQ=115
+n=71 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=18 bestmaxQ=553
+n=73 observed-charts=2 radix-orbits=2 q2charts=0 bestvars=20 bestmaxQ=478
+n=79 observed-charts=2 radix-orbits=2 q2charts=0 bestvars=20 bestmaxQ=626
+n=81 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=16 bestmaxQ=7
+n=83 missing
+n=89 missing
+n=97 missing
+n=101 missing
+n=103 missing
+n=107 missing
+n=109 missing
+n=113 missing
+n=121 missing
+n=125 missing
+n=127 missing
+n=128 observed-charts=2 radix-orbits=2 q2charts=2 bestvars=15 bestmaxQ=2
+n=131 missing
+n=137 missing
+n=139 missing
+n=149 missing
+n=151 missing
+n=157 missing
+n=163 missing
+n=167 missing
+n=169 missing
+n=173 missing
+n=179 missing
+n=181 missing
+n=191 missing
+n=193 missing
+n=197 missing
+n=199 missing
+n=211 missing
+n=223 missing
+n=227 missing
+n=229 missing
+n=233 missing
+n=239 missing
+n=241 missing
+n=243 missing
+n=251 missing
+n=256 missing
+n=257 missing
+n=263 missing
+n=269 missing
+n=271 missing
+n=277 missing
+n=281 missing
+n=283 missing
+n=289 missing
+n=293 missing
+n=307 missing
+n=311 missing
+n=313 missing
+n=317 missing
+n=331 missing
+n=337 missing
+n=343 missing
+n=347 missing
+n=349 missing
+n=353 missing
+n=359 missing
+n=361 missing
+n=367 missing
+n=373 missing
+n=379 missing
+n=383 missing
+n=389 missing
+n=397 missing
+n=401 missing
+n=409 missing
+n=419 missing
+n=421 missing
+n=431 missing
+n=433 missing
+n=439 missing
+n=443 missing
+n=449 missing
+n=457 missing
+n=461 missing
+n=463 missing
+n=467 missing
+n=479 missing
+n=487 missing
+n=491 missing
+n=499 missing
+n=503 missing
+n=509 missing
+n=512 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=22 bestmaxQ=3
+n=521 missing
+n=523 missing
+n=529 missing
+n=541 missing
+n=547 missing
+n=557 missing
+n=563 missing
+n=569 missing
+n=571 missing
+n=577 missing
+n=587 missing
+n=593 missing
+n=599 missing
+n=601 missing
+n=607 missing
+n=613 missing
+n=617 missing
+n=619 missing
+n=625 missing
+n=631 missing
+n=641 missing
+n=643 missing
+n=647 missing
+n=653 missing
+n=659 missing
+n=661 missing
+n=673 missing
+n=677 missing
+n=683 missing
+n=691 missing
+n=701 missing
+n=709 missing
+n=719 missing
+n=727 missing
+n=729 missing
+n=733 missing
+n=739 missing
+n=743 missing
+n=751 missing
+n=757 missing
+n=761 missing
+n=769 missing
+n=773 missing
+n=787 missing
+n=797 missing
+n=809 missing
+n=811 missing
+n=821 missing
+n=823 missing
+n=827 missing
+n=829 missing
+n=839 missing
+n=841 missing
+n=853 missing
+n=857 missing
+n=859 missing
+n=863 missing
+n=877 missing
+n=881 missing
+n=883 missing
+n=887 missing
+n=907 missing
+n=911 missing
+n=919 missing
+n=929 missing
+n=937 missing
+n=941 missing
+n=947 missing
+n=953 missing
+n=961 missing
+n=967 missing
+n=971 missing
+n=977 missing
+n=983 missing
+n=991 missing
+n=997 missing
+n=1009 missing
+n=1013 missing
+n=1019 missing
+n=1021 missing
+n=1024 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=26 bestmaxQ=3
+n=1031 missing
+n=1033 missing
+n=1039 missing
+n=1049 missing
+n=1051 missing
+n=1061 missing
+n=1063 missing
+n=1069 missing
+n=1087 missing
+n=1091 missing
+n=1093 missing
+n=1097 missing
+n=1103 missing
+n=1109 missing
+n=1117 missing
+n=1123 missing
+n=1129 missing
+n=1151 missing
+n=1153 missing
+n=1163 missing
+n=1171 missing
+n=1181 missing
+n=1187 missing
+n=1193 missing
+n=1201 missing
+n=1213 missing
+n=1217 missing
+n=1223 missing
+n=1229 missing
+n=1231 missing
+n=1237 missing
+n=1249 missing
+n=1259 missing
+n=1277 missing
+n=1279 missing
+n=1283 missing
+n=1289 missing
+n=1291 missing
+n=1297 missing
+n=1301 missing
+n=1303 missing
+n=1307 missing
+n=1319 missing
+n=1321 missing
+n=1327 missing
+n=1331 missing
+n=1361 missing
+n=1367 missing
+n=1369 missing
+n=1373 missing
+n=1381 missing
+n=1399 missing
+n=1409 missing
+n=1423 missing
+n=1427 missing
+n=1429 missing
+n=1433 missing
+n=1439 missing
+n=1447 missing
+n=1451 missing
+n=1453 missing
+n=1459 missing
+n=1471 missing
+n=1481 missing
+n=1483 missing
+n=1487 missing
+n=1489 missing
+n=1493 missing
+n=1499 missing
+n=1511 missing
+n=1523 missing
+n=1531 missing
+n=1543 missing
+n=1549 missing
+n=1553 missing
+n=1559 missing
+n=1567 missing
+n=1571 missing
+n=1579 missing
+n=1583 missing
+n=1597 missing
+n=1601 missing
+n=1607 missing
+n=1609 missing
+n=1613 missing
+n=1619 missing
+n=1621 missing
+n=1627 missing
+n=1637 missing
+n=1657 missing
+n=1663 missing
+n=1667 missing
+n=1669 missing
+n=1681 missing
+n=1693 missing
+n=1697 missing
+n=1699 missing
+n=1709 missing
+n=1721 missing
+n=1723 missing
+n=1733 missing
+n=1741 missing
+n=1747 missing
+n=1753 missing
+n=1759 missing
+n=1777 missing
+n=1783 missing
+n=1787 missing
+n=1789 missing
+n=1801 missing
+n=1811 missing
+n=1823 missing
+n=1831 missing
+n=1847 missing
+n=1849 missing
+n=1861 missing
+n=1867 missing
+n=1871 missing
+n=1873 missing
+n=1877 missing
+n=1879 missing
+n=1889 missing
+n=1901 missing
+n=1907 missing
+n=1913 missing
+n=1931 missing
+n=1933 missing
+n=1949 missing
+n=1951 missing
+n=1973 missing
+n=1979 missing
+n=1987 missing
+n=1993 missing
+n=1997 missing
+n=1999 missing
+n=2003 missing
+n=2011 missing
+n=2017 missing
+n=2027 missing
+n=2029 missing
+n=2039 missing
+n=2048 missing
+n=2053 missing
+n=2063 missing
+n=2069 missing
+n=2081 missing
+n=2083 missing
+n=2087 missing
+n=2089 missing
+n=2099 missing
+n=2111 missing
+n=2113 missing
+n=2129 missing
+n=2131 missing
+n=2137 missing
+n=2141 missing
+n=2143 missing
+n=2153 missing
+n=2161 missing
+n=2179 missing
+n=2187 missing
+n=2197 missing
+n=2203 missing
+n=2207 missing
+n=2209 missing
+n=2213 missing
+n=2221 missing
+n=2237 missing
+n=2239 missing
+n=2243 missing
+n=2251 missing
+n=2267 missing
+n=2269 missing
+n=2273 missing
+n=2281 missing
+n=2287 missing
+n=2293 missing
+n=2297 missing
+n=2309 missing
+n=2311 missing
+n=2333 missing
+n=2339 missing
+n=2341 missing
+n=2347 missing
+n=2351 missing
+n=2357 missing
+n=2371 missing
+n=2377 missing
+n=2381 missing
+n=2383 missing
+n=2389 missing
+n=2393 missing
+n=2399 missing
+n=2401 missing
+n=2411 missing
+n=2417 missing
+n=2423 missing
+n=2437 missing
+n=2441 missing
+n=2447 missing
+n=2459 missing
+n=2467 missing
+n=2473 missing
+n=2477 missing
+n=2503 missing
+n=2521 missing
+n=2531 missing
+n=2539 missing
+n=2543 missing
+n=2549 missing
+n=2551 missing
+n=2557 missing
+n=2579 missing
+n=2591 missing
+n=2593 missing
+n=2609 missing
+n=2617 missing
+n=2621 missing
+n=2633 missing
+n=2647 missing
+n=2657 missing
+n=2659 missing
+n=2663 missing
+n=2671 missing
+n=2677 missing
+n=2683 missing
+n=2687 missing
+n=2689 missing
+n=2693 missing
+n=2699 missing
+n=2707 missing
+n=2711 missing
+n=2713 missing
+n=2719 missing
+n=2729 missing
+n=2731 missing
+n=2741 missing
+n=2749 missing
+n=2753 missing
+n=2767 missing
+n=2777 missing
+n=2789 missing
+n=2791 missing
+n=2797 missing
+n=2801 missing
+n=2803 missing
+n=2809 missing
+n=2819 missing
+n=2833 missing
+n=2837 missing
+n=2843 missing
+n=2851 missing
+n=2857 missing
+n=2861 missing
+n=2879 missing
+n=2887 missing
+n=2897 missing
+n=2903 missing
+n=2909 missing
+n=2917 missing
+n=2927 missing
+n=2939 missing
+n=2953 missing
+n=2957 missing
+n=2963 missing
+n=2969 missing
+n=2971 missing
+n=2999 missing
+n=3001 missing
+n=3011 missing
+n=3019 missing
+n=3023 missing
+n=3037 missing
+n=3041 missing
+n=3049 missing
+n=3061 missing
+n=3067 missing
+n=3079 missing
+n=3083 missing
+n=3089 missing
+n=3109 missing
+n=3119 missing
+n=3121 missing
+n=3125 missing
+n=3137 missing
+n=3163 missing
+n=3167 missing
+n=3169 missing
+n=3181 missing
+n=3187 missing
+n=3191 missing
+n=3203 missing
+n=3209 missing
+n=3217 missing
+n=3221 missing
+n=3229 missing
+n=3251 missing
+n=3253 missing
+n=3257 missing
+n=3259 missing
+n=3271 missing
+n=3299 missing
+n=3301 missing
+n=3307 missing
+n=3313 missing
+n=3319 missing
+n=3323 missing
+n=3329 missing
+n=3331 missing
+n=3343 missing
+n=3347 missing
+n=3359 missing
+n=3361 missing
+n=3371 missing
+n=3373 missing
+n=3389 missing
+n=3391 missing
+n=3407 missing
+n=3413 missing
+n=3433 missing
+n=3449 missing
+n=3457 missing
+n=3461 missing
+n=3463 missing
+n=3467 missing
+n=3469 missing
+n=3481 missing
+n=3491 missing
+n=3499 missing
+n=3511 missing
+n=3517 missing
+n=3527 missing
+n=3529 missing
+n=3533 missing
+n=3539 missing
+n=3541 missing
+n=3547 missing
+n=3557 missing
+n=3559 missing
+n=3571 missing
+n=3581 missing
+n=3583 missing
+n=3593 missing
+n=3607 missing
+n=3613 missing
+n=3617 missing
+n=3623 missing
+n=3631 missing
+n=3637 missing
+n=3643 missing
+n=3659 missing
+n=3671 missing
+n=3673 missing
+n=3677 missing
+n=3691 missing
+n=3697 missing
+n=3701 missing
+n=3709 missing
+n=3719 missing
+n=3721 missing
+n=3727 missing
+n=3733 missing
+n=3739 missing
+n=3761 missing
+n=3767 missing
+n=3769 missing
+n=3779 missing
+n=3793 missing
+n=3797 missing
+n=3803 missing
+n=3821 missing
+n=3823 missing
+n=3833 missing
+n=3847 missing
+n=3851 missing
+n=3853 missing
+n=3863 missing
+n=3877 missing
+n=3881 missing
+n=3889 missing
+n=3907 missing
+n=3911 missing
+n=3917 missing
+n=3919 missing
+n=3923 missing
+n=3929 missing
+n=3931 missing
+n=3943 missing
+n=3947 missing
+n=3967 missing
+n=3989 missing
+n=4001 missing
+n=4003 missing
+n=4007 missing
+n=4013 missing
+n=4019 missing
+n=4021 missing
+n=4027 missing
+n=4049 missing
+n=4051 missing
+n=4057 missing
+n=4073 missing
+n=4079 missing
+n=4091 missing
+n=4093 missing
+n=4096 observed-charts=1 radix-orbits=1 q2charts=0 bestvars=36 bestmaxQ=8
+# verified nodes: n id lineage parent vars maxQ L R
+n=2 id=74f75bdc93f4e06ab18f parent=root lineage=root vars=2 maxQ=1 L=(1,) R=(1,)
+n=3 id=20fb2d395f9af3fda377 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=1 L=(1, 2) R=(1, 1)
+n=3 id=5197d057e91113623826 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=2 L=(1, 1) R=(1, 1)
+n=3 id=bfb2049f77e5b4b20d89 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=1 L=(1, 2) R=(1, 2)
+n=4 id=d14c50bf81b1bda9ee41 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=1 L=(1, 3) R=(1, 3)
+n=4 id=d65a0ff2c2328e3b4480 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=2 L=(1, 2) R=(1, 3)
+n=4 id=efce3eef4573a46e3eb7 parent=unlinked lineage=unlinked-verified-certificate vars=4 maxQ=2 L=(1, 2) R=(1, 2)
+n=5 id=0124b125a6d0666dddb7 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 3) R=(1, 2, 4)
+n=5 id=12ca433ff99900d14c37 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=1 L=(1, 1, 3) R=(1, 1, 3)
+n=5 id=30268d733d71c3a7fc5b parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=5 id=720cf75c96184a29c9c5 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 3) R=(1, 2, 3)
+n=5 id=758f5df8e8554f3c92cb parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 3) R=(1, 2, 3)
+n=5 id=8b61cdcedcd4a91b1007 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 3) R=(1, 2, 2)
+n=5 id=9a28613907ab31ccc703 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 1, 2) R=(1, 1, 2)
+n=5 id=ea8b06ca4bd986bddbf6 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 2) R=(1, 1, 2)
+n=7 id=34b7f908b6c1f1978b9f parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=13 L=(1, 3, 5) R=(1, 4, 5)
+n=7 id=3fb882e04db9657b4ef7 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=12 L=(1, 2, 4) R=(1, 3, 5)
+n=7 id=4bb838bb746a1f7445d2 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=3 L=(1, 2, 3) R=(1, 2, 3)
+n=7 id=8c755ccecf7418ee3ea5 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=13 L=(1, 2, 3) R=(1, 4, 5)
+n=7 id=8ef61a8f9087c3ec2236 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=7 id=a3d95a26da4e5e5b9265 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=15 L=(1, 2, 3) R=(1, 3, 5)
+n=7 id=c50d007d35865c3eb8a9 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=12 L=(1, 2, 4) R=(1, 2, 3)
+n=8 id=14d6749dfc4a9009b1ac parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 3, 4) R=(1, 3, 4)
+n=8 id=17e4ef45ec5dc18b2193 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=1 L=(1, 2, 5) R=(1, 3, 4)
+n=8 id=31fdb675e84000d6cad7 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 4) R=(1, 2, 4)
+n=8 id=3437145e7dec60bbbc30 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 4, 6) R=(1, 4, 6)
+n=8 id=38cc1bfe316fd77054c4 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=1 L=(1, 4, 7) R=(1, 5, 6)
+n=8 id=5495cabc8945c2183938 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 4, 7) R=(1, 4, 7)
+n=8 id=7bbb7b4ff545ea953605 parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 5, 6) R=(1, 5, 6)
+n=8 id=c4fbc28969d0a5fbb24f parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 2, 5) R=(1, 2, 5)
+n=9 id=77df60f05fccf37bc7df parent=unlinked lineage=unlinked-verified-certificate vars=6 maxQ=2 L=(1, 4, 7) R=(2, 5, 8)
+n=11 id=0bfefa7847880c16c3e8 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=4 L=(1, 2, 3, 5) R=(1, 2, 3, 5)
+n=11 id=39d17c28290d2572331b parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=3 L=(1, 1, 3, 6) R=(1, 2, 2, 6)
+n=11 id=6e366887d8bff1fe40b8 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 4) R=(1, 2, 4, 4)
+n=11 id=9202a64351929f97112a parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 2, 6) R=(1, 2, 3, 5)
+n=11 id=989cb169830410ae9813 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 1, 3, 6) R=(1, 1, 3, 6)
+n=11 id=b0ad2874e527a7dfe303 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 3, 5) R=(1, 2, 4, 4)
+n=11 id=cbc40cca249a8ea63eaa parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=5 L=(1, 2, 2, 6) R=(1, 2, 2, 6)
+n=11 id=ecefe953f99300f9a100 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=3 L=(1, 2, 2, 6) R=(1, 2, 4, 4)
+n=13 id=1ad280c19a9b8f850abe parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 6) R=(1, 2, 4, 6)
+n=13 id=1f0e262165a53be5ca16 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 3, 7) R=(1, 2, 3, 7)
+n=13 id=20b602109362c4fab606 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=3 L=(1, 2, 3, 7) R=(1, 2, 4, 6)
+n=13 id=67860be0ada534380c06 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=8 L=(1, 2, 4, 6) R=(1, 2, 3, 6)
+n=13 id=852676f8eb6f3ef94cdf parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=12 L=(1, 2, 3, 7) R=(1, 2, 4, 5)
+n=13 id=9fdb40aab528de5619cf parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=7 L=(1, 2, 4, 5) R=(1, 2, 4, 8)
+n=13 id=c67610a71f8c1946e634 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=17 L=(1, 2, 3, 7) R=(1, 2, 3, 6)
+n=13 id=dc6ef1a382dc1637c79a parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=17 L=(1, 3, 5, 6) R=(1, 3, 5, 6)
+n=16 id=0d777301d61e931657a1 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 5, 8) R=(1, 3, 5, 7)
+n=16 id=44f339a6fb11546c3820 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 8) R=(1, 3, 5, 7)
+n=16 id=60d948ef4f43189c7d75 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 5, 8) R=(1, 8, 11, 12)
+n=16 id=6271ad5eb3c25295391c parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 3, 5, 7) R=(2, 5, 8, 12)
+n=16 id=8c9bdaf707e40322ae83 parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 2, 4, 9) R=(1, 3, 5, 7)
+n=16 id=a1df6983cc5598bba52f parent=unlinked lineage=unlinked-verified-certificate vars=8 maxQ=2 L=(1, 3, 4, 8) R=(1, 3, 5, 7)
+n=17 id=47c78d77e6ed6fc55235 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=8 L=(1, 1, 2, 5, 8) R=(1, 1, 2, 5, 10)
+n=17 id=5935f700762507e48e6d parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 3, 4, 8) R=(1, 1, 3, 4, 8)
+n=17 id=7a50e979f14e49de72ef parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 3, 5, 6) R=(1, 2, 3, 5, 6)
+n=17 id=92c28a965438172baded parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 4, 8) R=(1, 2, 2, 4, 8)
+n=17 id=9dca2d980283613a6502 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 5, 8) R=(1, 1, 2, 5, 8)
+n=17 id=9f4df43e3fb4f2c64ddc parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 2, 6, 6) R=(1, 2, 2, 6, 6)
+n=17 id=d22e3d5938785ddd3992 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=11 L=(1, 1, 3, 3, 9) R=(1, 1, 3, 6, 7)
+n=17 id=d334ac9435ecc8ba7e6c parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 1, 2, 4, 9) R=(1, 2, 2, 4, 8)
+n=19 id=16e6ef7e7b952040c7cf parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=7 L=(1, 1, 3, 5, 9) R=(1, 2, 4, 4, 8)
+n=19 id=1740c8e5398a19352031 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=13 L=(1, 1, 2, 5, 10) R=(1, 2, 4, 6, 6)
+n=19 id=2f372fe725011c5a1863 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=12 L=(1, 1, 3, 4, 10) R=(1, 2, 3, 7, 9)
+n=19 id=5697a64c7d51a724762d parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=10 L=(1, 1, 2, 5, 10) R=(1, 1, 3, 6, 9)
+n=19 id=634c7dd4ff72365eae26 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=10 L=(1, 1, 3, 4, 10) R=(1, 2, 2, 6, 10)
+n=19 id=a2d3593f8b34a359ed99 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=9 L=(1, 1, 3, 4, 10) R=(1, 2, 2, 4, 10)
+n=19 id=d2b12e96d7e11bc89bdd parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=11 L=(1, 1, 2, 5, 10) R=(1, 1, 3, 6, 8)
+n=19 id=fa75a7f6521565f59479 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=12 L=(1, 1, 3, 5, 9) R=(1, 2, 3, 4, 9)
+n=23 id=0ad40fb4019d68fe21d7 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=10 L=(1, 2, 2, 6, 12) R=(1, 2, 4, 5, 11)
+n=23 id=7c25cfdd7bcb49dc2b54 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=4 L=(1, 2, 4, 6, 10) R=(1, 2, 4, 8, 8)
+n=23 id=8ce988a7e0dc58fa2f6a parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=9 L=(1, 2, 3, 5, 12) R=(1, 2, 4, 4, 12)
+n=23 id=bf675fc6c2919dd7b7cb parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=12 L=(1, 1, 3, 6, 12) R=(1, 1, 3, 6, 12)
+n=23 id=c6ce3a398bd484013bdc parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=8 L=(1, 2, 3, 5, 12) R=(1, 2, 3, 5, 12)
+n=23 id=d522f04ac18909c9f963 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=10 L=(1, 2, 4, 8, 8) R=(1, 2, 4, 8, 8)
+n=23 id=ef2d55d2bcb850158afb parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=12 L=(1, 2, 3, 5, 12) R=(1, 2, 3, 6, 11)
+n=23 id=ff4761b54cfba209363b parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=10 L=(1, 2, 4, 4, 12) R=(1, 2, 4, 7, 9)
+n=25 id=05fddc5d9d13d3cee5aa parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=47 L=(1, 2, 4, 5, 13) R=(1, 2, 4, 8, 10)
+n=25 id=17a5143c190a3b5c39c1 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=16 L=(1, 2, 4, 7, 11) R=(1, 2, 4, 7, 11)
+n=25 id=1c596d28b3f47652e87e parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=25 L=(1, 2, 3, 7, 12) R=(1, 2, 4, 5, 13)
+n=25 id=315fa8dc6e51ae9c4769 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=22 L=(1, 2, 3, 7, 12) R=(1, 2, 4, 8, 10)
+n=25 id=4e9378ce59ffe46833f0 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=33 L=(1, 2, 3, 6, 13) R=(1, 2, 3, 6, 13)
+n=25 id=64dcd8d5ffc3d096ff9e parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=56 L=(1, 2, 3, 7, 12) R=(1, 2, 3, 7, 12)
+n=25 id=7f0fa76d8bac5655d654 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=4 L=(1, 2, 4, 8, 10) R=(1, 2, 4, 8, 10)
+n=25 id=fda18113f1587fe89e56 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=22 L=(1, 2, 4, 6, 12) R=(1, 2, 4, 6, 12)
+n=27 id=21cde41151361d97f465 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=81 L=(2, 5, 8, 12, 21) R=(2, 5, 8, 12, 21)
+n=27 id=2794f40b7a712d2c37d6 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=337 L=(1, 2, 4, 6, 14) R=(1, 2, 4, 8, 16)
+n=27 id=2eded59547dda5b2966d parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=17 L=(1, 2, 3, 7, 14) R=(1, 2, 4, 8, 12)
+n=27 id=5c1a304311c1b32291d7 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=13 L=(1, 2, 4, 8, 12) R=(1, 2, 4, 8, 12)
+n=27 id=94fd4cf0abd5b8a1c395 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=44 L=(2, 5, 6, 8, 12) R=(2, 5, 6, 8, 12)
+n=27 id=b0b2eaa262734acdb8e0 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=37 L=(1, 2, 4, 6, 14) R=(1, 2, 4, 8, 12)
+n=27 id=bbe564e0351d874eff13 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=37 L=(1, 2, 3, 7, 14) R=(1, 2, 4, 7, 13)
+n=27 id=bc64b6177c7d22890e49 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=4 L=(1, 2, 4, 6, 14) R=(1, 2, 4, 7, 13)
+n=29 id=0274e67f731b0e0ddda8 parent=unlinked lineage=unlinked-verified-certificate vars=11 maxQ=8 L=(1, 2, 4, 7, 15) R=(1, 1, 3, 4, 6, 14)
+n=29 id=14f00582df1626490106 parent=unlinked lineage=unlinked-verified-certificate vars=11 maxQ=180 L=(1, 2, 4, 8, 14) R=(1, 2, 4, 8, 16, 27)
+n=29 id=9fe1c1ecb50b6191b875 parent=unlinked lineage=unlinked-verified-certificate vars=11 maxQ=358 L=(1, 2, 4, 7, 15) R=(1, 2, 4, 8, 16, 27)
+n=31 id=88fe90ff90f4f690b75d parent=unlinked lineage=unlinked-verified-certificate vars=11 maxQ=18 L=(1, 2, 4, 8, 16) R=(1, 2, 3, 3, 8, 14)
+n=32 id=99f0cadf14f1def036e9 parent=unlinked lineage=unlinked-verified-certificate vars=10 maxQ=2 L=(1, 2, 4, 8, 16) R=(8, 9, 10, 12, 16)
+n=37 id=c3a04da2989ccdf2a909 parent=unlinked lineage=unlinked-verified-certificate vars=12 maxQ=23 L=(1, 2, 3, 4, 9, 18) R=(1, 2, 3, 4, 9, 18)
+n=41 id=62e77602b6329701de20 parent=unlinked lineage=unlinked-verified-certificate vars=12 maxQ=61 L=(1, 2, 3, 6, 10, 19) R=(1, 1, 3, 5, 10, 21)
+n=43 id=8c457039b14629d23e99 parent=catalog-supplement lineage=unlinked-verified-certificate vars=14 maxQ=16 L=(1, 1, 2, 3, 5, 10, 21) R=(1, 1, 2, 3, 5, 10, 21)
+n=47 id=e325d8fc18e79cb856ab parent=unlinked lineage=unlinked-verified-certificate vars=14 maxQ=16 L=(1, 1, 1, 3, 6, 12, 23) R=(1, 1, 1, 3, 6, 12, 23)
+n=49 id=05fa91780413ef8eacce parent=unlinked lineage=unlinked-verified-certificate vars=14 maxQ=39 L=(1, 1, 2, 4, 8, 16, 17) R=(1, 1, 2, 4, 8, 16, 17)
+n=53 id=3e0fa50ea1b7a4be1487 parent=catalog-supplement lineage=unlinked-verified-certificate vars=16 maxQ=46 L=(1, 1, 1, 2, 4, 8, 16, 20) R=(1, 1, 1, 2, 4, 8, 16, 20)
+n=59 id=99fea90cdf14110cf12a parent=catalog-supplement lineage=unlinked-verified-certificate vars=18 maxQ=98 L=(1, 1, 1, 1, 1, 4, 7, 15, 28) R=(1, 1, 1, 1, 1, 4, 7, 15, 28)
+n=61 id=25c04df2e6b3ff75a910 parent=catalog-supplement lineage=unlinked-verified-certificate vars=18 maxQ=36 L=(1, 1, 1, 4, 5, 8, 15, 29, 58) R=(1, 1, 4, 8, 9, 15, 29, 58, 58)
+n=61 id=87846994fed9ce7defde parent=unlinked lineage=unlinked-verified-certificate vars=18 maxQ=1045 L=(1, 1, 1, 1, 1, 4, 8, 15, 29) R=(1, 1, 1, 1, 1, 4, 8, 15, 29)
+n=64 id=f16e27c0ce2b16b13ad7 parent=unlinked lineage=unlinked-verified-certificate vars=12 maxQ=2 L=(1, 2, 4, 8, 16, 32) R=(8, 12, 16, 19, 22, 32)
+n=67 id=a233d24ad07900b218ba parent=catalog-supplement lineage=unlinked-verified-certificate vars=18 maxQ=115 L=(1, 1, 1, 3, 3, 8, 11, 17, 22) R=(1, 1, 1, 3, 3, 8, 11, 17, 22)
+n=71 id=15984caec917a8bc3ac6 parent=catalog-supplement lineage=unlinked-verified-certificate vars=18 maxQ=553 L=(1, 1, 1, 3, 3, 8, 12, 14, 28) R=(1, 1, 1, 3, 3, 8, 12, 14, 28)
+n=73 id=4644032dd529038e2c5b parent=unlinked lineage=unlinked-verified-certificate vars=20 maxQ=136497 L=(1, 1, 1, 1, 3, 3, 9, 12, 19, 23) R=(1, 1, 1, 1, 3, 3, 9, 12, 19, 23)
+n=73 id=bc6d88d63d4ffd6fdd37 parent=catalog-supplement lineage=unlinked-verified-certificate vars=20 maxQ=478 L=(1, 1, 1, 1, 3, 3, 9, 12, 19, 23) R=(1, 1, 50, 54, 61, 64, 67, 70, 71, 72)
+n=79 id=277ddd9dbe8d79e33f59 parent=catalog-supplement lineage=unlinked-verified-certificate vars=20 maxQ=626 L=(1, 1, 1, 1, 1, 3, 6, 11, 22, 32) R=(1, 22, 23, 23, 32, 68, 73, 76, 78, 78)
+n=79 id=d05cc292946a2520f7e2 parent=unlinked lineage=unlinked-verified-certificate vars=20 maxQ=155737 L=(1, 1, 1, 1, 1, 3, 6, 11, 22, 32) R=(1, 1, 1, 1, 1, 3, 6, 11, 22, 32)
+n=81 id=715fffdc7ac1dfcad772 parent=catalog-supplement lineage=unlinked-verified-certificate vars=16 maxQ=7 L=(1, 3, 9, 27, 54, 72, 78, 80) R=(1, 3, 9, 27, 54, 72, 78, 80)
+n=128 id=c9309d0afe0568edda11 parent=unlinked lineage=unlinked-verified-certificate vars=15 maxQ=2 L=(1, 2, 4, 8, 16, 32, 64, 64) R=(16, 29, 32, 42, 52, 56, 64)
+n=128 id=f22261da48896bae31c6 parent=catalog-supplement lineage=unlinked-verified-certificate vars=15 maxQ=2 L=(1, 12, 58, 64, 64, 96, 112, 120) R=(1, 4, 8, 16, 32, 64, 114)
+n=512 id=3c7f4e61da95ab0d23b9 parent=catalog-supplement lineage=unlinked-verified-certificate vars=22 maxQ=3 L=(1, 56, 170, 204, 240, 256, 256, 256, 384, 384, 448, 448, 480) R=(1, 2, 4, 8, 16, 32, 64, 128, 256)
+n=1024 id=e01afb7ff28d01994225 parent=catalog-supplement lineage=unlinked-verified-certificate vars=26 maxQ=3 L=(1, 204, 240, 256, 256, 384, 448, 512, 512, 512, 568, 682, 768, 896, 960, 992) R=(1, 2, 4, 8, 16, 32, 64, 128, 256, 512)
+n=4096 id=f000e863d0ff10df9930 parent=catalog-supplement lineage=unlinked-verified-certificate vars=36 maxQ=8 L=(1, 240, 256, 384, 992, 1024, 1024, 1536, 2048, 2048, 2048, 2048, 2496, 2560, 2730, 3072, 3072, 3276, 3328, 3584, 3640, 3840, 3968, 4032) R=(1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048)

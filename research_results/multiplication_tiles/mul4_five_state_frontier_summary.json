@@ -1,0 +1,51 @@
+{
+  "format": "cryptoqubo.mul4-five-state-frontier-summary.v1",
+  "date": "2026-08-01",
+  "core": "exact five-state low-three-bit multiplication stream",
+  "core_maximum_absolute_coefficient": 42,
+  "core_state_is_unique": true,
+  "core_uniqueness_separator": "q2*(1-a0)",
+  "complete_multiplier_target": "unsigned 4x4 multiplication",
+  "exact_negative_results": {
+    "zero_fresh_variables_with_all_core_states": "infeasible",
+    "individual_high_output_bits_with_zero_fresh_variables": {
+      "bits_checked": [3, 4, 5, 6, 7],
+      "infeasible": 5
+    },
+    "one_fresh_fixed_structural_witness": {
+      "carry_and_threshold_candidates": 10,
+      "high_partial_product_candidates": 10,
+      "infeasible": 20
+    },
+    "two_fresh_fixed_structural_witnesses": {
+      "unordered_pairs_checked": 190,
+      "infeasible": 190
+    },
+    "two_fresh_fixed_transferred_3x4_witnesses": {
+      "unordered_pairs_checked": 91,
+      "infeasible": 91
+    },
+    "two_fresh_mixed_structural_transferred_witnesses": {
+      "pairs_checked": 280,
+      "infeasible": 280
+    },
+    "complete_fixed_candidate_pair_library": {
+      "candidates": 34,
+      "unordered_pairs_checked": 561,
+      "infeasible": 561
+    }
+  },
+  "active_frontiers": [
+    {
+      "fresh_variables": 1,
+      "complete_internal_variables": 6,
+      "method": "alternating nonlinear codebook search"
+    },
+    {
+      "fresh_variables": 2,
+      "complete_internal_variables": 7,
+      "method": "alternating nonlinear codebook fallback"
+    }
+  ],
+  "interpretation": "six variables require a nonlinear continuation witness. All C(34,2)=561 pairs from the complete structural plus transferred candidate library are infeasible, so a seven-variable construction requires at least one genuinely new nonlinear continuation coordinate."
+}

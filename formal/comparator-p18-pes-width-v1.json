@@ -1,0 +1,8 @@
+{
+  "challenge_module": "PalomarP18PesReturnChallenge",
+  "solution_module": "CryptoQUBO.CurrentPesReturnedCovers",
+  "theorem_names": ["CryptoQUBO.current_pes_producer_width_floor_log"],
+  "definition_names": ["CryptoQUBO.pesProducerWidth"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

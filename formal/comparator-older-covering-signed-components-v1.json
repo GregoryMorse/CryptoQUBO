@@ -1,0 +1,27 @@
+{
+  "challenge_module": "PalomarOlderCoveringSignedComponentsChallenge",
+  "solution_module": "PalomarOlderCoveringSignedComponentsSolution",
+  "theorem_names": [
+    "CryptoQUBO.older_covering_source_signed_width",
+    "CryptoQUBO.flip_input_qubo_eval",
+    "CryptoQUBO.older_covering_source_assemble_signed"
+  ],
+  "definition_names": [
+    "CryptoQUBO.flipInputQubo",
+    "CryptoQUBO.olderCoveringSourceQubo",
+    "CryptoQUBO.olderCoveringSourceWeights",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.disjunction",
+    "CryptoQUBO.clauseLiteralAssignment",
+    "CryptoQUBO.olderCoveringSourceAssignment",
+    "CryptoQUBO.OlderCoveringSourceSelector",
+    "CryptoQUBO.olderCoveringSignedConclusion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

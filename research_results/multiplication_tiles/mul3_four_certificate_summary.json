@@ -1,0 +1,55 @@
+{
+  "format": "cryptoqubo.mul3-four-aux-certificate-summary.v1",
+  "relation": "unsigned-3-by-3-multiplication",
+  "status": "sat",
+  "compiler_api": "compiler.multiplication_qubo.three_by_three_four_aux_qubo",
+  "source_certificate": "research_results/multiplication_tiles/mul3_q4_shear_72_c02.json",
+  "metrics": {
+    "semantic_variables": 12,
+    "auxiliary_variables": 4,
+    "total_variables": 16,
+    "maximum_absolute_coefficient": 268,
+    "nonzero_coefficients": 119,
+    "distinct_valid_row_labels": 11,
+    "alternating_iterations": 0,
+    "alternating_elapsed_seconds": 0.0,
+    "exactification_iterations": 8,
+    "exactification_cuts": 33431,
+    "exactification_elapsed_seconds": 5.348013800103217,
+    "verification": "exact exhaustive verification of all 2^16 lifted rows"
+  },
+  "bound": {
+    "proved_lower_bound": 3,
+    "constructive_upper_bound": 4
+  },
+  "search_path": {
+    "seed_certificate": "previous checked-in q4 exact codebook",
+    "seed_coordinates": 4,
+    "omitted_seed_coordinate": null,
+    "omitted_seed_function": null,
+    "distinct_labels_after_initial_projection": 11,
+    "distinct_labels_after_relearning": 11,
+    "unchanged_raw_labels": 63,
+    "valid_operand_rows": 64,
+    "method": "XOR the singleton event (a=7,b=2) into coordinates z0,z2, then fixed-witness exactification"
+  },
+  "valid_row_labels_lexicographic_left_right": [
+    0, 0, 1, 0, 0, 0, 1, 0,
+    0, 8, 3, 1, 10, 8, 11, 11,
+    4, 4, 4, 4, 4, 4, 4, 4,
+    0, 4, 7, 4, 14, 12, 7, 14,
+    0, 8, 1, 8, 10, 8, 1, 8,
+    0, 8, 1, 9, 10, 8, 11, 11,
+    0, 8, 4, 0, 4, 12, 14, 4,
+    0, 8, 11, 8, 14, 14, 7, 14
+  ],
+  "coordinate_structure": {
+    "weights_on_64_operand_pairs": [28, 24, 18, 16],
+    "anf_degrees": [5, 5, 5, 3],
+    "anf_monomials": [27, 19, 19, 6],
+    "minimum_sop_terms": [null, 5, null, 3],
+    "nearest_partial_product_hamming_distances": [15, 8, 7, 8],
+    "simplest_coordinate": "z3 = b1 & majority(a0, not a1, not b0)",
+    "interpretation": "a nonlinear threshold state with sparse singleton shears; the shear simultaneously lowers ANF degree, coefficient magnitude, and sparsity"
+  }
+}

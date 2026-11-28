@@ -1,0 +1,25 @@
+module
+public import CryptoQUBO.LinuxInverse34CertificateNode0MergeData
+import all CryptoQUBO.LinuxInverse34CertificateNode0MergeProofPart6
+@[expose] public section
+set_option autoImplicit false
+set_option Elab.async false
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000000
+namespace CryptoQUBO
+
+private theorem optimizedInverse34CertificateNode0MergeSuffixProof1 : xagSparseMergeFuel 7151 optimizedInverse34CertificateNode0MergeLeft60 optimizedInverse34CertificateNode0MergeRight68 = optimizedInverse34CertificateNode0MergeOutput128 := by
+  rw [optimizedInverse34CertificateNode0MergeStep1, optimizedInverse34CertificateNode0MergeSuffixProof2]
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeStep0 : xagSparseMergeFuel 7279 optimizedInverse34CertificateNode0MergeLeft0 optimizedInverse34CertificateNode0MergeRight0 = optimizedInverse34CertificateNode0MergePiece0 ++ xagSparseMergeFuel 7151 optimizedInverse34CertificateNode0MergeLeft60 optimizedInverse34CertificateNode0MergeRight68 := by
+  rfl
+
+private theorem optimizedInverse34CertificateNode0MergeSuffixProof0 : xagSparseMergeFuel 7279 optimizedInverse34CertificateNode0MergeLeft0 optimizedInverse34CertificateNode0MergeRight0 = optimizedInverse34CertificateNode0MergeOutput0 := by
+  rw [optimizedInverse34CertificateNode0MergeStep0, optimizedInverse34CertificateNode0MergeSuffixProof1]
+  rfl
+
+#print axioms optimizedInverse34CertificateNode0MergeSuffixProof1
+#print axioms optimizedInverse34CertificateNode0MergeStep0
+#print axioms optimizedInverse34CertificateNode0MergeSuffixProof0
+end CryptoQUBO

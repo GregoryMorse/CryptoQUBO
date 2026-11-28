@@ -1,0 +1,45 @@
+{
+  "format": "cryptoqubo.low3-five-state-certificate-summary.v1",
+  "date": "2026-08-01",
+  "relation": "low3 = (a3*b3) mod 8",
+  "semantic_variables": 9,
+  "state_variables": 5,
+  "total_variables": 14,
+  "maximum_absolute_coefficient": 42,
+  "nonzero_coefficients": 80,
+  "verification_rows": 16384,
+  "verification": "exact exhaustive global nonnegativity and projected zero-set check",
+  "parent_state": [
+    "carry3.b0",
+    "carry3.b1",
+    "a0*b1",
+    "a0*b2",
+    "a1*b1",
+    "a2*b0"
+  ],
+  "gf2_kernel_direction": 29,
+  "gf2_kernel_bits": "011101",
+  "eliminated_carry_formula": "carry3.b1 = a0*a1*a2*b0*b1*b2",
+  "structural_interpretation": "three product witnesses are punctured only at the all-ones 7*7 input",
+  "uniqueness_separator": "q2*(1-a0)",
+  "uniqueness_separator_certificate": "low3_alternate_separator.json",
+  "quotient_state": [
+    "carry3.b0",
+    "a0*b1 ^ carry3.b1",
+    "a0*b2 ^ carry3.b1",
+    "a1*b1",
+    "a2*b0 ^ carry3.b1"
+  ],
+  "rank_five_audit": {
+    "directions_checked": 63,
+    "unique_satisfiable_direction": 29
+  },
+  "rank_four_descendant_audit": {
+    "directions_checked": 31,
+    "satisfiable_directions": 0,
+    "scope": "linear quotients of the installed five-state codebook"
+  },
+  "zero_state_multiplicities": {"one": 64, "two": 0},
+  "raw_certificate": "low3_linear_quotient_winner.json",
+  "installed_api": "compiler.multiplication_window_qubo.low_three_column_streaming_tile"
+}

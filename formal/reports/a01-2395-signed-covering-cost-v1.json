@@ -1,0 +1,672 @@
+{
+  "schema": "a01-older-covering-signed-cost/v1",
+  "checkpoint": "A01 2395 / native2443",
+  "goal_status": "active",
+  "previous": {
+    "path": "plans/closure-rounds/A01_TURN2394_SIGNED_COVERING_WITNESS_v1.json",
+    "sha256": "db5ad62b09ec15a045a8880f905dd652ed29cf92c97e933dd0382e33c2605f2d"
+  },
+  "canonical_original_conjunction": {
+    "symbol": "CryptoQUBO.older_covering_source_signed_contract",
+    "source": {
+      "path": "CryptoQUBO/OlderCoveringSourceRecords.lean",
+      "sha256": "c58d71c64554bbadbea85c633c4201c9a6a2bf5fad9399410e582a10b8c1e868"
+    },
+    "complete_source_type": "(n : Nat) (hn : 3 \u2264 n) (flags : Assignment n) :\n    RealizesCost\n      (fun (x : Assignment n) (s : Assignment (olderCoveringSourceWeights n).length) =>\n        (flipInputQubo n (olderCoveringSourceWeights n).length flags\n          (olderCoveringSourceQubo n)).eval (joinAssignment x s))\n      (fun x => if disjunction n (clauseLiteralAssignment flags x) then 0 else 1) \u2227\n    (\u2200 m (q : Quadratic (n+m)),\n      Encodes (fun (x : Assignment n) (s : Assignment m) => q.eval (joinAssignment x s))\n        (fun x => disjunction n (clauseLiteralAssignment flags x) = true) \u2192\n      (olderCoveringSourceWeights n).length \u2264 m) \u2227\n    (\u2200 choose : Fin n \u2192 Nat, OlderCoveringSourceSelector n choose \u2192 \u2200 x : Assignment n,\n      (flipInputQubo n (olderCoveringSourceWeights n).length flags\n        (olderCoveringSourceQubo n)).eval\n        (joinAssignment x (olderCoveringSourceAssignment n choose\n          (population n (clauseLiteralAssignment flags x)))) = 0 \u2194\n      disjunction n (clauseLiteralAssignment flags x) = true)",
+    "ordinary_kernel": {
+      "path": "reports/A01-older-covering-source-records-kernel-v49-validated.json",
+      "sha256": "b009403ac62c1987a713c18daea762f6455ce915a49f80798e29c5e11da32e3a"
+    },
+    "original_acceptance": {
+      "path": "reports/A01-older-counting-originals-closeout-v1-validated.json",
+      "sha256": "e4c7dfc92c6c943a13ad5000e10892b4055f5c4b40e4fdc70052b531e7bd27a3"
+    }
+  },
+  "exact_signed_unit_cost_clause": {
+    "symbol": "CryptoQUBO.older_covering_source_signed_unit_cost",
+    "canonical_clause": "    RealizesCost\n      (fun (x : Assignment n) (s : Assignment (olderCoveringSourceWeights n).length) =>\n        (flipInputQubo n (olderCoveringSourceWeights n).length flags\n          (olderCoveringSourceQubo n)).eval (joinAssignment x s))\n      (fun x => if disjunction n (clauseLiteralAssignment flags x) then 0 else 1)",
+    "exact_type": "CryptoQUBO.older_covering_source_signed_unit_cost (n : \u2115) (hn : 3 \u2264 n) (flags : CryptoQUBO.Assignment n) :\n  CryptoQUBO.RealizesCost\n    (fun x s =>\n      (CryptoQUBO.flipInputQubo n (CryptoQUBO.olderCoveringSourceWeights n).length flags\n            (CryptoQUBO.olderCoveringSourceQubo n)).eval\n        (CryptoQUBO.joinAssignment x s))\n    fun x => if CryptoQUBO.disjunction n (CryptoQUBO.clauseLiteralAssignment flags x) = true then 0 else 1",
+    "canonical_projection_definitional_check": true
+  },
+  "staged": {
+    "Challenge": {
+      "path": "PalomarOlderCoveringSignedCostChallenge.lean",
+      "sha256": "ab85e2eec2a91f1b0bb45678749fd0476813d1688f85273b1f6adc57b31d109f"
+    },
+    "Solution": {
+      "path": "PalomarOlderCoveringSignedCostSolution.lean",
+      "sha256": "f9fc6392af7052b4addcad003d2739acce0ab720a394b2896b1a7e6251aab4c8"
+    },
+    "configuration": {
+      "path": "comparator-older-covering-signed-cost-v1.json",
+      "sha256": "72cf82897567f13ad955a074a6e3cdce5ca34c4a900a0c5b1030fc6fb3b1089c"
+    }
+  },
+  "challenge_lines": 997,
+  "challenge_bytes": 51688,
+  "exact_definition_names": [
+    "CryptoQUBO.flipInputQubo",
+    "CryptoQUBO.olderCoveringSourceQubo",
+    "CryptoQUBO.olderCoveringSourceWeights",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.disjunction",
+    "CryptoQUBO.clauseLiteralAssignment"
+  ],
+  "exact_project_values": 80,
+  "exact_supporting_proof_types": 3,
+  "axioms": {
+    "challenge": {
+      "CryptoQUBO.older_covering_source_signed_unit_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.flipInputQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.olderCoveringSourceQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.olderCoveringSourceWeights": [
+        "propext"
+      ],
+      "CryptoQUBO.Quadratic.eval": [],
+      "CryptoQUBO.joinAssignment": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.disjunction": [
+        "propext"
+      ],
+      "CryptoQUBO.clauseLiteralAssignment": []
+    },
+    "solution": {
+      "CryptoQUBO.older_covering_source_signed_unit_cost": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.flipInputQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.olderCoveringSourceQubo": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.olderCoveringSourceWeights": [
+        "propext"
+      ],
+      "CryptoQUBO.Quadratic.eval": [],
+      "CryptoQUBO.joinAssignment": [
+        "propext",
+        "Quot.sound"
+      ],
+      "CryptoQUBO.disjunction": [
+        "propext"
+      ],
+      "CryptoQUBO.clauseLiteralAssignment": []
+    }
+  },
+  "verified_actual_external_import_counts": {
+    "challenge": {
+      "Lean": 1850,
+      "mathlib": 735,
+      "batteries": 75,
+      "importGraph": 35,
+      "aesop": 132,
+      "Qq": 14,
+      "plausible": 13,
+      "LeanSearchClient": 4,
+      "proofwidgets": 10
+    },
+    "solution": {
+      "Lean": 1998,
+      "mathlib": 367,
+      "batteries": 74,
+      "importGraph": 35,
+      "aesop": 132,
+      "Qq": 14,
+      "plausible": 13,
+      "LeanSearchClient": 4,
+      "proofwidgets": 10
+    }
+  },
+  "actual_solution_project_import_matches": {
+    "CryptoQUBO.Basic": {
+      "CryptoQUBO/Basic.lean": "e719d2b303aeb0736d2530b1550f4d531f73a9091e338d9ba6debe2ad52d4ce0",
+      ".lake/build/lib/lean/CryptoQUBO/Basic.olean": "3062aa3c6582bcb7473d95303d6e68b5c95c5acab0eea98fe13096a69347dfd5",
+      ".lake/build/lib/lean/CryptoQUBO/Basic.olean.private": "dd0a30d958408d32575a35c059be5583904a3c20583bb12a00ce22313d701ca2",
+      ".lake/build/lib/lean/CryptoQUBO/Basic.olean.server": "0997270d88e6d226918c53541e602db93399b8933fc02f36e8447ad137515e42"
+    },
+    "CryptoQUBO.QuadraticCompiler": {
+      "CryptoQUBO/QuadraticCompiler.lean": "5109069b26d4524c8c15c07b6cac4ca1c2326a78e99ba07ec45c620a7f5aeae5",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean": "72afaa48c620e1307bb49eb8d7e24bd8105a6e8a28f7873c8f8539d7d234a544",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.private": "093e5ca71332907c18b2e06a4a97cc53aa52795050d13b702da606b5398ea5e7",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticCompiler.olean.server": "ab493b867efbc0ded5ec77e7f8148a839c9b6be90e6ebdf25abde262e9b42b6e"
+    },
+    "CryptoQUBO.AffineProduct": {
+      "CryptoQUBO/AffineProduct.lean": "5764f25b3772f4622c707279a56912b2f3accc926bcdee71c4f93b7e7fb674f9",
+      ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean": "be93ce5ddb0789a08d02cba7815ff165793233f134ae27a2b91b60bd70ca1f9a",
+      ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean.private": "b59969e528ebbf133f9ff2190536c7289f4dbfb942bb265d91de3407d14fc47a",
+      ".lake/build/lib/lean/CryptoQUBO/AffineProduct.olean.server": "802e24406059bd9c1fb5d240dba46fae755588925543d546b6398d842e032f32"
+    },
+    "CryptoQUBO.Population": {
+      "CryptoQUBO/Population.lean": "0ba9bea9b25aafccf3a537b0a7d0daa3c56e5ecbb082db191f6e86bc0ae860c7",
+      ".lake/build/lib/lean/CryptoQUBO/Population.olean": "409e94fa881aa5465a73740c5d8870ac839b762b4cf2b89a9cafbe4f0eb073bc",
+      ".lake/build/lib/lean/CryptoQUBO/Population.olean.private": "a394d1f71cb7217d677bb37b773f7a709b5d4b720b31f8f014361f7c475caefd",
+      ".lake/build/lib/lean/CryptoQUBO/Population.olean.server": "e099aba35976c37485ab93f6ed4acc9b3095e49b9b880889c865a61b101811c3"
+    },
+    "CryptoQUBO.Registers": {
+      "CryptoQUBO/Registers.lean": "f86e5398021e3faecac1ac55ca695f56655479e7239391a24ee3594d4f45bb97",
+      ".lake/build/lib/lean/CryptoQUBO/Registers.olean": "fd896f89188b5f3d1b8cd46a7eda2fd770919297a0da58838e806f54789ecc35",
+      ".lake/build/lib/lean/CryptoQUBO/Registers.olean.private": "19f36404a1231c22d1d40fe106ecea5023167cd978281ee63c938315c707aa56",
+      ".lake/build/lib/lean/CryptoQUBO/Registers.olean.server": "97ba7c914b5df21a86904d369373c65ce5e55e729b497e0e26b8398fdb34563f"
+    },
+    "CryptoQUBO.FinitePopulation": {
+      "CryptoQUBO/FinitePopulation.lean": "30125aea1a977c21e982fd1b677e7823705dc0f86fcd4caf4a188c147232833a",
+      ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean": "29530e6d97a8d8fef8822ea73164c72187415b9e4df2477aee32d634b166fc60",
+      ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean.private": "3d913f3b5558a47bb4ff6dc277c1e1b89450acfa6b3d2675107651449e2ee896",
+      ".lake/build/lib/lean/CryptoQUBO/FinitePopulation.olean.server": "6dadc810b5294c450282ff9e30f9003f5a39eac5aedfc249cc3462475db8537f"
+    },
+    "CryptoQUBO.BooleanPopulation": {
+      "CryptoQUBO/BooleanPopulation.lean": "143a692a9edd8421186abe17c310f56b27e892c10ee72ec5eb4188835b112b8c",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean": "837529228fbc8cd6265361da2d904d44ac9a88cee69fdefbfe2cdb4c4667d608",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean.private": "6574223e0e5851469bdc51d8ed1abfaf84048364dea22077b8ac47078efaf5f7",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanPopulation.olean.server": "293742e6626711af18a6b1c7020e41dfdef4fa02d2a9b316ecf3be72f6eb07ca"
+    },
+    "CryptoQUBO.QuboPopulation": {
+      "CryptoQUBO/QuboPopulation.lean": "137ccb0a5acb3b68ed50b9b9be0a12bb4e01d72160cf76698e472d64afa84a40",
+      ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean": "e2efbdfc6726d04d7944231496f9be6ba0c9abfead6ea7e260dc464ed5432a5b",
+      ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean.private": "049ebb88df1c753c0f78d538a2be9bc19ddc859c5aac684dc5de9faa39b2e037",
+      ".lake/build/lib/lean/CryptoQUBO/QuboPopulation.olean.server": "753860953e57c70b1bbb4d9a2398f1c0ccbedc0a70044750165119a861ecedfd"
+    },
+    "CryptoQUBO.QuadraticTransport": {
+      "CryptoQUBO/QuadraticTransport.lean": "3cf5691358e2bef2373a005738814575da5d38f14be2404cfd4be9076a719586",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean": "38da6dab1df459e40c17b8d0d40efae81238155bff3a86a940380c5a7d202729",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean.private": "6908cfcace88f32f793e0075aaf5e50459366201b69c0cc9133d3ab84eef3b5c",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticTransport.olean.server": "b3e6668a6dbeba23d5a4ece70a5e2ee4d63a248e5bba75aade245531f0b16c70"
+    },
+    "CryptoQUBO.TernaryLowerBound": {
+      "CryptoQUBO/TernaryLowerBound.lean": "180f70f63ae492ed6ec7248493d84c26cff02b52fac2b30bac07666ac55afd4e",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean": "a58af8ee4b8fb3ee99582e33b0e9eab6d5f29c0be7dbb6ef0b5ebd2585fa79f9",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean.private": "d43b5730678f5706ad991d62b0fe038a166ef4a41f4bf1f9e8c329b8251f93fb",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryLowerBound.olean.server": "d5994e4ff53bd280a744dc74afe057aef0d67dc617f3fa8af2c0455813d4df77"
+    },
+    "CryptoQUBO.TernaryClassification": {
+      "CryptoQUBO/TernaryClassification.lean": "f5e08e8cb77612916994eb9e525d017a47963df1235345f8a7c9499bc4fecb7e",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean": "0c0b782796bd1301414e2114d153fcaefbb8f5d78b4f682eba7baa6a2d36c4b5",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean.private": "a26a1e27c8d0bd9856724a0ac1b5bb082c2b8a98a07ce96c5aceb5f073eb371a",
+      ".lake/build/lib/lean/CryptoQUBO/TernaryClassification.olean.server": "ff70058a7ce07a25108e46faa43d3510867a62aa761ed2b8018fff79620882b9"
+    },
+    "CryptoQUBO.Composition": {
+      "CryptoQUBO/Composition.lean": "f9c678fc6307e092d36f499c81c64b72d9d00ba19c48b33b63b830aa3e512922",
+      ".lake/build/lib/lean/CryptoQUBO/Composition.olean": "cc20ef29d661dcd8d9ba6fc259174d5e640e4fc0384683b849c662dab8dffd50",
+      ".lake/build/lib/lean/CryptoQUBO/Composition.olean.private": "0a60ded6b60829a564ee3a5a140e7f2932960712e45e272c84c6427a16dd4097",
+      ".lake/build/lib/lean/CryptoQUBO/Composition.olean.server": "3a7be296b8a8c05cab8170710ae561b38a6d50411f01ce53ff59970846b0facc"
+    },
+    "CryptoQUBO.OlderTableCore": {
+      "CryptoQUBO/OlderTableCore.lean": "f8139b5075c9f1a6faebb368f271fdaaeb82c912ce6102f215f81c8f27dc6593",
+      ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean": "75313d44fbc045ca5e261035dd42265b4d32da06f054a009059ab5f268807b7b",
+      ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean.private": "9d4c79a472bca5353c74ee83138d90c09d7bd2b06eacf0aa0fd5a649987a2f62",
+      ".lake/build/lib/lean/CryptoQUBO/OlderTableCore.olean.server": "8aa50deaef5b5427ec3ae5fb381c36c8cf620ad3803edcbbabf06c10ff748f74"
+    },
+    "CryptoQUBO.QuadraticComplement": {
+      "CryptoQUBO/QuadraticComplement.lean": "91d2b5ea9c5b2c9ed19748307edb54a934afd1d70efdeb4ced1e04e9c02c40b6",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean": "0b5a826fa91b56c58b7e6f06d9a60319213363ae7da37f6dd613f2b9d8fc3920",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.private": "7530b56ebb9d8b26e03220cdf15054b01d5a5a5694ac6cbfeb426fffd2939bbb",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticComplement.olean.server": "16dc21dfb8e1777298ac38bd322c118be50f260ccac5c9e07f0b377c653b8044"
+    },
+    "CryptoQUBO.OlderKSat": {
+      "CryptoQUBO/OlderKSat.lean": "b70e9a8ab7e1a2a669bec061cb289e29c94cf16c08bf7b16a0f2b9795d42f64e",
+      ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean": "ba2558da151cd53e05ed0990a601f54f542f2e3efe2622050e477db61f6334e0",
+      ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean.private": "836f1e04f3a1074d6d042f6aa333b3b6e3903c3d53d1efa5858b3d3880c8e49f",
+      ".lake/build/lib/lean/CryptoQUBO/OlderKSat.olean.server": "b73d76a04faa417e3069b416a21c7d3c468c89e2e8958cbff8ef5e60c734a4f6"
+    },
+    "CryptoQUBO.QuadraticSpecialization": {
+      "CryptoQUBO/QuadraticSpecialization.lean": "9c18278c309a879a8d7711a78dcdd6e52e774b29406b77e30bde5657cdb51210",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean": "c71245d1cab40c2a328f711750bf8b17ec0a14dbaf00700c6cb2b6dece80ded9",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean.private": "929afa84b0512621ec416b9b9097dab25ae178fea1868a659e2f786836ce876b",
+      ".lake/build/lib/lean/CryptoQUBO/QuadraticSpecialization.olean.server": "c7b9f557560d059e994474644331764491ce8bf371c8237ebe42f6a86851f365"
+    },
+    "CryptoQUBO.BooleanDegree": {
+      "CryptoQUBO/BooleanDegree.lean": "c2a9823a446a91de739415148bd2e833d4eb393b13cd3a5a4d3919b3053278dd",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean": "0024b27f51f12bbbe88e5289c32a494f360536b342faee20eb78104d007369ed",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean.private": "9d84bfb4dde506a243b5b527f36c500783eb7ada4b9781417ace884a09a158dd",
+      ".lake/build/lib/lean/CryptoQUBO/BooleanDegree.olean.server": "0ad23bfc31b3a8d93a544d82e36c06114617cc68658e2e2fef399fad4e2d3aff"
+    },
+    "CryptoQUBO.OlderCovering": {
+      "CryptoQUBO/OlderCovering.lean": "ca98bb7412883688c954e492b9eba4916d36b01135a890be6242e6ca16c8648d",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean": "2bf9ff007d12c16aa02ee5d0bbe4424fc163f88384e96b7b1577460465899dda",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean.private": "03231bf5de6f75d3e9d7d4e2a318d4f5a756f4a764271be216aafe87db51539a",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCovering.olean.server": "b3a903e77ee388ae5045c10c388715624c27951172577f6c27bc8d1b14ed0cb7"
+    },
+    "CryptoQUBO.OlderCoveringCounts": {
+      "CryptoQUBO/OlderCoveringCounts.lean": "0d3dca0dc481cb0390bee40f3fa5c5ede0522f05bcdbb78d2d5df2af66dffd5a",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean": "fbb046846b80d2b99fabdfa98b38822c4213252ab5304ae8191fc4fdadf36ff2",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean.private": "452d2e9b348346024baeda5cf875be717f5578a28b02c2b0ebd2e334b1175cbb",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringCounts.olean.server": "ca8aae02d90b171ad23df647e31a348224e69aeb4ce17dbf019bca7887ef3816"
+    },
+    "CryptoQUBO.OlderCoveringSelection": {
+      "CryptoQUBO/OlderCoveringSelection.lean": "3a31c94b39fbb1bb8b7d9de884069a1cfc4892634190ac8f4cf19ac41ff5b9da",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean": "98fdf26a7b998a1c67a83b9819483bc5f2a0a896b7f2dfaaf684e918b2e0dc75",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean.private": "ad1e12e56a05affe427c8aca8bb36168cdfd125cc495dbd4b62f4b7b3f04f6f6",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSelection.olean.server": "d9783ba0e7955e6cf56f5121bb4eca07eb04d645e60e286b1d53387582312db7"
+    },
+    "CryptoQUBO.OlderCoveringReturnedSets": {
+      "CryptoQUBO/OlderCoveringReturnedSets.lean": "70252fb1c6f80e13ce8578a18f67d4122dd5723ac35d08f0084e64c9ab4dbe01",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringReturnedSets.olean": "e9713bc2f8463d7b58c97d657956af54549c187515351b05da61f67934a785fe",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringReturnedSets.olean.private": "b0b54199b4cf6095ced1b9d5977f5d0500ac88b09c2051cddcfd37e2d71b8db7",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringReturnedSets.olean.server": "5252294787cd3d862eb20253746549a5c860b2ea4f7342109849d669c6a793b1"
+    },
+    "CryptoQUBO.OlderCoveringSourceLoop": {
+      "CryptoQUBO/OlderCoveringSourceLoop.lean": "533484dfe1aa1acb874b236ecfb111d975b9b59f0b80c669ef36d442560a7d9f",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceLoop.olean": "72cdb855eb8747a503a6da21569e8ce28d89551bac276ff83480608d03f175e5",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceLoop.olean.private": "a098a31b0a6dddcf4ebc1440ea5e6ee5da28e2b2eda21b9fe4a41a00a97c8e9a",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceLoop.olean.server": "db0043bdc236b1cbb6c59062b1cad213a744a739ffe0fc4886596ba8f90fcd4c"
+    },
+    "CryptoQUBO.SignedGeneralClause": {
+      "CryptoQUBO/SignedGeneralClause.lean": "31be06e0f6f26654940c61f2035a0deb45bb1c2227e07b9d04f8c9ee153c1c83",
+      ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean": "e3435ba6f78d9adda83f89e7d2747ee578c6fca6e067a78a4a49f9d73ca4cfec",
+      ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.private": "b5a8adf6464f5ad7b21d6634707bf5bd040b9ea5de8b6f160e4448b6a52ffe97",
+      ".lake/build/lib/lean/CryptoQUBO/SignedGeneralClause.olean.server": "4af99b99c5fef13cf1164901ffdf0cce029b3e9e10aee4e6b3685a62c16d352f"
+    },
+    "CryptoQUBO.OlderCoveringSourceRecords": {
+      "CryptoQUBO/OlderCoveringSourceRecords.lean": "c58d71c64554bbadbea85c633c4201c9a6a2bf5fad9399410e582a10b8c1e868",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceRecords.olean": "f665b05649ea8be160e67a06ec24bc3069bc689ce42a6de4560686ac6f2d5dbd",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceRecords.olean.private": "cf4a1ab59f073b46e977300993ef8403c832bf159d21f919270716317d75ed12",
+      ".lake/build/lib/lean/CryptoQUBO/OlderCoveringSourceRecords.olean.server": "d67e58ee1987970b78b388335814f9286d877a8b799ee30634e6685f39fc24a2"
+    }
+  },
+  "accepted_artifact_rebinding_by_owner": {
+    "CryptoQUBO.OlderCoveringReturnedSets": {
+      "path": "reports/A01-O-M306-ram-kernel-v80-validated.json",
+      "sha256": "a6afc472353bd71970fb6c335e4395725d64be1138ffd40682cc2247959af645"
+    },
+    "CryptoQUBO.OlderCoveringSourceLoop": {
+      "path": "reports/A01-O-M306-ram-kernel-v80-validated.json",
+      "sha256": "a6afc472353bd71970fb6c335e4395725d64be1138ffd40682cc2247959af645"
+    },
+    "CryptoQUBO.OlderCoveringSourceRecords": {
+      "path": "reports/A01-O-M306-ram-kernel-v80-validated.json",
+      "sha256": "a6afc472353bd71970fb6c335e4395725d64be1138ffd40682cc2247959af645"
+    }
+  },
+  "reused_strict_comparator": {
+    "path": ".lake/planning/a01-older-delivery-v1/CompareExactCounting.lean",
+    "sha256": "40e56466463146dbcdb11c25b02f3b52c997fbb523605fd86b694f7c7e05f2f9"
+  },
+  "export_primitives": {
+    "path": ".lake/planning/a01-older-delivery-v1/primitives.txt",
+    "sha256": "cc27364a6550baab06df6ff07dc7f467928f19b610956ee7518f0cc46f108aea"
+  },
+  "exports": {
+    "challenge": {
+      "path": ".lake/planning/a01-older-covering-signed-cost-v1/challenge.export",
+      "sha256": "c10fa7e3213da5fee8380fd4c63b689c95f2e207d7f2835b2912a31de126beb3"
+    },
+    "solution": {
+      "path": ".lake/planning/a01-older-covering-signed-cost-v1/solution.export",
+      "sha256": "03b76fc205ab2f5c54b6ea5a7ab22e14f59effc5b042b97ca1bba84e87e3e7a8"
+    }
+  },
+  "module_artifacts": {
+    "challenge": [
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostChallenge.olean",
+        "sha256": "dad307503b6c38c98715272477a344df310c0b070d498d1109d762014463aaf9"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostChallenge.olean.private",
+        "sha256": "4b5aed0bf1617ab39dbcde48bb114b27a38b0eddba34aa35b050fabd33e25a2c"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostChallenge.olean.server",
+        "sha256": "51f2cfbcc876814d19de70d459f7be9338a4845dabf63262b773164beca9c239"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostChallenge.ir",
+        "sha256": "921d53e7c7601d26e2d053fe697c0fa987ded597ec4ab98aeabeada89691cc7e"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostChallenge.ir.sig",
+        "sha256": "ef9f5a7c3179df547b13f8cf32da1cded643b13e32669a01627c0babd1b7cb9d"
+      }
+    ],
+    "solution": [
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostSolution.olean",
+        "sha256": "38beb5bfadfc77899fc31ae54c84533aeaea6807cde3f1673f4f311ef87c894a"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostSolution.olean.private",
+        "sha256": "32697bb4157a6135760142a3a1171eb9f5c8eba31f871ee85281cda67bf89f62"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostSolution.olean.server",
+        "sha256": "cc5cd276b392b8b6adb2c32fc31d0a7612d28f50f32187309ba81a6079e4d86d"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostSolution.ir",
+        "sha256": "91267210687d1b1ea38ee0eab4306f3de78856d0a424fdb8212201982c7bceb7"
+      },
+      {
+        "path": ".lake/planning/a01-older-covering-signed-cost-v1/PalomarOlderCoveringSignedCostSolution.ir.sig",
+        "sha256": "7fa3bc61a6f91fcb16c3eb793db064bd464be2972bcd213959927865c51c8a07"
+      }
+    ]
+  },
+  "audit_source": {
+    "AuditChallenge": {
+      "path": ".lake/planning/a01-older-covering-signed-cost-v1/AuditChallenge.lean",
+      "sha256": "3fe034b3b34db83859c807d7978aec6562ea1f516b8d0dd90b021a5b530566fa"
+    },
+    "AuditSolution": {
+      "path": ".lake/planning/a01-older-covering-signed-cost-v1/AuditSolution.lean",
+      "sha256": "95bd8e2fc0ebb2323b6a40998467e3887aea217219c7f96164fa990edfa1c5d6"
+    },
+    "TraceImports": {
+      "path": ".lake/planning/a01-older-covering-signed-cost-v1/TraceImports.lean",
+      "sha256": "f74fe7b58b9bb20f30560cd0ef0bdd297460ea3635ee7014842822d643e7e310"
+    }
+  },
+  "actual_terminals": {
+    "challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-challenge-v1.json",
+        "sha256": "886239bbb215fc935611b380d5111c4c5523589e283a22280f53ff784de3457a"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-challenge-v1.log",
+        "sha256": "3badfa968a55280584baca1cf8902695a4312a4a47bd6c85fbf498fb6ec3184c"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 10.350938843563199,
+      "sampled_tool_bytes_max": 2195492864
+    },
+    "challenge-v2": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-challenge-v2.json",
+        "sha256": "cba6411d6c4aad5958e38395911a0f1583cb8505241df3ae4085a2afeb227f55"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-challenge-v2.log",
+        "sha256": "87ed60380dfd11d7a032458db095fa99ee9a772b92b6c0a5f6878ef1b40ecc18"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 9.656850980594754,
+      "sampled_tool_bytes_max": 2188660736
+    },
+    "challenge-v3": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-challenge-v3.json",
+        "sha256": "eeae14d1719f2c4e8d726b4fc9b1d8a272b4376969a82b93a4087d91865cd8ba"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-challenge-v3.log",
+        "sha256": "9fd84093c0bb6b373b0ffc565ac0043d61df90cd4deefb1d93fe93f63218a93e"
+      },
+      "actual_exit": 1,
+      "elapsed_seconds": 9.558951182290912,
+      "sampled_tool_bytes_max": 2195050496
+    },
+    "challenge-v4": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-challenge-v4.json",
+        "sha256": "52b252fc44e4f91f320a207fd45d53f6572a6b693d18250e4f4db12776bfe78b"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-challenge-v4.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.739064613357186,
+      "sampled_tool_bytes_max": 2228252672
+    },
+    "solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-solution-v1.json",
+        "sha256": "e7dc38976452e897bc8dd83a8d0d14bdaca47b81f959c0eb30d73acdf023789e"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.6148566026240587,
+      "sampled_tool_bytes_max": 2113748992
+    },
+    "export-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-export-challenge-v1.json",
+        "sha256": "a7d690feba9c7c7f6e7628211081b1935a828ff47229904a5c83de512f33f1bd"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-export-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.429639630019665,
+      "sampled_tool_bytes_max": 2437533696
+    },
+    "export-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-export-solution-v1.json",
+        "sha256": "48597687631be58e575044b7d4a6b8ca195fe1c7ecc93102a3d01ea902e11c49"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-export-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 4.421598156914115,
+      "sampled_tool_bytes_max": 2459525120
+    },
+    "strict-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-strict-v1.json",
+        "sha256": "11a6e806de4123a1297f3d2dcd87fbaaf44cdf7e591069e34e6fa99b1e8d26b3"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-strict-v1.log",
+        "sha256": "576f44e19a941dbadb291088a88733323f4acf2f8ab527286d726099bc3bd589"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 3.720457559451461,
+      "sampled_tool_bytes_max": 2156474368
+    },
+    "comparator-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-comparator-v1.json",
+        "sha256": "69df885da0bfe6ca8170e064b051840c2285073daffccbd26dfe9fe46cc091b4"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-comparator-v1.log",
+        "sha256": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 7.1289002522826195,
+      "sampled_tool_bytes_max": 2032685056
+    },
+    "own-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-own-challenge-v1.json",
+        "sha256": "85a27386e131d9d9f56f3ba108a1b76e432f251a6e895af341ffb451c27d3ce2"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-own-challenge-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 10.641008663922548,
+      "sampled_tool_bytes_max": 2163572736
+    },
+    "own-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-own-solution-v1.json",
+        "sha256": "ae4d8d2bd054818cdcc818b76668a04e3868302715c0acc952538c8a7bb63654"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-own-solution-v1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.33264416269958,
+      "sampled_tool_bytes_max": 2147565568
+    },
+    "audit-challenge-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-audit-challenge-v1.json",
+        "sha256": "a01fa75f0ab7c21925a8728cc8146c9818fa2aa53a9052d52fae9fe52ebe4ced"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-audit-challenge-v1.log",
+        "sha256": "4dbb56b8dfbff9cc8a162f695278660ce79e86e6c652f1651a5bcbfbf92f1620"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.6165496930480003,
+      "sampled_tool_bytes_max": 2181263360
+    },
+    "audit-solution-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-audit-solution-v1.json",
+        "sha256": "74db692af2894cc0aff90f04675f8e671c3ecd96cf913338585f587997e735e4"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-audit-solution-v1.log",
+        "sha256": "4dbb56b8dfbff9cc8a162f695278660ce79e86e6c652f1651a5bcbfbf92f1620"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 2.513689499348402,
+      "sampled_tool_bytes_max": 2202726400
+    },
+    "imports-v1": {
+      "terminal": {
+        "path": "reports/a01-2395-signed-cost-imports-v1.json",
+        "sha256": "72419b12fd9af2927382bb1d3771aa7c8d9fc7949a8ede685b4552ae3424cf35"
+      },
+      "log": {
+        "path": "reports/a01-2395-signed-cost-imports-v1.log",
+        "sha256": "ee14685eca392a96c707748f9601b471190ad09f744f16a7f035b8d5125573b5"
+      },
+      "actual_exit": 0,
+      "elapsed_seconds": 9.23738825134933,
+      "sampled_tool_bytes_max": 5060763648
+    }
+  },
+  "pinned_config": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "installed_package_revisions": {
+    "mathlib": "c20717eaa791af9dd3f7847f5ba91623bda9ab6b",
+    "plausible": "afc2695efcb6855264d85a45632db1ddc56c8774",
+    "LeanSearchClient": "50cd21bc62f2c8357c4f269d1185921cbfcdfc90",
+    "importGraph": "7ad9f2e325aa6cec3dacaa97c2653a98032750eb",
+    "proofwidgets": "87dfe779d5dfd03142ee4fe158911b8eb553ec98",
+    "aesop": "36cb0105a76ff3de70add8ae91afb6cfc57fafe3",
+    "Qq": "d93a8a0622807953d1e424f0fe2a5f5b5520c12e",
+    "batteries": "9c9562a2e76037116e0b1eb39405f7e25b620d55",
+    "Cli": "843844fa601dd56767b1eb22b7ada5b64d5e567a"
+  },
+  "binaries": {
+    "lean": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lean",
+      "sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+    },
+    "leanchecker": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanchecker",
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    "lake": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/lake",
+      "sha256": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1"
+    },
+    "leanexport": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/leanexport",
+      "sha256": "c5bc1a10a21e22cbb3671d65987cdef2076833b14182d823ccb2153adf2fa954"
+    },
+    "libLake_shared": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/lib/lean/libLake_shared.so",
+      "sha256": "b7d0d1aa2909a742a34ff5faa1d8047575adcd72d923d285b125cdc6473a547e"
+    },
+    "nanoda_bin": {
+      "path": "/home/morse/cryptoqubo-formal/cryptoqubo-formal-20261006T111153Z-4e765d47/toolchain/lean-4.35.0-rc3-linux/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    }
+  },
+  "previous_signed_component": {
+    "path": "reports/a01-2386-older-covering-signed-components-v1.json",
+    "sha256": "63db167e1c672accde1ff5b6b0ac7ff535437d6124ae3ece0e901a31c9eb83b5"
+  },
+  "snapshot_projection_inputs": {
+    "path": "reports/a01-2393-snapshot-import-closure-v1.json",
+    "sha256": "18af8e569b8b57895daab9a11a7a98080f736ea8177ca2f7817b1ac66d23e167"
+  },
+  "local_packet_projection_addition": {
+    "configuration_paths": [
+      "comparator-older-covering-signed-witness-v1.json",
+      "comparator-older-covering-signed-cost-v1.json"
+    ],
+    "new_source_and_configuration_hashes": {
+      "PalomarOlderCoveringSignedWitnessChallenge.lean": "6ca685f807c524c251032473271a4874e5df1e9177a33358be1884448e4ce383",
+      "PalomarOlderCoveringSignedWitnessSolution.lean": "5473e5bcb34ecc6cdb12b3446df6dd2d6927680960157effeea7134414afb6e6",
+      "comparator-older-covering-signed-witness-v1.json": "91dd9b8c6d1b12d511137437dd93c661d199430b07b1bcfbc884f14e13384405",
+      "PalomarOlderCoveringSignedCostChallenge.lean": "ab85e2eec2a91f1b0bb45678749fd0476813d1688f85273b1f6adc57b31d109f",
+      "PalomarOlderCoveringSignedCostSolution.lean": "f9fc6392af7052b4addcad003d2739acce0ab720a394b2896b1a7e6251aab4c8",
+      "comparator-older-covering-signed-cost-v1.json": "72cf82897567f13ad955a074a6e3cdce5ca34c4a900a0c5b1030fc6fb3b1089c"
+    },
+    "previously_parsed_project_imports_reused": 24,
+    "configuration_count_with_addition": 42,
+    "materialized_or_published": false
+  },
+  "signed_principal_clauses_have_direct_local_packets": true,
+  "full_signed_conjunction_in_one_capped_Challenge": false,
+  "capped_signed_witness": {
+    "path": "reports/a01-2394-signed-covering-witness-v1.json",
+    "sha256": "e2819d94d3d3134e8a43a194a3b52583754c84b24fd30f0b52259a38f7298de7"
+  },
+  "older_direct_full_statement_count": 56,
+  "older_direct_full_statement_open": {
+    "CryptoQUBO.CurrentCircuitTseitinQubo": [
+      "CryptoQUBO.current_method_circuit_assertion_qubo_encodes",
+      "CryptoQUBO.current_method_circuit_assertion_reconstruction"
+    ],
+    "CryptoQUBO.OlderCircuitAuxiliaryCounts": [
+      "CryptoQUBO.older_binary_circuit_auxiliary_count",
+      "CryptoQUBO.older_binary_circuit_total_variables",
+      "CryptoQUBO.older_binary_gate_auxiliary_count"
+    ],
+    "CryptoQUBO.OlderCoveringSourceRecords": [
+      "CryptoQUBO.older_covering_source_signed_contract"
+    ]
+  },
+  "selected_stock_fresh_count": 247,
+  "retained_p20_1127_line_draft": {
+    "source": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean",
+      "sha256": "ace72db292a79d4486e3c91f913d06a5a926a670c5281febd1ec7e2b240302aa"
+    },
+    "base": {
+      "path": ".lake/planning/a01-p20-logical-diagonal-v1/PalomarP20SignedDifferenceDraftV4.lean",
+      "sha256": "24c6714db337aad3f7cb8bd0911f1c0f52e244fdbd255cd308cd4ecd06bc6f6a"
+    },
+    "patch": {
+      "path": "plans/p20-logical-diagonal-v1/PalomarP20PullbackBudgetDraftV4.lean.patch",
+      "sha256": "4aad96514990355b2a0c4e46824c11a0cb7af4a895ab4e58a5c313ac840bdcf9"
+    }
+  },
+  "ledger_hashes": {
+    "ledger.json": "a85b2c9a02c2c77eaeb4931f5527d04019a36de06aecd626636e18d1337c6f5e",
+    "LEDGER.md": "2cb74844388fc31c869bb301f5544244dd5511441cf342ff90c5a9880e56fa93"
+  },
+  "original_ids_closed": [],
+  "live_jobs": [],
+  "public_snapshot_committed": false,
+  "GitHub_validation_passed": false,
+  "Palomar_complete": false
+}

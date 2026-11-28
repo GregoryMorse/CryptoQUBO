@@ -1,0 +1,57 @@
+{
+  "format": "cryptoqubo.diagonal-multiplication-recurrence-summary.v2",
+  "date": "2026-08-01",
+  "transition": "carry_in + sum_i(a_i*b_i) = output + 2*carry_out",
+  "carry_domain": "0..m-1",
+  "carry_bits": "ceil(log2(m))",
+  "zero_local_auxiliary_audits": {
+    "m=1": "sat",
+    "m=2": "infeasible",
+    "m=3": "infeasible",
+    "m=4": "infeasible"
+  },
+  "exact_local_certificates": {
+    "m=1": {"local_auxiliaries": 0, "maximum_absolute_coefficient": 3},
+    "m=2": {"local_auxiliaries": 1, "maximum_absolute_coefficient": 10, "witnesses": ["a0*b0"]},
+    "m=3": {"local_auxiliaries": 2, "maximum_absolute_coefficient": 34, "witnesses": ["a1*b1", "a2*b2"]},
+    "m=4": {"local_auxiliaries": 3, "maximum_absolute_coefficient": 36, "witnesses": ["three of four products"]}
+  },
+  "verified_local_lower_bounds": {
+    "m=4": 3,
+    "m=5": 4,
+    "m=6": 5,
+    "proof": "fixing carry_in=0 gives the complete product-sum graph; exact pair-syndrome trade cliques transfer its auxiliary lower bound"
+  },
+  "m4_rank_two_quotients": {
+    "directions_checked": 7,
+    "infeasible": 7
+  },
+  "construction_installed": {
+    "supported_narrow_widths": [1, 2, 3, 4],
+    "rectangular_auxiliary_count": "(r+s-1)*ceil(log2(m)) + (r+s)*(m-1)",
+    "verification": "local certificates exhaustively verified; 2x2 global composition exhaustively projected; every factor pair checked for 2x3, 3x3, 3x4, and 4x4"
+  },
+  "conclusion": "A one-column independent construction cannot achieve O(M log m): its local exposure cost is already m-1 through m=6. Logarithmic scaling must amortize product exposure across multi-column windows or use a fast multiplication circuit.",
+  "active_frontier": {
+    "term_count": 4,
+    "columns_per_window": 2,
+    "separate_column_internal_cost": 8,
+    "source_state_layout": ["three m=4 transition witnesses", "two-bit internal carry", "three m=4 transition witnesses"],
+    "source_distinct_labels": 111,
+    "satisfying_semantic_rows": 2048,
+    "solver_free_global_balance": {
+      "auxiliaries": 7,
+      "construction": "one of eight weighted partial products absorbed; the other seven witnessed; no internal carry",
+      "consequence": "q(4,2) <= 7"
+    },
+    "direct_jump_targets": [4, 3],
+    "direct_jump_outcome": "no certificate; alternating search entered a degenerate fixed-label basin",
+    "active_staircase_target": 6,
+    "active_staircase_seeds": "all 4 choices of absorbed first-column product times all 7 one-coordinate deletions of the exact global product-balance source"
+  },
+  "block_recurrence": {
+    "definition": "q(m,B) is the internal width of an exact B-column tile",
+    "tiled_cost": "ceil((M+m)/B)*q(m,B) + O((M/B)*log(m)) boundary state",
+    "sufficient_target": "q(m,B)=O(B*log(m)) for a suitable growing B"
+  }
+}

@@ -1,0 +1,5 @@
+# CryptoQUBO fixed-modulus QUBO catalog (generated; do not edit)
+# Source of truth: qubo_mod_n_eq_k_maxQ2_aux.json
+# entries=1 fixed_product=1 square=0
+# fixed: n k L/R radix; square: n square X/Y radix
+n=23 k=1 L=(1,6,12,1,1,1,1) R=(1,2,3,6,11) vars=12 aux=1 max|Q|=2

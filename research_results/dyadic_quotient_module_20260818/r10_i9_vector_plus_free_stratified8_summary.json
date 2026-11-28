@@ -1,0 +1,4338 @@
+{
+  "format": "cryptoqubo.dyadic-residual-vector-companion-portfolio.v1",
+  "target": "research_results/dyadic_quotient_module_20260818/r10_i9_residual_capture/root_17_second_0_residual.json",
+  "manifest": "scripts/r10_i9_vector_cell_stratified8_manifest.json",
+  "candidate_count": 144,
+  "free_companions": 1,
+  "total_companions": 3,
+  "timeout_per_candidate": 60.0,
+  "solver_threads": 1,
+  "workers": 32,
+  "elapsed_seconds": 269.37782634497853,
+  "status_counts": {
+    "infeasible": 35,
+    "unknown_timeout": 109
+  },
+  "results": [
+    {
+      "index": 0,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "h03"
+        ],
+        "cell_code": 49600,
+        "output_truth_codes": [
+          0,
+          0
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 5.018520832061768,
+        "node_count": 528.0
+      },
+      "elapsed_seconds": 5.639673175988719,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0000.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0000.log"
+    },
+    {
+      "index": 1,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "w5"
+        ],
+        "cell_code": 54656,
+        "output_truth_codes": [
+          0,
+          6148914692668172970
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 28.917861938476562,
+        "node_count": 881.0
+      },
+      "elapsed_seconds": 29.522262355021667,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0001.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0001.log"
+    },
+    {
+      "index": 2,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "h03"
+        ],
+        "cell_code": 53648,
+        "output_truth_codes": [
+          0,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 19.232194185256958,
+        "node_count": 700.0
+      },
+      "elapsed_seconds": 19.851153929019347,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0002.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0002.log"
+    },
+    {
+      "index": 3,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "g2"
+        ],
+        "cell_code": 4345,
+        "output_truth_codes": [
+          3689348817318890700,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.010169982910156,
+        "node_count": 690.0
+      },
+      "elapsed_seconds": 60.823807331966236,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0003.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0003.log"
+    },
+    {
+      "index": 4,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "w5"
+        ],
+        "cell_code": 16192,
+        "output_truth_codes": [
+          6148914692668172970,
+          6148914692668172970
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 38.20503497123718,
+        "node_count": 767.0
+      },
+      "elapsed_seconds": 38.81023677397752,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0004.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0004.log"
+    },
+    {
+      "index": 5,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "w5"
+        ],
+        "cell_code": 13792,
+        "output_truth_codes": [
+          6148914692668172970,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 50.024600982666016,
+        "node_count": 769.0
+      },
+      "elapsed_seconds": 50.613975931017194,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0005.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0005.log"
+    },
+    {
+      "index": 6,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "w3"
+        ],
+        "cell_code": 13792,
+        "output_truth_codes": [
+          6172840429334713770,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00119709968567,
+        "node_count": 828.0
+      },
+      "elapsed_seconds": 60.60637062997557,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0006.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0006.log"
+    },
+    {
+      "index": 7,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "h03"
+        ],
+        "cell_code": 61872,
+        "output_truth_codes": [
+          7378697629483820646,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 29,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000696897506714,
+        "node_count": 737.0
+      },
+      "elapsed_seconds": 60.62927552300971,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0007.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0007.log"
+    },
+    {
+      "index": 8,
+      "candidate": {
+        "input_state_names": [
+          "c4",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 448,
+        "output_truth_codes": [
+          0,
+          8192
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 10.924795866012573,
+        "node_count": 765.0
+      },
+      "elapsed_seconds": 11.554582717013545,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0008.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0008.log"
+    },
+    {
+      "index": 9,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "w3",
+          "cf"
+        ],
+        "cell_code": 53648,
+        "output_truth_codes": [
+          0,
+          6190854827844195754
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 32.17400002479553,
+        "node_count": 1142.0
+      },
+      "elapsed_seconds": 32.80824422498699,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0009.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0009.log"
+    },
+    {
+      "index": 10,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 20288,
+        "output_truth_codes": [
+          1736164148113840152,
+          1736164148113840152
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 40.62750315666199,
+        "node_count": 910.0
+      },
+      "elapsed_seconds": 41.362020204018336,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0010.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0010.log"
+    },
+    {
+      "index": 11,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 28416,
+        "output_truth_codes": [
+          1736164148113840152,
+          6510615555426900570
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.02310299873352,
+        "node_count": 480.0
+      },
+      "elapsed_seconds": 60.596904605976306,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0011.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0011.log"
+    },
+    {
+      "index": 12,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "u"
+        ],
+        "cell_code": 20696,
+        "output_truth_codes": [
+          2604246222170760228,
+          6148914692668172970
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0172917842865,
+        "node_count": 867.0
+      },
+      "elapsed_seconds": 60.63424862298416,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0012.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0012.log"
+    },
+    {
+      "index": 13,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 57136,
+        "output_truth_codes": [
+          4340410370284600380,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000648021698,
+        "node_count": 709.0
+      },
+      "elapsed_seconds": 60.54901381896343,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0013.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0013.log"
+    },
+    {
+      "index": 14,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "u"
+        ],
+        "cell_code": 62948,
+        "output_truth_codes": [
+          6148914692668172970,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00174403190613,
+        "node_count": 627.0
+      },
+      "elapsed_seconds": 60.62327297299635,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0014.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0014.log"
+    },
+    {
+      "index": 15,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 16463,
+        "output_truth_codes": [
+          9114861777597660798,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00143098831177,
+        "node_count": 1003.0
+      },
+      "elapsed_seconds": 60.608602405991405,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0015.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0015.log"
+    },
+    {
+      "index": 16,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "g2",
+          "cf"
+        ],
+        "cell_code": 49600,
+        "output_truth_codes": [
+          0,
+          2056
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 4.362092971801758,
+        "node_count": 392.0
+      },
+      "elapsed_seconds": 4.980736717989203,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0016.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0016.log"
+    },
+    {
+      "index": 17,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "u",
+          "cf"
+        ],
+        "cell_code": 832,
+        "output_truth_codes": [
+          0,
+          4611686293305294848
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 6.371270179748535,
+        "node_count": 728.0
+      },
+      "elapsed_seconds": 7.001492601004429,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0017.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0017.log"
+    },
+    {
+      "index": 18,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "g2",
+          "cf"
+        ],
+        "cell_code": 31860,
+        "output_truth_codes": [
+          2056,
+          6148914692668172970
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 57.35911798477173,
+        "node_count": 886.0
+      },
+      "elapsed_seconds": 57.938809676037636,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0018.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0018.log"
+    },
+    {
+      "index": 19,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "w5",
+          "c4"
+        ],
+        "cell_code": 54032,
+        "output_truth_codes": [
+          1140850688,
+          6148914693809023658
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001495122909546,
+        "node_count": 942.0
+      },
+      "elapsed_seconds": 60.617739945009816,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0019.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0019.log"
+    },
+    {
+      "index": 20,
+      "candidate": {
+        "input_state_names": [
+          "u",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 23176,
+        "output_truth_codes": [
+          562949953552384,
+          6510052605473348186
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 24.70366907119751,
+        "node_count": 625.0
+      },
+      "elapsed_seconds": 25.265710752049927,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0020.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0020.log"
+    },
+    {
+      "index": 21,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "u",
+          "cf"
+        ],
+        "cell_code": 61744,
+        "output_truth_codes": [
+          1898929262121605722,
+          1898929262121605722
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 33.801843881607056,
+        "node_count": 721.0
+      },
+      "elapsed_seconds": 34.4150673020049,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0021.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0021.log"
+    },
+    {
+      "index": 22,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 7372,
+        "output_truth_codes": [
+          6172277479381161386,
+          6172277479381161386
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 35.85227108001709,
+        "node_count": 833.0
+      },
+      "elapsed_seconds": 36.534489124955144,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0022.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0022.log"
+    },
+    {
+      "index": 23,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 52620,
+        "output_truth_codes": [
+          7378697629479609958,
+          7378697629483820646
+        ],
+        "gf2_feature_rank": 31,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00150513648987,
+        "node_count": 1029.0
+      },
+      "elapsed_seconds": 60.55424062599195,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0023.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0023.log"
+    },
+    {
+      "index": 24,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 448,
+        "output_truth_codes": [
+          0,
+          2097186
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 6.279714107513428,
+        "node_count": 651.0
+      },
+      "elapsed_seconds": 6.889406458009034,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0024.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0024.log"
+    },
+    {
+      "index": 25,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "g0",
+          "u"
+        ],
+        "cell_code": 28976,
+        "output_truth_codes": [
+          0,
+          6348483494902650906
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00128698348999,
+        "node_count": 1442.0
+      },
+      "elapsed_seconds": 60.636343463964295,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0025.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0025.log"
+    },
+    {
+      "index": 26,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "g0",
+          "h02"
+        ],
+        "cell_code": 55432,
+        "output_truth_codes": [
+          9007336695791648,
+          6172840429334713770
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 28.60454511642456,
+        "node_count": 696.0
+      },
+      "elapsed_seconds": 29.234425129950978,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0026.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0026.log"
+    },
+    {
+      "index": 27,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "w5",
+          "u"
+        ],
+        "cell_code": 17636,
+        "output_truth_codes": [
+          361700866801049760,
+          6172840429334713770
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00939702987671,
+        "node_count": 877.0
+      },
+      "elapsed_seconds": 60.8671782129677,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0027.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0027.log"
+    },
+    {
+      "index": 28,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "u",
+          "w4"
+        ],
+        "cell_code": 55480,
+        "output_truth_codes": [
+          1898929262088051288,
+          5641977163313459826
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00221514701843,
+        "node_count": 706.0
+      },
+      "elapsed_seconds": 60.63337374001276,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0028.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0028.log"
+    },
+    {
+      "index": 29,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "g0",
+          "u"
+        ],
+        "cell_code": 55704,
+        "output_truth_codes": [
+          5355424624191621714,
+          6172840429334713770
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001286029815674,
+        "node_count": 681.0
+      },
+      "elapsed_seconds": 60.61840543197468,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0029.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0029.log"
+    },
+    {
+      "index": 30,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "g2",
+          "u"
+        ],
+        "cell_code": 63264,
+        "output_truth_codes": [
+          6365935208706480666,
+          6510615555426900570
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0167281627655,
+        "node_count": 933.0
+      },
+      "elapsed_seconds": 60.86451659997692,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0030.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0030.log"
+    },
+    {
+      "index": 31,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "g2",
+          "u"
+        ],
+        "cell_code": 17830,
+        "output_truth_codes": [
+          8825501085773749854,
+          8825501085773749854
+        ],
+        "gf2_feature_rank": 32,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 22.833258867263794,
+        "node_count": 551.0
+      },
+      "elapsed_seconds": 23.412539855984505,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0031.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0031.log"
+    },
+    {
+      "index": 32,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "w5",
+          "u"
+        ],
+        "cell_code": 27240,
+        "output_truth_codes": [
+          0,
+          84215045
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 10.385843992233276,
+        "node_count": 744.0
+      },
+      "elapsed_seconds": 10.76834033295745,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0032.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0032.log"
+    },
+    {
+      "index": 33,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "u",
+          "g1"
+        ],
+        "cell_code": 26272,
+        "output_truth_codes": [
+          10995116280320,
+          6510604560310620250
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.008124113082886,
+        "node_count": 1035.0
+      },
+      "elapsed_seconds": 60.363008700020146,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0033.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0033.log"
+    },
+    {
+      "index": 34,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "u"
+        ],
+        "cell_code": 95,
+        "output_truth_codes": [
+          361700866885264805,
+          6510615555426900570
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.007245779037476,
+        "node_count": 814.0
+      },
+      "elapsed_seconds": 60.386196480016224,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0034.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0034.log"
+    },
+    {
+      "index": 35,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "h02",
+          "u"
+        ],
+        "cell_code": 29504,
+        "output_truth_codes": [
+          1736164148113840152,
+          4051049678932293688
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 40.637784004211426,
+        "node_count": 1080.0
+      },
+      "elapsed_seconds": 41.01143658498768,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0035.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0035.log"
+    },
+    {
+      "index": 36,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "u",
+          "cf"
+        ],
+        "cell_code": 22856,
+        "output_truth_codes": [
+          2604246222170760228,
+          4774460237765823050
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00251388549805,
+        "node_count": 850.0
+      },
+      "elapsed_seconds": 60.355884491000324,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0036.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0036.log"
+    },
+    {
+      "index": 37,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "u"
+        ],
+        "cell_code": 14255,
+        "output_truth_codes": [
+          4774451407313060418,
+          4991471927393690274
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00079894065857,
+        "node_count": 716.0
+      },
+      "elapsed_seconds": 60.35807404102525,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0037.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0037.log"
+    },
+    {
+      "index": 38,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w5",
+          "h02"
+        ],
+        "cell_code": 23120,
+        "output_truth_codes": [
+          6148914692668172970,
+          6872316422312165375
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.02274513244629,
+        "node_count": 740.0
+      },
+      "elapsed_seconds": 60.38237104198197,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0038.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0038.log"
+    },
+    {
+      "index": 39,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "h02"
+        ],
+        "cell_code": 52608,
+        "output_truth_codes": [
+          9187201950435737471,
+          9187201950435737471
+        ],
+        "gf2_feature_rank": 33,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 39.83615303039551,
+        "node_count": 763.0
+      },
+      "elapsed_seconds": 40.192967662995216,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0039.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0039.log"
+    },
+    {
+      "index": 40,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "w3",
+          "w5"
+        ],
+        "cell_code": 27240,
+        "output_truth_codes": [
+          0,
+          5570645
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 13.423907995223999,
+        "node_count": 1122.0
+      },
+      "elapsed_seconds": 13.778664924029727,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0040.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0040.log"
+    },
+    {
+      "index": 41,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "c4"
+        ],
+        "cell_code": 21989,
+        "output_truth_codes": [
+          37383395344384,
+          187501092274176
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 8.342581987380981,
+        "node_count": 468.0
+      },
+      "elapsed_seconds": 8.697736047965009,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0041.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0041.log"
+    },
+    {
+      "index": 42,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "g0",
+          "w5"
+        ],
+        "cell_code": 21608,
+        "output_truth_codes": [
+          38281181233418496,
+          6134559248101295274
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00080704689026,
+        "node_count": 1049.0
+      },
+      "elapsed_seconds": 60.35000922199106,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0042.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0042.log"
+    },
+    {
+      "index": 43,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "u",
+          "w4"
+        ],
+        "cell_code": 25664,
+        "output_truth_codes": [
+          1157433934956464136,
+          4784624088895612482
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000646114349365,
+        "node_count": 725.0
+      },
+      "elapsed_seconds": 60.34395705501083,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0043.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0043.log"
+    },
+    {
+      "index": 44,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "g2",
+          "u"
+        ],
+        "cell_code": 20992,
+        "output_truth_codes": [
+          1880281535217145944,
+          4629771060592640514
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00103402137756,
+        "node_count": 975.0
+      },
+      "elapsed_seconds": 60.35009995900327,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0044.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0044.log"
+    },
+    {
+      "index": 45,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w3",
+          "g2"
+        ],
+        "cell_code": 64592,
+        "output_truth_codes": [
+          4899991161372016674,
+          6172840429334713770
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0007860660553,
+        "node_count": 743.0
+      },
+      "elapsed_seconds": 60.346890390035696,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0045.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0045.log"
+    },
+    {
+      "index": 46,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "g1"
+        ],
+        "cell_code": 20491,
+        "output_truth_codes": [
+          6149488672371305130,
+          7432979528969676006
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00008797645569,
+        "node_count": 543.0
+      },
+      "elapsed_seconds": 60.34463568299543,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0046.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0046.log"
+    },
+    {
+      "index": 47,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g2",
+          "h02"
+        ],
+        "cell_code": 64576,
+        "output_truth_codes": [
+          9187201949896761183,
+          9187201949896761183
+        ],
+        "gf2_feature_rank": 34,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001689195632935,
+        "node_count": 919.0
+      },
+      "elapsed_seconds": 60.35355651401915,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0047.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0047.log"
+    },
+    {
+      "index": 48,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "h05",
+          "w5"
+        ],
+        "cell_code": 23208,
+        "output_truth_codes": [
+          0,
+          290787669
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 13.753073930740356,
+        "node_count": 1105.0
+      },
+      "elapsed_seconds": 14.121319393976592,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0048.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0048.log"
+    },
+    {
+      "index": 49,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "g1"
+        ],
+        "cell_code": 54596,
+        "output_truth_codes": [
+          633318697746432,
+          8536131564440284782
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00661587715149,
+        "node_count": 973.0
+      },
+      "elapsed_seconds": 60.35997522599064,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0049.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0049.log"
+    },
+    {
+      "index": 50,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w5",
+          "u"
+        ],
+        "cell_code": 208,
+        "output_truth_codes": [
+          289360691823910944,
+          361700866801049760
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00350594520569,
+        "node_count": 1100.0
+      },
+      "elapsed_seconds": 60.34989648102783,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0050.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0050.log"
+    },
+    {
+      "index": 51,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "g2",
+          "g1"
+        ],
+        "cell_code": 3338,
+        "output_truth_codes": [
+          1157999083937351688,
+          6076567886400465450
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00028705596924,
+        "node_count": 944.0
+      },
+      "elapsed_seconds": 60.34681419702247,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0051.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0051.log"
+    },
+    {
+      "index": 52,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "u",
+          "w4"
+        ],
+        "cell_code": 56600,
+        "output_truth_codes": [
+          1837467102206754456,
+          2622896138405439012
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00140309333801,
+        "node_count": 862.0
+      },
+      "elapsed_seconds": 60.33667583100032,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0052.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0052.log"
+    },
+    {
+      "index": 53,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "u",
+          "w4"
+        ],
+        "cell_code": 20672,
+        "output_truth_codes": [
+          4611686028091064322,
+          5787769879282207242
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00117206573486,
+        "node_count": 789.0
+      },
+      "elapsed_seconds": 60.33802925696364,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0053.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0053.log"
+    },
+    {
+      "index": 54,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w3",
+          "h02"
+        ],
+        "cell_code": 17829,
+        "output_truth_codes": [
+          6127803745855755530,
+          6136811082551547178
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 43.05390906333923,
+        "node_count": 898.0
+      },
+      "elapsed_seconds": 43.64401760400506,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0054.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0054.log"
+    },
+    {
+      "index": 55,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h03",
+          "h02"
+        ],
+        "cell_code": 50176,
+        "output_truth_codes": [
+          9187201950435737471,
+          9223231297218904063
+        ],
+        "gf2_feature_rank": 35,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 34.025371074676514,
+        "node_count": 780.0
+      },
+      "elapsed_seconds": 34.58809644298162,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0055.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0055.log"
+    },
+    {
+      "index": 56,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "g2",
+          "w4"
+        ],
+        "cell_code": 27240,
+        "output_truth_codes": [
+          0,
+          18768143585621
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 51.33673906326294,
+        "node_count": 1515.0
+      },
+      "elapsed_seconds": 51.84911091096001,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0056.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0056.log"
+    },
+    {
+      "index": 57,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "w5",
+          "g1"
+        ],
+        "cell_code": 6992,
+        "output_truth_codes": [
+          573979703132160,
+          4995933814438537890
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001415967941284,
+        "node_count": 761.0
+      },
+      "elapsed_seconds": 60.57195789203979,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0057.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0057.log"
+    },
+    {
+      "index": 58,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "w5",
+          "g1"
+        ],
+        "cell_code": 16451,
+        "output_truth_codes": [
+          71788213677653760,
+          6196777165401030570
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00056600570679,
+        "node_count": 706.0
+      },
+      "elapsed_seconds": 60.602554039040115,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0058.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0058.log"
+    },
+    {
+      "index": 59,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "h05",
+          "u"
+        ],
+        "cell_code": 30540,
+        "output_truth_codes": [
+          1103398745244962800,
+          6915945706737524730
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00037598609924,
+        "node_count": 706.0
+      },
+      "elapsed_seconds": 60.545091160049196,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0059.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0059.log"
+    },
+    {
+      "index": 60,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "h02"
+        ],
+        "cell_code": 23515,
+        "output_truth_codes": [
+          1272286308280570280,
+          2469136171733885508
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01306700706482,
+        "node_count": 948.0
+      },
+      "elapsed_seconds": 60.63949449500069,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0060.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0060.log"
+    },
+    {
+      "index": 61,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "g2",
+          "u"
+        ],
+        "cell_code": 55364,
+        "output_truth_codes": [
+          4612319346788810754,
+          4927013171553764898
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0006639957428,
+        "node_count": 855.0
+      },
+      "elapsed_seconds": 60.56979835202219,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0061.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0061.log"
+    },
+    {
+      "index": 62,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 49596,
+        "output_truth_codes": [
+          6076556856351932928,
+          6076556856351932928
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 22.830891132354736,
+        "node_count": 720.0
+      },
+      "elapsed_seconds": 23.37450816098135,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0062.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0062.log"
+    },
+    {
+      "index": 63,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "h02"
+        ],
+        "cell_code": 52228,
+        "output_truth_codes": [
+          9187201950300993399,
+          9187201950435737471
+        ],
+        "gf2_feature_rank": 36,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.02973198890686,
+        "node_count": 890.0
+      },
+      "elapsed_seconds": 60.64357563399244,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0063.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0063.log"
+    },
+    {
+      "index": 64,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g0",
+          "cf"
+        ],
+        "cell_code": 54464,
+        "output_truth_codes": [
+          0,
+          642149152589866
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 14.333189964294434,
+        "node_count": 995.0
+      },
+      "elapsed_seconds": 14.89546358003281,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0064.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0064.log"
+    },
+    {
+      "index": 65,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g2",
+          "cf"
+        ],
+        "cell_code": 15787,
+        "output_truth_codes": [
+          565148976676864,
+          3707442413593657215
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001933097839355,
+        "node_count": 955.0
+      },
+      "elapsed_seconds": 60.595043325971346,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0065.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0065.log"
+    },
+    {
+      "index": 66,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "g2",
+          "u"
+        ],
+        "cell_code": 25704,
+        "output_truth_codes": [
+          28147927805339136,
+          4900554120989130786
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00217008590698,
+        "node_count": 901.0
+      },
+      "elapsed_seconds": 60.55495828395942,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0066.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0066.log"
+    },
+    {
+      "index": 67,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "w5",
+          "h02"
+        ],
+        "cell_code": 16990,
+        "output_truth_codes": [
+          723401729643992405,
+          6872316418185628170
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00010013580322,
+        "node_count": 986.0
+      },
+      "elapsed_seconds": 60.42043499898864,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0067.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0067.log"
+    },
+    {
+      "index": 68,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "w5",
+          "w4"
+        ],
+        "cell_code": 64592,
+        "output_truth_codes": [
+          1249166155434863240,
+          6149101609644894890
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00168418884277,
+        "node_count": 936.0
+      },
+      "elapsed_seconds": 60.422270366048906,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0068.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0068.log"
+    },
+    {
+      "index": 69,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "u"
+        ],
+        "cell_code": 23184,
+        "output_truth_codes": [
+          3038287258491813888,
+          3399988125377078693
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01673102378845,
+        "node_count": 1073.0
+      },
+      "elapsed_seconds": 60.368510365020484,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0069.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0069.log"
+    },
+    {
+      "index": 70,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "u",
+          "w4"
+        ],
+        "cell_code": 57064,
+        "output_truth_codes": [
+          5861257172540385930,
+          6880926113412923130
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 48.17898416519165,
+        "node_count": 742.0
+      },
+      "elapsed_seconds": 48.525585046969354,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0070.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0070.log"
+    },
+    {
+      "index": 71,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "h02"
+        ],
+        "cell_code": 50180,
+        "output_truth_codes": [
+          9187201950300993399,
+          9187201952591642623
+        ],
+        "gf2_feature_rank": 37,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 30.939034938812256,
+        "node_count": 833.0
+      },
+      "elapsed_seconds": 31.283239114040043,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0071.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0071.log"
+    },
+    {
+      "index": 72,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "w4",
+          "cf"
+        ],
+        "cell_code": 6400,
+        "output_truth_codes": [
+          34,
+          18025394196195840
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 44.97088694572449,
+        "node_count": 882.0
+      },
+      "elapsed_seconds": 45.316524538968224,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0072.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0072.log"
+    },
+    {
+      "index": 73,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "u",
+          "w4"
+        ],
+        "cell_code": 29696,
+        "output_truth_codes": [
+          573979703132160,
+          1249553218161273480
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001686096191406,
+        "node_count": 883.0
+      },
+      "elapsed_seconds": 60.34754604997579,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0073.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0073.log"
+    },
+    {
+      "index": 74,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "w5"
+        ],
+        "cell_code": 20768,
+        "output_truth_codes": [
+          38281181233418496,
+          6129774101623638186
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.002829790115356,
+        "node_count": 1295.0
+      },
+      "elapsed_seconds": 60.346477975021116,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0074.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0074.log"
+    },
+    {
+      "index": 75,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "u",
+          "c4"
+        ],
+        "cell_code": 49661,
+        "output_truth_codes": [
+          1020065453275873312,
+          5787792213112151642
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000385999679565,
+        "node_count": 753.0
+      },
+      "elapsed_seconds": 60.34070296998834,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0075.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0075.log"
+    },
+    {
+      "index": 76,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "w5"
+        ],
+        "cell_code": 14113,
+        "output_truth_codes": [
+          1268064121485040008,
+          7397838219672704358
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001359939575195,
+        "node_count": 1024.0
+      },
+      "elapsed_seconds": 60.34920368803432,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0076.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0076.log"
+    },
+    {
+      "index": 77,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g0",
+          "u"
+        ],
+        "cell_code": 29252,
+        "output_truth_codes": [
+          4574882603646926717,
+          5931894172722287186
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00628399848938,
+        "node_count": 775.0
+      },
+      "elapsed_seconds": 60.33794048696291,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0077.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0077.log"
+    },
+    {
+      "index": 78,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "w5",
+          "cf"
+        ],
+        "cell_code": 55016,
+        "output_truth_codes": [
+          6143566335116454570,
+          6178199782002709930
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00361490249634,
+        "node_count": 874.0
+      },
+      "elapsed_seconds": 60.34694254701026,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0078.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0078.log"
+    },
+    {
+      "index": 79,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h05",
+          "h02"
+        ],
+        "cell_code": 50436,
+        "output_truth_codes": [
+          9187201949762017111,
+          9187201952591642623
+        ],
+        "gf2_feature_rank": 38,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00536012649536,
+        "node_count": 1274.0
+      },
+      "elapsed_seconds": 60.35018255200703,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0079.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0079.log"
+    },
+    {
+      "index": 80,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "w4",
+          "cf"
+        ],
+        "cell_code": 6400,
+        "output_truth_codes": [
+          34,
+          18025428555934216
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 55.56827688217163,
+        "node_count": 1281.0
+      },
+      "elapsed_seconds": 55.91596571402624,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0080.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0080.log"
+    },
+    {
+      "index": 81,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "w4",
+          "cf"
+        ],
+        "cell_code": 16596,
+        "output_truth_codes": [
+          1130297953353728,
+          6158079596256814720
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000953912734985,
+        "node_count": 827.0
+      },
+      "elapsed_seconds": 60.34624506399268,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0081.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0081.log"
+    },
+    {
+      "index": 82,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h03",
+          "g1"
+        ],
+        "cell_code": 54404,
+        "output_truth_codes": [
+          38292176073394824,
+          8646761748688238591
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001193046569824,
+        "node_count": 1029.0
+      },
+      "elapsed_seconds": 60.34649501595413,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0082.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0082.log"
+    },
+    {
+      "index": 83,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 21924,
+        "output_truth_codes": [
+          1157425104507912192,
+          8589830650928125269
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.006078004837036,
+        "node_count": 831.0
+      },
+      "elapsed_seconds": 60.3526324830018,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0083.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0083.log"
+    },
+    {
+      "index": 84,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "g2",
+          "h02"
+        ],
+        "cell_code": 18696,
+        "output_truth_codes": [
+          1272849267962697096,
+          6917353103631024095
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00092005729675,
+        "node_count": 1002.0
+      },
+      "elapsed_seconds": 60.346930367988534,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0084.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0084.log"
+    },
+    {
+      "index": 85,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "w5",
+          "w4"
+        ],
+        "cell_code": 1188,
+        "output_truth_codes": [
+          4899935454210031650,
+          6196766170285080575
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000816822052,
+        "node_count": 1033.0
+      },
+      "elapsed_seconds": 60.3458813020261,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0085.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0085.log"
+    },
+    {
+      "index": 86,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "h05",
+          "c4"
+        ],
+        "cell_code": 62688,
+        "output_truth_codes": [
+          6148914694099828735,
+          6148915275363254271
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 44.11498188972473,
+        "node_count": 1188.0
+      },
+      "elapsed_seconds": 44.455590990022756,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0086.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0086.log"
+    },
+    {
+      "index": 87,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h02",
+          "w4"
+        ],
+        "cell_code": 64917,
+        "output_truth_codes": [
+          9178150736354039671,
+          9187343237679939583
+        ],
+        "gf2_feature_rank": 39,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 33.92112898826599,
+        "node_count": 943.0
+      },
+      "elapsed_seconds": 34.266416333965026,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0087.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0087.log"
+    },
+    {
+      "index": 88,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "c4",
+          "w4"
+        ],
+        "cell_code": 20819,
+        "output_truth_codes": [
+          4437,
+          1248998295225805448
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00421690940857,
+        "node_count": 1146.0
+      },
+      "elapsed_seconds": 60.34139016200788,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0088.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0088.log"
+    },
+    {
+      "index": 89,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "h02",
+          "w4"
+        ],
+        "cell_code": 16552,
+        "output_truth_codes": [
+          9183670870999040,
+          6158672341707522015
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00079798698425,
+        "node_count": 972.0
+      },
+      "elapsed_seconds": 60.34690958698047,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0089.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0089.log"
+    },
+    {
+      "index": 90,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h03",
+          "w4"
+        ],
+        "cell_code": 23896,
+        "output_truth_codes": [
+          38281180957114504,
+          4938216195360297335
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00060200691223,
+        "node_count": 1009.0
+      },
+      "elapsed_seconds": 60.3421320260386,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0090.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0090.log"
+    },
+    {
+      "index": 91,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 17216,
+        "output_truth_codes": [
+          1175512070784827904,
+          7433118614643260927
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0010781288147,
+        "node_count": 720.0
+      },
+      "elapsed_seconds": 60.34812850196613,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0091.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0091.log"
+    },
+    {
+      "index": 92,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h03",
+          "w4"
+        ],
+        "cell_code": 56747,
+        "output_truth_codes": [
+          1258586771352413696,
+          6158672487568113663
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00146007537842,
+        "node_count": 853.0
+      },
+      "elapsed_seconds": 60.35784795699874,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0092.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0092.log"
+    },
+    {
+      "index": 93,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "g0",
+          "w5"
+        ],
+        "cell_code": 20574,
+        "output_truth_codes": [
+          3698919112271838173,
+          6158484989046091434
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00134611129761,
+        "node_count": 607.0
+      },
+      "elapsed_seconds": 60.3567113019526,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0093.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0093.log"
+    },
+    {
+      "index": 94,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "u",
+          "cf"
+        ],
+        "cell_code": 53552,
+        "output_truth_codes": [
+          5913253086911027288,
+          5931903003714026106
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00329399108887,
+        "node_count": 952.0
+      },
+      "elapsed_seconds": 60.581712384999264,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0094.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0094.log"
+    },
+    {
+      "index": 95,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h02",
+          "cf"
+        ],
+        "cell_code": 53696,
+        "output_truth_codes": [
+          9168552033632738653,
+          9187201950435737471
+        ],
+        "gf2_feature_rank": 40,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00062704086304,
+        "node_count": 783.0
+      },
+      "elapsed_seconds": 60.54544649197487,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0095.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0095.log"
+    },
+    {
+      "index": 96,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "c4",
+          "w4"
+        ],
+        "cell_code": 57180,
+        "output_truth_codes": [
+          4437,
+          1249185796611108488
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0003399848938,
+        "node_count": 909.0
+      },
+      "elapsed_seconds": 60.52569572196808,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0096.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0096.log"
+    },
+    {
+      "index": 97,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "h05",
+          "h02"
+        ],
+        "cell_code": 24680,
+        "output_truth_codes": [
+          9570295237050368,
+          1258493826826091517
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00081515312195,
+        "node_count": 756.0
+      },
+      "elapsed_seconds": 60.54559427197091,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0097.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0097.log"
+    },
+    {
+      "index": 98,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "w4",
+          "cf"
+        ],
+        "cell_code": 7624,
+        "output_truth_codes": [
+          27268438697323050,
+          6149488673529266175
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.002285957336426,
+        "node_count": 1141.0
+      },
+      "elapsed_seconds": 60.520143157977145,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0098.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0098.log"
+    },
+    {
+      "index": 99,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "g2",
+          "g1"
+        ],
+        "cell_code": 836,
+        "output_truth_codes": [
+          1157988088821071880,
+          5038789073728118775
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01789879798889,
+        "node_count": 1057.0
+      },
+      "elapsed_seconds": 60.70585157396272,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0099.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0099.log"
+    },
+    {
+      "index": 100,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w5",
+          "w4"
+        ],
+        "cell_code": 54440,
+        "output_truth_codes": [
+          1249129356155071112,
+          3708695233508636501
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00832200050354,
+        "node_count": 677.0
+      },
+      "elapsed_seconds": 60.51256172294961,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0100.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0100.log"
+    },
+    {
+      "index": 101,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "u",
+          "w4"
+        ],
+        "cell_code": 52252,
+        "output_truth_codes": [
+          2303386344291255725,
+          6917342107979961855
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00094294548035,
+        "node_count": 832.0
+      },
+      "elapsed_seconds": 60.582910919969436,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0101.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0101.log"
+    },
+    {
+      "index": 102,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w3",
+          "g1"
+        ],
+        "cell_code": 21988,
+        "output_truth_codes": [
+          5019285571401946530,
+          7432405546992743799
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000828981399536,
+        "node_count": 572.0
+      },
+      "elapsed_seconds": 60.54489340900909,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0102.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0102.log"
+    },
+    {
+      "index": 103,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w3",
+          "cf"
+        ],
+        "cell_code": 23564,
+        "output_truth_codes": [
+          8646128395628672981,
+          8646761748688238591
+        ],
+        "gf2_feature_rank": 41,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01355814933777,
+        "node_count": 657.0
+      },
+      "elapsed_seconds": 60.656951914017554,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0103.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0103.log"
+    },
+    {
+      "index": 104,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "c4",
+          "w4"
+        ],
+        "cell_code": 18953,
+        "output_truth_codes": [
+          2232661,
+          1249185796608880264
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00197887420654,
+        "node_count": 936.0
+      },
+      "elapsed_seconds": 60.36078504001489,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0104.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0104.log"
+    },
+    {
+      "index": 105,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "cf"
+        ],
+        "cell_code": 1408,
+        "output_truth_codes": [
+          18025394196195840,
+          4908928139050107904
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000757932662964,
+        "node_count": 1055.0
+      },
+      "elapsed_seconds": 60.36221970699262,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0105.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0105.log"
+    },
+    {
+      "index": 106,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "w4"
+        ],
+        "cell_code": 29728,
+        "output_truth_codes": [
+          28398736080282240,
+          6872316420156260223
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.007291078567505,
+        "node_count": 769.0
+      },
+      "elapsed_seconds": 60.37259332300164,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0106.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0106.log"
+    },
+    {
+      "index": 107,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "h05",
+          "g1"
+        ],
+        "cell_code": 55720,
+        "output_truth_codes": [
+          1176083851191140360,
+          6149477675560818175
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.011428117752075,
+        "node_count": 778.0
+      },
+      "elapsed_seconds": 60.3719534209813,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0107.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0107.log"
+    },
+    {
+      "index": 108,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "h05",
+          "c4"
+        ],
+        "cell_code": 3470,
+        "output_truth_codes": [
+          1249185215345459165,
+          4899916398583261730
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0006000995636,
+        "node_count": 714.0
+      },
+      "elapsed_seconds": 60.360982471029274,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0108.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0108.log"
+    },
+    {
+      "index": 109,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "g2",
+          "h02"
+        ],
+        "cell_code": 23666,
+        "output_truth_codes": [
+          1980769635256834909,
+          4928139089110245922
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00094509124756,
+        "node_count": 454.0
+      },
+      "elapsed_seconds": 60.367166679003276,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0109.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0109.log"
+    },
+    {
+      "index": 110,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 27240,
+        "output_truth_codes": [
+          4947767287800791074,
+          4953854549249982583
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00077509880066,
+        "node_count": 817.0
+      },
+      "elapsed_seconds": 60.362216976005584,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0110.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0110.log"
+    },
+    {
+      "index": 111,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "h03",
+          "cf"
+        ],
+        "cell_code": 50624,
+        "output_truth_codes": [
+          8628113997119190997,
+          8646761748688238591
+        ],
+        "gf2_feature_rank": 42,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 46.73002004623413,
+        "node_count": 838.0
+      },
+      "elapsed_seconds": 47.0837144110119,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0111.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0111.log"
+    },
+    {
+      "index": 112,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "h05",
+          "cf"
+        ],
+        "cell_code": 19720,
+        "output_truth_codes": [
+          2852170240,
+          18095762942601770
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00168991088867,
+        "node_count": 1116.0
+      },
+      "elapsed_seconds": 60.36087958101416,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0112.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0112.log"
+    },
+    {
+      "index": 113,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "h05",
+          "cf"
+        ],
+        "cell_code": 17236,
+        "output_truth_codes": [
+          18084767255887914,
+          6131392908875366357
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000751972198486,
+        "node_count": 906.0
+      },
+      "elapsed_seconds": 60.36489729798632,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0113.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0113.log"
+    },
+    {
+      "index": 114,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "w4"
+        ],
+        "cell_code": 64724,
+        "output_truth_codes": [
+          28398736617153184,
+          1953184667739708765
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00070095062256,
+        "node_count": 805.0
+      },
+      "elapsed_seconds": 60.36280318896752,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0114.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0114.log"
+    },
+    {
+      "index": 115,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 57099,
+        "output_truth_codes": [
+          1176260322824511325,
+          1249185796609015773
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01074004173279,
+        "node_count": 724.0
+      },
+      "elapsed_seconds": 60.37384374800604,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0115.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0115.log"
+    },
+    {
+      "index": 116,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 20578,
+        "output_truth_codes": [
+          1249111029818178525,
+          6872492891233583071
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00169515609741,
+        "node_count": 829.0
+      },
+      "elapsed_seconds": 60.36249230802059,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0116.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0116.log"
+    },
+    {
+      "index": 117,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "u",
+          "w4"
+        ],
+        "cell_code": 6921,
+        "output_truth_codes": [
+          1582810403744204205,
+          6834875987098491775
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001415967941284,
+        "node_count": 507.0
+      },
+      "elapsed_seconds": 60.359191061987076,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0117.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0117.log"
+    },
+    {
+      "index": 118,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 26208,
+        "output_truth_codes": [
+          4918001164696037930,
+          6149091164575236095
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00151014328003,
+        "node_count": 447.0
+      },
+      "elapsed_seconds": 60.36274432897335,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0118.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0118.log"
+    },
+    {
+      "index": 119,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "w3",
+          "cf"
+        ],
+        "cell_code": 29964,
+        "output_truth_codes": [
+          8628111797525501397,
+          8646137226081435613
+        ],
+        "gf2_feature_rank": 43,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00069999694824,
+        "node_count": 755.0
+      },
+      "elapsed_seconds": 60.36038874799851,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0119.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0119.log"
+    },
+    {
+      "index": 120,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "g2",
+          "cf"
+        ],
+        "cell_code": 55700,
+        "output_truth_codes": [
+          10995686713856,
+          1277082426389913045
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.001152992248535,
+        "node_count": 775.0
+      },
+      "elapsed_seconds": 60.47560455696657,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0120.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0120.log"
+    },
+    {
+      "index": 121,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 28036,
+        "output_truth_codes": [
+          18271719160588808,
+          6196379139908163037
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01104998588562,
+        "node_count": 655.0
+      },
+      "elapsed_seconds": 60.372168981004506,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0121.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0121.log"
+    },
+    {
+      "index": 122,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "h05",
+          "w4"
+        ],
+        "cell_code": 31136,
+        "output_truth_codes": [
+          33683023326456320,
+          4933431561700621175
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00853204727173,
+        "node_count": 826.0
+      },
+      "elapsed_seconds": 60.37284130399348,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0122.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0122.log"
+    },
+    {
+      "index": 123,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 17641,
+        "output_truth_codes": [
+          1177667513007729245,
+          6102342857596592255
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.01693320274353,
+        "node_count": 746.0
+      },
+      "elapsed_seconds": 60.37323252594797,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0123.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0123.log"
+    },
+    {
+      "index": 124,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 1294,
+        "output_truth_codes": [
+          1249009324992585565,
+          5642522451889488386
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00047516822815,
+        "node_count": 675.0
+      },
+      "elapsed_seconds": 60.35194224998122,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0124.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0124.log"
+    },
+    {
+      "index": 125,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "g2",
+          "cf"
+        ],
+        "cell_code": 20713,
+        "output_truth_codes": [
+          1273986455043595656,
+          6173333268239766912
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.0037739276886,
+        "node_count": 898.0
+      },
+      "elapsed_seconds": 60.36174485500669,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0125.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0125.log"
+    },
+    {
+      "index": 126,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "w5",
+          "cf"
+        ],
+        "cell_code": 63208,
+        "output_truth_codes": [
+          4918568510405356074,
+          6157933068568686250
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00167393684387,
+        "node_count": 809.0
+      },
+      "elapsed_seconds": 60.57978199701756,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0126.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0126.log"
+    },
+    {
+      "index": 127,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 24011,
+        "output_truth_codes": [
+          8607464911040396219,
+          8608058904449251285
+        ],
+        "gf2_feature_rank": 44,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00069499015808,
+        "node_count": 560.0
+      },
+      "elapsed_seconds": 60.61795887898188,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0127.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0127.log"
+    },
+    {
+      "index": 128,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 16598,
+        "output_truth_codes": [
+          11029766862293,
+          1249174769536903848
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00067710876465,
+        "node_count": 722.0
+      },
+      "elapsed_seconds": 60.57585011899937,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0128.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0128.log"
+    },
+    {
+      "index": 129,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 15776,
+        "output_truth_codes": [
+          18095797300111880,
+          1249678377820356607
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00346899032593,
+        "node_count": 582.0
+      },
+      "elapsed_seconds": 60.620046557975,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0129.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0129.log"
+    },
+    {
+      "index": 130,
+      "candidate": {
+        "input_state_names": [
+          "c4",
+          "w4",
+          "cf"
+        ],
+        "cell_code": 94,
+        "output_truth_codes": [
+          18677804025658239,
+          1258736889619803818
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000102043151855,
+        "node_count": 650.0
+      },
+      "elapsed_seconds": 60.65050270501524,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0130.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0130.log"
+    },
+    {
+      "index": 131,
+      "candidate": {
+        "input_state_names": [
+          "c4",
+          "g1",
+          "cf"
+        ],
+        "cell_code": 17526,
+        "output_truth_codes": [
+          91760692100972509,
+          1231089999879198165
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00122809410095,
+        "node_count": 590.0
+      },
+      "elapsed_seconds": 60.5838633949752,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0131.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0131.log"
+    },
+    {
+      "index": 132,
+      "candidate": {
+        "input_state_names": [
+          "w3",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 21464,
+        "output_truth_codes": [
+          1231160402983114205,
+          6190232469900918656
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00058698654175,
+        "node_count": 700.0
+      },
+      "elapsed_seconds": 60.54624277498806,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0132.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0132.log"
+    },
+    {
+      "index": 133,
+      "candidate": {
+        "input_state_names": [
+          "h02",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 26836,
+        "output_truth_codes": [
+          1249572274979700575,
+          6871929941785436157
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00092601776123,
+        "node_count": 571.0
+      },
+      "elapsed_seconds": 60.639042372989934,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0133.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0133.log"
+    },
+    {
+      "index": 134,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 55632,
+        "output_truth_codes": [
+          4899916397442367522,
+          6148925719740112735
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00365900993347,
+        "node_count": 690.0
+      },
+      "elapsed_seconds": 60.53975645598257,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0134.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0134.log"
+    },
+    {
+      "index": 135,
+      "candidate": {
+        "input_state_names": [
+          "u",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 20634,
+        "output_truth_codes": [
+          6565603768297969109,
+          6583699565027655645
+        ],
+        "gf2_feature_rank": 45,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00042486190796,
+        "node_count": 944.0
+      },
+      "elapsed_seconds": 60.47825860895682,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0135.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0135.log"
+    },
+    {
+      "index": 136,
+      "candidate": {
+        "input_state_names": [
+          "w5",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 16617,
+        "output_truth_codes": [
+          11032461702645,
+          1249174766842063496
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00368809700012,
+        "node_count": 1030.0
+      },
+      "elapsed_seconds": 60.364410165988375,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0136.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0136.log"
+    },
+    {
+      "index": 137,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 31008,
+        "output_truth_codes": [
+          18647752139472938,
+          4947778282917079586
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00756621360779,
+        "node_count": 1257.0
+      },
+      "elapsed_seconds": 60.37282289401628,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0137.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0137.log"
+    },
+    {
+      "index": 138,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 24011,
+        "output_truth_codes": [
+          19391828881080960,
+          6148925719605378911
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00080585479736,
+        "node_count": 719.0
+      },
+      "elapsed_seconds": 60.36169333400903,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0138.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0138.log"
+    },
+    {
+      "index": 139,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 54848,
+        "output_truth_codes": [
+          723390700550881312,
+          1972576496620789725
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00080108642578,
+        "node_count": 773.0
+      },
+      "elapsed_seconds": 60.3608615709818,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0139.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0139.log"
+    },
+    {
+      "index": 140,
+      "candidate": {
+        "input_state_names": [
+          "g0",
+          "c4",
+          "cf"
+        ],
+        "cell_code": 18404,
+        "output_truth_codes": [
+          1231723319149450743,
+          4927586885735444010
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00141000747681,
+        "node_count": 959.0
+      },
+      "elapsed_seconds": 60.365942562988494,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0140.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0140.log"
+    },
+    {
+      "index": 141,
+      "candidate": {
+        "input_state_names": [
+          "h05",
+          "c4",
+          "g1"
+        ],
+        "cell_code": 17892,
+        "output_truth_codes": [
+          1249748746562437085,
+          4973404822338254327
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.00276494026184,
+        "node_count": 802.0
+      },
+      "elapsed_seconds": 60.364238615031354,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0141.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0141.log"
+    },
+    {
+      "index": 142,
+      "candidate": {
+        "input_state_names": [
+          "g2",
+          "h02",
+          "c4"
+        ],
+        "cell_code": 24064,
+        "output_truth_codes": [
+          1972576496620797917,
+          5623307094624698370
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.010430097579956,
+        "node_count": 972.0
+      },
+      "elapsed_seconds": 60.47586541902274,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0142.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0142.log"
+    },
+    {
+      "index": 143,
+      "candidate": {
+        "input_state_names": [
+          "h03",
+          "g2",
+          "w4"
+        ],
+        "cell_code": 21298,
+        "output_truth_codes": [
+          6158466658709497514,
+          6177551102223668735
+        ],
+        "gf2_feature_rank": 46,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "unknown_timeout",
+      "solver": {
+        "status_code": 9,
+        "status": "time_limit",
+        "solution_count": 0,
+        "runtime_seconds": 60.000622034072876,
+        "node_count": 704.0
+      },
+      "elapsed_seconds": 60.35648377100006,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0143.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_stratified8/candidate_0143.log"
+    }
+  ]
+}

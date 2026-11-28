@@ -1,0 +1,227 @@
+{
+  "format": "cryptoqubo.dyadic-residual-vector-companion-portfolio.v1",
+  "target": "research_results/dyadic_quotient_module_20260818/r10_i9_residual_capture/root_17_second_0_residual.json",
+  "manifest": "scripts/r10_i9_vector_plus_free_lowrank_retry180_summary.json",
+  "candidate_count": 7,
+  "free_companions": 1,
+  "total_companions": 3,
+  "timeout_per_candidate": 600.0,
+  "solver_threads": 1,
+  "workers": 7,
+  "elapsed_seconds": 553.5362858109875,
+  "status_counts": {
+    "infeasible": 7
+  },
+  "results": [
+    {
+      "index": 0,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 57104,
+        "output_truth_codes": [
+          1736164148113840152,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 171.8164689540863,
+        "node_count": 1755.0
+      },
+      "elapsed_seconds": 172.21049576898804,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0000.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0000.log"
+    },
+    {
+      "index": 1,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 50608,
+        "output_truth_codes": [
+          2604246222170760228,
+          4340410370284600380
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 295.0328948497772,
+        "node_count": 2396.0
+      },
+      "elapsed_seconds": 295.43182985001476,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0001.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0001.log"
+    },
+    {
+      "index": 2,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 54704,
+        "output_truth_codes": [
+          2604246222170760228,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 191.30582690238953,
+        "node_count": 1549.0
+      },
+      "elapsed_seconds": 191.70928149297833,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0002.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0002.log"
+    },
+    {
+      "index": 3,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 31264,
+        "output_truth_codes": [
+          4774451407313060418,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 553.1391310691833,
+        "node_count": 2967.0
+      },
+      "elapsed_seconds": 553.53347201203,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0003.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0003.log"
+    },
+    {
+      "index": 4,
+      "candidate": {
+        "input_state_names": [
+          "v",
+          "w3",
+          "u"
+        ],
+        "cell_code": 62948,
+        "output_truth_codes": [
+          6172840429334713770,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 331.66023302078247,
+        "node_count": 2200.0
+      },
+      "elapsed_seconds": 332.06321031798143,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0004.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0004.log"
+    },
+    {
+      "index": 5,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 65376,
+        "output_truth_codes": [
+          6510615555426900570,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 396.62661504745483,
+        "node_count": 2248.0
+      },
+      "elapsed_seconds": 397.0248109450331,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0005.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0005.log"
+    },
+    {
+      "index": 6,
+      "candidate": {
+        "input_state_names": [
+          "h01",
+          "v",
+          "u"
+        ],
+        "cell_code": 24677,
+        "output_truth_codes": [
+          7378697629483820646,
+          9114861777597660798
+        ],
+        "gf2_feature_rank": 30,
+        "gf3_feature_rank": -1,
+        "gf5_feature_rank": -1
+      },
+      "status": "infeasible",
+      "solver": {
+        "status_code": 3,
+        "status": "infeasible",
+        "solution_count": 0,
+        "runtime_seconds": 388.4705400466919,
+        "node_count": 2223.0
+      },
+      "elapsed_seconds": 388.86429934197804,
+      "returncode": 0,
+      "output": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0006.json",
+      "log": "research_results/dyadic_quotient_module_20260818/vector_plus_free_lowrank_retry600/candidate_0006.log"
+    }
+  ]
+}

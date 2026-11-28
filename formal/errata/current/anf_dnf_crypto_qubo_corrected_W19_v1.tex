@@ -1,0 +1,1401 @@
+% This is samplepaper.tex, a sample chapter demonstrating the
+% LLNCS macro package for Springer Computer Science proceedings;
+% Version 2.20 of 2017/10/04
+%
+%\documentclass[runningheads]{llncs}
+\documentclass[5p,times]{elsarticle}
+%
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{algorithm2e}
+\usepackage{multirow}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{breaklinks=true}
+%\usepackage{mathtools}
+\usepackage{breqn}
+\usepackage{centernot}
+
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+%
+% If you use the hyperref package, please uncomment the following line
+% to display URLs in blue roman font according to Springer's eBook style:
+% \renewcommand\UrlFont{\color{blue}\rmfamily}
+
+\journal{Future Generation Computer Systems}
+
+%%%%%%%%%%%%%%%%%%%%%5
+% https://jtit.pl/jtit/article/view/1340/1298
+% https://ieeexplore.ieee.org/document/9690063
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\newif\iferratareview
+\erratareviewtrue % Set false to hide struck originals for resubmission.
+\newcommand{\errata}[1]{{\color{blue}\relax#1}}
+\newcommand{\erratamathdeleted}[2]{{\let\left\relax\let\right\relax\text{\sout{\ensuremath{#1#2}}}}}
+\newcommand{\erratadeleted}[1]{\iferratareview{\color{blue}\ifmmode\mathpalette\erratamathdeleted{#1}\else\sout{#1}\fi}\fi}
+\newcommand{\erratareplace}[2]{\erratadeleted{#1}\iferratareview\ifmmode\allowbreak\,\else\allowbreak\hspace{0.15em}\fi\fi\errata{#2}}
+\newcommand{\erratacontrol}[2]{#2}
+\newcommand{\erratarowreview}[2]{\erratadeleted{#1}\\&\errata{#2}}
+\newcommand{\erratarowaccepted}[2]{\errata{#2}}
+\newcommand{\errataequationrow}[2]{\iferratareview\let\erratarowrenderer\erratarowreview\else\let\erratarowrenderer\erratarowaccepted\fi\erratarowrenderer{#1}{#2}}
+\edef\erratabibworldtarget{\detokenize{http://arxiv.org/abs/https://www.worldscientific.com/doi/pdf/10.1142/9789812778215_0008}}
+\edef\erratabibiettarget{\detokenize{http://arxiv.org/abs/https://ietresearch.onlinelibrary.wiley.com/doi/pdf/10.1049/iet-ifs.2017.0176}}
+\edef\erratabibsciencetargetseven{\detokenize{http://arxiv.org/abs/https://www.science.org/doi/pdf/10.1126/science.264.5163.1297}}
+\edef\erratabibsciencetargetfourteen{\detokenize{http://arxiv.org/abs/https://www.science.org/doi/pdf/10.1126/science.1057726}}
+\newcommand{\erratabibdeletedpiece}[1]{\erratadeleted{\texttt{\detokenize{#1}}}\allowbreak}
+\newcommand{\erratabibhref}[2]{\edef\erratahrefargument{\detokenize{#1}}\ifx\erratahrefargument\erratabibsciencetargetseven\erratabibdeletedpiece{arXiv:}\erratabibdeletedpiece{https://}\erratabibdeletedpiece{www.}\erratabibdeletedpiece{science.}\erratabibdeletedpiece{org/}\erratabibdeletedpiece{doi/}\erratabibdeletedpiece{pdf/}\erratabibdeletedpiece{10.}\erratabibdeletedpiece{1126/}\erratabibdeletedpiece{science.}\erratabibdeletedpiece{264.}\erratabibdeletedpiece{5163.}\erratabibdeletedpiece{1297}\hspace{0.15em}\errata{\errataoriginalhref{https://doi.org/10.1126/science.264.5163.1297}{\nolinkurl{doi:10.1126/science.264.5163.1297}}}\else\ifx\erratahrefargument\erratabibsciencetargetfourteen\erratabibdeletedpiece{arXiv:}\erratabibdeletedpiece{https://}\erratabibdeletedpiece{www.}\erratabibdeletedpiece{science.}\erratabibdeletedpiece{org/}\erratabibdeletedpiece{doi/}\erratabibdeletedpiece{pdf/}\erratabibdeletedpiece{10.}\erratabibdeletedpiece{1126/}\erratabibdeletedpiece{science.}\erratabibdeletedpiece{1057726}\hspace{0.15em}\errata{\errataoriginalhref{https://doi.org/10.1126/science.1057726}{\nolinkurl{doi:10.1126/science.1057726}}}\else\ifx\erratahrefargument\erratabibworldtarget\erratabibdeletedpiece{arXiv:}\erratabibdeletedpiece{https://}\erratabibdeletedpiece{www.}\erratabibdeletedpiece{worldscientific.}\erratabibdeletedpiece{com/}\erratabibdeletedpiece{doi/}\erratabibdeletedpiece{pdf/}\erratabibdeletedpiece{10.}\erratabibdeletedpiece{1142/}\erratabibdeletedpiece{9789812778215_}\erratabibdeletedpiece{0008}\hspace{0.15em}\errata{\errataoriginalhref{https://doi.org/10.1142/9789812778215_0008}{\nolinkurl{doi:10.1142/9789812778215_0008}}}\else\ifx\erratahrefargument\erratabibiettarget\erratabibdeletedpiece{arXiv:}\erratabibdeletedpiece{https://}\erratabibdeletedpiece{ietresearch.}\erratabibdeletedpiece{onlinelibrary.}\erratabibdeletedpiece{wiley.}\erratabibdeletedpiece{com/}\erratabibdeletedpiece{doi/}\erratabibdeletedpiece{pdf/}\erratabibdeletedpiece{10.}\erratabibdeletedpiece{1049/}\erratabibdeletedpiece{iet-}\erratabibdeletedpiece{ifs.}\erratabibdeletedpiece{2017.}\erratabibdeletedpiece{0176}\hspace{0.15em}\errata{\errataoriginalhref{https://doi.org/10.1049/iet-ifs.2017.0176}{\nolinkurl{doi:10.1049/iet-ifs.2017.0176}}}\else\errataoriginalhref{#1}{#2}\fi\fi\fi\fi}
+\begin{document}
+
+\begin{frontmatter}
+
+%
+\title{A compact QUBO encoding of computational logic formulae demonstrated on cryptography constructions}
+%
+%\title{Efficient QUBO Encoding of (max-)k-SAT, CNF, ANF, DNF, Crypto}
+% If the paper title is too long for the running head, you can set
+% an abbreviated paper title here
+%
+\author{Gregory Morse$^{a,b}$} %\inst{1}\orcidID{0000-0002-0231-6557}
+\ead{gmorse@groq.com}
+
+
+\author{Tam\'{a}s Kozsik$^{a}$} %\inst{1}\orcidID{0000-0003-4484-9172}}
+\ead{kto@elte.hu}
+
+\author{Oskar Mencer$^{b}$} 
+\ead{omencer@groq.com}
+
+\author{P\'{e}ter Rakyta$^{b,c,d}$}
+\ead{prakyta@groq.com}
+%\author{Morse, Rakyta, Kozsik}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+
+\affiliation{organization={Department of Programming Languages and Compilers, Eötvös Loránd University}, addressline={}, city={Budapest}, postcode={1117}, country={Hungary}}
+
+\affiliation{organization={Groq Inc.}, addressline={400 Castro St Mountain View}, city={California}, postcode={94041}, country={US}}
+
+\affiliation{organization={Department of Physics of Complex Systems, Eötvös Loránd University}, addressline={}, city={Budapest}, postcode={1117}, country={Hungary}}
+
+\affiliation{organization={Wigner Research Center for Physics}, addressline={P.O. Box 49}, city={Budapest}, postcode={1525}, country={Hungary}}
+
+
+%\and
+%\email{morse@inf.elte.hu}\\
+%\and
+%\email{kto@elte.hu}}
+%
+%\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+We aim to advance the state-of-the-art in Quadratic Unconstrained Binary Optimization formulation with a focus on cryptography algorithms. As the minimal QUBO encoding of the linear constraints of optimization problems emerges as the solution of integer linear programming (ILP) problems, by solving special boolean logic formulas (like ANF and DNF) for their integer coefficients it is straightforward to handle any normal form, or any substitution for multi-input AND, OR or XOR operations in a QUBO form. To showcase the efficiency of the proposed approach we considered the most widespread cryptography algorithms including AES-128/192/256, MD5, SHA1 and SHA256.  For each of these, we achieved QUBO instances reduced by thousands of logical variables compared to previously published results, while keeping the QUBO matrix sparse and the magnitude of the coefficients low. \erratareplace{In the particular case of AES-256 cryptography function we obtained more than $8\times$ reduction in variable count compared to previous results.}{For AES-256, the reported encryption count of $29330$ is about $43\%$ of the $68187$-variable whole-cipher encoding of Ref.~\cite{Burek_Mank_Wronski_2023}; this is a comparison of reported counts, subject to instance conventions.} \erratareplace{The demonstrated reduction in QUBO sizes notably increases the vulnerability of cryptography algorithms against future quantum annealers, capable of embedding around $30$ thousands of logical variables.}{Smaller logical encodings may aid future embeddings, but variable counts alone establish neither physical qubit requirements nor successful key-recovery times.}
+\end{abstract}
+%
+%
+%\begin{graphicalabstract}
+%\includegraphics{grabs}
+%\end{graphicalabstract}
+%
+\begin{keyword}
+QUBO \sep encoding \sep ILP \sep ANF \sep DNF \sep AES \sep MD5 \sep SHA
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+
+
+\begingroup\emergencystretch=3em
+\erratareplace{The concept of NP-hardness is viewed as the threshold that distinguishes problems that can be solved efficiently with available computational resources from those that are computationally intractable.}{A decision problem is NP-hard under polynomial-time many-one reductions if every problem in NP reduces to it in this sense. A polynomial-time algorithm for such a problem would imply $\mathrm{P}=\mathrm{NP}$.} 
+\erratareplace{Strategies and heuristics to tackle optimization problems belonging into the NP-hard}{Strategies and heuristics for NP-hard} \cite{10.1145/800157.805047} \erratareplace{class have been intensively studies for decades}{optimization problems have been studied for decades} \cite{applegate2011traveling,BLUM1992117,dasgupta2008hardness}. %TODO: cite some overviews
+\erratareplace{During this quest, concepts like Integer Linear Programming (ILP)}{Integer linear programming (ILP)} \cite{GLOVER1986533,tabusearch_glover} 
+\erratareplace{and Boolean Satisfiability Problem (SAT)}{and Boolean satisfiability (SAT)} \cite{10.1145/800157.805047,doi:10.1126/science.264.5163.1297}
+\erratareplace{have emerged as fundamental mathematical constructions in formulating real-life problems including number partitioning}{are standard formulations. Examples studied using combinatorial optimization include number partitioning} \cite{Gras2016-st}, Job-Shop Scheduling \cite{venturelli2016quantum}, optimal trading trajectory \cite{10.1145/2830556.2830563}, prime factorization \cite{Dridi2017,jiang2018quantum}, fault detection \cite{Perdomo-Ortiz2015} and Exact Cover \cite{doi:10.1126/science.1057726}.
+\erratareplace{ILP formulation is also a key concept in resource allocation, data routing and scheduling applied on Field Programmable Gate Arrays (FPGAs)}{ILP has been applied to scheduling and placement on field-programmable gate arrays (FPGAs)} \cite{SUCHA20085770,10.1145/1120725.1121016,5722305}\erratareplace{ or on Language Processing Units (LPUs) designed for high-throughput and low-latency machine learning applications}{. The cited tensor streaming processors use software scheduling of instructions and data movement for machine learning} \cite{9138986,10.1145/3470496.3527405}.
+\erratareplace{Recently, another formulation of NP-hard problems became popular as well, thanks to the rapid progress shown in the development of quantum computers.}{Quadratic unconstrained binary optimization (QUBO) is another formulation used in combinatorial optimization.}
+\erratareplace{The Quadratic unconstrained binary optimization (QUBO)}{QUBO models} \cite{Kochenberger2014,Glover2022,glover2019tutorial,Mooney2019MappingNP} \erratareplace{is a problem of recent interest due to its relation to quantum annealers}{are used with quantum annealers} \cite{Chancellor2016,McGeoch2014AdiabaticQC,chang2020integer}. %TODO cite
+\erratareplace{Unlike classical or gate based quantum computation, the operation of quantum annealers utilise continuous-time Hamiltonian evolution and the adiabatic theorem of quantum mechanics.}{Quantum annealing uses time-dependent Hamiltonian evolution.}
+\erratareplace{In principle, this enables quantum annealers to find the exact global minimum, which is critical when addressing cryptography related problems, as sub-optimal solutions are meaningless in this context.}{For a smooth Hamiltonian path with a persistent gap above a nondegenerate ground state, ideal closed-system evolution from the initial ground state approaches the final ground state in the slow limit. For the cryptographic examples here, each proposed key or preimage must satisfy the encoded relation.} \erratareplace{Classical solvers, on the other hand, are not believed to find the optimal solution for these problems.}{An exact classical search can also find a global minimum of a finite QUBO by comparing the energies of all assignments.}
+\par\endgroup
+
+The common ground of these paradigms is the ability to formulate and solve combinatorial optimization (CO) problems. 
+Whichever approach is chosen to address a CO problem, the number of the optimization variables, the density of the encoding and the magnitude of the coefficients are all critical aspects in the solvability of the CO problem \cite{10.1145/3520304.3533952,BIAN2020104609}, especially when talking about quantum devices with limited resources.
+In practical quantum annealing, the number of required physical qubits also depends on the mapping onto the topology of the device \cite{Mooney2019MappingNP,BIAN2020104609}.
+Therefore, the investigation of efficient encoding strategies has a direct practical application, which was examined for SAT and Hamiltonian Cycle problems\cite{10.1145/3520304.3533952}, Maximum-Weight Independent Set (MIS) \cite{djidjev2018efficient}, Exact Cover \cite{Choi2010AdiabaticQA}, Set Cover \cite{djidjev2023quantum}, Coloring problems \cite{10.3389/fphy.2014.00005} Job-Shop Scheduling \cite{Bianco_Beck_2022} problems and others. 
+
+
+The SAT encoding -- being one of the best known and most fundamental problems in computer science -- has been extensively investigated in the past for many NP-complete problems \cite{10.1145/3520304.3533952}.
+We now give a brief overview on phrases and abbreviations used in this work, making easier to follow our reasoning. 
+
+\emph{k-SAT, CNF:} An instance of a \emph{k-SAT} is interpreted as a Boolean formula given in a special form, called \emph{conjunctive normal form} (CNF). 
+An example for such a formula is given by $(x \lor y) \land (\overline{x} \lor y)$, where $x$ and $y$ are Boolean variables and $\land$, $\lor$, and $\overline{x}$ are logical operators denoting logical operations \emph{AND}, \emph{OR}, and \emph{NOT}.
+Each Boolean variable can be assigned either True or False. Depending on the values assigned to them, the formula as a whole evaluates to either True or False.
+We refer to each disjunction (i.e. a logical \emph{OR} operation like $(x \lor y)$) as a clause. 
+According to its definition, a \emph{k-CNF} formula is made up from a collection of such clauses, \erratareplace{each containing $k$ variables}{each containing $k$ literals}, and joined by conjunctions (i.e. logical \emph{AND} operations).
+
+\emph{DNF, ANF:} \erratareplace{Additionaly}{Additionally}, a SAT formula is said to be in \emph{disjunctive normal form} (DNF) if it is given by a two-level \erratareplace{disjunction-of-conjuctions}{disjunction-of-conjunctions} formula, such as $(x \land y) \lor (\overline{x} \land y)$. 
+\erratareplace{If \emph{OR} operations are replaced by \emph{XOR} operands than the SAT is said to be in \emph{algebraic normal form}, abbreviated by ANF.}{If \emph{OR} operations are replaced by \emph{XOR} operands, then, after expanding complemented literals, reducing repeated factors and cancelling repeated products, the formula is in \emph{algebraic normal form}, abbreviated by ANF.}
+
+\emph{PES:} Finally, we mention one last form of SAT expressions. 
+Similarly to the ANF form, if we incorporate \emph{XOR} operands instead of \emph{OR} operands into the CNF formulation, we end up with a SAT labeled as \emph{product of exclusive sums} (PES).
+In this work we show that PES form is a practical extension to CNF, and will turn out to be beneficial to develop a strategy for efficient QUBO encoding.
+
+\emph{min-term}, $\mathbf{x}_{\textrm{min}}$: A SAT formula is satisfied when it evaluates to \emph{True}, and \erratareplace{each corresponding set of boolean variables}{each corresponding satisfying Boolean assignment} is called a \emph{min-term} and labeled by $\mathbf{x}_{\textrm{min}}$.
+
+
+Special SAT forms were also exploited in the formulation to solve security critical problems including cryptography and hash algorithms such as Advanced Encryption Standard (AES), MD5, Secure Hash Algorithm (SHA) algorithms \cite{otpuschennikov2016encoding,9690063,a15020033,iet-ifs.2017.0176}, Logical Cryptanalysis \cite{Massacci2000}, or data encryption algorithms\cite{Lafitte2014}. 
+In general, we can consider an encoding protocol to be compromised, if one can construct an inverse for the function $f$ implementing the algorithm of the given cryptography or hash protocol.
+In the SAT formulation the inversion problem of $f$ is challenged by reducing it to the problem of finding a satisfying assignment of SAT instances in a CNF form, as it follows from the Cook-Levin theorem \cite{Cook1971TheCO}. 
+Therefore, many existing methods for generating cryptography SAT instances use essentially the Tseitin\cite{Tseitin1983OnTC} transformations \cite{10.1007/11814948_13,cryptoeprint:2014/239,10.1007/978-3-540-72788-0_36}. 
+Existing cryptography-focused solvers such as \emph{CryptoSAT} \cite{iet-ifs.2017.0176} and \emph{cryptominisat} \cite{DBLP:conf/sat/SoosNC09} specifically support \emph{CNF} based SAT encoding of cryptography problems. Additionally, \emph{CryptoSAT} also supports PES and can work in conjunction with Bosphorus which aims to simplify \emph{CNF} and \emph{ANF} formulae \cite{8715061}.  This is especially useful in cryptography applications, where operations in Galois Fields (or finite fields) with $2^k$ elements are commonplace ($k$ is an integer defining the size of the finite field).
+
+\begingroup\emergencystretch=3em
+\erratareplace{As SAT--to--QUBO encoding strategies turned out to have a significant impact on the solution quality of quantum annealing}{Classical SAT solver heuristics have also been studied using graph networks and reinforcement learning} \cite{Kurin2019ImprovingSS}\errata{. An empirical comparison of four 3-SAT encodings on D-Wave's Advantage\_system4.1 reported differences in solution quality} \cite{10.1145/3583133.3596330}\erratareplace{, numerous research work have been conducting on QUBO transformation methods}{. Many studies have proposed QUBO transformation methods} \cite{doi:10.1142/9789812778215_0008,VERMA2022100594,BIAN2020104609,verma2021variable,Chancellor2016,Choi2010AdiabaticQA,10.1145/3583133.3596394,10.1007/978-3-031-36030-5_3,wolf2023automatic,Karimi2017PracticalIM,djidjev2023quantum}. 
+According to the study presented in Ref.~\cite{BIAN2020104609}\erratareplace{ the SAT--to--QUBO transform can be formulated as a problem in Satisfiability or Optimization Modulo Theories (SMT/OMT)}{ the synthesis of Ising penalties for Boolean subformulas can be posed in Satisfiability or Optimization Modulo Theories (SMT/OMT)} \cite{10.1007/978-3-642-12002-2_8,10.1145/2699915}\erratareplace{ on the theory of linear rational arithmetic.}{ over linear rational arithmetic, with additional theories where needed.}
+\erratareplace{By encoding the whole SAT problem in one step would typically require the introduction of many additional ancillary boolean variables. These extra variables would result in very large SMT/OMT formulas: solving the resulting problem would become possibly even harder than the original SAT problem.}{Bian et al. identify monolithic encoding as a potential bottleneck because it can add auxiliary variables and constraints to the synthesis problem.}
+\erratareplace{In order to overcome this issue scalable “divide-and-conquer” approach was proposed for the SAT--to--QUBO transformation.}{Their divide-and-conquer method synthesizes penalties for smaller conjuncts and reconnects shared variables when placing them on the hardware graph.}
+\erratareplace{In this regard, the special forms of SAT instances mentioned above can be used to engineer encoding strategies to reduce the variable count in the formulation of CO problems}{For the at-most-one constraint, propagation-complete CNF encodings have lower bounds on their clause counts} \cite{Kucera2017ALB}.
+The work of Ref. \cite{10.1145/3520304.3533952}\erratareplace{, for example, presented two novel QUBO formulations for $k$-SAT and Hamiltonian Cycles that scale significantly better than preceding approaches. For $k$-SAT the growth of the QUBO matrix was reduced from $\mathcal{O}(k)$ to $\mathcal{O}(\textrm{log} (k))$, while for Hamiltonian Cycles the new approach gives a QUBO matrix scaling linearly in the number of edges and logarithmically in the number of nodes.}{ gives QUBO formulations for $k$-SAT and directed Hamiltonian cycles. The recursive SAT construction uses $\mathcal{O}(\log k)$ auxiliary variables per independently encoded clause, compared with $\mathcal{O}(k)$ in its cited baseline. For Hamiltonian cycles, the reported matrix dimension is at most $|E|\lceil\log_2(|V|+1)\rceil$. This can reduce the dimension on sufficiently sparse graphs.}
+\erratareplace{The reported improvement was achieved by an iterative squaring technique for the CNF form of SAT.}{The SAT construction recursively counts satisfied literals in a binary register and squares the associated linear equality at each step.}
+\erratareplace{Additionally, a systematic meta-algorithm was introduced in the study of Ref.~}{A systematic pattern-based search was introduced in Ref.~}\cite{electronics12163492}\erratareplace{, facilitating the design of automatized QUBO encoding of $3$-SAT problems.}{ to construct clause-wise QUBO encodings of $3$-SAT.}
+\erratareplace{The authors of this work pointed out the importance of patterns in SAT formulations and use their properties in algorithmic methods to encode QUBO instances.}{It organizes the local matrices by the signs of the three clause literals.} 
+The study in Ref.~\cite{Verma2021VariableRF}\erratareplace{ introduced a logarithmicaly scaling method to encode equality and inequality constraints that was further enhanced by research of Ref.~}{ reviews logarithmic-width binary slack and proposes an approximate rescaling for linear inequalities. The clause construction of Ref.~}\cite{10.1145/3631908.3631929}\erratareplace{ providing an asymptotic improvement in the number of variables.}{ uses $\lfloor\log_2(k-1)\rfloor$ auxiliaries per full $k$-input clause. For $k\geq 4$ this is strictly fewer than the recursive SAT allocation of Nüßlein et al. Both counts have logarithmic growth.}
+\par\endgroup
+
+
+\begingroup\emergencystretch=3em
+\emph{Contribution of the current work:} In this work we further extend the QUBO encoding introduced in the work of Ref.~\cite{10.1145/3631908.3631929} by the inclusion of parity (i.e.~\emph{XOR}) formulae. 
+\erratareplace{This extension turned to be a foundation in designing an efficient strategy to encode various SAT normal forms, applicable to formulate QUBO instances for complex mathematical designs as building blocks.}{The construction combines local penalties to encode CNF, DNF, ANF and products of exclusive sums as QUBOs.}
+\erratareplace{As SAT instances, in general, contain higher than quadratic-order clauses, the QUBO transform of a SAT will necessarily involve substitution variables.}{Some relations require auxiliary variables. For example, an $n$-input parity assertion has exact auxiliary minimum $\lfloor\log_2(n-1)\rfloor$ for $n\geq 2$, so the three-input assertion needs one.} 
+\erratareplace{The aim of this work is to find a SAT--to--QUBO mapping implying the fewest substitution variables as possible.}{Our aim is to reduce the number of auxiliary variables and to establish minima where matching lower bounds are available.}
+\erratareplace{We demonstrate the improved encoding strategy on cryptography constructions, such as the AES-128/192/256 encoding schemes and the MD5, SHA1 and SHA-256 hash functions.}{We demonstrate these encodings on AES-128/192/256 and on fixed-digest problems for MD5, SHA-1 and SHA-256.}
+\erratareplace{These applications proved the saving of thousands of QUBO variables when encoding them.}{Table~\ref{tbl:encres} reports AES encryption counts thousands of variables below the cited whole-cipher counts. The reported $B=6$ SHA-256 count is below the cited table total. These comparisons use the counts as reported in their respective sources.}
+\par\endgroup
+
+The rest of the paper is organized as follows: in Sec.~\ref{sec:exhaustive_search} we describe the core component of our encoding methodology, relying on the ILP formulation of the SAT--to--QUBO mapping.
+While the ILP methodology is limited to small sized problems, it enabled the discovery of generic patterns to scale-up the QUBO encoding of SAT normal forms. We discuss these patterns in Sec.~\ref{eq:QUBO_normal_forms}.
+We apply our method to construct the QUBO representation of cryptography constructions and discuss our results in Sec.~\ref{sec:crypto}.
+Finally, we conclude our work in Sec.~\ref{sec:conclusions}.
+
+
+
+% f(a,b,c) = a,b,c
+% f(a,b,c) = (a&b)|(a&c)|(b&c)|(a&b&c) #a+b+c>=2 
+% 2^3==8 s0, s1
+
+% for a in (0, 1) for b in (0, 1) for c (0, 1)
+% C0*a+C1*b+C2*c+C3*a*b+C4*a*c+C5*b*c+C6*a*s0+C7*b*s1+C8*
+
+% C10*s0*s1
+% s0
+% s0_(
+
+% a b c s0    f
+% --------    -
+% 0 0 0 s0_0  0
+% 0 0 1 s0_1  0
+% 0 1 0 s0_2  0
+% 0 1 1 s0_3  1
+% 1 0 0 s0_4  0 
+% 1 0 1 s0_5  1
+% 1 1 0 s0_6  1
+% 1 1 1 s0_7  1
+
+
+
+
+
+% a b c s0    s1  f
+% --------        -
+% 0 0 0 0  0  
+% 0 0 1 0  0
+% 0 1 0 0  0
+% 0 1 1 0  1  0
+% 1 0 0 0  0 
+% 1 0 1 0  1
+% 1 1 0 0  1
+% 1 1 1 0  1 -
+
+% 0 0 0 1  0
+% 0 0 1 1  0
+% 0 1 0 1  0 -
+% 0 1 1 1  1
+% 1 0 0 1  0 
+% 1 0 1 1  1 -
+% 1 1 0 1  1 -
+% 1 1 1 1  1
+
+% k= sum(g) != 0
+
+% #g(0,0,0,s0_0)==0
+% #g(0,0,1,s0_1)==0
+
+% g(0,1,1,s0=0, s1=1)==0 <- k
+
+% 1st row: (g(0,1,1,s0=0, s1=0)==0 || g(0,1,1,s0=1, s1=0)==0 || g(0,1,1,s0=0, s1=1)==0 || g(0,1,1,s0=1, s1=1)==0 ) && <-
+% 2nd row:  (g(1,0,1,0)==0 || g(1,0,1,1)==0)
+
+% symmetry breaking
+% 1st row S1 = (s0,s1,s2,s3...)
+% 2nt row S2 = (s0,s1,s2,s3...)
+
+% S1 < S2 < S3 < S4.....
+
+
+\section{The theory of finding QUBO Encoding Patterns} \label{sec:exhaustive_search}
+
+A QUBO problem with $N$ binary variables is represented by a minimization (or maximization) of 
+\begin{equation}
+    \sum\limits_{i, j=0}^{N-1} x_i Q_{i,j} x_j\;, 
+\end{equation}
+ where $x\in \{0,1\}^N$ and $Q$ is a symmetric matrix from $\mathbb{R}^{N\times N}$.
+Our method to find a suitable and highly compressed SAT--to--QUBO mapping to encode the addressed optimization problem relies on solving an associated \emph{ILP} problem.
+At this point it is important to mention, that our objective is to find reusable patterns for SAT--to--QUBO mappings and not to solve the SAT problem via QUBO formulation.
+Therefore, to find appropriate encoding patterns we consider tractable (i.e. small-scaled) SAT instances for which we can find all the \emph{min-terms}.
+In general, an \erratareplace{ILP}{ILP with integer decision vector $\mathbf{x}\in\mathbb{Z}^N$} seeks to minimize an objective 
+\begin{equation}
+\min\limits_{x} (c^\intercal x)
+\end{equation}
+subjected to constraints
+\begin{equation}
+\mathbf{A_{ub}}\mathbf{x}\le \mathbf{b_{ub}}\;,\quad \mathbf{A_{eq}}\mathbf{x}=\mathbf{b_{eq}}\;,\quad \mathbf{l}\le \mathbf{x}\le \mathbf{u}\;,    \label{eq:general_ILP_constraints}
+\end{equation}
+where the real vectors $\mathbf{c}$, $\mathbf{l}$, $\mathbf{u}$ are taken from $\mathbb{R}^N$.
+The number of elements in the vectors $\mathbf{b_{ub}}$ and $\mathbf{b_{eq}}$ refer to the number of inequality and equality constraints, respectively. Matrices $\mathbf{A_{ub}}$ and $\mathbf{A_{eq}}$ have rows determined by the number of constraints and columns equal to the involved elements in vector $\mathbf{x}$.
+A potential solution vector $\mathbf{x}$ is said to be feasible, if all of the constraints are satisfied.  
+If there does not exist any $\mathbf{x}$ vector which is feasible, then the ILP system is said to be infeasible.
+In this section we describe the formulation of the \emph{ILP} problem to find the optimal SAT--to--QUBO mapping. 
+Firstly, we introduce a set of binary substitution variables $\mathbf{s}=\{s_i\}$, with $i\in\{0,1,\dots,N_s-1\}$, $s_i\in\{0,1\}$ and the number of new variables $N_s$ specified later.
+In the literature, often the more general term of ancillary variables is used, but we prefer the term substitution as it emphasizes the importance that the substitution \erratareplace{vriable}{variable} can be isolated as an equivalence relationship by boolean formulae.
+
+\begingroup\setlength{\emergencystretch}{1.5em}
+In principle, the valid values of the variables $\mathbf{s}$ are determined via a problem specific binary-input function $\mathbf{s}_{\textrm{valid}}=\mathbf{s}_{\textrm{valid}}(\mathbf{x})$.
+\erratareplace{The related literature provides countless examples to construct the function}{Examples of problem-specific substitutions appear in the literature, including constructions of the function} $\mathbf{s}_{\textrm{valid}}(\mathbf{x})$ \cite{Peng2019,mandal2020compressed,Domino2022}.
+\erratareplace{Usually these examples involve the reduction of higher order terms, such as the transform of a 3-SAT term}{One example is the reduction of the cubic term} $x_1 \land x_2 \land x_3$ into QUBO by introducing a substitution variable $s=s_{\textrm{valid}}(\mathbf{x}) = x_1\cdot x_2$ and append a penalty term to the QUBO formula giving a zero energy only for $s=s_{\textrm{valid}}(\mathbf{x})$ and is greater than zero otherwise. 
+\erratareplace{For this specific case Rosenberg showed that}{For this case, the penalty attributed to Rosenberg is} $g(\mathbf{x}, s)=3s + x_1 x_2 - 2x_1 s - 2x_2 s$ \erratareplace{is a well chosen function to fulfill these requirements}{, which vanishes exactly when the substitution is valid} \cite{Rosenberg}.\errata{ For a replaced monomial with coefficient $a$, a penalty weight $M>|a|$ suffices for strict substitution; $M\ge|a|$ preserves its minimized value.} \erratareplace{However, for larger problems the outlined strategy to define substitution variables turns to be wasteful in the variable count as one can find better encoding by considering larger portions of the SAT formula and finding nontrivial substitutions and penalty terms as it was}{Considering several terms together can save substitution variables. One example combines two cubic terms sharing a product, using a single substitution for that product. The use of larger portions of an expression was} \erratareplace{demonstarted}{demonstrated} in the work of \erratareplace{Ref.~\cite{10.21203/rs.3.rs-3471221/v1}}{Ref.~\cite{mandal2020compressed}}.
+Here we describe our general strategy of finding compact encoding QUBO formulae. 
+To this end we introduce a quadratic formula $g(\mathbf{x},\mathbf{s})$ as a function of binary substitution variables encompassed by the vector $\mathbf{s}$.
+\errata{For a single satisfying assignment, }we expect the quadratic function $g(\mathbf{x},\mathbf{s})$ to take on a return value $0$ for any min-term input $\mathbf{x}_{\textrm{min}}$ and for the substitution variables $\mathbf{s}_{\textrm{valid}}(\mathbf{x}_{\textrm{min}})$:
+\begin{equation}
+    g\bigg(\mathbf{x}_{\textrm{min}}, \mathbf{s}=\mathbf{s}_{\textrm{valid}}(\mathbf{x}_{\textrm{min}})\bigg)=0\;.\label{eq:g_condition}
+\end{equation}
+For any other binary inputs $g(\mathbf{x},\mathbf{s})$ should give values larger than $0$:
+\begin{equation}
+    g\bigg(\mathbf{x}, \mathbf{s}\bigg)>0\;, \label{eq:g_condition2}\qquad \textrm{if: } \mathbf{x}\neq\mathbf{x}_{\textrm{min}} \;\textrm{or}\; \mathbf{s}\neq\mathbf{s}_{\textrm{valid}}(\mathbf{x}_{\textrm{min}})\;.
+\end{equation}
+A quadratic function $g(\mathbf{x},\mathbf{s})$ fulfilling these requirements will encode the same optimization problem as the original SAT instance.\errata{ For multiple min-terms, require nonnegative energy for every input and auxiliary assignment, with an existential zero witness exactly for each min-term; unique substitution witnesses require the stronger functional zero-set condition.}
+The function $g(\mathbf{x},\mathbf{s})$ can be given in a general form
+\begin{equation}
+\begin{split}
+    g(\mathbf{x},\mathbf{s}) = \sum\limits_{i=0}^{N-1} c_i x_i + \sum\limits_{i,j=0}^{N-1} d_{i,j}x_i x_j +  \\
+    \sum\limits_{i=0}^{N-1}\sum\limits_{\erratareplace{i}{j}=0}^{N_s-1} e_{i,j}x_i s_j + \sum\limits_{i=0}^{N_s-1} f_{i}s_i + \sum\limits_{i,j=0}^{N_s-1} g_{i,j}s_i s_j + h\;,
+\end{split}    \label{eq:general_g}
+\end{equation}
+with unknown integer coefficients $\mathbf{c}=\{c_i\}$, $\mathbf{d}=\{d_{i,j}\}$, $\mathbf{e}=\{e_{i,j}\}$, $\mathbf{f}=\{f_i\}$, $\mathbf{g}=\{g_{i,j}\}$ and an integer constant $h$.
+Finding the coefficients $\mathbf{c}$, $\mathbf{d}$, $\mathbf{e}$, $\mathbf{f}$, $\mathbf{g}$ and $h$ satisfying Eqs. (\ref{eq:g_condition}) and (\ref{eq:g_condition2}) \erratareplace{is the goal of an \emph{ILP} optimization problem}{is a synthesis feasibility problem}.
+Furthermore, the solution of the \emph{\erratareplace{ILP}{joint synthesis}} problem should also determine an \erratareplace{un-ambigous}{unambiguous} $\mathbf{s}_{\textrm{valid}}(\mathbf{x}_{\textrm{min}})$ function, so the search is also extended over the variables $\mathbf{s}$, while we assume all the \textrm{min-terms} of the original SAT instance to be known.
+This \emph{\erratareplace{ILP}{joint synthesis}} system, however, suffers from higher order dependencies across the equation system as we have \erratareplace{cubic and quartic}{up to cubic} terms of unknown variables in Eq.~(\ref{eq:general_g}). \erratareplace{making it challenging for state-of-the-art solvers to make progress even for problems involving a small number ($\sim10$) of unknown variables}{In our reported experience, the joint search was difficult around ten unknowns. The instance, solver configuration and resource limits are unspecified}.
+\erratareplace{A simplified \emph{ILP} system can be constructed to increase the chance of success when searching for two or more substitution variable functions.}{The following finite enumeration fixes the primary and auxiliary bits in each row. It applies at every auxiliary width, including zero.}
+We formulate the corresponding \emph{ILP} problem by performing an exhaustive search over all the possible element-variations of $\mathbf{x}$ and $\mathbf{s}$ (thus, variables $\mathbf{x}$ and $\mathbf{s}$ are not treated as unknowns) and find the coefficients in Eq.~(\ref{eq:general_g}) \erratareplace{fulfilling the constraints (\ref{eq:g_condition}) and (\ref{eq:g_condition2})}{fulfilling the bounded existential witness conditions below}. 
+\erratareplace{Inequality constraints of Eq. (\ref{eq:g_condition2}) can be turned into equality constraint}{The bounded non-min-term inequalities can be expressed as equalities} by the introduction of binary slack variables $k_i$ and integer variables $t_i\in\{1,\dots, t_i^{\textrm{max}}\}$ with $i\in\{0, \dots, 2^{N_s}-1\}$ by insisting \cite{a15020033}
+\begin{equation}
+    \tilde{g}(\mathbf{x}, \mathbf{s}_i, k_i, t_i) = g(\mathbf{x}, \mathbf{s}_i)-k_i t_i=0\;, \label{eq:g_condition3}
+\end{equation}
+where $\mathbf{s}_i$ is the $i$-th bit-string of the substitution variables during the exhaustive search, such that $\mathbf{s}_i$ is nothing else than the binary representation of the integer $i$.\errata{ In the ILP, replace each product $k_i t_i$ by an integer $u_i$ and impose $0\le u_i\le t_i^{\textrm{max}}k_i$ and $t_i-t_i^{\textrm{max}}(1-k_i)\le u_i\le t_i$. With $1\le t_i\le t_i^{\textrm{max}}$, these linear inequalities are equivalent to $u_i=k_i t_i$. For each min-term also require $\sum_i k_i\le 2^{N_s}-1$, ensuring at least one zero witness. The positive slack caps must bound the candidate energies under consideration.}
+Then, the \emph{ILP} problem can be formulated as follows
+\begin{equation}
+\mathcal{P} = \bigg(\mathcal{P}_{\textrm{min-term}}\quad \wedge \bigg(\bigwedge\limits_{\mathbf{x}\neq\mathbf{x}_{\textrm{min}}}\mathcal{P}_{\textrm{non-min-term}}(\mathbf{x})\bigg)\bigg) = 1 , \label{eq:ILP-full}
+\end{equation}
+where
+\begin{equation}
+\begin{split}
+    \mathcal{P}_{\textrm{min-term}} &= \\
+    g(\mathbf{x}_{\textrm{min}}, \mathbf{s}_0)&=0 \quad \vee \quad  g(\mathbf{x}_{\textrm{min}}, \mathbf{s}_1)=0 \quad \vee \quad \dots  \\
+    &\dots \quad\vee \quad g(\mathbf{x}_{\textrm{min}}, \mathbf{s}_{2^{N_s}-1})=0 \;, 
+\end{split}\label{eq:ILP}
+\end{equation}
+and 
+\begin{equation}
+\begin{split}
+    \mathcal{P}_{\textrm{non-min-term}}(\mathbf{x}) &= \\
+    \tilde{g}(\mathbf{x}, \mathbf{s}_0, k_0=1)&=0 \quad \wedge \quad  \tilde{g}(\mathbf{x}, \mathbf{s}_1, k_1=1)=0 \quad \wedge  \\
+    &\dots \quad\wedge \quad \tilde{g}(\mathbf{x}, \mathbf{s}_{2^{N_s}-1}, k_{2^{N_s}-1}=1)=0 \;.
+\end{split}\label{eq:ILP_non_minterm}
+\end{equation}
+%From the expressions we omitted the variables $k_i$ and $t_i$ (being also the subjected to the \emph{ILP} problem), unless they are explicitly set to a specific value. 
+In this context the goal of the \emph{ILP} problem is to find a feasible solution to the constraint (\ref{eq:ILP-full}) (without any objective function to be minimized).
+Eq.(\ref{eq:ILP}) can be translated into ILP compatible format by:
+\begin{equation}
+\begin{split}
+    \mathcal{P}_{\textrm{min-term}} &= \\
+    \tilde{g}(\mathbf{x}_{\textrm{min}}, \mathbf{s}_0)&=0 \quad \wedge \quad  \tilde{g}(\mathbf{x}_{\textrm{min}}, \mathbf{s}_1)=0 \quad \wedge \quad \dots  \\
+    &\dots \quad\wedge \quad \tilde{g}(\mathbf{x}_{\textrm{min}}, \mathbf{s}_{2^{N_s}-1})=0 \;, 
+\end{split},\label{eq:ILP_gtilde}
+\end{equation}
+where we have replaced the polynomial $g$ with $\tilde{g}$ and used $\wedge$ clauses instead of $\vee$ operators. 
+\erratareplace{This transformation is justified as valid substitution variable maps are determined by clauses being satisfied with $k_i=0$.}{Together with the selector-count constraint, the conjunctive rows express the existence of a zero witness. The valid bit strings are exactly those with $k_i=0$.} 
+The conjunctive clauses in (\ref{eq:ILP_non_minterm}) and (\ref{eq:ILP_gtilde}) are straightforward to convert into ILP as all of the involved clauses need to be satisfied simultaneously, resulting in a set of linear constraints of the form of Eq.~(\ref{eq:general_ILP_constraints}) with respect to the unknown coefficients in the polynomial $g$.
+Regarding the constructed ILP, the condition (\ref{eq:g_condition3}) ensures two important properties.
+Firstly, as the slack variables $t_i$ are greater than or equal to $1$ and $k_i$ is either $0$ or $1$,  \erratareplace{constraint (\ref{eq:g_condition2})}{positivity for non-min-terms} will be satisfied when the constructed \emph{ILP} is solved.
+Secondly, by summing up the values of $k_i$ in (\ref{eq:ILP_gtilde}) we can deduce the number of bit-strings $\mathbf{s}_i$ satisfying Eq.~(\ref{eq:g_condition}).
+\erratadeleted{If $\sum_i k_i = 2^{N_s}$ holds on, then the \emph{ILP} has not found any valid substitution variable vector satisfying (\ref{eq:g_condition}), and we need to increase $N_s$.}\errata{If every selector for a min-term is one before imposing the selector-count constraint, that coefficient candidate lacks a zero witness and is rejected. The same width may still admit a different candidate.}
+When $\sum_i k_i = 2^{N_s}-1$, then there is only a single bit-string $\mathbf{s}$ satisfying (\ref{eq:g_condition}) and \erratareplace{the}{this} \erratareplace{number}{certifies uniqueness} of the \erratareplace{substitution}{zero} \erratareplace{variables}{witness} \erratareplace{should}{for} \erratareplace{be}{these} \erratareplace{considered optimal}{coefficients}.
+\erratareplace{Finally}{Multiple zero witnesses}, \erratareplace{we}{$\sum_i k_i<2^{N_s}-1$,} \erratareplace{can}{alone} \erratareplace{assume}{do not imply} that \erratareplace{the number of the}{fewer} substitution variables \erratareplace{can be decreased then $\sum_i k_i < 2^{N_s}-1$}{suffice}.
+\erratareplace{The}{Optimality} \erratareplace{equation $\sum_i k_i = 2^{N_s}-1$ implicitly determines the optimal number}{in} $N_s$ \erratareplace{of}{requires} \erratareplace{the}{excluding encodings with fewer} substitution variables\errata{; with coefficient bounds, ILP infeasibility excludes only the bounded search space}.
+\erratareplace{The}{Under the unique-witness condition, the} solution of the \emph{ILP} problem implicitly also determines the unique substitution variable vector $\mathbf{s}=\mathbf{s}_{\textrm{valid}}(\mathbf{x}_{\textrm{min}})=\mathbf{s}_i$ corresponding to $k_i=0$ in Eq~(\ref{eq:g_condition3}).
+\par\endgroup
+
+The procedure described above can be generalized to a situation when the SAT instance can be satisfied with multiple \emph{min-terms}.
+This is especially relevant in cases when the original SAT formula is partitioned into smaller parts and each part is individually encoded into a QUBO\errata{ with independent auxiliary registers}. (The resulting quadratic functions then can be summed up into a single unified QUBO.)
+In this case the individual SAT parts might have multiple \emph{min-terms}, including the one satisfying the whole SAT formula. 
+Equation (\ref{eq:ILP_gtilde}) is then modified by the \erratareplace{conjuction}{conjunction} of multiple \emph{min-term} disjunctions resembling the \emph{CNF} form of a SAT:
+\begin{equation}
+\begin{split}
+    \mathcal{P}_{\textrm{multi-min-terms}} = \\
+    \bigg(\tilde{g}(\mathbf{x}_{\textrm{min}}^{(1)}, \mathbf{s}_0)=0 \quad\wedge\quad  &\dots \quad \wedge \quad  \tilde{g}(\mathbf{x}_{\textrm{min}}^{(1)}, \mathbf{s}_{2^{N_s}-1})=0\bigg) \\
+       &\wedge \\
+        \bigg(\tilde{g}(\mathbf{x}_{\textrm{min}}^{(2)}, \mathbf{s}_0)=0 \quad\wedge\quad  &\dots \quad\wedge \quad  \tilde{g}(\mathbf{x}_{\textrm{min}}^{(2)}, \mathbf{s}_{2^{N_s}-1})=0\bigg) \\
+        &\wedge \\ \dots
+\end{split} \label{eq:ILP2}
+\end{equation}
+Equation (\ref{eq:ILP2}) is \erratareplace{than}{then} inserted into Eq.~(\ref{eq:ILP-full}) instead of $\mathcal{P}_{\textrm{min-term}}$ and solved for the coefficients in Eq.~(\ref{eq:general_g}).
+By solving this \emph{ILP} we retrieve \erratareplace{a}{at} \erratareplace{unique}{least} \erratareplace{and}{one} valid substitution bit-string $\mathbf{s}$ for each min-term $\mathbf{x}_{\textrm{min}}^{(l)}$.
+\erratareplace{Additionally}{When a unique zero witness is required for every min-term},\erratadeleted{ at} the \erratareplace{minimal number of substitution variables the}{total} count of \erratareplace{$k_i=0$}{zero-slack} \erratareplace{variables}{entries} \erratareplace{is equal to}{equals} the number of \erratareplace{the \emph{min-terms}}{min-terms}.
+
+\erratareplace{When comes}{When it comes} to solve the \emph{ILP} problems for the coefficients, the so-called symmetry breaking approach \cite{soeken2020determining} can be exploited to reduce the search space.
+The optimization problem \erratareplace{posses}{possesses} a symmetry if inter-changing at least two optimization variables in the solution we still end up with a valid solution.
+The main idea of symmetry breaking is to impose extra constraints on the possible solutions of the optimization problem, like imposing non-strict inequality constraints on the variables.\errata{ Such constraints must retain a representative of every feasible symmetry orbit and preserve the objective.}
+
+%**************************************
+%To form an ILP that matches a Boolean logic formula into a QUBO encoding, we will make use of substitution variables which are considered valid at $S_0 = [s_0..s_{n_s-1}]$ while invalid substitutions correspond to inverting $s_i$ for $1-s_i$ for all combinations $S_1..S_{2^{n_s}-1}$.  We use the following base formula:
+%\begin{equation}
+%\begin{split}
+%g(X, S)=\sum\limits_{i=0..n-1} c_i x_i+\sum\limits_{i=0..n-1,j=i+1..n-1} c_{n+\frac{j(j-1)}{2}+i} x_i x_j +\\
+%\sum\limits_{i=0..n-1, j=0..n_s-1} c_{\frac{n(n+1)}{2}+j.n+i}x_i s_j + \sum\limits_{i=0..n_s-1} c_{\frac{n(n+1)}{2}+n.n_s+i}s_i +\\
+%\sum\limits_{i=0..n_s-1, j=i+1..n_s-1} c_{\frac{n(n+1)}{2}+n_s(n+1)+\frac{j(j-1)}{2}}s_i s_j + c_{\frac{(n+n_s)(n+n_s+1)}{2}}
+%\end{split}
+%\end{equation}
+%This allows us to handle the minterms via an equality constraint $g(X, S_0)=0$ and the remainder as inequalities $g(X, S_i)\ge 0 \forall i \in [1..2^{n_s}-1]$.  For non-minterms, only inequalities need to be considered as $g(X, S_i)\ge 0 \forall i \in [0..2^{n_s}-1]$.  
+
+% However, this neglects the practical aspect of ILP solvers as we would have many dependencies with quadratic and cubic terms.  A better practical technique is the introduction of slack variables.  We do this for the minterms by $g(X, S_i)-k_i t_i=0 \forall i \in [0..2^{N_s}-1], k_i \in \{0,1\}, t_i \in [0..2C]$ and requiring the constraint 
+% \begin{equation}
+% \sum\limits_{i \in 0..2^{N_s}-1} k_i \le n-1\;.
+% \end{equation}
+
+
+ 
+%There are two types of symmetries present: partial symmetry in the Boolean input function and symmetry in the substitution functions. 
+
+
+%As for partial symmetry in Boolean input functions, an ordering can also be constructed so that substitution functions can be ordered based on every variable assignment with a population count of $k$ for the symmetric group.  However, this requires an additional property of mutual exclusion so that assigning one group member always leaves any remaining ones as symmetric.  Of course it is easy to implicitly exclude the cases where all the values are true or false (as there is only a single item to order).  An alternative method to encode this symmetry constraint for pairs of symmetric variables would be that the coefficients of these variables have non-strict equality constraints applied s.t. $c_i \le c_j$ for the $i$-th and $j$-th variable respectively.
+
+
+In relation with the outlined strategy we should mention another subtle detail.
+We classify QUBO substitution variables into three categories: (i) pre-constrained (ii) strong and (iii) weak.  
+A \emph{pre-constrained} substitution is represented by a variable whose constraints have already been encoded into a QUBO form.
+Such a situation occurs when we have already encoded a substitution variable in a partition of the SAT, and would like to reuse the same substitution in other partitions again to encode identical variable patterns. 
+This way the constraint on the valid value of the substitution variables is guaranteed, as at the end all SAT partitions are going to be summed up into a single QUBO\errata{, provided all summands are nonnegative and their shared zero witnesses are compatible}. 
+A \emph{strong substitution} function is one where the bad substitution values 
+always give a higher value of $g(\mathbf{x}, \mathbf{s})$ than the correct intended substitution values.  
+Therefore, the substitution function is exactly represented as the encoding makes the minimum only occur at correct substitution values.  A \emph{weak substitution} function is one where the substitution values are ambiguous, i.e. different substitution variables can be used to get the minimum of $g(\mathbf{x}, \mathbf{s})$.  
+%\textbf{A weak substitution variable is still represented by some Boolean function, however it is coefficient dependent, and especially when multiple substitution variables are present, it may not be factorable in terms of an equality.  please give here an example}
+%*************************
+This distinction is noteworthy as re-use of substitution variables may in some cases be possible.  Pre-constrained substitution variables \erratareplace{significantly reduce}{can reduce} the number of constraints in the ILP\errata{ when the omitted constraints are already entailed}.  Strong substitution variables \erratareplace{increase the number of}{strengthen the} constraints, but can be reliably re-used\errata{ when the summands share minimizing witnesses, or an existing penalty dominates the added signed terms}.  
+
+%\textbf{We now present a practical enhancement to ILP solving when more than one substitution variable is being sought.  The proposed ILP system for directly encoding QUBOs suffers %from dependencies across the equation system (6) --- here we have cubic and quartic terms --- making it challenging for state-of-the-art solvers to make progress even for problems %involving 6 variables with 2 substitution variables.  A first simplification involves realizing that only the \emph{min-terms} of the formula have relevant substitution variable %values, as the non-\emph{min-terms} locations are ultimately a symmetric set of equations when considering weak substitutions.  However, modelling substitution variables directly %though efficient in terms of number of variables leads to quadratic and cubic dependencies across the system that pre-solvers are unable to compact.  The correct method to compact %them, is by noting that the substitution values can be exhaustively enumerated and each constraint can have a slack variable introduced.  These slack variables then can be %constrained to handle the minterms and non-minterms appropriately.  Although instead of $n_s+n_s.n+n_s^2$ variables, this requires $n_s.2^n$ slack variables, the dependencies %between these slack variables is small, and thus the solver has a much greater chance to succeed.  We thus present this greatly simplified ILP system for increasing chance of %success when searching for two or more substitution variable functions.}
+
+%We further distinguish these substitution functions as known in advance or unknown.  This is important as it can be used with certain narrowing criterion for substitution functions such as various methods for partitioning the \emph{min-terms} of the original function.  ------- WHAT IS THE DIFFERNCE BETWEEN pre-constrained AND KNOWN IN ADVANCED?
+
+
+To solve the ILP problem, we can utilize a counter-example guided optimization strategy which can play an important role on difficult problems.  In this strategy, we add all of the constraints representing non-\emph{min-terms} (i.e. Eq.~(\ref{eq:ILP_non_minterm})), and then add the \emph{min-term} constraints (i.e. Eqs. from (\ref{eq:ILP2})) one by one.  If no solution is found, \erratareplace{it becomes clear that more substitution variables are needed}{the chosen coefficient domain is infeasible; bounded coefficient searches alone do not establish an auxiliary minimum}.  Otherwise, the coefficients can be checked against for all the remaining \emph{min-term} constraints, and the first one which does not satisfy \erratareplace{equality to zero with all substitution values}{the corrected min-term constraints: nonnegative energy and an existential zero witness} is then added to the next ILP call.  \erratareplace{This is particular beneficial in incremental ILP solvers that maintain their internal solver state.}{An incremental solver that retains state can reuse it between calls. We give no measured performance comparison for this refinement.}\errata{ With an exact feasibility oracle, each failed min-term check adds a new row, so at most one more oracle call than the number of min-terms is needed.}
+
+\section{Obtained QUBO Patterns for Normal Forms} \label{eq:QUBO_normal_forms}
+
+As the solution of the general QUBO encoding procedure described in the previous section is extremely challenging for large problems, deriving encoding patterns for special SAT forms is of high importance.
+To fulfill this goal in this work we generalize our previous result reported in \cite{10.1145/3631908.3631929}, which was initially developed for the population counting set function, enabling \erratareplace{ones}{one} to encode constraints like $L\leq\sum x_i\leq H$.
+The generalized approach is applicable to numerous function types, including multi-input conjunctions and parity functions (expressed via multi-input \emph{XOR} clauses) as found in DNF and ANF forms, respectively.
+\erratareplace{Here we summarize our numerical results obtained by solving}{We report patterns from the search described by} Eq.~(\ref{eq:ILP-full}) \erratareplace{and in a later section we will examine and justify the discovered patterns.}{and justify them below. The run configuration is unspecified.}
+%We note that the population counting set method we proposed for CNF form ---- in the previous paper ---- is extendable to many functions which inputs are commutative (as they are representable as population counting functions) including multi-input conjunctions and parity functions as found in DNF and ANF form respectfully.  In fact, assigning the result of a multi-input conjunction, disjunction or parity (xor) function will be achievable with a further adaptation of the same technique.  To get a deeper insight into the counting sets that cover a function, we presented a method to generate them for an arbitrary number of variables. --- also in the previous papaer.  The number of substitution variables required for any type of population count function with one range ( a <= sum(x_i) <= b ) is $n_s=\log_2 (n-1)$  n = b-a.  --- this was only for constarsting.
+
+\subsection{Parity encoding: multi-input XOR clauses} \label{sec:XORencoding}
+
+Let us first examine parity encoding. 
+The very first thing to decide is the way the substitution variables are represented.
+The idea here is that the parity function decides on a sum of input variables whether it is odd (return value $1$) or not (return value  $0$).
+To turn this function into a QUBO form (supposing we limit the input variables to binary ones) we search for the minimum of
+\begin{equation}
+    \left(\sum\limits_i x_i - T\right)^2\;, \label{eq:parity_QUBO}
+\end{equation}
+where the substitution variable $T$ can take on values from the set of odd integers greater than $0$.
+If the sum of the variables is odd, one can find a suitable value for $T$ to cancel the sum ending in a minimal value of $0$ for the quadratic expression, indicating that the sum is odd.
+Otherwise, the substitution variable $T$ can not cancel the sum, giving nonzero output for the quadratic expression even at its minimum.
+We now look for the optimal binary representation of $T$.
+Odd integers can be given in a form $T=2t-1$ with $1\leq t\leq t_{max}$. 
+$t_{max}$ is determined according to the maximal value of $\sum_i x_i$ that $T$ needs to cancel. 
+In case we have $N$ binary variables in the sum, we get $t_{max}=\lceil N/2 \rceil$. \errata{For $N=0$, parity is false and the constant QUBO penalty $1$ requires no substitution variables. The following register formulas assume $N\geq1$.} 
+% N = 14; max(T) = 13; t_max = 7; Ns = 3 = log2(t_max)
+% N = 17; max(T) = 17; t_max = 9; Ns = 4
+% N = 20; max(T) = 19; t_max = 10; Ns = 4
+% N = 24; max(T) = 23; t_max = 12; Ns = 4
+% N = 32; max(T) = 31; t_max = 16; Ns = 4
+% N = 34; max(T) = 33; t_max = 17; Ns = 5
+Then, if $t_{\max}$ is equal to a power of $2$, the most optimal encoding of $t$ is simply taking its binary expansion:
+\begin{equation}
+    t = 1 + \sum\limits_{i=0}^{N_{subs}-1} 2^{i} s_i \label{eq:t}
+\end{equation}
+with a number of substitution variables $N_{subs}= \log_2 (t_{max})$.
+In a more general case when $t_{max}$ is not a power of $2$ we propose a modified expression to encode a slack variable covering the needed range:
+\begin{equation}
+    t = 1 + \left(t_{max} - 1 -\sum\limits_{i=0}^{N_{subs}-2} 2^{i}\right) s_{N_{subs}-1} + \sum\limits_{i=0}^{N_{subs}-2} 2^{i} s_i\;, \label{eq:relaxed_binary}
+\end{equation}
+where $N_{subs}=\lceil\log_2 (t_{max})\rceil$. 
+In this expression the most significant binary variable $s_{N_{subs}-1}$ has a coefficient whose value is relaxed compared to a conventional binary number representation in front of $s_{N_{subs}-1}$. The relaxed binary expansion is general, can be used either when $t_{max}$ is a power of $2$ or not. \errata{For $t_{max}=1$, take $t=1$ with no substitution variables.}
+With this modified binary expansion form, however, there occurs no overflows in the covered range determined by $[1,t_{\max}]$.
+
+By solving the ILP problem given by Eq.~(\ref{eq:ILP-full}) one can prove the optimal number of substitution \erratareplace{variable}{variables}\errata{ when complete infeasibility certificates exclude every smaller auxiliary count over unrestricted coefficients}. \erratareplace{For smaller sized problems we have found the encoding of the multi-input \emph{XOR} function given by}{The reported small-instance searches concern the parity encoding in} (\ref{eq:parity_QUBO}) and \errata{(}\ref{eq:t})\erratareplace{ to be optimal in the number of binary substitution variables.}{. The run configuration is unspecified.} 
+
+
+
+
+\subsection{Range constraints: multi-input OR clauses} \label{sec:ORencoding}
+
+
+Surprisingly, the key result of our work revealed that for other binary functions (such as multi-input \emph{OR} or population count) the number of substitution variables can be decreased with a non-trivial encoding pattern.
+This is achieved via a form 
+\begin{equation}
+    \left(\sum\limits_i x_i - (2t - 1)\right)\cdot\left(\sum\limits_i x_i - (2t\erratadeleted{-2})\right)\;, \label{eq:multi_input_QUBO}
+\end{equation}
+instead of direct squaring done in Eq.~(\ref{eq:parity_QUBO}).
+We explain this function as follows. 
+A multi-input \emph{OR} function on variables $\{x_0,x_1,\dots, x_{N-1}\}$ and given by
+\begin{equation}
+    \bigvee\limits_{i=0}^{N-1} x_i \label{eq:multiOR}
+\end{equation}
+can be expressed in the form
+\begin{equation}
+    \sum\limits_{i=0}^{N-1} x_i - T = 0\;,\label{eq:encoded_multiOR}
+\end{equation}
+where a suitable substitution variable $1\leq T\leq N$ can be found for the equality.  
+In case having such $T$, the multi-input \emph{OR} function (\ref{eq:multiOR}) can be satisfied to give \emph{True} output.
+Otherwise, Eq.(\ref{eq:multiOR}) is giving output \emph{False} and (\ref{eq:encoded_multiOR}) gets violated.
+As the binary and integer variables can change only by $1$, (\ref{eq:multi_input_QUBO}) can take on only non-negative values, while giving $0$ only when fulfilling (\ref{eq:encoded_multiOR}) with $T=2t-1$ or $T=2t\erratadeleted{-2}$.
+Therefore, the substitution variable $t$ is required to span a shorter range of $1\leq t\leq t_{max}$, where $t_{max}=\lceil \erratadeleted{(}N\erratadeleted{+1)}/2 \rceil$.
+%$t\leq(N+1)/2$, $t\leq(N)/2$
+% N=35, t<=18, t<=18
+% N=36, t<=18, t<=19
+% N=25, t<=13, t<=12
+% N=23, t<=12, t<=12
+% N=20, t<=11, t<=11
+The shorter range requires \erratareplace{one less bit}{one less bit for $N\geq2$} in the binary expansion of $t$ resulting in saving one bit (i.e. one QUBO variable) in the encoding when using (\ref{eq:multi_input_QUBO}) instead of \erratareplace{\ref{eq:parity_QUBO}}{directly squaring the OR constraint (\ref{eq:encoded_multiOR}}). \errata{For $N=1$, both encodings use no substitution variables; for $N=0$, OR is false and constant penalty $1$ uses none.}
+For the binary expansion of $t$ we can use (\ref{eq:relaxed_binary}) to cover the range $1\leq t\leq t_{max}$.
+An important point here is to understand the mechanism of (\ref{eq:multi_input_QUBO}) on saving one bit in the encoding of the substitution variable. 
+As one can see, a single combination of substitution variables in this formula is used to encode two different values at once, which are $2t-1$ and $2t\erratadeleted{-2}$ ($t$ is expressed in terms of substitution variables $s_i$ via a reduced binary expansion of Eq.~(\ref{eq:relaxed_binary})).
+This dualism is the key reason for the saving of one bit in the encoding.
+In the case of \erratareplace{even}{odd} $N$ a subtle detail to notice is that $2t_{max}\erratadeleted{-1}=N+1$, seemingly overflowing the range limit $N$. 
+However, the left side of Eq.~(\ref{eq:multi_input_QUBO}) \erratadeleted{will }becomes zero \erratareplace{for}{when $\sum_i x_i=N$ and} $t=t_{max}$, thus the QUBO encoding (\ref{eq:multi_input_QUBO}) will not take on negative values or any false minima.
+
+At this point we also need to mention that the relaxed binary encoding of (\ref{eq:relaxed_binary}) brings in an ambiguity into the encoding, as more than one combinations of the binary variables $\{s_i\}$ might give the same substitution variable $t$.
+%Since there are still $2^{N_s}$ combinations of the binary substitution variables, the number of ambiguous expansions is $n_{amb} = 2^{N_{subs}} - t_{max}$.
+Additionally, the binary expansion (\ref{eq:relaxed_binary}) can be tweaked by modifying the remaining coefficients besides the most significant one in front of $s_{N_{subs}-1}$, giving further possible encoding possibilities to cover the set $\{1,2,3,\dots,N\}$.
+Having suitable $N_{subs}$-variable functions $f_1$ and $f_2$ we can generalize (\ref{eq:multi_input_QUBO}) into the form
+\begin{equation}
+    \left(\sum\limits_i x_i - f_1(\{s_i\})\right)\cdot\left(\sum\limits_i x_i - f_2(\{s_i\})\right)\;, \label{eq:general_multi_input_QUBO}
+\end{equation}
+where functions $f_1(\{s_i\})$ and $f_2(\{s_i\})$ must cover all elements in the set $\{1,2,3,\dots,N\}$. \errata{Neither function may take the value $0$.}
+%Furthermore, the values of $f_1$ and $f_2$ can differ only by $1$ or they can be equal to each other if they are evaluated with the same input.
+When $t_{max}$ is not a power of $2$, the encoding of the combinations of the binary substitution variables $\{s_i\}$ is larger than the range needed to be spanned.
+Therefore, $f_1$ and $f_2$ don't need to give a unique cover of the spanned range, they might coincide for some inputs.  
+
+Equation (\ref{eq:general_multi_input_QUBO}) is \erratareplace{the most general form}{a paired-root form} to encode the multi-input \emph{OR} formula. \erratareplace{The terms on the right and left must differ precisely by $1$ (or equal to each other), otherwise}{For integer-valued $f_1,f_2$, a sufficient condition is that their values differ by at most $1$; otherwise} the product might give negative values for some inputs $\{x_i\}$ obscuring the QUBO encoding by providing incorrect minima.
+A simple example for $f_1(\{s_i\})$ and $f_2(\{s_i\})$ can be given for the case of a multi-input \emph{OR} formula with $N=10$ variables $x_i$. In this case $t_{max}=\erratareplace{6}{5}$, thus $N_s=3$ and 
+\begin{equation}
+    f_1(s_1,s_2,s_3) = 5s_3 + 3s_2 + 2s_1\errata{{}+1}
+\end{equation}
+with
+\begin{equation}
+    f_2(s_1,s_2,s_3) = 5s_3 + 2s_2 + s_1 + \erratareplace{1}{2}
+\end{equation}
+become an alternative choice to encode the substitution variables besides (\ref{eq:multi_input_QUBO}).
+Practically speaking, the finding of suitable encoding functions translates onto the covering set problem %TODO citation
+paving the way for deeper insight into fostering optimal QUBO encoding strategies.
+By solving the ILP problem given by Eq.~(\ref{eq:ILP-full}) one can numerically prove that \erratareplace{no other encoding}{no encoding in the declared bounded coefficient and slack search space} can be found encompassing less substitution variables. \errata{For $N=10$, an independent bound for arbitrary real quadratic encodings gives $N_s\geq3$; the corrected example attains this bound.}
+
+Besides multi-input \emph{OR} clauses the outlined encoding strategy is also applicable to encode other multi-input binary functions, including population count constraints limiting the sum of variables $\{x_i\}$ into a specific range via
+\begin{equation}
+    L \leq \left(\sum\limits_{i=0}^{N-1} x_i\right) \leq H\;. \label{eq:range_constarint}
+\end{equation}
+Range constraints expressed with strict inequalities (i.e. $<$ and $>$) can be transformed into the form (\ref{eq:range_constarint}) by subtracting $1$ from $H$ or adding $1$ to $L$.
+In this case the range $T$ to be spanned by substitution variables is determined by $T=H-L+1$ (the lowest and highest values are also included in the range).
+As the population count $\sum x_i$ can exceed $H$ or can be less than $L$, extra caution needs to be payed preventing from overstepping the boundaries $L$ and $H$ by the minima of the QUBO encoded form of the range constraint, otherwise it will convey false minima.
+For a range $T$\errata{ with $N_{subs}>0$} (being either even or odd) the function $f_1$ can be encoded as
+\begin{equation}
+    f_1(\{s_i\}) = L + \left(H - L -\errata{ 1 -}\sum\limits_{i=0}^{N_{subs}-2} 2^{i+1}\right) s_{N_{subs}-1} + \sum\limits_{i=0}^{N_{subs}-2} 2^{i+1} s_i\;, \label{eq:f1_general}
+\end{equation}
+% H=16, L=1, Ns = 3, H-L-1=14, 14-4*1-2*1=8, 8, 4, 2
+% H=12, L=1, Ns = 3, H-L-1 = 10, 10-4-2=4, 4, 4, 2
+with $N_{subs} = \erratareplace{\lfloor}{\lceil}\log_2 (T)\erratareplace{\rfloor}{\rceil-1}$ and  similarly to Eq.~(\ref{eq:relaxed_binary}), a relaxed coefficient in front of the most significant bit $s_{N_{subs}-1}$.\errata{ For $T=2$, take $N_{subs}=0$, $f_1=L$ and $f_2=H$; for $T=1$, use $(\sum_i x_i-L)^2$ without substitution variables.}
+The distance between any pair of nearest values of $f_1$ -- ensured by the least significant bits -- never exceeds $2$.
+Some $\{s_i\}$ combinations can coincide in the resulting value of $f_1$ (for even $T$) or differ only by $1$ (for odd $T$).
+Therefore, a suitable $f_2$ can be constructed by simply offsetting $f_1$ by one:
+\begin{equation}
+    f_2(\{s_i\}) = f_1(\{s_i\}) + 1\;. \label{eq:f2_general}
+\end{equation}
+Functions $f_1$ and $f_2$ cover the whole range of $\{L, L+1, \dots, H\}$ with alternating values coming from $f_1$ and $f_2$.
+An important detail here is that \erratareplace{when}{$L\le f_1\le H-1$} \erratareplace{$f_1=H$}{and} \erratareplace{then $f_2$ will take on the value of $H+1$}{$L+1\le f_2\le H$}, \erratareplace{overstepping}{so neither root oversteps} the given range.
+\erratareplace{However}{Consequently}, similarly to the QUBO encoding (\ref{eq:multi_input_QUBO}), the left side of Eq.~(\ref{eq:general_multi_input_QUBO}) will prevent from picking up negative values (or false minima) by
+the QUBO objective function.
+Further valid $f_1$ and $f_2$ encodings can be generated when the relaxation of the coefficients is applied to the other coefficients as well, provided that the difference between any pair of nearest elements among the possible values of $f_1$ will not exceed $2$. \errata{For these variations, retain nonnegative coefficients summing to $T-2$, so both roots stay within the interval.}
+Because of this reason, the relaxation of the least significant bit is \erratareplace{not}{also} \erratareplace{allowed}{subject to the gap bound of $2$}.
+The rule of thumb of the relaxation is that the coefficient in front of any $s_i$ must be less or equal to the sum of the coefficients in front of $s_j$-s with $\erratareplace{1}{0}\leq j<i$ or larger than this sum at most by $2$, provided that the coefficients are in ascending order from $i=0$ to $i=N_{subs}-1$.
+The amount of the relaxation, i.e. the accumulated decrease of the coefficients, equals to $2^{N_{subs}+1}-T$, as $2^{N_{subs}+1}$ is the maximum of the range that can be spanned with $N_{subs}$ binary variables.
+Following this rule and Eq.~(\ref{eq:f2_general}) one can construct a plenty of valid encodings $f_1$ and $f_2$.
+
+By summarizing our findings we formulate the Root Squeezing Theorem and the Range Encoding Theorem which states that \erratareplace{all}{proper population} range constraint QUBOs are capable of being expressed with minimal ancillary variables via a variant of the form given by Eq.~(\ref{eq:general_multi_input_QUBO}). \errata{Bounds are interpreted on the reachable populations $0,\dots,N$: singletons use equal roots, a full interval needs only constant $0$ and no auxiliaries, and an empty interval uses constant $1$.}
+\newtheorem{theorem}{Theorem}
+\begin{theorem}[Root Squeezing Theorem]
+Given two\errata{ nonconstant} integer linear equations $g(X), h(X) \in \mathbb{Z}$ both ascending or descending when their input is increased, and whose roots can be found at $q_0, q_1 \in \mathbb{Z}$, respectively. 
+If $|q_0-q_1|\le 1$ then $g(X)h(X)\ge 0 \;\forall X \in \erratareplace{\{0,1\}^n}{\mathbb{Z}}$ and  $g(X)h(X) = 0$ only when $X=\erratareplace{q_1}{q_0}$ or $X=\erratareplace{q_2}{q_1}$.
+\end{theorem}
+The proof of the theorem is straightforward.
+In the context of our example of Eq.~(\ref{eq:general_multi_input_QUBO}) $g=\sum_i x_i - f_1(\{s_i\})$ and $h=\sum_i x_i - f_2(\{s_i\})$ for a specific configuration of the $\{s_i\}$ substitution variables. 
+The condition of the roots $|q_0-q_1|\le 1$ is ensured by the functions $f_1$ and $f_2$ for all configurations of the substitution variables. 
+\begin{theorem}[Range Encoding Theorem]
+Given two natural \\ numbers $L$ and $H$ such that $L<H$, and $N\geq H$ binary variables $x_i\in\{0,1\}$ ($i\in\{0,\dots, N-1\}$).
+An upper bound on the number of the required substitution variables $N_{subs}$ to encode the range constraint $L\leq x\leq H$ into a QUBO form (with the population count $x= x_0 + x_1 + \dots + x_{N-1}$), is given by $N_{subs} = \lceil\log_2 (H-L+1)\rceil - 1$.
+\end{theorem}
+The theorem is a direct consequence of the Root Squeezing Theorem, as by constructing a suitable, $\{s_i\}$ dependent functions $f_1$ and $f_2$ -- given for example by Eqs.~(\ref{eq:f1_general}) and (\ref{eq:f2_general}) -- one can fulfill the criteria of the Root Squeezing Theorem by formulating the appropriate functions $g(X)=\sum_i x_i - f_1(\{s_i\})$ and $h(X)=\sum_i x_i - f_2(\{s_i\})$.
+The product $g(X)h(X)$ gives the QUBO encoding of the range constraint with the number of substitution variables according to the Range Encoding Theorem.
+As such an encoding always exists, the theorem gives an upper bound on the number of the required substitution variables that are always sufficient to encode the range constraint.
+\erratareplace{While we believe that this upper bound also equals to the lower bound, we could prove the optimal count of the substitution variables only on small sized problems via exhaustive search by solving the associated ILP problem described in Sec.~\ref{sec:exhaustive_search}.}{For a proper reachable population interval, this upper bound is also the minimum, even with arbitrary real QUBO coefficients. A full interval requires no substitution variables: constant $0$ encodes it.}
+
+
+%\textbf{*******************************}
+
+%Now we discuss the parity encoding. We start by representing the substitution variables as bit masks      a xor b xor c xor d --- are there either odd or even bits.   $a+b+c+d \in \{1,3\}$
+%for a simple OR formula: $a+b+c+d \in \{1,2,3,4\}$
+
+%$4s_2+2s_1+1s_0$ encodes numbers from $0$ to $7$ --- n = 16, n_s=3 ... zero ambiguity
+
+%$3s_2+2s_1+1s_0$ encodes numbers from $0$ to $6$ n_e is 1, n = 15, n_s=3 ... ambiguity in 3 (can be explained with two different ways)
+
+%$2s_2+2s_1+1s_0$ 0 to 5 n_e is 2 ambiguity in 2,3 n=14, n_s=3
+%$3s_2+1s_1+1s_0$ 0 to 5
+
+%n=5 n_s=2 1s_1+1s_0 ambiguity on 1
+%n=6 n_s=2 1s_1+1s_0 ambiguity on 1
+%n=7 n_s=2 2s_1+1s_0
+%n-8 n_s=2 2s_1+1s_0
+
+%(x-1-s)(x-s)
+
+%\begin{equation}
+%\sum\limits_{i=0}^{n_s} 2^i s_i  --- already done
+%\end{equation}
+%for each population count from $[0,1..n]$ num of subst. variables is 
+%$\lceil log_2(n) \rceil$ root squeezes to
+%$\lfloor log_2(n-1) \rfloor$ as individual values in the vector $[\lfloor \frac{x}{2} \rfloor \forall x \in 0,1,2,3,..,2n_s]$.
+%The elements of this vector represent the integer variables of the slack 
+%variable values at the nearest upward power of 2.  
+
+%XOR ends up as squaring as root squeezing cannot apply since it doesnt not have contiguous values in its range, while range functions end up with root squeezing in (x-1-s)(x-s).
+
+%{1,2,3,4,5,6,7}
+
+
+%0,0,1,1,2,2,3,3,
+
+
+
+%This is sufficient for $n$ which are exact powers of two by treating each value as a set of one element.  If not an exact power of two, we end up with $n_e=2^{n_s}-n$ choices for count sets.  To compress the vector, the middle $n_e$ elements are combined into an unordered pair which contains an element and its element $n_e$ elements after it.  We can then generate a covering set by distributing the numbers $[1..n]$ to substitution variable by choosing an arbitrary value from each set.  An example is given in Table \ref{tbl:cntset} when choosing the first bit pattern in each pair.  The pattern for $n=9$ and $n=10$ if choosing the second in the pair would have instead been for both $\{1, 2, 5, 6\}, \{1, 2, 3, 4\}, \{1, 2, 3, 4, 5, 6, 7, 8\}$.
+
+%In fact, it is possible to make a set of selections that ensures the highest possible number across all possibilities from each counting set will be unique to that counting set, and can thereby solve for a QUBO coefficient as was done in the prior algorithm for CNF.  
+%In the case of XOR, we will filter these sets by removing all even numbers.  In such a case, the highest numbers will not be uniquely representative, but even then they will have already occurred in prior solutions, and thus it is easy to algebraically solve by going through the counting sets in order.  
+
+
+%For example, it is straight forward to generate the coefficients that will make any multi-input \emph{XOR} clause satisfied in a QUBO.  For instead encoding the strong equivalence
+%\begin{equation}
+%s\leftrightarrow\bigoplus\limits_{i=0}^n x_i 
+%\end{equation}
+%in a binary substitution variable ($s\in\{0,1\}$), it is obvious from identities that bidirectional equality is \emph{XNOR} and inverting it as given by $s\leftrightarrow t\equiv (1-s)\oplus t$ requires that one merely encode 
+%\begin{equation}
+%(1-s)\oplus \left(\bigoplus\limits_{i=0}^N x_i\right)\;.
+%\end{equation}
+%Thus, the number of substitution variables in this case is $\log_2(N)$ and an inversion of any specific variables is trivial by taking the all-positive literal QUBO encoding and using a simple algebraic substitution of $1-s$ or $1-x_i$ for all appropriate $i$, keeping in mind that this effectively inverts the literal in the population counting set functions. 
+
+%In Algorithm \ref{alg:kxor}, we present the full algorithm for generating valid coefficients, which includes an empirical verification certificate to show its correctness.
+
+%\textbf{*******************************}
+
+\subsection{QUBO encoding of \emph{CNF}, \emph{DNF} and \emph{ANF} forms} \label{sec:subst_encoding}
+
+
+In many applications the result of SAT clauses, as intermediate results, are further processed in the computational procedure. 
+This is happening also in the \emph{CNF}, \emph{DNF} and \emph{ANF} SAT forms where multi-input binary terms (clauses) are processed as inputs for further conjunctive or disjunctive binary operations.
+Here we outline a method to accomplish the same effect in the QUBO encoded form by assigning an extra binary variable $r$ to the result of the evaluated SAT sub-clauses. These extra variables can be reused in further QUBO encodings, enabling to merge all of the SAT sub-clauses into a single unified QUBO instance.  
+In the case of a \emph{XOR} (labeled by $\oplus$) clause $r$ is defined via a strong equivalence
+\begin{equation}
+r\leftrightarrow\bigoplus\limits_{i=0}^{N-1} x_i \;. \label{eq:XOR_strong_equivalence}
+\end{equation}
+$r=1$ when the multi-variable $XOR$ clause is satisfied, and $r=0$ otherwise. 
+It is obvious from identities that bidirectional equality can be expressed with \emph{XNOR} (i.e. \emph{NOT XOR}) as given by $(r\leftrightarrow SAT) \equiv [(1-r)\oplus SAT]$.
+Therefore, to include an extra bit $r$ for the result of a multi-input \emph{XOR} clause one merely encode the extended
+\begin{equation}
+(1-r)\oplus \left(\bigoplus\limits_{i=0}^{N-1} x_i\right) \label{eq:r_encoded}
+\end{equation}
+SAT expression with the strategy described earlier in Sec.~\ref{sec:XORencoding}.
+When the multi-input \emph{XOR} defined on the variables $x_i$ ($0\leq i\leq N-1$) evaluates to true (false), (\ref{eq:r_encoded}) can be only satisfied with $r=1$ ($r=0$).
+
+
+When desiring bidirectional equality for a disjunctive (i.e. \emph{OR}) or conjunctive (i.e. \emph{AND}) formula, a different algorithm will be used.  
+Interestingly enough, a conjunctive constraint, due to having only one \emph{min-term}, is directly encode-able in a QUBO form without any substitution variables \cite{10.21203/rs.3.rs-3471221/v1} via 
+%\begin{equation}
+%\frac{n(n-1)-x(x-1)}{2}\;,\quad\textrm{where:}\;x=\sum\limits_{k=0}^{n-1} x_k\;.
+%\end{equation}
+\begin{equation}
+    \left( N - \sum\limits_{i=0}^{N-1} x_i\right)^2\;. \label{eq:simple_sum_QUBO}
+\end{equation}
+However, this formula contains coefficients of \erratareplace{booth}{both} small and large magnitude\errata{ for $N\ge2$}.
+This becomes an issue especially in situations when the numerical accuracy becomes limited by the utilized hardware, like D-Waves's annealers.
+Here we propose an alternative formula in which the variables appear only on the first power, reducing this way the magnitude of the coefficients\errata{ for $N\ge2$}.
+With even number of variables, the QUBO encoding reads as
+\begin{equation}
+    \frac{N}{2} - \sum\limits_{i=0}^{N/2-1} x_{2i+1}x_{2i}\;. \label{eq:conjunction_min_coeff}
+\end{equation}
+For odd \erratareplace{$N$}{$N=2p+1$} one extra (linear) term is required containing the last variable \erratareplace{$x_N-1$}{$-x_{N-1}$} and the \erratareplace{constant in the front}{even-prefix constant $p$} should be increased by $1$.
+
+%this does not minimize coefficients, as in fact each literal need to only appear in at most one quadratic term with one literal possibly necessary twice if $n$ is odd via 
+%\begin{equation}
+%\lfloor \frac{n+1}{2} \rfloor - \sum\limits_{i=0..\lfloor \frac{n+1}{2} \rfloor} x_{2i}x_{2i+1 \mod n}\;.
+%\end{equation}
+
+%Now, we offer a proof for the k-ANF encoding by considering only cases where $n=2^{n_s+1}$ is a power of two.  It is trivial to round up to a power of two and substitute zeros in unneeded variables.  
+%We start by encoding an XOR clauses.  It is easy to see that
+%\begin{equation}\label{eq:p2kxor}
+%\left(\sum\limits_{k=0}^{n-1} -x_k + \sum\limits_{k=0}^{n_s-1} -2^{k+1}s_k + \left(n-1+n \mod 2\right)\right)^2
+%\end{equation}
+%is always greater than or equal to zero as it is an integer squared.  It is furthermore always able to be zero when $\sum\limits_{k=0..n-1} x_k \mod 2 \neq 0$.  
+%This is because 
+%\begin{equation}
+%\sum\limits_{k=0..n_s-1} 2^{k+1}s_k
+%\end{equation}
+%is able to represent every even number in the range $[2,4..n-(n\mod 2)]$ and since the constant term $n-1+n \mod 2$ is odd if $n$ is even and vice-versa, the minimum will always be zero for any odd number.  Generalizing to any $n$ is as simple as changing the coefficient $x_{n_s-1}$ from $-2^{n_s}$ to $-\lfloor (n-2^{n_s})/2 \rfloor$ and the same reasoning applies.  This allows the formulation to merely use smaller coefficients for the non-power-of-two cases.
+
+We further prove that introducing substitutions for higher order products in \emph{k-DNF} one can simply reuse the existing \emph{k-CNF} method of Ref.\cite{10.1145/3631908.3631929}.  
+In this context the terminology of "higher order product" means multi-input conjunctions with at least $3$ inputs.
+The \emph{CNF} method in \cite{10.1145/3631908.3631929} is based on the simple transformation similar to the one used in Tseitin encoding to \emph{3-CNF}.  In other words, first we assign a new substitution variable to each of the disjunctive terms in the \emph{CNF} via a strong equivalence.
+The introduced substitution variables are then used in a conjunctive relation encode-able via (\ref{eq:conjunction_min_coeff}).
+For example, having a \emph{3-CNF} given by
+\begin{equation}
+    (x\vee y \vee z ) \wedge (x\vee \overline{y} \vee z ) \wedge (\overline{x}\vee y \vee z )
+\end{equation}
+we assign substitution variables $r_1$, $r_2$ and $r_3$ to the individual disjunctive terms as $r_1\leftrightarrow(x\vee y \vee z )$, $r_2\leftrightarrow(x\vee \overline{y} \vee z )$ and $r_3\leftrightarrow(\overline{x}\vee y \vee z )$. 
+Finally, we encode the conjunctive relation $r_1 \wedge r_2 \wedge r_3$ between these substitution variables via Eq.~(\ref{eq:conjunction_min_coeff}).
+
+The strong equivalence of
+\begin{equation}
+r\leftrightarrow \bigvee\limits_{i=0}^{k-1} x_i \label{eq:strong_equivalence_or}
+\end{equation}
+can be rewritten by expanding the \emph{XOR} operation as $a \oplus b\equiv (a \vee b)\wedge (\overline{a} \vee \overline{b})$ and making use of DeMorgan's law 
+\begin{equation}
+    \bigwedge\limits_{i=0}^{k-1} c_i =  \overline{\bigvee\limits_{i=0}^{k-1} \overline{c_i}}\;,
+\end{equation}
+resulting in 
+\begin{equation} 
+\left(\overline{r} \vee \bigvee\limits_{i=0}^{k-1} x_i\right) \wedge \left(\bigwedge\limits_{i=0}^{k-1} (r \vee \overline{x_i})\right)\label{eq:r_encoded_or}
+\end{equation}
+with the assignments $a=\overline{r}$, $b=\bigvee_i x_i$ and $c_i=\overline{x_i}$.
+In deriving Eq.~(\ref{eq:r_encoded_or}) we also used the distributive nature of the involved operations, namely that:
+\begin{equation}
+    r\vee \left(\bigwedge\limits_{i=0}^{k-1}  \overline{x_i}\right) = \bigwedge\limits_{i=0}^{k-1} (r \vee \overline{x_i})\;.
+\end{equation}
+We interpret Eq.~(\ref{eq:r_encoded_or}) in the following way: on the left side one have a disjunctive clause (or equivalently a multi-input \emph{OR} function) with $k+1$ variables.
+On the right side we have a conjunction of $2$-input disjunctive clauses, which is nothing else than a \emph{2-CNF} expression.
+Since the clauses in a \emph{2-CNF} formula are directly encode-able via QUBO without introducing further substitution variables, there is only the $(k+1)$-CNF clause to be encoded on the left side of (\ref{eq:r_encoded_or}).
+To this end we can use the technique described in Sec.~\ref{sec:ORencoding}.
+For encoding the $2$-input disjunctive clauses on the right side $\erratareplace{1+}{x_i-}rx_i\erratadeleted{-r-x_i}$ can be used.
+To encode the conjunction of these terms for all possible $i$ one can sum up these expressions resulting in:
+\begin{equation}
+    (1-r)\erratadeleted{\left(k-}\sum\limits_{i=0}^{k-1} x_i\erratadeleted{\right)}
+\end{equation}
+(We notice that the formula (\ref{eq:conjunction_min_coeff}) to encode the conjunctive part of this expression does not work, as it would give cubic terms in the encoding.)
+To satisfy the SAT expression (\ref{eq:r_encoded_or}), both sides need to evaluate to true. 
+This translates to a unified QUBO encoding as the sum of the QUBO encoding of the left and right sides. 
+The QUBO instance takes on its global minimum of $0$, when both components reaches their global minimum at the same time.
+In summary, to encode a whole \emph{k-CNF} expression into a QUBO form we make use of the substitution variables introduced by the strong equivalence (\ref{eq:strong_equivalence_or}) for the $k$-term sub-clauses and encode the outer conjunctive relation between all of these variables labeled by $r_p$.
+Here, the index $p$ was introduced to label the individual disjunctive terms in the \emph{k-CNF}.
+The conjunctive relation between the variables $r_p$ is then encoded via Eq.~(\ref{eq:conjunction_min_coeff}).
+
+The procedure is similar for \emph{k-DNF}, with all the literals in the formula (\ref{eq:r_encoded_or}) negated.
+Thus, the strong equivalence  of
+\begin{equation}
+    r\leftrightarrow \bigwedge\limits_{i=0}^{k-1} x_i \label{eq:strong_equivalence_and}
+\end{equation}
+introduced for the sub-clauses of the \emph{DNF} form can be written as 
+\begin{equation} 
+  \left(\bigwedge\limits_{i=0}^{k-1} (\overline{r} \vee x_i)\right) \wedge \left(r \vee \bigvee\limits_{i=0}^{k-1} \overline{x_i}\right) \;. \label{eq:r_encoded_and}
+\end{equation}
+This equation can be encoded in a QUBO form with the same method as Eq.~(\ref{eq:r_encoded_or}).
+Then, the outer multi-input disjunctive relation present in the \emph{DNF} form is encoded with the procedure described in Sec.~\ref{sec:ORencoding} and applied on the substitution variables arising from strong equivalences formulated by Eq.~(\ref{eq:strong_equivalence_and}) for all of the conjunctive sub-terms.
+%This highlights the universality of the k-CNF and k-ANF QUBO encoding formulae.
+
+
+Lastly, we offer a procedure for the \emph{k-ANF} encoding in which the sub-clauses contain $k$ variables.
+As the \emph{ANF} form is built up from conjunctive expressions connected with \emph{XOR} operations (like $(x\wedge y)\oplus(\overline{x}\wedge z)$) we might again make use of the substitutions variables introduced for all product terms via Eqs.~(\ref{eq:strong_equivalence_and}) and (\ref{eq:r_encoded_and}), and the outer multi-input \emph{XOR} clause (now implemented on the substitution variables) gets encoded with the parity formulation discussed in Sec.~\ref{sec:XORencoding}.
+
+
+%Finally we offer a proof of the encoding formulation for powers of two for k-SAT involving k-CNF formulae.  A naive construction would be the simple form $(n+1-x-s)^2$, however this would use an extra substitution variable as it does not take advantage of the quadratic ability to zero out neighboring roots of the form $(x-k)(x-k\pm 1)$ as if we zero out non-neighboring roots, the sign will differ for those between the roots, and those outside the roots, a very important detail when converting to a minimization problem.  We refer to this technique as ``root squeezing'' for QUBOs, a powerful generalization to save on bits required in slack variable encoding.  Therefore, the simple formula can be improved immediately to 
+%\begin{equation}
+%\frac{(n-x-2s)(n-x-2s-1)}{2}
+%\end{equation}
+%We show that given $x$ set variables in an $n=2^{n_s+1}$ variable formula then the least substitution variable encoding formula is 
+%\begin{equation}\label{eq:p2kcnf}
+%\frac{x(x-1)}{2}+\frac{n(n-1)}{2}+x(2s-n+1)-s(-2s+2n-1)
+%\end{equation}
+%where $x=\sum\limits_{i=0..n-1} x_i$ and 
+%\begin{equation}
+%    s=\sum\limits_{i=0..n_s-1} 2^i s_i
+%\end{equation} 
+%represent the sums of literals in the OR formula and the powers of two of the substitution variables.  Note that in the $x(x-1)/2$ is merely all of the quadratic terms having a coefficient of $1$.  Proving it requires showing that the formula is never negative, and can only be made zero for any $x \in [1..n]$.  The minimum value must occur when $s$ which is positive by definition is at its maximum $s=2^{n_s}-1$.  Therefore we substitute and see 
+%\begin{equation}
+%\frac{x(x-1)}{2}+\frac{n(n-1)}{2}+x(2^{n_s+1}-n-1)-(2^{n_s}-1)(-2^{n_s+1}+2n+1)\ge 0
+%\end{equation}
+%can be simplified by remembering that $n=2^{n_s+1}$ yielding 
+%\begin{equation}
+%\frac{x(x-1)}{2}+\frac{n(n-1)}{2}-x-\frac{((n-2)(n+1)}{2}\ge 0\;.
+%\end{equation}
+%It is easy to see that $\frac{x(x-1)}{2} \ge x$ and $n(n+1) \ge (n-2)(n+1)$.  
+%We now need to show that the equation 
+%\begin{equation}
+%\frac{x(x-1)}{2}+\frac{n(n-1)}{2}+x(2s-n+1)-s(-2s+2n-1)
+%\end{equation}
+%can be made zero everywhere except $x=0$.  At $x=0$ and $s=0$ this is obvious and when $s\neq 0$, the smallest case when $s=\frac{n}{2}-1$ has $\frac{n(n-1)}{2}-(\frac{n}{2}-1)(n+1)\equiv 1$.  When $x \in [n-1, n]$ and $s=0$, it is easy to see that it is zero.  For $x \in [1..n-2]$, we require the mapping between $x$ and $s$ which we have courtesy of the counting set bit patterns which have no pairings on powers of two $s=2^{n_s}-\lfloor \frac{x+1}{2} \rfloor$ (we can ignore the floor function in the proof).  Now we can expand and simplify:
+%\begin{equation}
+%\frac{x(x-1)}{2}+\frac{n(n-1)}{2}-x^2-\frac{n-x-1}{2}(n+x) \equiv 0\;.
+%\end{equation}
+%For non-powers of two, we have different coefficients due to reduction on the final power of two (the simplest method) 
+%\begin{equation}
+%s=\sum\limits_{i=0}^{n_s-2} 2^i s_i +(n-2^{n_s})s_{n_s-1}
+%\end{equation}
+%and the mapping requires $p=2^{n_s+1}-n$ and 
+%\begin{equation}
+%    s=\begin{cases} 2^{n_s}-\lfloor \frac{x+1}{2} \rfloor & x \le 2^{n_s}-p\\ 2^{n_s}-\lfloor \frac{x+1+p}{2} \rfloor & \text{otherwise}\end{cases}
+%\end{equation}
+%so that the proof proceeds similarly.
+
+%Limiting the size of coefficients is possible knowing they scale on $\mathcal{O}(n^2)$, a threshold can be used such that we encode (max-)k-SAT in CNF or ANF with $k\le K$ where $K$ is a constant such as 16 or 24 (reasonable or practical values for D-Wave).  While a formula has more than $K$ literals, an arbitrary set of $K-1$ are removed and assigned as $z=f(x_{K-1}..x_0)$ where $f$ is XOR or OR.  We have already discussed both of these cases, making coefficient reduction straight-forward, albeit at the expense of extra substitution variables.
+
+%We further extend our result to generalized population counting $L\le \sum X \le H$ which includes the common majority (MAJ), and minority functions which are $\lfloor \frac{n+1}{2}\rfloor \le \sum X \le n$ and $0 \le \sum X \le \lfloor \frac{n-1}{2}\rfloor$ respectively.  This also covers the at-most-one function $0 \le \sum X \le 1$ and for previously discussed CNF form, $L=1, H=n$ is a special case.  Note that if $L=H$ then it reduces to an AND formula which encodes per the previously discussed case.  The result simply relies on the fact that $n$ represents $H-L+1$ and that the covering sets for $H-L+1$ can be offset by $L-1$ in contrast to the CNF encoding.  This shows the broad scope that this QUBO encoding strategy is able to cover.  However, we note that the  bidirectional equivalence reduction no longer applies in this formula.  One can present the formula as
+%\begin{equation}
+%\frac{(H-x-2s-t)(H-x-2s-t-1)}{2}\;,
+%\end{equation}
+%where 
+%\begin{equation}
+%n_s=\lfloor \log_2 (H-L+1) \rfloor - 1\;,\qquad x=\sum X, 
+%\end{equation}
+%\begin{equation}
+%S=\{0,1\}^{n_s}\;, \qquad s=\sum_{i=0}^{n_s-2} 2^i\cdot S_i,
+%\end{equation}
+%\begin{equation}
+% t=\bigg(\left(H-L+1\right)-2^{n_s}\bigg)\cdot S_{n_s-1}.
+%\end{equation}
+
+%\begin{table*}
+%\centering
+%\caption{Counting Set Substitution Basis for 3 to 10 variables for Normal Form Encodings or Boolean functions representable by population counts}\label{tbl:cntset}
+%\begin{tabular}{|l|c|l|}
+%\hline
+%$n$ & Subst. Bit Patterns & Count Sets\\
+%\hline
+%3 & $[[0], [0, 1], [1]]$ & \{1\}\\
+%4 & $[[0], [0], [1], [1]]$ & $\{1,2\}$\\
+%5 & $[[0], [0, 2], [1, 2], [1, 3], [3]]$ & $\{1,2,3\},\{1\}$\\
+%6 & $[[0], [0], [1, 2], [1, 2], [3], [3]]$ & $\{1,2,3,4\},\{1,2\}$\\
+%7 & $[[0], [0], [1], [1, 2], [2], [3], [3]]$ & $\{1,2,4,5\},\{1,2,3\}$\\
+%8 & $[[0], [0], [1], [1], [2], [2], [3], [3]]$ & $\{1,2,5,6\},\{1,2,3,4\}$\\
+%9 & $[[0], [0, 4], [1, 4], [1, 5], [2, 5], [2, 6], [3, 6], [3, 7], [7]]$ & $\{1,2,3,6,7\},\{1,2,3,4,5\},\{1\}$\\
+%10 & $[[0],[0],[1,4],[1,4],[2,5],[2,5],[3,6],[3,6],[7],[7]]$ & $\{1,2,3,4,7,8\},\{1,2,3,4,5,6\},\{1,2\}$\\
+%\hline
+%\end{tabular}
+%\end{table*}
+
+%$k=a|b|c|d|e|f|g$ or other formulation $k="(a+b+c+d+e+f+g) \in {1,2,3,4,5,6,7 }"$ then it is True, otherwise it is False
+
+%$s0=(a+b+c+d+e+f+g) \in {1,2,4,5}$
+%$s1=(a+b+c+d+e+f+g) \in {1,2,3}$
+%Good to know these boolean functions if we are about to reuse these variables.
+
+%\SetKw{KwBy}{by}
+%\SetKwComment{Comment}{/* }{ */}
+%\begin{algorithm*}
+%\centering
+%\caption{Algorithm \lstinline|get_cover_sets| to find population count covering sets for assisting with CNF/ANF/DNF (OR/XOR/AND) QUBO encoding  (where zero-based indexing is used and $\&$ is bitwise AND)}\label{alg:coversets}
+%\KwData{$n \geq 3$}
+%\KwResult{$S$ covering sets}
+%$n_s \gets \lfloor \log_2 (n-1) \rfloor$\;
+%$p \gets 2.2^{n_s}-n$\;
+%$C \gets [[\lfloor \frac{i}{2} \rfloor] \forall i \in [0..\frac{n-p}{2}-1]] \mathbin\Vert [[\lfloor \frac{i}{2} \rfloor, \lfloor \frac{i-p}{2} \rfloor] \forall i \in [\frac{n-p}{2}..\frac{n-p}{2}+p-1]]$\;
+%$C \gets C \mathbin\Vert [[\lfloor \frac{i}{2} \rfloor] \forall i \in [2.2^{n_s}-\frac{n-p}{2}..2.2^{n_s}-1]]$\;
+%$S \gets [\{i \forall i \in [1..n], 2^k \& C[n-i][0] \neq 0\} \forall k \in [0..n_s]]$\;
+%\end{algorithm*}
+
+%\begin{algorithm*}
+%\centering
+%\caption{Algorithm to find coefficients for $k$-XOR}\label{alg:kxor}
+%\KwData{$n \geq 3$}
+%\KwResult{$C$ covering sets used and $b, S_v, S_s, S_m$ coefficients of the QUBO encoding corresponding to $b, \sum\limits_{j \in [1..n_s]} c_{s_j}s_j\sum\limits_{i \in [1..n]} x_i, \sum\limits_{i \in [1..n_s]} c_{s_i}s_i, \sum\limits_{i,j \in [1..n_s] i<j} \frac{c_{s_i}c_{s_j}}{2}s_is_j$}
+%$n_s \gets \lfloor \log_2 (n-1) \rfloor$\;
+%$b \gets [-4\lfloor \frac{n-1}{2} \rfloor-1, 2, (n-(1-n\mod 2))^2$\;
+%$S_v \gets [4.2^i \forall i \in [n_s-1..]] || [4\lfloor \frac{n+1-2^{n_s}}{2}\rfloor]$\;
+%$S_m \gets [\frac{S_v[j]S_v[k]}{2} \forall j \in [0..n_s-1] \forall k \in [j+1, n_s-1]]$\;
+%$C \gets [[x \forall x \in C_s, x\mod 2\neq 0] \forall C_s \in \text{\lstinline|get_cover_sets|}(n)]$\;
+%$S_s \gets []$\;
+%\For{$i \gets 0$ \KwTo $n_s$ \KwBy 1}{
+%    $x \gets \max(C[i])$\;
+%    $S_s \gets S_s \mathbin\Vert [-(b[0]x+\frac{b[1]x(x-1)}{2}+b[2]+x(\sum\limits_{0..n_s, x \in C[k]} S_v[i])+\sum\limits_{k=0..i} S_s[k]+\sum\limits_{k=0..n_s, l=k+1..n_s, x\in C[k], x\in C[l]} \frac{S_v[k]S_v[l]}{2}]$\;
+%}
+%$S_c \gets [[-(b[0]i+\frac{b[1]i(i-1)}{2}+b[2]+i\sum\limits_{k \in [0..n_s-1], j\& 2^k \neq 0} S_v[k] + \sum\limits_{k \in [0..n_s-1], j\& 2^k \neq 0} S_i[k] + \sum\limits_{k,l \in [0..n_s-1], k<l, j\& 2^k\neq 0, j\& 2^l\neq 0} \frac{S_v[k]S_v[l]}{2}) \forall j \in [0..2^{n_s}] ] \forall i \in [0..n]]$\;
+%assert $0 \in S_c[i], \forall i \in [0..n], i\mod 2\neq 0$ \Comment*[r]{existence}
+%assert $c < i\&1 \forall i \in [0..n], \forall c \in S_c[i]$ \Comment*[r]{correctness}
+%\end{algorithm*}
+
+%We add the QUBO root squeezing theorem which states that all QUBOs are capable of being expressed with minimal ancillary variables via a variant of the form 
+%\begin{equation}
+%\frac{(x-k)(x-k-1)}{2}
+%\end{equation}
+%where $k$ is the pivot which zeros out one or two of the minterms of any Boolean formula being encoded.
+%\newtheorem{theorem}{Theorem}
+%\begin{theorem}[Root Squeezing Theorem]
+%Given two integer linear equations $f(X), g(X) \in \mathbb{Z}$ whose roots can be found at $r_0, r_1 \in \mathbb{Z}$ respectively, $f(X)g(X)\ge 0$ if $|r_0-r_1|\le 1$ and $f(X)<0 \implies g(X)\le 0, g(X)< 0 \implies f(X)\le 0 \forall X \in \{0,1\}^n$.
+%\end{theorem}
+%\textbf{A simple squared linear equation is still also possible as an optimal encoding.  The procedure for QUBO encoding can then be broken up into some stages to dramatically reduce the complexity of finding encodings which becomes very challenging as the ancillary variables can has complexity of $\mathcal{O}(n_s.2^{2^n})$ and for a given formula $2^p$ where $p$ is the number of minterms.  The first step involves finding a linear equation $g(X)$ representing the Boolean function $f(X)$ such that the objective $min |\{g(Y) \forall Y \in \{0,1\}^n, f(Y)=1\}|$ is satisfied, the least unique values for the minterms subject to constraint $\{g(Y) \forall Y \in \{0,1\}^n, f(Y)=1\} \cap \{g(Y) \forall Y \in \{0,1\}^n, f(Y)=0\} = \emptyset$.  This linear equation compresses the values the slack variable the QUBO root squeezed formula needs to satisfy.  After having a compressed linear equation, each value or pair of values for the pivot in the unique minterm values can be tried, and then the slack variables mapped.}
+
+%\textbf{In the worst case, the linear equation representing a Boolean formula will have $2^{n-1}$ values.  Covering a population set of this many values requires $n_s=\lfloor \log_2 2^{n-1}\rfloor=\lfloor\frac{n}{2}\rfloor$ values.  Therefore any Boolean function should be encoded with at most $\frac{n}{2}$ ancillary variables, though the challenge of finding a maximally compressed linear equation representing a Boolean function, looks to be an NP-hard minimum set covering problem.  We correct our prior conjecture that this could be $\mathcal{O}(\log_2 n)$.  If simple squaring is used then a worst case of $n-1$ ancillary variables are needed.}
+
+\section{QUBO Encoding Techniques for Cryptography Functions} \label{sec:crypto}
+
+A simple method of encoding cryptography circuits is to create a well-formed formula (WFF) (i.e. a syntactically correct arrangements of logical symbols and proposition letters in propositional logic) and using Tseitin's encoding to reduce it to \emph{CNF} form.  SAT pre-solvers could potentially further reduce the circuit when in \emph{CNF} form.  This is only as efficient as the expression of the original circuit.  However, there are cases where portions of circuits can be simplified with logic minimizers, which \erratareplace{due this problem belonging to NP, will tend to rely on}{often use} heuristic solutions.  
+However, when converting to QUBO form, this is not always convenient.  For example, with any sort of binary addition, it \erratareplace{will}{can} be a very large chore for a logic minimizer to minimize the circuit when scaling up the problem to large number of terms.  
+In turn, a simple sum of variables (like in Eq.~(\ref{eq:simple_sum_QUBO})) which is then squared, is directly encode-able into a QUBO form.  
+To avoid such rabbit holes, here we propose a procedure via applying a logic marker (i.e. substitution variables) to some chosen boolean functions $s_{m},\dots,s_1=f(x_{n},\dots,x_1)$ with $n$ inputs and $m$ outputs.  
+A logic marker can rely on a custom heuristic.  
+%This already provides a better design generalization of these two techniques that in literature are often separated in terms of separate Tseitin and logic minimizer techniques when in reality a hybrid is used.  
+Furthermore, we distinguish between logic markers that are going through a logic minimizer and those going directly to QUBO (like the square of a sum mentioned earlier).
+During the encoding procedure an issue will be encountered, as Tseitin encoding \erratareplace{will not allow the utilization of}{does not automatically exploit} the developed "multi-input binary gate to QUBO" formulae \erratareplace{without logic markers}{without identifying suitable gate groups or logic markers}.
+To optimize the encoding, multi-input gates must be identified and simplified to fewer variables.  This can be done by intelligent placement or during processing of the WFF while it is being converted to Tseitin (i.e. \emph{CNF}) form.
+
+In principle, there are three generic multi-input gates, which can be put in the focus when searching for optimal QUBO encodings.
+These are the \emph{AND}, \emph{OR} and \emph{XOR} gates discussed in previous sections.
+The true potential of these gates lies in their commutative and associative properties.  
+In a \emph{NOT}-free representation of a WFF rooted at one of these binary logic gate (i.e. the outermost binary operation is one of these gates), the resulting logical expression will made of \emph{IMPLY}, \emph{CIMPLY},  \emph{NIMPLY},  \emph{CNIMPLY} and  \emph{XNOR} operations.  
+\begin{table*}
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    \textbf{Operation} & \textbf{Symbol} & \textbf{Binary equivalent}\\
+    \hline
+    \emph{NOT} & $\overline{a}$ & $\overline{a}$\\
+    \emph{AND} & $a\wedge b$ & $a\wedge b$ \\
+    \emph{OR} & $a\vee b$ & $a\vee b$\\
+    \emph{NAND} & $a\overline{\wedge} b$ & $\overline{a}\vee\overline{b}$\\
+    \emph{NOR} & $a\overline{\vee} b$ & $\overline{a}\wedge\overline{b}$\\
+    \emph{XOR} & $a\oplus b$ & $(a\vee b) \wedge (\overline{a}\vee \overline{b})$ \\
+    \emph{XNOR} & $a\Leftrightarrow b$ & $(a\vee \overline{b}) \wedge (\overline{a}\vee b)$\\
+    \emph{IMPLY} & $a\Rightarrow b$ & $\overline{a}\vee b$\\    
+    \emph{NIMPLY} & $a\nRightarrow b$ & $a\wedge\overline{b}$\\    
+    \emph{CIMPLY} & $a\Leftarrow b$ & $a\vee \overline{b}$\\    
+    \emph{CNIMPLY} & $a\nLeftarrow b$ & $b\wedge\overline{a}$\\    
+    \hline
+    \end{tabular}
+    \caption{Binary equivalents of elementary logical operations. }\label{tbl:elementary}
+\end{table*}
+In Table.~\ref{tbl:elementary} we summarize the binary equivalent form of the elementary logical operations.
+As one can see, all the logical operations can be expressed with the combination of \emph{OR} and \emph{AND} operations.
+Therefore, three equivalence classes can be defined depending on which generic operation is used.
+The logical operations of the first class encompassing the operations \emph{AND}, \emph{NOR}, \emph{NIMPLY}, \emph{CNIMPLY} can be expressed with conjunction.
+The logical operations of the second class encompassing the operations \emph{OR}, \emph{NAND}, \emph{IMPLY}, \emph{CIMPLY} can be expressed with a disjunctive relation.
+The third class is made of logical operations \emph{XOR} and \emph{XNOR} having a \emph{CNF} form with two clauses.
+Therefore, it is straight forward to express complex logical formulas made up from these operations  via multi-input generic binary operations \emph{OR} and \emph{AND}. 
+Notice that these expressions also contain the negated literals of the original formulas. For example, $a\wedge(b\nRightarrow c)$ is expressed via a multi-input conjunction $a \wedge b \wedge \overline{c}$.
+When \emph{XOR} is used to express the logical formula in binary format, a constant true value might be needed to involve, ensuring the correctness of the expression, like in the case of $a\Leftrightarrow b$ which translates to $a\oplus b \oplus 1$. 
+However, $(a\Leftrightarrow b)\oplus(c\Leftrightarrow d)$ translates to $a\oplus b \oplus c \oplus d$ 
+without any constant values, as the two constant true-s coming from \emph{XNOR} operations cancel each other.
+A simple depth-first search can thereby simplify any set of equivalence classes and omit constants expressed by false and true, single literals, binary logic gates, or if the reduction is to three or more inputs, a multi-input logic gate substituted by substitution variables. The various cases where literals appear twice or with their negation should be appropriately handled depending on the gate type.
+After arriving at a multi-input binary function we can use the developed encoding techniques described in earlier sections. We summarize these encoding formulae in Table \ref{tbl:allform}. 
+%A AND (B NIMPLY C) -> AND(A, B, NOT C)
+%A XNOR B = A XOR B XOR TRUE
+%(A XNOR B) XOR (C XNOR D) = A XOR B XOR C XOR D
+%    root: the outermost operation       ^^^
+\begin{table*}
+    \centering
+    \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Operation} & \textbf{QUBO encoding formula}\\
+    \hline
+    Multi-input XOR: $\bigoplus_i x_i$  & Eq.~(\ref{eq:parity_QUBO})\\
+    Popcount range: $L\le \sum_i x_i \le H$  & 
+    Eqs.~(\ref{eq:general_multi_input_QUBO}), (\ref{eq:f1_general}) and (\ref{eq:f2_general})\\
+    Multi-input OR: $\bigvee_i x_i$  & 
+    Eqs.~(\ref{eq:general_multi_input_QUBO}), (\ref{eq:f1_general}) and (\ref{eq:f2_general}) with $L=\erratareplace{0}{1}$ and $H=N$\\  
+    Multi-input NAND: $\overline{\bigwedge} X$  & Eqs.~(\ref{eq:general_multi_input_QUBO}), (\ref{eq:f1_general}) and (\ref{eq:f2_general}) with $L=0$ and $H=N-1$ \\
+    Multi-input AND: $\bigwedge_i x_i$  & Eq.~(\ref{eq:simple_sum_QUBO}) or (\ref{eq:conjunction_min_coeff})\\ 
+    \hline
+    \end{tabular}
+    \caption{Summary of encoding strategies for multi-input binary functions.}\label{tbl:allform}
+\end{table*}
+
+
+
+
+
+
+
+%\begin{table*}
+%    \centering
+%    \caption{Substitution popcount range constraint for various Boolean forms and general ranges ($z\leftrightarrow (l\le x \le h$)) conversion to single, double and triple range constraints by minimizing overlap in linear offset}
+%    \begin{tabular}{|l|l|l|}
+%        \hline
+%        \textbf{Case} & \textbf{Linear Equation} & \textbf{Ranges}\\
+%        \hline
+%        Multi-input OR ($\bigvee X\equiv x>0$) & $x$ & $[1,n]$\\
+%        Multi-input NOR ($\overline{\bigvee} X\equiv x<n$) & $x$ & $[0,n-1]$\\
+%        Subst. multi-input NAND ($z\leftrightarrow\overline{\bigwedge} X$) & $x+(n+1)z$ & $[1,n+1]$\\
+%        Subst. multi-input AND ($z\leftrightarrow\bigwedge X$) & $n-x+(n+1)z$ & $[1,n+1]$\\
+%        Subst. multi-input OR ($z\leftrightarrow\bigvee X$) & $x-(n+1)z$ & $[1,n+1]$\\
+%        Subst. multi-input NOR ($z\leftrightarrow\overline{\bigvee} X$) & $n-x-(n+1)z$ & $[1,n+1]$\\
+%        \hline
+%        $l=0$ & $x+\max(n-h,h-l+1)z$ & $[h+1, \max(n,2h-l+1)]$\\
+%        $h=n$ & $x+\max(l,h-l+1)(1-z)$ & $[l, \max(h, 2l-1)]$\\
+%        $l<= h-l+1, n-h<=h-l+1$ & $x+(h-l+1)z$ & $[0,l-1],[h+1, \max(n,2h-l+1)]$\\
+%        $\text{otherwise}$ & $x+(n+1)z$ & $[0,l-1],[h+1,n],[n+1+l,n+1+h]$\\
+%        \hline
+%    \end{tabular}
+%\end{table*}
+
+\subsection{Advanced Encryption Standard (AES)}
+
+A natural application that arises containing an abundance of \emph{XOR} constraints is the Advanced Encryption Standard (AES) \cite{10.1007/10721064_26,daemen02} which beyond the \erratareplace{non-linear affine transformations}{non-linear transformations} inside of the substitution boxes (S-boxes), \erratareplace{consists entirely of}{uses byte permutations and} \emph{XOR} operations, or with other words, additions in Galois field with two elements (GF($2$)).  \erratareplace{This is thematic throughout many}{This use of XOR also occurs in other} symmetric cryptography schemes\erratadeleted{, in fact}.
+
+\begingroup\emergencystretch=3em
+AES is a cryptography scheme using a symmetric key, that is the same key is used to both decoding and encoding.
+The key size used for an AES cipher specifies the number of transformation rounds that convert the input into the final encoded output. The number of rounds are 
+$10$ rounds for 128-bit keys, $12$ rounds for 192-bit keys and $14$ rounds for 256-bit keys.
+\erratareplace{The individual rounds break down to $4$ steps performed on an input of $4\;\textrm{byte}\times4\;\textrm{byte}$ data blocks of the input:}{A normal encryption round consists of four steps on a state of $4\times4$ bytes:} (i) substituting each of the bytes via a substitution box (S-box), (ii) \erratareplace{shifting rows in the $4\;\textrm{byte}\times4\;\textrm{byte}$ matrix}{shifting the rows of the state}, (iii) mixing columns in this matrix and finally, (iv) \erratareplace{add a cipher key to the resulting elements of the matrix with bit-wise \emph{XOR} operation}{XORing the result with the round key}. 
+\erratareplace{In each round the output of the previous round is processed with a newly generated $16$ byte key ((iv)-th step) obtained from the initial AES key (which is either $128$, $192$ or $256$ bit long) via a key schedule technique.}{Step (iv) uses a 16-byte round key selected from the expansion of the original 128-, 192-, or 256-bit key.}
+At the beginning, before performing any rounds, an instance of step (iv) is applied on the input.
+The last round omits step (iii).
+In order to \erratareplace{recover the initial key and decode the message}{recover a compatible key and decode the known ciphertext}, one might follow the route of translating the AES transformation rounds into a boolean circuit (i.e. a circuit composed from boolean functions like the \emph{AND}, \emph{OR} or \emph{XOR} gates) which can be further processed into a QUBO form using the developed techniques in this work.
+During this procedure the bits of the key are considered to be unknown, while the bits of the input text and the encrypted data are known constants.
+\erratareplace{The global minimum of the QUBO will satisfy the boolean circuit and the encryption key can be recovered.}{For a consistent plaintext--ciphertext pair, a global minimum of the QUBO satisfies the boolean circuit and yields a compatible encryption key.}
+\erratareplace{For AES, the S-box represents the additional challenge for optimal QUBO encoding.
+This could be achieved by designing an efficient boolean circuit of the multiplication inverse function over GF($2^8$) and than encode it into a QUBO form.}{The S-box can be encoded by implementing inversion in GF($2^8$), with zero mapped to zero, followed by the affine output map.} 
+\erratareplace{However, searching for an optimal boolean circuit representation is an NP hard problem in itself}{Soeken studies exact minimization of the AND count in Boolean circuits by SAT-based synthesis} \cite{cryptoeprint:2020/530}.
+An efficient decomposition of the multiplication inverse over GF($2^8$) was given by Canright in \cite{10.1007/11545262_32}.  
+According to these results, the multiplication inverse in GF($2^8$) can be expressed via $3$ multiplications in GF($2^4$) and a single multiplication inverse in GF($2^4$). \errata{The remaining operations in this decomposition are linear over GF(2).}
+Additionally, a GF($2^4$) multiplication is decomposed in terms of $3$ GF($2^2$) multiplications.
+\erratareplace{Finally, the multiplication in GF($2^2$) is reduced enough in complexity to be expressed via optimal boolean circuit.
+The \emph{AND} gates in the circuit of the multiplication appear minimally three times, defining the multiplicative complexity of this operation to $3$.}{Multiplication in GF($2^2$) has exact multiplicative complexity $3$ in acyclic circuits over binary AND, XOR and NOT.}
+\erratareplace{Three GF($2^2$) multiplications also occur in one use of the inverse modulo in GF($2^4$) as well.}{The original tower inverter for GF($2^4$) uses three GF($2^2$) multiplications.}
+In summary, \erratareplace{the boolean circuit of a GF($2^8$) has a complexity of}{this decomposition of multiplication inverse over GF($2^8$) uses} $3\times3\times3+3\times3=36$ \emph{AND} gates.
+\erratareplace{All of the inputs to these gates require \emph{XOR} substitutions (described in Sec.~\ref{sec:subst_encoding}), though there are several which are re-usable.}{Affine forms feeding AND gates can be materialized by the parity constraints of Sec.~\ref{sec:subst_encoding}, and repeated forms can share a wire.} \erratareplace{However, we note an observation similar to that of Boyar and Peralta}{Boyar and Peralta study low-AND circuits for the AES S-box} \cite{10.1007/978-3-642-30436-1_24} \erratareplace{that the multiplication inverse of GF($2^4$) has an exhaustively provable multiplicative complexity of $5$ \emph{AND} gates which is a decent savings from the original $3\times 3=9$ \emph{AND} gates.}{. In the same circuit model, inversion in GF($2^4$), with zero mapped to zero, has exact multiplicative complexity $5$. This saves four AND gates over the nine-AND tower inverter.}
+\erratareplace{(The exhaustive search is carried out with the procedure described in Sec.~\ref{sec:exhaustive_search} via the polynomial $g$, the \emph{AND} gates in $g$ are equivalent to quadratic multiplications. We discuss the details of this procedure later in this section.)}{The manuscript attributes the original search to Sec.~\ref{sec:exhaustive_search}, where the quadratic products of Boolean variables in $g$ are AND operations. The precise run configuration is unspecified.} 
+\erratareplace{In fact, to date $3\times3\times3+5=32$ is the best known result for the number of non-\emph{XOR} gates required in the circuit of the GF($2^8$) multiplication inverse circuit as reported more recently in}{With the five-AND inverter, this tower construction uses $3\times3\times3+5=32$ AND gates. A 32-AND S-box also appears in the 2018 comparison} \cite{Reyhani-Masoleh_Taha_Ashmawy_2018}.  
+\erratareplace{However, it remains unclear if multiplication in GF($2^4$) and multiplication inverse in GF($2^8$) have optimal multiplicative complexities of $9$ and $32$ if expressed via boolean circuits, or less.}{The nine- and 32-AND counts give constructive upper bounds for these operations.}
+\erratareplace{This is because determining the multiplicative complexity of boolean functions is considered intractable beyond $6$ variables}{The cited synthesis study treats representatives of five-input classes and selected six-input functions} \cite{cryptoeprint:2020/530}.
+\erratareplace{In line with this finding, we experienced these problems to be extremely challenging in the context of our exhaustive search technique presented in  Sec.~\ref{sec:exhaustive_search} and failed to tackle either of them.}{Our reported searches did not settle either unrestricted optimum. The search instances and stopping rules are unspecified.}
+\erratareplace{Any remaining details in QUBO encoding of AES (steps (ii)-(iv) in the individual rounds) involve a reuse and simplification of the \emph{XOR} formulae developed in Sec.~\ref{sec:XORencoding}.}{ShiftRows permutes bytes. MixColumns and AddRoundKey use bitwise XOR relations that can share intermediate expressions, as in Sec.~\ref{sec:XORencoding}.} 
+In order to showcase the potential in optimizing a set of multi-input \emph{XOR} formulae we outline the following example.
+Having two \emph{XOR} expressions $z_0\leftrightarrow (a\oplus b\oplus c\oplus d\errata{)}$ and $z_1\leftrightarrow (a\oplus b\oplus c\oplus e)$ we can reuse $z_0$ in the second expression as $z_1\leftrightarrow (z_0\oplus d\oplus e)$ and reduce the expression in input variable count. 
+To encode a shorter multi-input $\emph{XOR}$ expression \erratareplace{we need to cover a smaller range with the substitution variables, hence saving variables in the encoding.}{the required register range does not increase; variables are saved when the binary register width decreases, as in this example.}
+%z0=A XOR B XOR C XOR D
+%z1=A XOR B XOR C XOR E
+%z1=z0 XOR D XOR E
+\erratareplace{As the optimal reduction of these \emph{XOR} formulae is a parity-style variant of the NP-hard minimum set covering problem, we opted a heuristic using a greedy algorithm to first find the largest reusable $\emph{XOR}$ substitution, then the next largest one, etc.}{We use a greedy rule to reuse known affine expressions when they shorten a parity row. The rule supplies a feasible rewriting.}
+\erratareplace{We also placed substitution variables on all variables at the input to the multiplication of GF($2^8$)
+beyond the substitutions for the involved functions of multiplication and associated multiplication inverse in GF($2^4$).}{The byte tower layout has input wires and intermediate wires for the field products and inversions. They are linked by local gate constraints.} 
+\erratareplace{It should be noted that on order of hundreds to thousands of \emph{XOR} counting set substitution variables can be saved by careful heuristics.}{Savings depend on the register widths of the shortened rows. The manuscript gives no paired baseline for the suggested savings of hundreds to thousands of substitutions.}
+\par\endgroup
+%There is also a natural dependency ordering for blocks of formulae that is easy to determine as well, based upon the AES rounds, though we did not find performing this reordering to be advantageous.
+
+Now we discuss in more details the procedure to solve the QUBO encoding problem of the multiplication function in GF($2^2$) and multiplication inverse in GF($2^4$) needed to encode the S-box.
+The multiplication function in GF($2^2$) calculates the product of two elements in GF($2^2$), both described via two bits. 
+Therefore the multiplication maps from two bit-pairs onto a single bit-pair: $(x_1,x_0, y_1,y_0)\rightarrow(z_1,z_0)$.
+The function is fully represented via the look-up-table between the input-output bits.
+The $\mathbf{x}$ bit-string (first input in the polynomial $g$ given by Eq.~(\ref{eq:general_g})) has $6$ elements. 
+The bit combinations in the look-up-table determine the \emph{min-terms} for which the QUBO encoding should give the global minimum $0$.
+For any other bit-string combination the polynomial $g$ needs to be greater than $0$.
+To find the suitable coefficients we solve the ILP problem given by Eq.~(\ref{eq:ILP-full}).
+The ILP could be solved with two substitution variables $\erratareplace{s_1}{s_0}$ and $\erratareplace{s_2}{s_1}$, giving the following QUBO encoding: 
+\begin{equation}  
+\begin{split}
+4x_0+3z_0+17z_1-4x_0x_1-3x_0y_1-4x_0z_0+6x_0z_1\\
++1x_1y_0+4x_1y_1+2x_1z_0-7x_1z_1-2y_0z_0-10y_0z_1\\
++2y_1z_0-5y_1z_1-4z_0z_1+8s_0x_0-7s_0x_1+11s_0y_0\\
+-7s_0y_1-8s_0z_0-15s_1x_0+13s_1x_1+5s_1y_0+9s_1y_1 \\
++10s_1z_0-18s_1z_1+11s_0+11s_1-17s_0s_1\;.
+\end{split}
+\end{equation}
+The substitution variables do not distinguish uniquely the combinations of $\mathbf{x}$, thus we are speaking about weak substitution. 
+According to which of the $\tilde{g}(\mathbf{x}_{\textrm{min}}, \mathbf{s}_i)$ ($i\in\{0,1,\dots,2^{N_s}-1\}$) terms in Eq.~(\ref{eq:ILP2}) satisfy the ILP, we deduced the substitution variables to be expressed by:
+\begin{equation}   
+\begin{split}
+s_0\;\leftrightarrow\; & \erratareplace{y_0}{\overline{y_0}}\wedge \erratareplace{\overline{y_1}}{y_1}\wedge (x_0\vee x_1)\wedge (\overline{x_1}\vee \overline{ z_0}\vee \overline{z_1}) \\
+&\wedge (x_0\vee z_0)\wedge (\overline{x_0}\vee z_1) \wedge (x_1\vee z_0)
+\end{split}
+\end{equation}
+and
+\begin{equation}  
+\begin{split}
+s_1\;\leftrightarrow\; & \erratareplace{z_1}{x_0}\wedge (\overline{x_1}\vee \overline{z_0})\wedge (\erratareplace{\overline{y_1}}{y_1}\vee \overline{ z_0})\wedge (\erratareplace{\overline{x_0}}{x_0}\vee y_0\vee y_1)\\
+&\wedge (x_1\vee \overline{y_0}\vee \erratareplace{z_0}{\overline{z_0}})\wedge (x_0\vee \overline{z_0})\wedge (x_0\vee \overline{x_1}) \\
+&\wedge (\overline{x_1}\vee \erratareplace{\overline{y_1}}{y_1})\wedge (x_0\vee \overline{y_1})\;.
+\end{split}
+\end{equation}
+To encode the multiplication inverse of GF($2^4$),
+we follow a similar procedure. 
+In this case we are dealing with a map with a single four-bit input and a four-bit output: $(x_1,x_0,x_2,x_3)\rightarrow(z_3,z_2,z_1,z_0)$.\errata{ The tuples list named coordinates: the normal tower-basis input is $((x_0,x_1),(x_2,x_3))$, and inversion is extended by $0^{-1}=0$.}
+Therefore, the bit-string $\mathbf{x}$ (again, $\mathbf{x}$ labels the input of the polynomial $g$) has $8$ elements, for which we could solve the associated ILP problem with a single substitution variable $s$, giving a QUBO form: 
+\begin{equation}    
+\begin{split}
+    & \errataequationrow{32x_0-13x_1+31x_2+73x_3-3z_1-17z_3+21x_0x_1}{-3x_0-9x_1+36x_2+35x_3-7z_0-3z_1+32z_2}  \\ 
+    & \errataequationrow{-49x_0x_2-32x_0x_3+65x_0z_0 +10x_0z_1-59x_0z_2}{-3z_3+35x_0x_1-26x_0x_2-22x_0x_3+38x_0z_0+8x_0z_1-38x_0z_2} \\
+    & \errataequationrow{-38x_0z_3-13x_1x_2 -19x_1x_3+26x_1z_0+4x_1z_1}{-3x_0z_3-12x_1x_2-14x_1x_3+21x_1z_0+3x_1z_1-27x_1z_2+2x_1z_3} \\ 
+    & \errataequationrow{-9x_1z_2 +2x_1z_3+26x_2x_3-58x_2z_0-12x_2z_1}{+17x_2x_3-38x_2z_0-17x_2z_1+16x_2z_2-31x_3z_0-7x_3z_1} \\ 
+    & \errataequationrow{+38x_2z_2+18x_2z_3-59x_3z_0-8x_3z_1-20x_3z_3}{+9x_3z_2-6x_3z_3+19z_0z_1-19z_0z_2+3z_0z_3-5z_1z_2} \\ 
+    & \errataequationrow{+14z_0z_1-27z_0z_2-6z_1z_2+54z_2z_3+32sx_1}{+1z_1z_3+5z_2z_3+38x_0s+38x_1s-16x_2s-34x_3s} \\ 
+    & \errataequationrow{-72sx_3+59sz_0+10sz_1 +59sz_2+75sz_3-28s+28}{+38z_0s+9z_1s+38z_2s+38z_3s+10-10s}\;.
+\end{split}
+\end{equation}
+The substitution variable fulfills the relation:
+\begin{equation}   
+\begin{split}
+s\;\leftrightarrow \; &\overline{x_0}\wedge \overline{x_1}\wedge \overline{z_2}\wedge \overline{z_3}\wedge (\overline{x_2}\vee \overline{z_1})\wedge (\overline{x_2}\vee z_0) \\
+&\wedge (\erratareplace{z_0}{\overline{z_0}}\vee \overline{z_1})
+\wedge (x_2\vee x_3\vee \overline{z_0})\erratadeleted{\wedge (\overline{x_3}\vee z_1)}\;.
+\end{split}
+\end{equation}
+We notice, that our results, \erratareplace{due to the exhaustive search}{ as independently certified over arbitrary real quadratic coefficients and constant offsets}, are optimal in the number of substitution variables.\errata{ We rank available encodings lexicographically by auxiliary count, maximum absolute QUBO coefficient, number of nonzero QUBO coefficients, and their absolute sum. The revised GF($2^4$) inverse improves $(1,75,38,1191)$ to $(1,38,44,829)$; the GF($2^2$) multiplication remains $(2,18,30,228)$. These coefficient statistics exclude the constant offset.}
+\begin{table*}
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+Function & QUBO Size & Density & Max Abs. Coefficient\\
+\hline
+AES-128 Encryption & 21294 & 0.22\% & 2485  \\
+AES-128 Decryption & 22802 & 0.52\% & 15410  \\
+AES-192 Encryption & 24264 & 0.21\% & 3446 \\
+AES-192 Decryption & 25959 & 0.48\% & 19857 \\
+AES-256 Encryption & 29330 & 0.15\% & 2245 \\
+AES-256 Decryption & 31242 & 0.34\% & 13935 \\
+MD5$^a$ & 10272 & 0.37\% & 18752 \\
+MD5$^b$ & 15320 & 0.09\% & 55 \\
+SHA1$^a$ & 15587 & 0.27\% & 62600 \\
+SHA1$^b$ & 19426 & 0.09\% & 55 \\
+SHA-256$^a$ & 30255 & 0.17\% & 66000 \\
+SHA-256$^b$ & 42899 & 0.04\% & 55 \\
+\hline
+\end{tabular}
+\caption{\erratareplace{The number of variables in the QUBO encoding of several Cryptography Functions.}{Reported benchmark metrics for QUBO encodings of cryptographic functions.}\errata{ The AES rows report the original benchmark implementation, prior to the coefficient update in Eq.~(40).} \erratareplace{The results also indicate the sparseness of the resulting QUBO matrix (the density is calculated as a ratio of the nonzero elements in the QUBO matrix and $N^2$, with $N$ being the number of variables), and the magnitude of the largest element in the matrix.}{For the symmetric $N\times N$ matrix, density is the fraction of nonzero entries, and the maximum is the largest absolute entry. Each off-diagonal entry carries half the corresponding polynomial coefficient. The constant offset is excluded from both metrics.}
+\erratareplace{The encoding results for MD5, SHA1 and SHA-256 are presented for $2$ cases: (a) using blocks of size $B=6$ for modular addition and (b) $B=1$ with \emph{k-SAT}/\emph{ANF} forms partitioned into at most $13$ clauses (to keep the coefficients low), see the main text for explanation.}{The reported hash benchmarks use (a) modular-addition blocks of size $B=6$ and (b) $B=1$. The original caption described the partitions in case (b) as having at most $13$ clauses. How this count relates to the limit of $26$ XOR inputs reported in the text was not recorded.} \erratareplace{For encoding with $B=6$ and for \emph{AES} there was no limitation on the length of the SAT forms.}{No SAT-form length cap was reported for case (a) or for AES.}} \label{tbl:encres}
+\end{table*}
+To design the final QUBO representation of the AES encoding, we sum up the QUBOs associated with the individual multiplications and inverse multiplications in GF($2^2$) and GF($2^4$) associated with step (i) of the AES round and also QUBO-encode all the remaining steps of (ii), (iii) and (iv) (composed from \emph{XOR} operations) and add them to the QUBO.
+The individual QUBOs are linked via their input variables: if a given computational step depends on the result of a preceding step, then the QUBO variables encoding the inputs of this step overlap with the QUBO variables encoding the output variables of the preceding step.
+This provides a straightforward procedure to construct the QUBO representation of the AES encoding.
+
+\begingroup\emergencystretch=3em
+In Table.~\ref{tbl:encres} we summarize our results on QUBO encoding of AES-128, AES-192 and AES-256,  for both encryption and decryption. 
+When comparing our results to prior QUBO encodings of AES reported in \cite{9690063,Burek_Mank_Wronski_2023,a15020033}, \erratareplace{we find our results significantly outperforming them.}{our reported encryption counts use fewer logical variables, subject to the instance conventions discussed below.}
+Firstly, following the work of Ref.~\cite{9690063} one ends up with $30026$ QUBO variables \erratareplace{when encoding a single S-box for AES-128, while the whole AES-128 is composed from $10$ rounds, each involving an S-box transformation.}{for the entire AES-128 cipher, as also recorded in Table~3 of Ref.~\cite{Burek_Mank_Wronski_2023}.}
+\erratareplace{For AES-192 and AES-256, a single S-box requires $58920$ and $70059$ QUBO variables.}{For AES-192 and AES-256, the reported whole-cipher counts are $58920$ and $70059$ QUBO variables.} 
+\erratareplace{In both cases these numbers turned to be larger than the size of the overall QUBO matrix encompassing all of the $12$ and $14$ rounds of S-box iterations in our approach, respectively.}{These counts exceed our reported whole-cipher encryption counts of $24264$ and $29330$, respectively.}
+\erratareplace{Even if the S-box encoding was improved by \cite{Burek_Mank_Wronski_2023} to $29528$ (AES-128),  $57384$ (AES-192) and $68187$ (AES-256), the resulting QUBOs would still highly overestimate the problem size required to represent these problems with a QUBO formalism.}{Ref.~\cite{Burek_Mank_Wronski_2023} reports smaller whole-cipher counts of $29528$, $57384$ and $68187$ for AES-128/192/256. Our reported encryption counts are approximately $72\%$, $42\%$ and $43\%$ of these values, respectively.}
+\erratareplace{Finally, let us mention the encoding strategy reported in \cite{a15020033}, giving $\sim90000$ QUBO variables for AES-128, $\sim200000$ for AES-192 and $\sim250000$ variables for AES-256.}{Ref.~\cite{a15020033}, Sec.~3.5 and Table~5, gives order-of-magnitude estimates of $\sim90000$, $\sim200000$ and $\sim250000$ variables for AES-128/192/256; Sec.~3.4.2 describes two known plaintext/ciphertext pairs sharing a key.}
+\erratareplace{While these results are the most efficient QUBO encoding of AES reported so far, our QUBO encoding requires only the $24\%$, $12\%$ and $12\%$ of the QUBO variable count to encode the whole AES-128, AES-192 and AES-256 problem, respectively.}{Ratios of our reported encryption counts to those coarse estimates round to $24\%$, $12\%$ and $12\%$, respectively. They do not constitute a matched-instance performance comparison; the smaller whole-cipher counts above must also be considered.}
+We provide examples on the QUBO-encoded AES problems via a GitHub repository accessible at \cite{QUBO_github}.
+\par\endgroup
+
+We believe that further improvement can be made upon the AES encoding if one could solve either the optimal boolean circuit for the multiplication in GF($2^4$) or GF($2^8$) or the multiplication inverse in GF($2^8$).
+We leave this possibility for future studies, as our exhaustive search did not solve these problems.
+
+
+
+%   7:12 AM
+%we should add this to the paper:
+%7:12
+%>>> [(rounds*16+(rounds+1)*4)*(3*3*(4+2)+4+1) for rounds in (10, 12, 14)]
+%[12036, 14396, 16756]
+%7:13
+%there are 3*3 gf_mul_2_2 each with 4 inputs and 2 slack variables and 1 gf_modinv_2_4 with 4 inputs and 1 slack variable.  We must add slack variables for the inputs too!  currently they are big XOR chains so we introduce variables z0z1z2z3==inputs (which are still just bigger XOR constraints as == becomes XNOR/not XOR)
+%7:14
+%so of the 20000, 12000 come from the S-box needing for substitutions for inputs, and the slack variables for the operations.
+%7:15
+%now imagine we could do the whole 8-bit S-box with only say 8 slack variables...
+%>>> [(rounds*16+(rounds+1)*4)*(8+8) for rounds in (10, 12, 14)]
+%[3264, 3904, 4544]
+%7:15
+%so doing the whole S-box all at once is a huge savings
+%7:16
+%and there would even be smaller XOR chains due to it, etc.  If we had a greedy ILP algo, would be amazing for AES
+%7:16
+%the greedy algo has solved AES for linear constraints e.g. cutting down a polyhedron, I think the same technique will apply to QUBOs and would be a big result
+
+
+
+
+%% hey found a clever way to break GF(2^8) into 3 multiplications of GF(2^4) and one modular inverse of GF(2^4)
+%%then they break GF(2^4) into 3 multiplications in GF(2^2) <- which I solve and use and one modular inverse for GF(2^2) which is trivial
+
+%After changing basis, the \emph{AND} gates appear minimally three times in the multiplication for GF($2^2$) (its multiplicative complexity) which is used three times from multiplication for GF($2^4$) which is also used three times by multiplication in GF($2^{2^{2^2}}$).  
+%It further occurs thrice in the one use of inverse modulo in GF($2^4$).  This indicates the total \emph{AND} gates required by this decomposition for an S-box is $3\times3\times3+3\times3=36$.  All of the inputs to these gates require \emph{XOR} substitutions, though there are several which are re-usable.  However, we note an observation similar to that of Boyar and Peralta \cite{10.1007/978-3-642-30436-1_24} that the modular inverse of GF($2^4$) has an exhaustively provable multiplicative complexity of $5$ which is a decent savings from $9$ \emph{AND} gates.  In fact, to date this (32 \emph{AND} gates) is the best known result for the number of non-\emph{XOR} gates required in this circuit as reported more recently in \cite{Reyhani-Masoleh_Taha_Ashmawy_2018}.  
+
+%% The key size used for an AES cipher specifies the number of transformation rounds that convert the input, called the plaintext, into the final output, called the ciphertext. The number of rounds are as follows:
+
+%%   
+
+%% Each round consists of several processing steps, including one that depends on the encryption key itself. A set of reverse rounds are applied to transform ciphertext back into the original plaintext using the same encryption key. 
+
+
+  %Rather than concerning ourselves with these details, we were able to find a direct QUBO encoding for this function.  At the same time we find a direct QUBO encoding for multiplication in GF($2^2$) using an ILP.  Any remaining details involve reuse and combination or simplification of \emph{XOR} formulae.  As the optimal reduction of these \emph{XOR} formulae is a parity-style variant of the NP-hard minimum set covering problem, we opted to use a greedy algorithm to approximate the minimum, along with placing substitutions on all variables at the input to \lstinline|mul_gf_2_2_2_2| beyond the two necessary functions.  There is a natural dependency ordering for blocks of formulae that is easy to determine as well, based upon the AES rounds, though we did not find performing this reordering to be advantageous.  It should be noted that on order of hundreds to thousands of XOR counting set substitutions can be saved by careful heuristics.
+
+%To encode $z_3 z_2 z_1 z_0 \leftrightarrow$ \lstinline|modinv_gf2_2_2|($x_3 x_2 x_1 x_0$) a weak substitution represented by $s$.  While $z_1 z_0\leftrightarrow$ \lstinline|mul_gf2_2|($x_1 x_0$, $y_1 y_0$) requires two weak substitutions $s_0, s_1$.  The relevant weak substitution functions and the corresponding QUBO encoding formula are listed in Equations \ref{eq:modinvgf222} and \ref{eq:mulgf22}.
+
+
+\subsection{Encoding constructions of MD5, SHA-1 and SHA-256 hash functions} \label{sec:crypto_examples}
+
+A hash function is a mathematical algorithm that takes a variable-length input, such as a string or a binary data, and generates a fixed-length output, known as a hash value.
+\erratareplace{The key properties of a good hash function are that it is deterministic, meaning that the same input always produces the same output, and that it is non-invertible, meaning that it is computationally infeasible to recover the original input from the output.}{The key properties of a good hash function are that it is deterministic, meaning that the same input always produces the same output, and, for cryptographic use, that it is designed to provide preimage resistance: given a randomly chosen hash value, finding any input with that value should be computationally infeasible.} \erratareplace{Hash functions are widely used in various applications, including data integrity, data compression, and cryptography, to ensure the authenticity and integrity of data.}{Hash functions provide compact fingerprints for data-integrity checking and are used within cryptographic mechanisms such as message authentication codes and digital signatures; a bare hash value alone does not establish data authenticity.}
+
+\begingroup\emergencystretch=3em
+Among others, the MD5 message-digest algorithm is a widely used hash function producing a $128$-bit hash value. 
+\erratareplace{MD5 was designed by Ronald Rivest in 1991 to replace an earlier hash function MD4 \cite{rfc1321}.}{Ronald Rivest specified MD5, a revision of MD4, in RFC 1321 in 1992 \cite{rfc1321}.}
+\erratareplace{Initially it was widely used as a cryptography hash function, until it has been found to suffer from extensive vulnerabilities}{It was designed for cryptographic use, but collision attacks make it unsuitable where collision resistance is required} \cite{cryptoeprint:2006/104,md5attack}.
+\erratareplace{Though, it remains suitable for other non-cryptography purposes, and may be preferred due to lower computational requirements than the more recent Secure Hash Algorithms \cite{Handschuh2005}.}{The relative computational cost of MD5 and the SHA algorithms depends on the implementation and platform.}
+\erratareplace{(For example, MD5 can be still used as a checksum to verify data integrity against unintentional corruption.)}{MD5 can still be used solely to detect accidental corruption \href{https://www.rfc-editor.org/rfc/rfc6151}{(RFC 6151, Sec.~1)}.}
+The Secure Hash Algorithms are a family of cryptography hash functions including:
+\par\endgroup
+
+\begin{itemize}
+    \item \emph{SHA-1} is $160$-bit hash function resembling the earlier MD5 algorithm. However, cryptography weaknesses were discovered in SHA-1 as well, and \erratareplace{the standard was no longer approved for most cryptography uses after 2010}{NIST deprecated its use for digital signature generation in 2011--2013 and disallowed that use after 2013, while retaining legacy signature verification}.
+    \item \emph{SHA-2} \erratareplace{is a family of two similar hash functions with different block sizes, known as SHA-256 and SHA-512.}{is a family that includes SHA-256 and SHA-512, which process different block sizes.} \erratareplace{While we use SHA-256 to generate $32$-bit words, SHA-512 is outputting $64$-bit words.}{SHA-256 operates on $32$-bit words, whereas SHA-512 operates on $64$-bit words.} 
+\end{itemize}
+As the main result of our work is the QUBO encoding of the AES we omit the detailed mathematical description of these hash algorithms. 
+\erratareplace{We just mention that they rely on a modular addition over}{The encodings use modular addition over} \erratareplace{GF($2^{32}$)}{$\mathbb{Z}/2^{32}\mathbb{Z}$} \erratareplace{as well as $3$ and $4$-input \emph{XOR} operations}{as well as multi-input \emph{XOR} operations}, ternary conditional functions (ternary conditional function operates on $3$ inputs: one binary input is used to choose between the two remaining inputs.) and majority conditional functions (MCF), like the one defined on $3$ input variables: $MCF(x, y, z) = (x \wedge y) \vee (y \wedge z) \vee (z \wedge x)$.
+In other words, the MCF returns $1$ if at least two of the input variables are $1$, and $0$ otherwise.
+The key point in encoding the mentioned hash functions is the efficient encoding of these components.
+The $4$-input \emph{XOR} \erratareplace{(used in SHA-256)}{(for example, for four inputs to the general XOR encoder)} with substitution variable encoding its result (see Eq.~(\ref{eq:XOR_strong_equivalence})) can be encoded with the procedure described in Sec.~\ref{sec:subst_encoding}.
+For the $3$-input \emph{XOR} formula $z\leftrightarrow x_0\oplus x_1\oplus x_2$ we provide an alternative QUBO encoding with a single substitution variable $(x_0+x_1+x_2-z+2s-2)^2$ \erratareplace{obtained by ILP.}{obtained by complementing the single auxiliary of the parity square.}
+The weak substitution variable takes on the value $1$ and minimizes the formula when $x_0+x_1+x_2+1-z=1$.
+The ternary selection $z\leftrightarrow(x_0\wedge x_1)\vee(\overline{x_0}\wedge x_2)$ is encoded via a QUBO form:
+\begin{equation}
+    \begin{split}
+        &-2x_0-2x_1-1x_2+5z+3x_0x_1+1x_0x_2-2x_0z+2x_1x_2 \\
+        &-4x_1z-2x_2z+4sx_0+6sx_1+2sx_2-4sz-2s+2\;.
+    \end{split}
+\end{equation}
+\begingroup\emergencystretch=3em
+\erratareplace{The encoding obtained by solving the associated ILP resulted in a single substitution variable $s$.}{The reported ILP construction uses one substitution variable $s$.}
+\erratareplace{It takes on the value $1$ when $x_0+x_1+x_2+1-z=1$.}{For a valid selection output, $s=1$ gives zero energy when $x_0+x_1+x_2+1-z=1$.}
+Additionally, the $3$-input majority function $z\leftrightarrow x_0 \wedge x_1 \vee x_0 \wedge x_2 \vee x_1 \wedge x_2$ can be encoded without any substitution variable via the QUBO form 
+\begin{equation}
+    3z+1x_0x_1+1x_0x_2-2x_0z+1x_1x_2-2x_1z-2x_2z\;.
+\end{equation}
+\par\endgroup
+
+\begingroup\emergencystretch=3em
+We also need to mention one last function when QUBO-encoding the MD5 hash function.
+This is the auxiliary formula $z\leftrightarrow x_0 \oplus (x_1 \vee \overline{x_2})$ included in the definition of MD5 and encoded via:
+\begin{equation}
+    \begin{split}
+        &-7x_0-8x_1-5x_2-7z+4x_0x_1+2x_0x_2+4x_0z+3x_1x_2 \\
+        &+4x_1z+2x_2z+6sx_0+8sx_1+4sx_2+6sz-10s+11\;.
+    \end{split}
+\end{equation}
+\par\endgroup
+
+The substitution variable $s$ takes on the value $1$ and minimizes the formula when $\overline{x_1} \wedge (x_0+x_2+\erratareplace{x_3}{z} \overset{?}{=} 1)$ is True.
+Finally, only the discussion to encode the modular addition remains.
+\erratareplace{Generally speaking, the most efficient way to encode addition in a QUBO is to write the addition as an equality}{A direct way to encode exact integer addition in a QUBO is to write the equality} $a+b=c$, then squaring the difference of the left and right sides and take the minimum of the quadratic function: $(a+b-c)^2\rightarrow0$.
+When expanding $a$, $b$ and $c$ into binary formats, we obtain the QUBO representation of the addition. 
+The drawback of this simple approach are the large coefficients in front of the most significant bit-variables.
+\erratareplace{When dealing with $32$-bit addition relevant in the case of the studied hash functions, these coefficients become to large to be applicable on QUBO solving hardware.}{For $32$-bit addition, the large coefficients can require rescaling on hardware with finite bias ranges.}
+\erratareplace{To address this issue, Ref.~\cite{jiang2018quantum} developed a block-wise strategy to break the QUBO encoding of additions into smaller blocks.}{We use blocks linked by carries, following the block-partitioning strategy of Ref.~\cite{jiang2018quantum} for integer factorization.}
+The QUBO formulae of the blocks are inter-connected via carry bits, as the sum of the terms might overflow the range covered by the bits of the block.
+Following this concept, we split the inputs into blocks by
+\begin{equation}
+    a = \sum\limits_{i=0}^{i_{max}-1} a_{i} 2^{(iB)}, 
+\end{equation}
+where $B\geq1$ ($B\in\mathbb{N}$) is the block-size. 
+With other words, the value of $B$ tells us the number of "ordinary" bits encompassed via a single coefficient $a_i$ ($0\leq i \leq i_{max}-1$ with $i_{max}=\erratareplace{\lceil\log_2(a)\rceil/B}{w/B}$, \erratareplace{given that $B$ divides $\lceil\log_2(a)\rceil$ with no remainder}{where $w$ is a common word width divisible by $B$}) in a range $0\leq a_i\leq 2^B-1$.
+By expanding $b$ and $c$ as well, the addition reads as
+\begin{equation}
+    0 = \sum\limits_{i=0}^{i_{max}-1} \left(a_{i} + b_i - c_i\right) 2^{(iB)}. \label{eq:partitioned_add}
+\end{equation}
+\begingroup\emergencystretch=3em
+\erratareplace{At this point, however, we need to account for potential overflows in the additions $a_{i} + b_i - c_i$ as none of the coefficients is allowed to get larger than $2^B-1$.}{The digits are bounded by $2^B-1$, so the row must account for a carry when the sum exceeds this range.}  
+This can be accomplished by introducing carry (or substitution) variables labeled by $s_i$, encoding the potential overflow of the sub-addition $a_{i} + b_i$.
+With this logic \errata{the modular counterpart of }Eq.~(\ref{eq:partitioned_add}) is equivalent to the formulation
+\begin{equation}
+    \begin{array}{ll}
+        0 = a_{0} + b_0 - c_0 - 2^Bs_1 & \textrm{if: } i=0\\
+        0 = a_{i} + b_i - c_i + s_{i} - 2^Bs_{i+1} & \textrm{if: } 0< i\leq i_{max}-1\;.
+    \end{array} \label{eq:partitioned_modular_add}
+\end{equation}
+\par\endgroup
+
+
+\erratareplace{The last substitution variable $s_{i_{max}}$ ensures that the addition remains always valid, as $c_{i_{max}-1}$ can not exceed $2^B$.
+This also ensures the modular nature of the addition with the modulus $2^{i_{max}B}$.}{The last carry $s_{i_{max}}$ records the discarded multiple of $2^{i_{max}B}$. Each output block still lies in $[0,2^B-1]$.}
+When encoding the addition in QUBO form, one need to replace $a_i$, $b_i$ and $c_i$ with their binary expansions ($s_i$-s are already binary), square the individual rows and sum them up. 
+\begingroup\emergencystretch=3em
+This way we can encode the modular addition in \erratareplace{GF($i_{max}B$)}{$\mathbb{Z}/2^{i_{max}B}\mathbb{Z}$}, with maximal coefficients \erratareplace{of $2^{2B}$}{at most $2^{2B}+1$} \erratareplace{due to the squaring of the binary expressions.}{in the merged symmetric matrix. If there are at least two blocks, an internal carry attains this bound because it contributes $2^{2B}$ in the outgoing row and $1$ in the next row.}
+\par\endgroup
+
+In the MD5 algorithm the modular additions can be grouped into a single four-input and one two-input addition over 32-bit numbers \erratareplace{in each round.
+The addition with $4$ inputs}{in each MD5 step.
+The addition with $4$ inputs} implies the modification of (\ref{eq:partitioned_modular_add}) to
+\begin{equation}
+    \begin{array}{ll}
+        0 = a_{0} + b_0 + c_0 + d_0 - e_0 - & \textrm{if: } i=0 \\
+        - 2^Bs_0 - 2^{B+1}s_1\ & \\
+        0 = a_{i} + b_i + c_i + d_i - e_i + s_{2i-2} + &  \textrm{if: } 0< i\leq i_{max}-1 \\
+         + 2s_{2i-1} -  2^Bs_{2i} - 2^{B+1}s_{2i+1}  &  
+    \end{array} \label{eq:partitioned_modular_add4}
+\end{equation}
+\erratareplace{describing the four-term addition $a+b+c+d = e$.}{For uniform blocks, these rows encode $e\equiv a+b+c+d\pmod{2^{i_{max}B}}$. In the 32-bit layout with $B=6$, the block widths are $6,6,6,6,6,2$, and the radix in each row is two raised to its block width.} 
+\erratareplace{The $4$ terms in the addition imply $2$ extra bits in each block to cover the potential overflow in the addition.}{The carry out of each block takes values from $0$ to $3$ and is represented by two bits.} 
+\erratareplace{The lower bound of maximal coefficient in the QUBO encoding due to expanding the squares lead to $2^{2B+2}$.}{In the uniform four-input layout, the final high carry has diagonal coefficient $2^{2B+2}$. Each internal high carry also contributes $4$ from the following row, so for at least two blocks the largest absolute entry of the symmetric QUBO matrix for this addition is $2^{2B+2}+4$. In this matrix convention, off-diagonal entries are half the corresponding polynomial pair coefficients.}
+\erratareplace{We have also tried to further simplify the encoding logic with the ILP strategy developed in Sec.~\ref{sec:exhaustive_search}, though did not find any better encoding with less variables.}{Our reported ILP search using Sec.~\ref{sec:exhaustive_search} found no encoding with fewer variables. The searched domain and stopping criteria were not recorded here, so this observation does not establish minimality.}
+In the actual MD5 implementation some pre-computed constants are also used in the procedure \erratareplace{opening the door for possible reductions in the variable count by substitution constant bits and merging QUBO terms.}{allowing fixed bits to be substituted and terms with the same monomial to be combined.} 
+\erratareplace{Because of this, the coefficient in front of the merged QUBO terms are expected to further increase by some extent.}{Substituting fixed bits can reduce the number of variables. When terms are merged, their coefficients add with sign, so magnitudes can increase or decrease.}
+We summarize our results on MD5 QUBO encoding in Table.~\ref{tbl:encres}. 
+\erratareplace{The encoding with $B=6$ (MD5$^a$) seems to be more efficient than with $B=1$ (MD5$^b$). 
+This is because the $B=1$ case involves roughly $6$-times more carry bits than the encoding with $B=6$ sized blocks.}{Table~\ref{tbl:encres} reports fewer variables for MD5$^a$ ($B=6$) than for MD5$^b$ ($B=1$). In the four-input carry layout, the $32$ one-bit blocks need $64$ carry bits and the $6$ mixed-width blocks need $12$, a ratio of $16/3$.}
+\erratareplace{Also, a limit on the maximal length of \emph{ANF} forms (i.e. the maximal number of inputs in \emph{XOR} operations) has been set to $k=26$ for the case of $B=1$.}{The experiment description reports an XOR input limit of $k=26$ for $B=1$. The relation to the clause count in the original caption is unresolved.} \erratareplace{(For the $B=6$ case and for the \emph{AES} QUBO encodings we left the length of the SAT forms unlimited.)}{(For $B=6$ and for the AES benchmarks, no length cap was reported.)}
+\erratareplace{This little adjustment can be also used to decrease the coefficients in the QUBO instance, as the substitution variables would need to cover smaller ranges.}{Capping the XOR arity limits the counts a parity register must represent. The final coefficients also depend on which terms merge.} 
+This good practice becomes especially valuable when needed to port the QUBO instance onto a machine with limited numerical precision.
+Longer \emph{ANF} forms are partitioned into smaller segments via substitution variables according to the procedure in Sec.~\ref{sec:subst_encoding}.
+\erratareplace{Finally, we need to mention that savings in the variable count usually comes with the price of larger coefficients, as reported in Table.~\ref{tbl:encres}.}{In the MD5 benchmarks of Table~\ref{tbl:encres}, the lower reported variable count comes with a larger reported maximum absolute coefficient.}
+To run calculations on an actual hardware a reasonable trade-off needs to be found between QUBO variable count and the magnitude of the coefficients.
+\erratareplace{Comparing to the QUBO encoding of Ref.~\cite{a15020033} having $17280$ QUBO variables, our encoding strategy brings in a significant reduction to $10272$ QUBO variables obtained with $B=6$ sized blocks for addition.}{Our $B=6$ MD5 benchmark reports $10272$ variables. Ref.~\cite{a15020033} gives $17280$ for MD5 in its Table~5 and $17408$ in its Sec.~3.2 derivation. The present comparison uses the published table total. Identical choices of fixed bits and counted variables across the two encodings have not been established.}
+
+\begingroup\emergencystretch=3em
+\erratareplace{We also provide QUBO instances on larger hash function like the SHA1 and SHA-256.}{We also report QUBO benchmark instances for SHA-1 and SHA-256.}
+\erratareplace{The main difference compared to MD5 in relation to QUBO encoding are the implemented modular additions.}{The SHA step encodings use wider sums than the MD5 step encoding.}
+\erratareplace{While MD5 incorporates one addition over $4$ inputs and one addition on $2$ inputs, SHA involves additions that can be joined into a single addition with $5$ inputs, while the additions in SHA-256 can be grouped into additions with $6$ and $7$ inputs.}{In the MD5 step, a four-input sum and a two-input sum surround the rotation. In one SHA-1 step, the updated word uses a five-input sum. In one SHA-256 step, the updated $e$ and $a$ words use six- and seven-input sums, respectively. The word sums are modulo $2^{32}$.}
+\erratareplace{To encode these addition into a QUBO form, we further modify Eq.~(\ref{eq:partitioned_modular_add4}).}{For each wider sum, extend Eq.~(\ref{eq:partitioned_modular_add4}) to include all operands. For a block of width $w$, the row subtracts the outgoing carry times $2^w$ and adds the preceding carry, which is zero in the first row. As before, square the rows and add them.} 
+\erratareplace{Aside having more inputs, we also need to introduce one more carry bit in each block accounting for possible overflows between the blocks.}{Each block now uses three carry bits, with weights $1,2,4$. Carries for $m$ operands are at most $m-1$ for $5\leq m\leq 7$. With all-one operands, a prefix of six bits in the $B=6$ layout or three bits in the $B=1$ layout already produces carry $m-1$, which needs three bits.} 
+\erratareplace{Because of the extra carry bit, the magnitude of the maximal elements in the QUBO matrix gets increased to $\sim 2^{2B+4}$ as reported in Table.~\ref{tbl:encres} for the encoding of SHA1$^a$ and SHA-256$^a$ for $B=6$.}{In the isolated addition with distinct word bits, a full-width internal high-carry diagonal receives $2^{2B+4}$ from its own row and $16$ from the following row. It attains the exact maximum absolute symmetric QUBO entry, $2^{2B+4}+16$. For the 32-bit layouts this is $65552$ at $B=6$ and $80$ at $B=1$. Table~\ref{tbl:encres} gives separate measurements for the entire hash encodings.}
+\erratareplace{Comparing to the QUBO encoding reported in Ref.~\cite{a15020033} on SHA-256, we provide a QUBO encoding with $30255$ variables compared to $47808$ variables of Ref.~\cite{a15020033}.}{Table~\ref{tbl:encres} reports $30255$ variables for the $B=6$ SHA-256 benchmark. Ref.~\cite{a15020033} gives $47808$ in Table~5 and $46080$ for Eq.~(48) in Sec.~3.3. This comparison uses the table total. Matching the fixed bits and counted variables across the two benchmarks remains unconfirmed.}
+\erratareplace{This was mainly achieved by partitioning the modular additions into blocks of size $B=6$.}{Partitioning into widths $6,6,6,6,6,2$ gives $18$ carry bits per wider addition, compared with $96$ for $32$ one-bit blocks. The overall count also depends on the benchmark configuration.}
+\erratareplace{When targeting QUBO instances with smaller elements, we can use blocks with $B=1$, still improving on the result of Ref.~\cite{a15020033} with $42899$ QUBO variables and maximal elements of $55$.}{The reported $B=1$ SHA-256 benchmark has $42899$ variables and a maximum absolute entry of $55$. It has smaller reported entries than the $B=6$ benchmark, and its reported variable count is below the total in Table~5 of Ref.~\cite{a15020033}.}
+\erratareplace{Our results can be accesses via GitHub repository at Ref.~\cite{QUBO_github}.}{The manuscript cites the public repository in Ref.~\cite{QUBO_github} for the benchmark examples.}
+\par\endgroup
+
+%The most efficient way to encode addition in a QUBO is to write it as an equality equal to zero and then by simple squaring as long as all of the terms are linear.  It is conceivable to search for a product of linear sums, and even some linear combination of these, though the complexity increases significantly as quadratic integer products are involved.  Interestingly, if the terms are non-linear, traditionally substituting linear terms for all the quadratic or higher order terms is performed to prepare the formula for squaring.  In the special case of a quadratic sum-of-products formula, a savings of one substitution variable can be realized as one of the products can be expanded to a sum and compensated by the rest of the variables.  It is unknown whether there is a better reduction, though at least in the base case, exhaustive search via ILPs show that this is the best achievable.  Rather than pre-computing the shared addition in SHA-256, this is expanded and computed twice, as it leads to less substitution variables.  To test hash functions as a so-called full instance, we use the most generic construction for the hash of a chunk with all unknowns, a 64-bit block $z_{n_h-1}..z_0=h(x_{63}..x_0)$ for a hash function $h$ with a $n_h$ bit output without considering the Merkle–Damgård padding which adds a one bit and 64-bit length double word.  This is a worst case, as instances in practice could be much reduced in certain contexts by simplifying based on constants in the input and output.
+
+%\begin{table*}
+%\centering
+%\caption{QUBO Encoding for Hash Algorithm Inner Round Functions}\label{tbl:hashqubo}
+%    \begin{tabular}{|l|l|c|}
+%    \hline
+%    Name & Function & Subst. Func.\\ \hline
+%    3-XOR & $z\leftrightarrow x_0\oplus x_1\oplus x_2$ & $x_0+x_1+x_2+1-z \in \{1\}$\\
+%    \multicolumn{3}{|c|}{$(x_0+x_1+x_2-z+2s-2)^2$}\\ \hline
+%    Ternary Selection & $z\leftrightarrow x_0 \wedge x_1 \vee \neg x_0 \wedge x_2$ & $x_0+x_1+x_2+1-z \in \{1\}$\\
+%    \multicolumn{3}{|c|}{$-2x_0-2x_1-1x_2+5z+3x_0x_1+1x_0x_2-2x_0z+2x_1x_2-4x_1z-2x_2z$}\\
+%    \multicolumn{3}{|c|}{$+4sx_0+6sx_1+2sx_2-4sz-2s+2$}\\ \hline
+%    Majority & $z\leftrightarrow x_0 \wedge x_1 \vee x_0 \wedge x_2 \vee x_1 \wedge x_2$ & -\\
+%    \multicolumn{3}{|c|}{$3z+1x_0x_1+1x_0x_2-2x_0z+1x_1x_2-2x_1z-2x_2z$}\\ \hline
+%    XOR-CIMPLY & $z\leftrightarrow x_0 \oplus (x_1 \vee \neg x_2)$ & $\neg x_1 \wedge (x_0+x_2+x_3 \in \{1\})$\\
+%    \multicolumn{3}{|c|}{$-7x_0-8x_1-5x_2-7z+4x_0x_1+2x_0x_2+4x_0z+3x_1x_2+4x_1z+2x_2z$}\\
+%    \multicolumn{3}{|c|}{$+6sx_0+8sx_1+4sx_2+6sz-10s+11$}\\ \hline
+%    \end{tabular}
+%\end{table*}
+
+
+%\textbf{It should be duly noted that less variables does not always relate to a faster solve in practical terms.  The underlying problem complexity remains unchanged or undisturbed in part because substitution variables gravitate towards correct values due to the gradient created in their constraint.  However, a linear to quadratic speedup could be realized in a dense QUBO solver dependent upon the heuristics in place.  In a sparse QUBO solver, the difference is more subtle, as less variables tends towards more density.  However, since a sub-formula in CNF form with $k$ clauses and $n$ literals would introduce at most $n^2+k(2n.n_s+n_s^2)$ coefficients in a symmetric matrix and our encoding uses $n_s=\log_2 (n-1)$ variables verses traditional k-SAT to 3-SAT reduction (remembering that 3-SAT requires always one additional substitution) with $max(0, n-3)+max(1, n-3)$ variables, making the benefit still generally present beyond at the base case of 3-SAT.  Though as has been shown, encoding formulae for 3-SAT tend to be sparse with 5 or 6 non-zero coefficients out of 10 in upper triangular form, it is also possible to use the ILP to seek out sparse encoding with more effort.  Non-zero elements on the diagonal may also be preferred when symmetric matrices are used, giving many various possible goals when encoding.}
+
+
+\section{Conclusions} \label{sec:conclusions}
+
+
+\begingroup\emergencystretch=3em
+In summary, in this work we have reported on a generic method to construct compact QUBO encodings of computational problems \erratareplace{with reduced number of binary variables.}{using compact local encodings.}
+We have developed variable-efficient encoding for several generic patterns, such as \emph{CNF}, \emph{DNF},\emph{ANF} and \erratareplace{\emph{PNF}}{\emph{PES} (product of exclusive sums)} SAT forms.
+While substitution variables can be introduced for the inner operators following the idea of Sec.~\ref{sec:subst_encoding}, the outer multi-input operation is encoded with one of the strategies reported in Sections.~\ref{sec:XORencoding} for \emph{XOR}, \ref{sec:ORencoding} for \emph{OR} and  \ref{sec:subst_encoding} for \emph{AND} function.  
+\erratareplace{The key moment in these strategies is the Root Squeezing Theorem enabling us to reduce the number of the substitution variables to the minimum.}{The Root Squeezing Theorem gives a nonnegative penalty with zeros at adjacent or coincident integer roots. The local auxiliary minima for parity and proper population ranges follow from separate lower bounds. The composed normal-form constructions give sufficient auxiliary counts.} \erratareplace{The optimality of these encodings was proven via exhaustive ILP search on smaller instances.}{A bounded search concerns its own coefficient domain. The reported small-instance runs lack the details needed to specify their search classes. For an unrestricted minimum, all encodings with fewer auxiliary variables must be excluded.}
+\par\endgroup
+
+\begingroup\emergencystretch=3em
+\erratareplace{As generic building blocks, these patterns can be used as building blocks to construct the QUBO encoding of computational problems.}{These patterns compose into QUBOs by sharing wires between successive operations and summing their penalties.}
+Specific functions in these constructions, like the \erratareplace{modular multiplication and modular addition in GF($2^n$)}{multiplication in GF($2^n$) and addition modulo $2^n$}\erratareplace{, can always be encoded by the ILP strategy of Sec.~\ref{sec:exhaustive_search} to find the optimal QUBO form.}{, can be posed as synthesis problems in Sec.~\ref{sec:exhaustive_search}. For fixed auxiliary count and integer coefficient class with a valid common energy cap, the ILP characterizes feasibility and the optimum for the given objective within that class.} 
+\erratareplace{Though, solving the associated ILP problem is quite challenging, thus breaking these special function into smaller components is inevitable.}{The constraints enumerate $2^m$ auxiliary assignments per primary assignment for $m$ auxiliary bits. Decomposing a function can avoid a monolithic search.} 
+\erratareplace{This is what happened in the encoding of the of the multiplicative inverse in GF($2^8$) used to generate the QUBO form of the AES, by breaking the problem into smaller arithmetic operations.}{The AES construction uses this approach for inversion in GF($2^8$), using operations in GF($2^4$) and GF($2^2$).}
+\erratareplace{The QUBO instances generated this way are not optimal in the variable count, as additional substitution variables needs to be introduced to convey intermediate results.}{Intermediate values occupy shared coordinates. The resulting layout gives a sufficient variable count; deciding whether that count is minimal requires a separate lower bound.}
+\erratareplace{Though, as we have seen in relation with our results in Table.~\ref{tbl:encres} obtained for several cryptography constructions, the outlined encoding procedure turned to be extremely powerful.}{Table~\ref{tbl:encres} reports benchmark sizes for the AES and hash examples.}
+\erratareplace{Our encoding strategy significantly improved on prior results in all of the addressed use cases of AES-128/192/256 encryption schemes and MD5, SHA1 and SHA-256 hash functions.}{The reported AES-128/192/256 encryption counts are smaller than the cited whole-cipher counts. The reported $B=6$ SHA-256 count is smaller than the cited table total. A matched prior baseline for MD5 or SHA-1 is not established here.} 
+\erratareplace{(Even if MD5 and SHA1 turned to be vulnerable against cyber attacks}{MD5 and SHA-1 have known collision weaknesses} \cite{cryptoeprint:2006/104,md5attack,10.1007/978-3-319-63688-7_19,cryptoeprint:2014/239}\erratareplace{, they are more than good candidates to examine the developed encoding strategy due to their complexity.)}{. Their multi-step constructions provide examples for evaluating the encoding.}
+\erratareplace{In particular, for AES-256 our QUBO encoding took only $12\%$ of the size of previously published smallest encoding of Ref.~\cite{a15020033}.}{For AES-256, our reported encryption count is approximately $43\%$ of the $68187$-variable whole-cipher count of Ref.~\cite{Burek_Mank_Wronski_2023}. Its ratio to the larger, coarse two-pair estimate of Ref.~\cite{a15020033} rounds to $12\%$; these reported sizes do not establish a matched-instance attack advantage.}
+\erratareplace{Our results covey the QUBO encoding of AES-256 with $\sim30000$ QUBO variables, which is still beyond the scope of current capabilities of QUBO solving machines (in cryptography applications only the  exact global minimum can be accepted as a solution).}{The AES-256 encryption benchmark reports $29330$ variables. Direct minor embedding needs at least one physical qubit per logical variable, so this instance exceeds the qubit count of a D-Wave Advantage QPU. For the exact nonnegative constraint encodings, a zero-energy witness projects to a valid solution.}
+\erratareplace{However, the possibility to construct compact QUBO instances for generic computational problems like the ones studied in this work, clearly highlights the potential in systems designed to solve QUBO problems.}{Compact encodings motivate further evaluation on QUBO solvers.}
+\erratareplace{The degree of the sparsity ($0.04\%-0.52\%$) of the generated QUBO instances is also notable, as it favours for the embedding onto limited connectivity hardware, like quantum annealers.}{The reported matrix densities range from $0.04\%$ to $0.52\%$. Fewer required interactions can help on sparse hardware graphs; embeddability depends on the interaction graph and the available couplers.}
+\par\endgroup
+
+
+\begingroup\emergencystretch=3em
+However, there remains work to be done in finding a more efficient ILP method to find the QUBO encoding of specific functions expressed with general boolean formulas.
+\erratareplace{Whether this is by a construction with increased convexity, or via an objective function which guides towards feasibility and helps identify cutting planes.}{Possible directions include stronger relaxations, objectives that guide feasibility search, and cutting planes.}
+\erratareplace{This way the encoding results are expected to further reduce in size, which is a critical aspect in porting optimization problems onto QUBO solving hardware, like quantum annealers.}{Further reductions in encoding size could help fit problems onto hardware such as quantum annealers.}
+\erratareplace{In relation with these machines, we need to mention their limitations in numerical precision, such that the elements in the QUBO matrices need to be fit into a given bit-width representation.}{On analog quantum annealers the implemented biases have finite precision and device-dependent ranges.}
+\erratareplace{To reduce the magnitude of the coefficients of the QUBO terms we introduce a good practice of limiting the maximal size of QUBO encoding patterns.}{Capping parity segment width bounds the range that each local substitution register must cover. Each split introduces one shared result bit.}
+\erratareplace{While the coefficients gets smaller due to the reduced range covered by substitution variables, the price for achieving this becomes the increase in the variable count, as additional substitution variables are needed to encode the intermediate results.}{For the final QUBO, coefficients on shared monomials add with sign. In the isolated 32-bit SHA word-addition layouts above, the one-bit blocks use $96$ carry bits and have symmetric matrix maximum $80$, whereas the mixed blocks use $18$ carry bits and have maximum $65552$.}
+\par\endgroup
+
+
+\begingroup\emergencystretch=3em
+\erratareplace{The most important limitations or unknown aspects of QUBO encoding is when dealing with general binary functions constructed for special functions.}{Finding compact QUBO encodings for general Boolean functions remains a practical challenge.} \erratareplace{In circuit minimization and optimization, though finding satisfiable possibilities scales even higher, unsatisfiability typically becomes intractable at $6$-variable functions, due to the practical explosion in the search space}{SAT-based circuit synthesis experiments found optimum AND counts for representatives of all $48$ five-input affine classes and for $100$ six-input functions selected from circuit benchmarks} \cite{cryptoeprint:2020/530}.  \erratareplace{While techniques like symmetry breaking, slack variables, guided counter-example optimization, and other common reductions help, these improvements generally have only served to make e.g. $6$-variable functions tractable for many contexts.}{Auxiliary permutations preserve feasibility whenever the search domain is invariant. Bounded slack variables linearize the selector product under the energy cap. Counterexample-guided refinement can begin with fewer rows.}  \erratareplace{With ILPs, the situation is very similar as expected.}{Given an exact feasibility oracle, the finite refinement either finds an encoding or rules out the specified candidate class.}
+\erratareplace{As finding the optimal encoding for larger boolean functions (like the sum-of-products formulae and integer multiplication) would significantly improve on the variable count in QUBO encodings, the study on further improvement of the general ILP formulation of binary functions and solving these problems deserves  significant attention.}{An encoding of a larger Boolean function with fewer auxiliary variables uses fewer variables in total for that function. Examples for further ILP synthesis research include sum-of-products formulas and integer multiplication.}
+\erratareplace{We leave these studies for a future work.}{We leave these studies for future work.} \erratareplace{Future patent applications will be filed to further develop and expand the encoding techniques described in this paper.}{We intend to pursue patent applications to develop these encoding techniques further.}
+\par\endgroup
+
+\section*{Acknowledgments}
+
+In this manuscript, we would like to acknowledge the valuable contributions of Daniela Theis and Ernesto Bonomi, who reviewed our manuscript and provided insightful comments and suggestions. Their feedback has significantly improved the quality and clarity of our work, and we are grateful for their time and expertise.
+
+
+%\subsection{Limitations on QUBO encoding}
+
+%The most important limitations or unknown aspects of QUBO encoding is when dealing with general Boolean functions.  In circuit minimization and optimization, though finding satisfiable possibilities scales higher, unsatisfiability typically becomes intractable at 6-variable functions, due to the practical explosion in the search space $\mathcal{O}(2^{2^n})$.  While techniques like symmetry breaking, slack variables, guided counter-example optimization, and other common reductions help, these improvements generally have only served to make e.g. 6-variable functions tractable for many contexts.  With ILPs, the situation is very similar as expected.
+
+%We were able to prove with our enhanced ILP construction that a very simple GF(2) sum-of-products function $x_0\wedge x_1\oplus x_2\wedge x_3\oplus x_4\wedge x_5$ has no solution with $2$ substitution variables and requires minimally $3$.  Intriguingly, $x_0\wedge x_1\vee x_2\wedge x_3\vee x_4\wedge x_5$ can be encoded with $2$ substitution variables.  Although many functions representable by a set of population counts can be encoded with $\log_2 (n-1)$ substitution variables likely due to their commutativity, this does not solve the general case of functions of form $f(x_n..x_0)=\sum\limits_{k=0..n} x_k \in S$ where S is any arbitrary set.  For disjunctive formulas found in CNF, $S={1..n}$.  For conjunctive formulas $S={n}$ and for XOR formulas $S={1,3,5..n-(1-n \mod 2)}$  We could conjecture the worst case number of substitution variables to $\frac{n}{2}$, but with such small examples, it is not clear.
+
+%Sum-of-products formulas represent the most difficult encoding challenge.  Although we have demonstrated that Karatsuba and Toom-Cook multiplication are efficiently encodable in a QUBO with advantage at bit sizes well beyond what is achievable when limited to 32 or 64-bit machine word size, if a logarithmic QUBO encoding were possible, it would be superior.  It is unknown if the discrete Fourier transform methods such as Schonhege-Strassen can be efficiently encoded enough to have practical advantage.
+
+%\section{Conclusion}
+
+%We conclude by stating that the population count method represents additional insight into encoding problems as QUBOs that should decrease instance sizes in countless practical problems which can be represented by multi-input gates.  By further identifying selected functions which can be efficiently represented in a QUBO and whose coefficients and substitution variables found with an ILP solver, most cryptographic algorithms will yield an encoding with good size efficiency.
+
+%However, there remains work to be done in finding a proper method for dealing with general Boolean formula, as well as coming up with techniques to make ILP searching of substitution functions more efficient, or more compatible with modern solver heuristics.  Whether this is by a construction with increased convexity, or via an objective function which guides towards feasibility and helps identify cutting planes.
+
+%Furthermore, the smallest representation of sum-of-products formulae and integer multiplication remains an interesting open question.
+
+%
+% ---- Bibliography ----
+%
+% BibTeX users should specify bibliography style 'splncs04'.
+% References will then be sorted and formatted in the correct style.
+%
+%\bibliographystyle{splncs04}
+\bibliographystyle{elsarticle-num-names} 
+\erratacontrol{\bibliography{biblio}}{\begingroup\let\errataoriginalhref\href\let\href\erratabibhref\bibliography{biblio_links_review_CP001_v2}\endgroup}
+%
+\end{document}

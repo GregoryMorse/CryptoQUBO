@@ -1,0 +1,1763 @@
+{
+  "format": "cryptoqubo.fixed-modular-exactification-summary.v1",
+  "prefix": "p83_top8_deferred",
+  "expected_candidates": 68,
+  "tested_candidates": 68,
+  "untested_candidates": 0,
+  "classification_counts": {
+    "bounded_unsat": 68
+  },
+  "candidates": [
+    {
+      "candidate": 0,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred00_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 4,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred04_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 5,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred05_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred05_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 6,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred06_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred06_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 7,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred07_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 8,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred08_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred08_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 9,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred09_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred09_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 10,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred10_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 11,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred11_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred11_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 12,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred12_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 13,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred13_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 14,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred14_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred14_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 15,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred15_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred15_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 16,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred16_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 17,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred17_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 18,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred18_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 19,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred19_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 20,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred20_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 21,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred21_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 22,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred22_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 23,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred23_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 24,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred24_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 25,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred25_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred25_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 26,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred26_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 27,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred27_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 28,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred28_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 29,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred29_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 30,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred30_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 31,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred31_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 32,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred32_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred32_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 33,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred33_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred33_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 34,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred34_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 35,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred35_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 36,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred36_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred36_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 37,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred37_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred37_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 38,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred38_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 39,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred39_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 40,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred40_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 41,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred41_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 42,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred42_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 43,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred43_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred43_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 44,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred44_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 45,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred45_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 46,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred46_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 47,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred47_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 48,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred48_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 49,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred49_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 50,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred50_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 51,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred51_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 52,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred52_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred52_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 53,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred53_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 54,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred54_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred54_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 55,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred55_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 56,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred56_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 57,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred57_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 58,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred58_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 59,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred59_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 60,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred60_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred60_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 61,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred61_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 62,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred62_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred62_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 63,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred63_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred63_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 64,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred64_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 65,
+      "eager": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "no feasible QUBO found within the requested limits"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred65_exact_eager_20260805.json"
+      },
+      "ilp": {
+        "status": "timeout",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred65_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 66,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred66_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 67,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred67_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 68,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "timeout",
+            "message": "lazy fixed-codebook recovery timeout after 1 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred68_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 69,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred69_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    },
+    {
+      "candidate": 70,
+      "ilp": {
+        "status": "unsat",
+        "attempts": [
+          {
+            "coefficient_bound": 65536,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          },
+          {
+            "coefficient_bound": 1048576,
+            "status": "unsat",
+            "message": "lazy fixed-codebook recovery unsat after 2 rounds"
+          }
+        ],
+        "coefficient_count": 0,
+        "path": "research_results\\fixed_modular_qubo\\p83_top8_deferred70_exact_ilp_20260805.json"
+      },
+      "classification": "bounded_unsat"
+    }
+  ]
+}

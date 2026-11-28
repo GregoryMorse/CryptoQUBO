@@ -1,0 +1,69 @@
+--- a/formalization.yaml
++++ b/formalization.yaml
+@@ -7,13 +7,11 @@
+     AES constructions and hash/MaxSAT compositions. Accepted results include merged coefficient bounds
+     and positive diagonal attainment for the selected AES-128/192/256 generator. This is an ongoing development:
+     the final two-paper independent submission surface is incomplete.'
+-  authors:
+-  - OpenAI Codex (agent-generated formal proof development under author direction)
++  authors: []
+   responsible_maintainers: []
+   license: MIT
+-  attribution_note: Paper authors are credited under sources. Responsible human maintainer assignment
+-    and complete historical model/contributor attribution have not been confirmed; the project-author
+-    entry describes the recorded agent contribution, not human approval.
++  attribution_note: Paper authors are credited under sources and agent contributions under automation.
++    Human formalization author and responsible maintainer names are awaiting confirmation.
+   license_evidence: LICENSE reproduces ../LICENSE byte-for-byte, retaining the existing MIT copyright/permission
+     notice. No source-paper or dependency licence is changed. The selected public repository root must
+     retain the notice; its final snapshot is unconfirmed.
+@@ -23,7 +21,7 @@
+   - Gregory Morse
+   - Tamás Kozsik
+   id: https://doi.org/10.1145/3631908.3631929
+-  type: article
++  type: paper
+   relationship: adapts
+   author_endorsement: other
+   note: Formalizes the mathematical claims with documented corrections; published text remains immutable
+@@ -37,7 +35,7 @@
+   - Oskar Mencer
+   - Péter Rakyta
+   id: https://arxiv.org/abs/2409.07501v2
+-  type: article
++  type: paper
+   relationship: adapts
+   author_endorsement: other
+   note: Source v2 is immutable evidence. Selected corrected text and source-to-proof crosswalks retain
+@@ -122,15 +120,16 @@
+     Admission/axiom claims are bound to exact owner receipts, not inferred from a whole-worktree scan.
+   completion: in-progress
+   known_gaps:
+-  - Bring the three older circuit counts, two assertion statements and signed covering contract within
+-    the protected Challenge limits. All six already have local exact comparison and both kernel results.
+-  - Finish protected Challenge coverage for nine inverse-cipher P07 statements and four P20 metric statements.
++  - The signed covering contract, three circuit counts and two assertion statements have full types
++    in Solution and earlier oversized Challenges. Put each advertised principal statement and its
++    complete hypotheses in an eligible Challenge and compare it on the pinned delivery commit.
++  - The latest inverse34 compositions discharge the premises for P07 and P20 in Solution.
++    Identify which principal statements still need eligible Challenge coverage.
+   - An immutable public commit and actual relevant GitHub validation for that snapshot.
+   - Final repository-wide source/header/line-cap/packaging eligibility of the eventual public snapshot.
+     The current23-source P20 compact closure has scoped header/line-cap facts only. The existing MIT notice
+     is retained locally in LICENSE.
+-  - Responsible human maintainer assignment, complete historical contributor/model attribution and recorded
+-    expert review are unconfirmed.
++  - Human formalization authors, responsible maintainers and recorded expert review remain unconfirmed.
+   historical_accounting: Both ledgers preserve excluded unfinished work; pending-row totals are not a
+     completion gate.
+   existing_independent_fragment_note: P11/P22/P23 and listed P21 fragments are source-bound in the delivery
+@@ -160,7 +159,8 @@
+     original scopes.
+   P20_logical_diagonal_standalone: The exact 187,388 bound for AES-128, AES-192 and AES-256 passed local
+     strict Comparator, Lean and NanoDa checks with a standalone Challenge of 998 lines. The allowed-axiom
+-    audit passed. Four P20 statements still require standalone delivery.
++    audit passed. Four additional P20 numerical targets have checked local compositions with full
++    unconditional Solution types. Their advertised principal statements need eligible Challenge delivery.
+ automation:
+   methods:
+   - method: agent

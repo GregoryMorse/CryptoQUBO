@@ -1,0 +1,79 @@
+{
+  "format": "cryptoqubo.legacy-clause-migration-audit.v1",
+  "source": "research_results/fixed_modular_qubo/balanced_flip_half4_ab_20260803/h345-fast.json",
+  "inferred_active_lefts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "inferred_active_fibers": 41,
+  "current_full_fibers": 82,
+  "legacy_group_sizes_match": true,
+  "full_balanced_clauses_tested": 58,
+  "interpretations": [
+    {
+      "row_order": "group_major",
+      "selector_origin": 0,
+      "in_range_full_balanced_clauses": 58,
+      "exactly_verified_clauses": 0
+    },
+    {
+      "row_order": "group_major",
+      "selector_origin": 1,
+      "in_range_full_balanced_clauses": 58,
+      "exactly_verified_clauses": 0
+    },
+    {
+      "row_order": "globally_sorted",
+      "selector_origin": 0,
+      "in_range_full_balanced_clauses": 58,
+      "exactly_verified_clauses": 0
+    },
+    {
+      "row_order": "globally_sorted",
+      "selector_origin": 1,
+      "in_range_full_balanced_clauses": 58,
+      "exactly_verified_clauses": 0
+    }
+  ],
+  "migration_safe": false,
+  "interpretation": "The option-size profile identifies the old 41-fiber scope, but none of the reconstructible selector encodings recovers even one complete balanced-flip identity. The checkpoint lacks sufficient provenance for a sound clause migration and must not seed the current solver."
+}

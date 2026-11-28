@@ -1,0 +1,20 @@
+# Exact bounded structured-gate extensions (generated)
+# proven=minimum auxiliary count in the functional-popcount-state model
+n=7 family=and cap=2 aux=3 Q=2 proven=1 source=exact symmetric synthesis
+n=7 family=and cap=4 aux=3 Q=4 proven=1 source=exact symmetric synthesis
+n=7 family=and cap=8 aux=2 Q=8 proven=1 source=exact symmetric synthesis
+n=7 family=xor cap=2 aux=6 Q=2 proven=0 source=exact symmetric synthesis
+n=7 family=xor cap=4 aux=4 Q=4 proven=1 source=exact symmetric synthesis
+n=7 family=xor cap=8 aux=3 Q=8 proven=1 source=solver-free complete-radix parity-quotient square
+n=7 family=majority cap=2 aux=3 Q=2 proven=1 source=exact symmetric synthesis
+n=7 family=majority cap=4 aux=2 Q=4 proven=1 source=exact symmetric synthesis
+n=7 family=majority cap=8 aux=1 Q=8 proven=1 source=exact symmetric synthesis
+n=8 family=and cap=2 aux=4 Q=2 proven=1 source=exact symmetric synthesis
+n=8 family=and cap=4 aux=3 Q=4 proven=1 source=exact symmetric synthesis
+n=8 family=and cap=8 aux=2 Q=8 proven=1 source=exact symmetric synthesis
+n=8 family=xor cap=4 aux=6 Q=4 proven=0 source=exact symmetric synthesis
+n=8 family=xor cap=8 aux=4 Q=8 proven=0 source=solver-free complete-radix parity-quotient square
+n=8 family=majority cap=4 aux=3 Q=4 proven=1 source=exact symmetric synthesis
+n=8 family=majority cap=8 aux=2 Q=8 proven=1 source=exact symmetric synthesis
+n=8 family=xor cap=2 aux=24 Q=2 proven=0 source=solver-free triplicated-thermometer formula
+n=8 family=majority cap=2 aux=3 Q=2 proven=1 source=exact symmetric synthesis

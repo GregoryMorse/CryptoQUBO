@@ -1,0 +1,55 @@
+{
+  "format": "cryptoqubo.mul3-five-aux-campaign-summary.v1",
+  "relation": "unsigned-3-by-3-multiplication",
+  "status": "sat",
+  "selected_certificate": "mul3_alternating_shards/injective_s3.json",
+  "priority": [
+    "auxiliary_count",
+    "maximum_absolute_coefficient",
+    "nonzero_coefficients"
+  ],
+  "selected_metrics": {
+    "semantic_variables": 12,
+    "auxiliary_variables": 5,
+    "total_variables": 17,
+    "maximum_absolute_coefficient": 312,
+    "nonzero_coefficients": 143,
+    "exactification_iterations": 9,
+    "exactification_cuts": 21629,
+    "verification": "exact exhaustive verification of all 2^17 lifted rows"
+  },
+  "structural_certificate": {
+    "path": "mul3_alternating_shards/injective_s0.json",
+    "auxiliary_variables": 5,
+    "maximum_absolute_coefficient": 1067,
+    "nonzero_coefficients": 138,
+    "distinct_valid_row_labels": 23,
+    "anf_monomials": [1, 9, 11, 18, 16],
+    "anf_total_monomials": 55,
+    "first_coordinate": "a2*b2",
+    "nearest_product_patch_distances": [0, 7, 5, 14, 13]
+  },
+  "campaign": {
+    "known_six_witness_deletion_and_pair_fusions": {
+      "tested": 51,
+      "sat": 0,
+      "conclusion": "all tested fixed five-column descendants are infeasible"
+    },
+    "rank_five_linear_quotients_of_known_six_witness_code": {
+      "tested": 63,
+      "sat": 0,
+      "conclusion": "every nonzero GF(2) kernel direction is infeasible"
+    },
+    "four_signal_trade_cover_plus_unrestricted_bit": {
+      "tested": 16,
+      "status": "unknown",
+      "exact_conflicts": 4439,
+      "conflicts_per_cover": [195, 393]
+    },
+    "alternating_latent_codebooks": {
+      "tested": 8,
+      "sat": 7,
+      "unknown": 1
+    }
+  }
+}

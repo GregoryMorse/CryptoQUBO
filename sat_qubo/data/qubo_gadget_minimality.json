@@ -1,0 +1,638 @@
+{
+  "format": "cryptoqubo.qubo-gadget-minimality.v1",
+  "records": [
+    {
+      "id": "pin_zero",
+      "physical_variables": 1,
+      "incumbent_maxQ": 1,
+      "minimum_fixed_relation_maxQ": 1,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0005489999894052744,
+          "nodes": 0.0,
+          "nonzero_coefficients": 1,
+          "coefficient_vector": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin_one",
+      "physical_variables": 1,
+      "incumbent_maxQ": 1,
+      "minimum_fixed_relation_maxQ": 1,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00020379998022690415,
+          "nodes": 0.0,
+          "nonzero_coefficients": 2,
+          "coefficient_vector": [
+            1,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equality",
+      "physical_variables": 2,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0001047999830916524,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0001517999917268753,
+          "nodes": 0.0,
+          "nonzero_coefficients": 3,
+          "coefficient_vector": [
+            0,
+            1,
+            1,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not",
+      "physical_variables": 2,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00010549998842179775,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00014780001947656274,
+          "nodes": 0.0,
+          "nonzero_coefficients": 4,
+          "coefficient_vector": [
+            1,
+            -1,
+            -1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "and_direct",
+      "physical_variables": 3,
+      "incumbent_maxQ": 3,
+      "minimum_fixed_relation_maxQ": 3,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00018350000027567148,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 9.380001574754715e-05,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 3,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00023669999791309237,
+          "nodes": 0.0,
+          "nonzero_coefficients": 4,
+          "coefficient_vector": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            -2,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "and_one_input_complement_q2",
+      "physical_variables": 3,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0001183999702334404,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00013689999468624592,
+          "nodes": 0.0,
+          "nonzero_coefficients": 5,
+          "coefficient_vector": [
+            0,
+            0,
+            1,
+            1,
+            -1,
+            2,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "and_duplicate_q2",
+      "physical_variables": 4,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0001047999830916524,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0002497999812476337,
+          "nodes": 0.0,
+          "nonzero_coefficients": 8,
+          "coefficient_vector": [
+            0,
+            0,
+            0,
+            2,
+            2,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "and_complemented_dual_q1",
+      "physical_variables": 4,
+      "incumbent_maxQ": 1,
+      "minimum_fixed_relation_maxQ": 1,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00016110000433400273,
+          "nodes": 0.0,
+          "nonzero_coefficients": 8,
+          "coefficient_vector": [
+            1,
+            0,
+            0,
+            -1,
+            0,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "majority_direct",
+      "physical_variables": 4,
+      "incumbent_maxQ": 3,
+      "minimum_fixed_relation_maxQ": 3,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00016719999257475138,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00010710000060498714,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 3,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0002969999914057553,
+          "nodes": 0.0,
+          "nonzero_coefficients": 7,
+          "coefficient_vector": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            1,
+            -2,
+            1,
+            -2,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "majority_one_input_complement_q2",
+      "physical_variables": 4,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00017939996905624866,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00015520001761615276,
+          "nodes": 0.0,
+          "nonzero_coefficients": 9,
+          "coefficient_vector": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            2,
+            1,
+            -2,
+            -2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "majority_duplicate_q2",
+      "physical_variables": 5,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0001514999894425273,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0003524000057950616,
+          "nodes": 0.0,
+          "nonzero_coefficients": 12,
+          "coefficient_vector": [
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full_adder_direct",
+      "physical_variables": 5,
+      "incumbent_maxQ": 4,
+      "minimum_fixed_relation_maxQ": 4,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0002115000388585031,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00019729998894035816,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 3,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0002829000004567206,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 4,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00037049996899440885,
+          "nodes": 0.0,
+          "nonzero_coefficients": 15,
+          "coefficient_vector": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            4,
+            2,
+            2,
+            -2,
+            -4,
+            2,
+            -2,
+            -4,
+            -2,
+            -4,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full_adder_duplicate_carry_q2",
+      "physical_variables": 6,
+      "incumbent_maxQ": 2,
+      "minimum_fixed_relation_maxQ": 2,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00024119997397065163,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.00045000005047768354,
+          "nodes": 0.0,
+          "nonzero_coefficients": 20,
+          "coefficient_vector": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            -2,
+            -2,
+            -2,
+            2,
+            -2,
+            -2,
+            -2,
+            -2,
+            -2,
+            -2,
+            2,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product_full_adder_direct",
+      "physical_variables": 6,
+      "incumbent_maxQ": 10,
+      "minimum_fixed_relation_maxQ": 10,
+      "minimum_fixed_relation_maxQ_proven": true,
+      "scope": "complete integer quadratic functions on the same physical variables and exact same zero relation; witness-count minimality not claimed",
+      "attempts": [
+        {
+          "bound": 1,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0003152999561280012,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 2,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00023419997887685895,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 3,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0002701000194065273,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 4,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.00042539997957646847,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 5,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0004324999754317105,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 6,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0004199999966658652,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 7,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0004811999970115721,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 8,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0005031999899074435,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 9,
+          "status": "unsat",
+          "verified": false,
+          "seconds": 0.0005870999884791672,
+          "nodes": 0.0,
+          "nonzero_coefficients": null,
+          "coefficient_vector": []
+        },
+        {
+          "bound": 10,
+          "status": "sat",
+          "verified": true,
+          "seconds": 0.0008068999741226435,
+          "nodes": 0.0,
+          "nonzero_coefficients": 19,
+          "coefficient_vector": [
+            0,
+            3,
+            1,
+            0,
+            0,
+            3,
+            10,
+            4,
+            2,
+            2,
+            -6,
+            -10,
+            2,
+            2,
+            -4,
+            -8,
+            1,
+            -2,
+            -4,
+            -2,
+            -4,
+            10
+          ]
+        }
+      ]
+    }
+  ]
+}

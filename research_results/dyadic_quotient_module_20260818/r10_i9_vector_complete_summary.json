@@ -1,0 +1,16 @@
+{
+  "format": "cryptoqubo.dyadic-residual-vector-cell-complete-summary.v1",
+  "residual_truth_code": 18355727491569205888,
+  "base_structural_state_count": 14,
+  "inequivalent_three_input_two_output_cells": 1570,
+  "distinct_composed_output_pairs": 260544,
+  "exact_rational_separator_tests_rank_at_most_35": 23502,
+  "exact_rational_separator_tests_rank_36_through_46_surviving_gf3": 235247,
+  "sound_gf3_full_rank_rejections": 1795,
+  "accounted_candidate_total": 260544,
+  "feasible_cell_count": 0,
+  "server_shard_count": 32,
+  "server_aggregate_process_seconds": 12719.669000318914,
+  "conclusion": "No residual-plus-two-output quadratic cell exists in the complete family obtained by composing every inequivalent unbounded zero-auxiliary three-input/two-output cell with every triple of the fourteen discovered structural states.",
+  "scope_limit": "This is not an arbitrary six-input companion-function lower bound and does not exclude a different technology alphabet. Separator infeasibility is recorded from the exhaustive HiGHS LP census; independently checkable rational Farkas certificates were not emitted for every negative."
+}

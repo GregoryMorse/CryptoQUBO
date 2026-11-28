@@ -1,0 +1,34 @@
+{
+  "challenge_module": "PalomarOlderCircuitCountsComponentsChallenge",
+  "solution_module": "PalomarOlderCircuitCountsComponentsSolution",
+  "theorem_names": [
+    "CryptoQUBO.older_binary_gate_auxiliary_count_with",
+    "CryptoQUBO.older_binary_circuit_auxiliary_count_with",
+    "CryptoQUBO.older_binary_circuit_total_variables_with"
+  ],
+  "definition_names": [
+    "CryptoQUBO.CircuitGenericGateCertificate",
+    "CryptoQUBO.booleanGateConstraintWith",
+    "CryptoQUBO.circuitLocalGateConstraintWith",
+    "CryptoQUBO.circuitGateConstraintWith",
+    "CryptoQUBO.circuitConstraintsWith",
+    "CryptoQUBO.circuitAuxiliaryCountWith",
+    "CryptoQUBO.circuitBinaryAndConstraint",
+    "CryptoQUBO.circuitBinaryOrConstraint",
+    "CryptoQUBO.OlderBinaryCircuit",
+    "CryptoQUBO.olderCircuitParityNodes",
+    "CryptoQUBO.joinAssignment",
+    "CryptoQUBO.booleanGateValue",
+    "CryptoQUBO.booleanGateQubo",
+    "CryptoQUBO.constraintFamilyAuxiliaryCount",
+    "CryptoQUBO.pullbackCompiledConstraint",
+    "CryptoQUBO.flipCompiledConstraint",
+    "CryptoQUBO.liftCircuitGate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

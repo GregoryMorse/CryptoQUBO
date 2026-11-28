@@ -1,0 +1,31 @@
+{
+  "challenge_module": "PalomarOlderSynthesisObjectiveChallenge",
+  "solution_module": "PalomarOlderSynthesisObjectiveSolution",
+  "theorem_names": [
+    "CryptoQUBO.older_synthesis_bounded_minimum_exists",
+    "CryptoQUBO.older_synthesis_qubo_bounded_lex_optimum"
+  ],
+  "definition_names": [
+    "CryptoQUBO.olderSynthesisSupportBit",
+    "CryptoQUBO.olderSynthesisSupport",
+    "CryptoQUBO.olderSynthesisL1",
+    "CryptoQUBO.olderSynthesisWeightedObjective",
+    "CryptoQUBO.OlderSynthesisLinearization",
+    "CryptoQUBO.olderSynthesisLinearizedObjective",
+    "CryptoQUBO.OlderSynthesisLinearizedMinimizes",
+    "CryptoQUBO.OlderSynthesisNonconstantSlot",
+    "CryptoQUBO.olderSynthesisSlotCount",
+    "CryptoQUBO.olderSynthesisCoefficient",
+    "CryptoQUBO.olderSynthesisLower",
+    "CryptoQUBO.olderSynthesisUpper",
+    "CryptoQUBO.OlderSynthesisCoefficientBox",
+    "CryptoQUBO.olderSynthesisSlotEquiv",
+    "CryptoQUBO.olderSynthesisQuboCoefficientVector"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

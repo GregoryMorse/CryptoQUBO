@@ -1,0 +1,26 @@
+{
+  "challenge_module": "PalomarP07Inverse34LayoutComponentsChallenge",
+  "solution_module": "PalomarP07Inverse34LayoutComponentsSolution",
+  "theorem_names": [
+    "CryptoQUBO.inverse34_selected_cipher_layout_global_nonnegative_with"
+  ],
+  "definition_names": [
+    "CryptoQUBO.Assignment",
+    "CryptoQUBO.bit",
+    "CryptoQUBO.Quadratic.eval",
+    "CryptoQUBO.aesCipherExternalCount",
+    "CryptoQUBO.aesCipherIntermediateCount",
+    "CryptoQUBO.aesCipherFlatLogicalWires",
+    "CryptoQUBO.aesInverseCipherPolynomialData",
+    "CryptoQUBO.polynomialFamilyAuxiliaryCount",
+    "CryptoQUBO.aesInverseCipherPolynomialFlatQubo",
+    "CryptoQUBO.inverse34SelectedForwardQuboWith",
+    "CryptoQUBO.inverse34SelectedLayoutQuboWith"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

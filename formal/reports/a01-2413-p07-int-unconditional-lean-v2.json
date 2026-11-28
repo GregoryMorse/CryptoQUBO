@@ -1,0 +1,42 @@
+{
+  "command": [
+    "leanchecker",
+    "--from-export",
+    ".lake/planning/a01-p07-principal-integer-v1/solution-v1.export"
+  ],
+  "started_utc": "2026-11-26T15:29:10.435257+00:00",
+  "resource_policy": {
+    "hard_job_commit_bytes": 5999996928,
+    "hard_aggregate_commit_bytes": 8000000000,
+    "proofjobs_commit_bytes": 5999996928,
+    "scope": "inherited cgroup and all descendants combined",
+    "cgroup_path": "/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-3f03acce.scope/proofjobs",
+    "proofjobs_path": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-3f03acce.scope/proofjobs",
+    "aggregate_path": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-3f03acce.scope",
+    "limit_file": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-3f03acce.scope/proofjobs/memory.max",
+    "aggregate_limit_file": "/sys/fs/cgroup/user.slice/user-1005.slice/user@1005.service/app.slice/qubo-full-proof-20261006T125212Z-0af45477-interactive-3f03acce.scope/memory.max",
+    "swap_disabled": true,
+    "group_oom_kill": true,
+    "enforcement": "kernel cgroup v2 memory.max"
+  },
+  "soft_tool_bytes": 5400000000,
+  "seconds_limit": 600.0,
+  "actual_exit": 0,
+  "live_job": false,
+  "public_credit": false,
+  "sampled_tool_bytes_max": 3701305344,
+  "kernel_events_before": "low 0\nhigh 0\nmax 55732\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "kernel_peak_before": 5999996928,
+  "config_sha256": {
+    "lean-toolchain": "ceb521c34ccf509ffab8850a94e147aefbc9b406506832eb83caae98c64e0116",
+    "lakefile.toml": "59eba85276fd5bd14e14fe86073c0de97fea670649682f2391b90573489a8b1a",
+    "lake-manifest.json": "5720fd2ea3b104015d9ba6b572427e4c9e2f7548e6371b92337dda2ac85efa94"
+  },
+  "pid": 4,
+  "kernel_memory_stat_at_sampled_peak": "anon 1759109120\nfile 1880743936\nkernel 53063680\nkernel_stack 49152\npagetables 3846144\nsec_pagetables 0\npercpu 6240\nsock 0\nvmalloc 0\nshmem 0\nzswap 0\nzswapped 0\nfile_mapped 2740224\nfile_dirty 0\nfile_writeback 0\nswapcached 0\nanon_thp 765460480\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 1766580224\ninactive_file 1670565888\nactive_file 210178048\nunevictable 0\nslab_reclaimable 48979104\nslab_unreclaimable 119632\nslab 49098736\nworkingset_refault_anon 0\nworkingset_refault_file 13638737\nworkingset_activate_anon 0\nworkingset_activate_file 9132848\nworkingset_restore_anon 0\nworkingset_restore_file 353278\nworkingset_nodereclaim 753732\npgscan 63158396\npgsteal 63158396\npgscan_kswapd 0\npgscan_direct 63158396\npgscan_khugepaged 0\npgsteal_kswapd 0\npgsteal_direct 63158396\npgsteal_khugepaged 0\npgfault 479851470\npgmajfault 74379\npgrefill 3565782\npgactivate 0\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 1811772\nthp_collapse_alloc 9\nthp_swpout 0\nthp_swpout_fallback 0\n",
+  "elapsed_seconds": 443.8174763135612,
+  "finished_utc": "2026-11-26T15:36:34.253583+00:00",
+  "kernel_events_after": "low 0\nhigh 0\nmax 55732\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "kernel_peak_after": 5999996928,
+  "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+}

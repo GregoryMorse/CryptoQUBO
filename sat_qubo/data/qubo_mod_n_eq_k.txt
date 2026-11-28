@@ -1,0 +1,126 @@
+# CryptoQUBO zero-offset fixed-modulus QUBO catalog (generated; do not edit)
+# Source of truth: qubo_mod_n_eq_k.json
+# Scope: x=sum(L_i*x_i), y=sum(R_i*y_i). Affine-offset dyadic leaves are stored separately.
+# Preferred dyadic affine catalog: qubo_mod_n_eq_k_affine_dyadic_maxQ2.json (1024: 24 vars, max|Q|=2).
+# entries=119 fixed_product=97 square=22
+# fixed: n k L/R radix; square: n square X/Y radix
+# vars counts radix coordinates; total_vars (shown when aux>0) includes auxiliaries
+n=2 square X=(1) Y=(1) vars=2 aux=0 max|Q|=2
+n=2 k=0 L=(1) R=L vars=2 aux=0 max|Q|=1
+n=2 k=1 L=(1) R=L vars=2 aux=0 max|Q|=1
+n=3 square X=(1,1) Y=(1) vars=3 aux=0 max|Q|=2
+n=3 k=0 L=(1,1) R=L vars=4 aux=0 max|Q|=1
+n=3 k=1 L=(1,2) R=L vars=4 aux=0 max|Q|=1
+n=4 square X=(1,2) Y=(1) vars=3 aux=0 max|Q|=2
+n=4 k=0 L=(1,2) R=L vars=4 aux=0 max|Q|=1
+n=4 k=1 L=(1,3) R=L vars=4 aux=0 max|Q|=1
+n=4 k=2 L=(1,2) R=L vars=4 aux=0 max|Q|=2
+n=5 square X=(1,2,3) Y=(1,4) vars=5 aux=0 max|Q|=2
+n=5 k=0 L=(1,1,2) R=L vars=6 aux=0 max|Q|=1
+n=5 k=1 L=(1,1,3) R=L vars=6 aux=0 max|Q|=1
+n=7 square X=(1,2,3) Y=(1,1,4) vars=6 aux=0 max|Q|=2
+n=7 k=0 L=(1,2,3) R=L vars=6 aux=0 max|Q|=1
+n=7 k=1 L=(1,2,4) R=L vars=6 aux=0 max|Q|=2
+n=8 square X=(1,2,4) Y=(1,4) vars=5 aux=0 max|Q|=2
+n=8 k=0 L=(1,2,4) R=L vars=6 aux=0 max|Q|=1
+n=8 k=1 L=(1,2,5) R=(1,3,4) vars=6 aux=0 max|Q|=1
+n=8 k=2 L=(1,2,4) R=L vars=6 aux=0 max|Q|=2
+n=8 k=4 L=(1,2,4) R=L vars=6 aux=0 max|Q|=2
+n=9 square X=(1,1,3,3) Y=(1,3,3) vars=7 aux=0 max|Q|=3
+n=9 k=0 L=(1,1,2,4) R=(1,1,3,3) vars=8 aux=0 max|Q|=2
+n=9 k=1 L=(1,4,7) R=(2,5,8) vars=6 aux=0 max|Q|=2
+n=9 k=3 L=(1,1,2,4) R=L vars=8 aux=0 max|Q|=2
+n=11 square X=(1,2,4,5) Y=(1,2,3,4) vars=8 aux=0 max|Q|=3
+n=11 k=0 L=(1,1,3,5) R=L vars=8 aux=0 max|Q|=1
+n=11 k=1 L=(1,1,3,6) R=L vars=8 aux=0 max|Q|=2
+n=13 square X=(1,2,4,4,7) Y=(4,10,12) vars=8 aux=0 max|Q|=5
+n=13 k=0 L=(1,2,3,6) R=L vars=8 aux=0 max|Q|=1
+n=13 k=1 L=(1,2,4,6) R=L vars=8 aux=0 max|Q|=2
+n=16 square X=(1,2,4,8) Y=(1,3,5,8) vars=8 aux=0 max|Q|=2
+n=16 k=0 L=(1,2,4,8) R=L vars=8 aux=0 max|Q|=1
+n=16 k=1 L=(1,2,5,8) R=(1,8,11,12) vars=8 aux=0 max|Q|=2
+n=16 k=2 L=(1,2,4,8) R=L vars=8 aux=0 max|Q|=4
+n=16 k=4 L=(1,2,4,8) R=L vars=8 aux=0 max|Q|=4
+n=16 k=8 L=(1,2,4,8) R=L vars=8 aux=0 max|Q|=2
+n=17 square X=(1,2,4,8,8) Y=(3,6,13,16) vars=9 aux=0 max|Q|=12
+n=17 k=0 L=(1,1,2,4,8) R=L vars=10 aux=0 max|Q|=1
+n=17 k=1 L=(1,1,3,4,8) R=L vars=10 aux=0 max|Q|=2
+n=19 square X=(1,2,3,5,7) Y=(1,1,2,5,9) vars=10 aux=0 max|Q|=17
+n=19 k=0 L=(1,1,2,5,9) R=L vars=10 aux=0 max|Q|=1
+n=19 k=1 L=(1,1,3,4,10) R=(1,2,2,6,8) vars=10 aux=0 max|Q|=2
+n=23 square X=(1,1,1,2,6,11) Y=(1,1,2,5,9) vars=11 aux=0 max|Q|=17
+n=23 k=0 L=(1,1,3,6,11) R=L vars=10 aux=0 max|Q|=1
+n=23 k=1 L=(1,2,4,6,10) R=(1,2,4,8,8) vars=10 aux=0 max|Q|=4
+n=25 square X=(1,1,2,5,5,10) Y=(1,1,4,5,14) vars=11 aux=0 max|Q|=9
+n=25 k=0 L=(1,1,2,5,5,10) R=L vars=12 aux=0 max|Q|=1
+n=25 k=1 L=(1,2,4,8,10) R=L vars=10 aux=0 max|Q|=4
+n=25 k=5 L=(1,1,2,5,5,10) R=L vars=12 aux=0 max|Q|=2
+n=27 square X=(1,1,3,3,9,9) Y=(1,3,3,6,15) vars=11 aux=0 max|Q|=12
+n=27 k=0 L=(1,1,3,3,9,9) R=L vars=12 aux=0 max|Q|=1
+n=27 k=1 L=(1,2,4,6,14) R=(1,2,4,7,13) vars=10 aux=0 max|Q|=4
+n=27 k=3 L=(1,1,3,3,9,9) R=L vars=12 aux=0 max|Q|=2
+n=27 k=9 L=(1,1,3,3,9,9) R=L vars=12 aux=0 max|Q|=2
+n=29 square X=(1,2,4,4,8,16,4) Y=(1,3,9,7,15) vars=12 aux=1 max|Q|=38 total_vars=13
+n=29 k=0 L=(1,2,4,7,14) R=L vars=10 aux=0 max|Q|=1
+n=29 k=1 L=(1,2,4,7,15) R=(1,1,3,4,6,14) vars=11 aux=0 max|Q|=8
+n=31 square X=(1,1,3,3,9,9,4) Y=(1,3,3,6,15,2) vars=13 aux=2 max|Q|=144 total_vars=15
+n=31 k=0 L=(1,2,4,8,15) R=L vars=10 aux=0 max|Q|=1
+n=31 k=1 L=(1,2,4,8,16) R=(1,2,3,3,8,14) vars=11 aux=0 max|Q|=18
+n=32 square X=(1,1,3,4,8,16) Y=(9,13,16,27) vars=10 aux=0 max|Q|=5
+n=32 k=0 L=(1,2,4,8,16) R=L vars=10 aux=0 max|Q|=1
+n=32 k=1 L=(1,2,4,8,16) R=(8,9,10,12,16) vars=10 aux=0 max|Q|=2
+n=32 k=2 L=(1,2,4,8,16) R=(5,8,10,16,20) vars=10 aux=0 max|Q|=6
+n=32 k=4 L=(1,1,1,4,8,16) R=L vars=12 aux=0 max|Q|=5
+n=32 k=8 L=(1,1,1,4,8,16) R=L vars=12 aux=0 max|Q|=4
+n=32 k=16 L=(1,2,4,8,16) R=L vars=10 aux=0 max|Q|=2
+n=37 square X=(1,1,1,2,6,11,14) Y=(36,36,35,32,28,18) vars=13 aux=2 max|Q|=134 total_vars=15
+n=37 k=0 L=(1,1,2,5,9,18) R=L vars=12 aux=0 max|Q|=1
+n=37 k=1 L=(1,2,3,4,9,18) R=L vars=12 aux=0 max|Q|=23
+n=41 square X=(1,1,1,2,6,11,14,4) Y=(1,1,2,5,9,19,3) vars=15 aux=2 max|Q|=2134 total_vars=17
+n=41 k=0 L=(1,1,3,5,10,20) R=L vars=12 aux=0 max|Q|=1
+n=41 k=1 L=(1,2,3,6,10,19) R=(1,1,3,5,10,21) vars=12 aux=0 max|Q|=61
+n=43 square X=(1,1,1,2,6,11,14,6) Y=(1,1,2,5,9,19,4) vars=15 aux=2 max|Q|=1481 total_vars=17
+n=43 k=0 L=(1,1,3,5,11,21) R=L vars=12 aux=0 max|Q|=1
+n=43 k=1 L=(1,1,2,3,5,10,21) R=L vars=14 aux=0 max|Q|=16
+n=47 square X=(1,1,1,2,6,11,14,10) Y=(1,1,2,5,9,19,5) vars=15 aux=3 max|Q|=1303 total_vars=18
+n=47 k=0 L=(1,1,3,6,12,23) R=L vars=12 aux=0 max|Q|=1
+n=47 k=1 L=(1,1,1,3,6,12,23) R=L vars=14 aux=0 max|Q|=16
+n=49 k=0 L=(1,2,3,7,14,21) R=L vars=12 aux=0 max|Q|=1
+n=49 k=1 L=(1,1,2,4,8,16,17) R=L vars=14 aux=0 max|Q|=39
+n=49 k=7 L=(1,1,2,3,7,14,21) R=L vars=14 aux=0 max|Q|=3
+n=53 k=0 L=(1,1,1,2,4,8,16,20) R=L vars=16 aux=0 max|Q|=1
+n=53 k=1 L=(1,1,1,2,4,8,16,20) R=L vars=16 aux=0 max|Q|=46
+n=59 k=0 L=(1,1,1,1,1,4,7,15,28) R=L vars=18 aux=0 max|Q|=1
+n=59 k=1 L=(1,1,1,1,1,4,7,15,28) R=L vars=18 aux=0 max|Q|=98
+n=61 k=0 L=(1,1,1,1,1,4,8,15,29) R=L vars=18 aux=0 max|Q|=1
+n=61 k=1 L=(1,1,1,4,5,8,15,29,58) R=(1,1,4,8,9,15,29,58,58) vars=18 aux=0 max|Q|=36
+n=64 k=0 L=(1,2,4,8,16,32) R=L vars=12 aux=0 max|Q|=1
+n=64 k=1 L=(1,2,4,8,16,32) R=(8,12,16,19,22,32) vars=12 aux=0 max|Q|=2
+n=64 k=2 L=(1,2,4,8,16,32) R=(5,10,16,20,32,40) vars=12 aux=0 max|Q|=8
+n=64 k=4 L=(1,1,1,1,2,2,8,16,32) R=L vars=18 aux=0 max|Q|=64
+n=64 k=8 L=(1,1,3,3,8,16,32) R=L vars=14 aux=0 max|Q|=13
+n=64 k=16 L=(1,1,2,4,8,16,32) R=L vars=14 aux=0 max|Q|=5
+n=64 k=32 L=(1,2,4,8,16,32) R=L vars=12 aux=0 max|Q|=2
+n=67 k=0 L=(1,1,1,3,3,8,11,17,22) R=L vars=18 aux=0 max|Q|=1
+n=67 k=1 L=(1,1,1,3,3,8,11,17,22) R=L vars=18 aux=0 max|Q|=115
+n=71 k=0 L=(1,1,1,3,3,8,12,14,28) R=L vars=18 aux=0 max|Q|=1
+n=71 k=1 L=(1,1,1,3,3,8,12,14,28) R=L vars=18 aux=0 max|Q|=553
+n=73 k=0 L=(1,1,1,1,3,3,8,12,19,24) R=L vars=20 aux=0 max|Q|=1
+n=73 k=1 L=(1,1,1,1,3,3,9,12,19,23) R=(1,72,50,54,61,64,67,70,71,1) vars=20 aux=0 max|Q|=476
+n=79 k=0 L=(1,1,1,1,1,3,6,11,22,32) R=L vars=20 aux=0 max|Q|=1
+n=79 k=1 L=(1,1,1,1,1,3,6,11,22,32) R=(1,22,23,23,32,68,73,76,78,78) vars=20 aux=0 max|Q|=626
+n=81 k=1 L=(80,1,78,3,72,9,54,27) R=L vars=16 aux=0 max|Q|=7
+n=81 k=3 L=(80,1,78,3,72,9,54,27) R=L vars=16 aux=0 max|Q|=8
+n=81 k=9 L=(80,1,78,3,72,9,54,27) R=L vars=16 aux=0 max|Q|=7
+n=81 k=27 L=(1,2,3,6,9,18,27,54) R=L vars=16 aux=0 max|Q|=2
+n=128 k=1 L=(1,12,120,64,58,112,96,64) R=(1,4,8,114,16,32,64) vars=15 aux=0 max|Q|=2
+n=128 k=32 L=(1,2,4,8,16,32,64) R=L vars=14 aux=3 max|Q|=15 total_vars=17
+n=128 k=64 L=(1,2,4,8,16,32,64) R=L vars=14 aux=0 max|Q|=2
+n=256 k=1 L=(163,86,204,200,240,224,192,128,64,128) R=(11,254,4,248,16,32,64,128) vars=18 aux=0 max|Q|=2
+n=512 k=1 L=(53,308,456,272,480,64,128,256,256,234,448,384,256) R=(29,508,504,496,32,450,64,128,256) vars=22 aux=0 max|Q|=2
+n=1024 k=1 L=(833,938,972,824,240,224,576,960,384,256,768,512,512,128,768,512) R=(193,2,4,8,16,32,960,896,256,512) vars=26 aux=0 max|Q|=2
+n=2048 k=1 L=(1791,820,456,1808,1056,64,128,1600,1664,1792,512,1024,768,1024,1536,1024,1366,1792,1536,1024) R=(255,2044,2040,2032,2016,1984,1920,2046,256,512,1024) vars=31 aux=0 max|Q|=3
+n=4096 k=1 L=(3343,64,128,256,456,564,768,1024,1536,1600,1878,2048,2048,2304,2560,3072,3072,3104,3568,3712,3584,3072,2048) R=(495,3840,4032,3968,4088,4092,4094,4064,16,512,1024,2048) vars=35 aux=0 max|Q|=7
+n=8192 k=1 L=(5391,384,1600,1792,2100,3030,3584,3840,4096,4096,4480,4552,4864,5120,5632,6144,6400,7168,7200,7232,7680,7936,8048,7168,6144,4096) R=(495,512,7936,8188,8190,3968,8184,8160,8128,16,1024,2048,4096) vars=39 aux=0 max|Q|=18
+n=16384 k=1 L=(13583,384,9792,1792,10292,11222,3584,3840,12288,12288,4480,12744,4864,5120,5632,14336,14592,15360,15392,15424,15872,16128,8048,15360,8192,8192,8192,8192,8192,8192,14336,12288,8192) R=(495,512,7936,8188,8190,3968,8184,8160,8128,16,1024,2048,4096,8192) vars=47 aux=0 max|Q|=19
+n=32768 k=1 L=(5083,16000,31168,14592,30668,3030,3584,12032,4096,20480,20096,20024,11520,11264,2560,18432,26368,1024,25568,15424,32256,8448,8336,15360,8192,24576,8192,24576,8192,24576,30720,16384,16384,16384,16384,16384,16384,16384,16384,28672,24576,16384) R=(12371,512,16640,24580,8190,28800,24584,24608,8128,32752,1024,2048,4096,8192,16384) vars=57 aux=0 max|Q|=20

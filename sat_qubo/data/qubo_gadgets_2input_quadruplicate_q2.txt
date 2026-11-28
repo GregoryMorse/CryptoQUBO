@@ -1,0 +1,7 @@
+# Complete duplicated-output Boolean gadget census
+# inputs=2 output_copies=4 physical_vars=6 max|Q|=2
+# functions=16 sat=13 unsat=3 unknown=0 sat_npn_classes=3
+# canonical-code sat-functions best-nnz example-code truth-table
+npn=0 count=2 best-nnz=3 example=15 table=1111
+npn=1 count=7 best-nnz=11 example=2 table=0100
+npn=3 count=4 best-nnz=8 example=3 table=1100
