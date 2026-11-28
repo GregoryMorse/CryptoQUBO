@@ -5,6 +5,7 @@ on:
     paths:
       - 'formal/**'
       - '.github/workflows/manuscript-proofs.yml'
+      - '.github/workflows/palomar-preflight.yml'
 permissions:
   contents: read
 jobs:
