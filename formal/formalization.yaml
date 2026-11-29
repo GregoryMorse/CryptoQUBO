@@ -3,11 +3,10 @@
 version: v0.4
 project:
   name: 'Lean-Verified QUBO Encodings for Boolean Logic and Cryptography'
-  description: 'Lean formalization of Boolean-to-QUBO encodings, compact modular-addition layouts, selected
-    AES constructions and hash/MaxSAT compositions. Accepted results include merged coefficient bounds
-    and positive diagonal attainment for the selected AES-128/192/256 generator. The local validation
-    also covers the older paper’s clause and circuit encodings, finite widths, covering constructions,
-    grouped MaxSAT and optimality claims. Protected validation remains pending.'
+  description: 'Lean formalization of Boolean-to-QUBO encodings and cryptographic circuit
+    constructions from the two cited manuscripts. The selected submission compares the attaining
+    real QUBO and auxiliary lower bound for the separate-clause weighted MaxSAT model, and the
+    exact zero-energy semantics of the fixed-output XOR-AND circuit compiler.'
   authors:
   - name: Gregory Morse
     github: GregoryMorse

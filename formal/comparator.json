@@ -3,13 +3,7 @@
   "solution_module": "CryptoQUBO.Palomar.PapersSolution",
   "theorem_names": [
     "CryptoQUBO.xag_fixed_output_principal_verified",
-    "CryptoQUBO.capped_parity_widths_bounded",
-    "CryptoQUBO.older_linear_conjunction_eval",
-    "CryptoQUBO.older_linear_conjunction_encodes",
-    "CryptoQUBO.older_linear_conjunction_coefficients",
-    "CryptoQUBO.older_all_arity_bounded_coefficient_family",
-    "CryptoQUBO.older_k_sat_four_to_ten_auxiliary_counts",
-    "CryptoQUBO.older_nusslein_historical_counts_four_through_ten"
+    "CryptoQUBO.older_k_sat_manuscript_separate_clause_optimum"
   ],
   "definition_names": [
     "CryptoQUBO.xagLocalOutputData",
@@ -20,18 +14,18 @@
     "CryptoQUBO.fixedLocalXagOutputData",
     "CryptoQUBO.xagFixedOutputClaim",
     "CryptoQUBO.restrictPrimaryQubo",
-    "CryptoQUBO.bit",
-    "CryptoQUBO.Assignment",
-    "CryptoQUBO.Nonnegative",
-    "CryptoQUBO.sumFn",
-    "CryptoQUBO.natBit",
-    "CryptoQUBO.population",
-    "CryptoQUBO.conjunction",
-    "CryptoQUBO.olderLinearConjunctionQubo",
-    "CryptoQUBO.olderIsCount",
-    "CryptoQUBO.olderPriorBinaryCountSet",
-    "CryptoQUBO.olderNussleinWidth",
-    "CryptoQUBO.olderNussleinAuxiliaryCount"
+    "CryptoQUBO.disjunction",
+    "CryptoQUBO.indexedClauseInput",
+    "CryptoQUBO.indexedClauseFlags",
+    "CryptoQUBO.indexedClauseHolds",
+    "CryptoQUBO.indexedFamilyCost",
+    "CryptoQUBO.realBit",
+    "CryptoQUBO.realBoolVector",
+    "CryptoQUBO.realQuadraticMatrix",
+    "CryptoQUBO.realBoolMatrixEnergy",
+    "CryptoQUBO.RealBooleanDegreeAssignment",
+    "CryptoQUBO.realBooleanDegreeJoin",
+    "CryptoQUBO.RealNonnegative"
   ],
   "permitted_axioms": [
     "propext",

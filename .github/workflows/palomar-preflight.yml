@@ -2,7 +2,7 @@ name: Palomar mechanical preflight
 on:
   workflow_dispatch:
   push:
-    branches: [palomar-consolidated]
+    branches: [palomar-revision]
     paths:
       - 'formal/**'
       - '.github/workflows/palomar-preflight.yml'
@@ -15,7 +15,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
-      request_id: papersmain01
+      request_id: papersrev001
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"formal","comparator_config_path":"formal/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

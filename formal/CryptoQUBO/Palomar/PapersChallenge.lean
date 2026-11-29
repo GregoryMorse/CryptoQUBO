@@ -9,21 +9,16 @@ public import Mathlib.Data.List.FinRange
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
-public import Std
-public import Mathlib.Data.Nat.Size
-public import Mathlib.Data.Finset.Filter
-public import Mathlib.Data.Finset.Lattice.Basic
-public import Mathlib.Tactic.NormNum
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! # QUBO encodings for Boolean logic and cryptography
 
-The first result is the newer paper?s encoding of a fixed output of an XOR?AND
-circuit. Its zero-energy witnesses are exactly the inputs that produce the
-target output. The parity result bounds the rows used for width-capped splits.
-
-The older paper?s results give an all-arity conjunction QUBO with no auxiliaries,
-including the empty conjunction, and compare the auxiliary counts of the
-separate-clause and cited recursive constructions for arities four to ten. -/
+The newer paper’s fixed-output XOR–AND compiler realizes its prescribed output
+relation by a nonnegative QUBO. For the older paper, a weighted family of
+equal-arity clauses has a real QUBO that attains the violated-clause cost.
+The auxiliary lower bound ranges over real quadratic encodings of the clauses
+when each clause is encoded separately. -/
 
 @[expose] public section
 set_option autoImplicit false
@@ -608,38 +603,7 @@ def xagFixedOutputClaim {n k m : Nat} (c : XagSupportCircuit n k)
     fixed.2.eval (joinAssignment x s))
     (fun x => ∀ i, target i = xagSupportParity (outputs i) (xagEvaluation c x))
 
-/-- Identify the exact fixed-output claim and every coefficient of its restricted QUBO. -/
-theorem xag_fixed_output_claim_exact {n k m : Nat} (c : XagSupportCircuit n k)
-    (outputs : Fin m → List (Fin (n+k))) (target : Assignment m) :
-    let pair := xagLocalOutputData c outputs
-    let fixed := restrictPrimaryQubo n m pair.1 target pair.2
-    xagFixedOutputClaim c outputs target =
-      Encodes (fun (x : Assignment n) (s : Assignment pair.1) =>
-        fixed.eval (joinAssignment x s))
-        (fun x => ∀ i, target i = xagSupportParity (outputs i) (xagEvaluation c x)) := rfl
-
-/-- Restriction to the target preserves nonnegativity and the zero witnesses. -/
-theorem xag_fixed_output_from_pairs {n k m : Nat} (c : XagSupportCircuit n k)
-    (outputs : Fin m → List (Fin (n+k))) (target : Assignment m)
-    (pair : Encodes
-      (fun (xy : Assignment n × Assignment m) (s : Assignment (xagLocalOutputData c outputs).1) =>
-        (xagLocalOutputData c outputs).2.eval (joinAssignment (joinAssignment xy.1 xy.2) s))
-      (fun xy => ∀ i, xy.2 i = xagSupportParity (outputs i) (xagEvaluation c xy.1))) :
-    xagFixedOutputClaim c outputs target := by
-  rw [xag_fixed_output_claim_exact]
-  have eval := restrict_primary_qubo_eval n m (xagLocalOutputData c outputs).1
-    target (xagLocalOutputData c outputs).2
-  refine ⟨?_, ?_⟩
-  · intro x s
-    change 0 ≤ (restrictPrimaryQubo n m (xagLocalOutputData c outputs).1
-      target (xagLocalOutputData c outputs).2).eval (joinAssignment x s)
-    rw [eval]
-    exact pair.nonnegative (x, target) s
-  · intro x
-    simp only [eval]
-    exact pair.zero_iff (x, target)
-
-/-- The fixed-output compiler is correct for every circuit and target. -/
+/-- Correctness of the fixed-output compiler for every represented circuit and target. -/
 theorem xag_fixed_output_principal_verified {n k m : Nat} (c : XagSupportCircuit n k)
     (outputs : Fin m → List (Fin (n+k))) (target : Assignment m) :
     xagFixedOutputClaim c outputs target := by
@@ -650,237 +614,68 @@ end CryptoQUBO
 
 namespace CryptoQUBO
 
-/-! ## The older paper: conjunction encoding and auxiliary counts -/
+open scoped BigOperators
+open Finset
 
-def sumFn (n : Nat) (f : Fin n → Int) : Int := (List.ofFn f).sum
+/-! ## Separate-clause auxiliary optimality for weighted MaxSAT -/
 
-theorem sumFn_zero (n : Nat) : sumFn n (fun _ => 0) = 0 := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp [sumFn, List.ofFn_succ] at ih ⊢ <;> exact ih
+structure IndexedClauseLiteral (n : Nat) where
+  input : Fin n
+  negated : Bool
 
-theorem natBit_cast (b : Bool) : (natBit b : Int) = bit b := by
-  cases b <;> rfl
+def disjunction : (arity : Nat) → Assignment arity → Bool | 0, _ => false | arity + 1, x => x 0 || disjunction arity (fun i => x i.succ)
 
-theorem population_bound (arity : Nat) (x : Assignment arity) : population arity x ≤ arity := by
-  induction arity with
-  | zero => simp [population]
-  | succ arity ih =>
-    have ht := ih (fun i => x i.succ)
-    cases hb : x 0 <;> simp [population, natBit, hb] <;> omega
+def indexedClauseInput {n : Nat} (cs : List (IndexedClauseLiteral n)) (x : Assignment n) : Assignment cs.length := fun i => x (cs.get i).input
 
-theorem population_full_iff (arity : Nat) (x : Assignment arity) :
-    population arity x = arity ↔ conjunction arity x = true := by
-  induction arity with
-  | zero => simp [population, conjunction]
-  | succ arity ih =>
-    have ht := ih (fun i => x i.succ)
-    have hbound := population_bound arity (fun i => x i.succ)
-    cases hb : x 0 <;> cases hp : conjunction arity (fun i => x i.succ) <;>
-      simp [population, conjunction, natBit, hb, hp] at ht ⊢ <;> omega
+def indexedClauseFlags {n : Nat} (cs : List (IndexedClauseLiteral n)) : Assignment cs.length := fun i => (cs.get i).negated
 
-def olderLinearConjunctionQubo (n : Nat) : Quadratic n :=
-  ⟨(n : Int),fun _ => -1,fun _ _ => 0⟩
+def indexedClauseHolds {n : Nat} (cs : List (IndexedClauseLiteral n)) (x : Assignment n) : Bool := disjunction cs.length (clauseLiteralAssignment (indexedClauseFlags cs) (indexedClauseInput cs x))
 
-theorem older_linear_conjunction_eval (n : Nat) (x : Assignment n) :
-    (olderLinearConjunctionQubo n).eval x=(n : Int)-(population n x : Int) := by
-  have hs (n : Nat) (x : Assignment n) :
-      sumFn n (fun i => (-1 : Int)*bit (x i))=-(population n x : Int) := by
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      have ht := ih (fun i => x i.succ)
-      simp only [sumFn,List.ofFn_succ,List.sum_cons,population] at ht ⊢
-      rw [ht,Int.natCast_add,natBit_cast]
-      omega
-  change (n : Int)+sumFn n (fun i => (-1 : Int)*bit (x i))+
-    sumFn n (fun i => sumFn n (fun j => if i.val<j.val then 0*bit (x i)*bit (x j) else 0))=_
-  simp only [Int.zero_mul,ite_self,sumFn_zero,Int.add_zero,hs]
-  omega
+structure WeightedIndexedClause (n : Nat) where
+  literals : List (IndexedClauseLiteral n)
+  weight : Int
 
-theorem older_linear_conjunction_encodes (n : Nat) :
-    Encodes (fun (x : Assignment n) (_ : Assignment 0) =>
-      (olderLinearConjunctionQubo n).eval x)
-      (fun x => conjunction n x=true) := by
-  constructor
-  · intro x s
-    change 0≤(olderLinearConjunctionQubo n).eval x
-    rw [older_linear_conjunction_eval]
-    have h := population_bound n x
-    omega
-  · intro x
-    constructor
-    · rintro ⟨s,hs⟩
-      rw [older_linear_conjunction_eval] at hs
-      exact (population_full_iff n x).mp (by omega)
-    · intro hx
-      refine ⟨Fin.elim0,?_⟩
-      rw [older_linear_conjunction_eval,(population_full_iff n x).mpr hx]
-      omega
+def indexedFamilyCost {n : Nat} (cs : List (WeightedIndexedClause n)) (x : Assignment n) : Int := (cs.map (fun c => c.weight*(if indexedClauseHolds c.literals x then 0 else 1))).sum
 
-theorem older_linear_conjunction_coefficients (n : Nat) :
-    (olderLinearConjunctionQubo n).constant=(n : Int) ∧
-    (∀ i, (olderLinearConjunctionQubo n).linear i=(-1 : Int)) ∧
-    (∀ i j, (olderLinearConjunctionQubo n).pair i j=0) :=
-  ⟨rfl,fun _ => rfl,fun _ _ => rfl⟩
+def realBit (b : Bool) : ℝ := if b then 1 else 0
 
-theorem older_all_arity_bounded_coefficient_family (n : Nat) :
-    ∃ q : Quadratic n,
-      Encodes (fun (x : Assignment n) (_ : Assignment 0) => q.eval x)
-        (fun x => conjunction n x=true) ∧
-      q.constant=(n : Int) ∧
-      (∀ i, (q.linear i).natAbs≤1) ∧
-      (∀ i j, (q.pair i j).natAbs≤1) :=
-  ⟨olderLinearConjunctionQubo n,older_linear_conjunction_encodes n,rfl,
-    fun _ => by change ((-1 : Int).natAbs≤1); decide,
-    fun _ _ => by change ((0 : Int).natAbs≤1); decide⟩
+def realBoolVector {n : Nat} (x : Fin n → Bool) : Fin n → ℝ := fun i => realBit (x i)
 
-theorem population_sum (arity : Nat) (x : Assignment arity) :
-    population arity x = (List.ofFn fun i => natBit (x i)).sum := by
-  induction arity with
-  | zero => simp [population]
-  | succ arity ih => simp [population, List.ofFn_succ, ih]
+noncomputable def realQuadraticMatrix {n : Nat} (Q : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ := ∑ i, ∑ j, x i * Q i j * x j
 
-def olderIsCount {n : Nat} (X : Finset Nat) (x : Assignment n) : Bool :=
-  decide (population n x ∈ X)
+noncomputable def realBoolMatrixEnergy {n : Nat} (Q : Fin n → Fin n → ℝ) (x : Fin n → Bool) : ℝ := realQuadraticMatrix Q (realBoolVector x)
 
-theorem older_iscount_iff {n : Nat} (X : Finset Nat) (x : Assignment n) :
-    olderIsCount X x = true ↔ population n x ∈ X := by
-  simp [olderIsCount]
+abbrev RealBooleanDegreeAssignment (n : Nat) := Fin n → Bool
 
-theorem older_iscount_sum_iff {n : Nat} (X : Finset Nat) (x : Assignment n) :
-    olderIsCount X x = true ↔
-      @List.sum Nat instAddNat (Zero.ofOfNat0 : Zero Nat)
-        (List.ofFn fun i => natBit (x i)) ∈ X := by
-  change olderIsCount X x = true ↔ (List.ofFn fun i => natBit (x i)).sum ∈ X
-  rw [older_iscount_iff, population_sum]
+def realBooleanDegreeJoin {n m : Nat} (x : RealBooleanDegreeAssignment n) (a : RealBooleanDegreeAssignment m) (i : Fin (n+m)) : Bool := if h : i.val<n then x ⟨i.val,h⟩ else a ⟨i.val-n,by omega⟩
 
-theorem older_printed_count_range (n : Nat) (x : Assignment (n+1)) :
-    population (n+1) x ∈ Finset.range (n+2) := by
-  simp only [Finset.mem_range]
-  have h := population_bound (n+1) x
-  omega
+structure RealRealizesCost {X A : Type} (energy : X → A → ℝ) (cost : X → ℝ) : Prop where
+  lower_bound : ∀ x a, cost x≤energy x a
+  attained : ∀ x, ∃ a, energy x a=cost x
 
-theorem older_iscount_restrict {n : Nat} (X : Finset Nat) (x : Assignment n) :
-    olderIsCount (X ∩ Finset.range (n+1)) x = olderIsCount X x := by
-  have h : population n x ∈ Finset.range (n+1) := by
-    simp only [Finset.mem_range]
-    have hb := population_bound n x
-    omega
-  simp [olderIsCount,h]
+def RealNonnegative {X A : Type} (energy : X → A → ℝ) : Prop := ∀ x a, 0≤energy x a
 
-def olderPriorBinaryCountSet (cap j : Nat) : Finset Nat :=
-  (Finset.range (cap+1)).filter (fun c => Nat.testBit c j = true)
+structure RealEncodes {X A : Type} (energy : X → A → ℝ) (relation : X → Prop) : Prop where
+  nonnegative : RealNonnegative energy
+  zero_iff : ∀ x, (∃ a, energy x a=0) ↔ relation x
 
-theorem older_prior_binary_count_set_mem (cap j c : Nat) :
-    c ∈ olderPriorBinaryCountSet cap j ↔ c ≤ cap ∧ Nat.testBit c j = true := by
-  simp only [olderPriorBinaryCountSet,Finset.mem_filter,Finset.mem_range,Nat.lt_succ_iff]
-
-theorem older_prior_binary_sets_are_not_single_intervals :
-    (3 ∈ olderPriorBinaryCountSet 4 0 ∧ ¬(2^0 ≤ (3:Nat) ∧ 3 ≤ 2^(0+1))) ∧
-    (2 ∉ olderPriorBinaryCountSet 4 0 ∧ (2^0 ≤ (2:Nat) ∧ 2 ≤ 2^(0+1))) := by
-  simp only [older_prior_binary_count_set_mem]
-  decide
-
-def olderNussleinWidth (k : Nat) : Nat := k.size
-
-theorem older_nusslein_width_minimum (k h : Nat) :
-    olderNussleinWidth k ≤ h ↔ k < 2^h := by
-  exact Nat.size_le
-
-theorem older_nusslein_width_decreases (k : Nat) (hk : 3 < k) :
-    2 ≤ olderNussleinWidth k ∧ olderNussleinWidth k < k := by
-  have hp : ∀ j : Nat, 4 ≤ j → j+1 ≤ 2^(j-1) := by
-    intro j
-    induction j with
-    | zero => omega
-    | succ j ih =>
-      intro hj
-      by_cases h : 4 ≤ j
-      · have hi := ih h
-        have he : j = (j-1)+1 := by omega
-        simp only [Nat.add_sub_cancel] at *
-        rw [he, Nat.pow_succ]
-        omega
-      · have he : j=3 := by omega
-        subst j
-        norm_num
-  have hu := (older_nusslein_width_minimum k (k-1)).mpr (by have h := hp k (by omega); omega)
-  have hl : 1 < k.size := Nat.lt_size.mpr (by norm_num; omega)
-  unfold olderNussleinWidth at *
-  omega
-
-def olderNussleinAuxiliaryCount (k : Nat) : Nat :=
-  if hk : k ≤ 3 then k/3
-  else olderNussleinWidth k + olderNussleinAuxiliaryCount (olderNussleinWidth k)
-termination_by k
-decreasing_by exact (older_nusslein_width_decreases k (by omega)).2
-
-theorem older_nusslein_recurrence_all_boundaries (k : Nat) :
-    olderNussleinAuxiliaryCount k =
-      if k ≤ 3 then k/3
-      else k.size + olderNussleinAuxiliaryCount k.size := by
-  rw [olderNussleinAuxiliaryCount]
-  rfl
-
-theorem older_nusslein_historical_counts_four_through_ten :
-    ([4, 5, 6, 7, 8, 9, 10] : List Nat).map olderNussleinAuxiliaryCount =
-      [4, 4, 4, 4, 8, 8, 8] := by
-  have hs (k h : Nat) (lower : 2 ^ h ≤ k) (upper : k < 2 ^ (h + 1)) :
-      k.size = h + 1 := by
-    have hu := Nat.size_le.mpr upper
-    have hl := Nat.lt_size.mpr lower
-    omega
-  have h3 : olderNussleinAuxiliaryCount 3 = 1 :=
-    by rw [older_nusslein_recurrence_all_boundaries]; decide
-  have h4 : olderNussleinAuxiliaryCount 4 = 4 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 4 2 (by decide) (by decide), h3]
-  have h5 : olderNussleinAuxiliaryCount 5 = 4 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 5 2 (by decide) (by decide), h3]
-  have h6 : olderNussleinAuxiliaryCount 6 = 4 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 6 2 (by decide) (by decide), h3]
-  have h7 : olderNussleinAuxiliaryCount 7 = 4 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 7 2 (by decide) (by decide), h3]
-  have h8 : olderNussleinAuxiliaryCount 8 = 8 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 8 3 (by decide) (by decide), h4]
-  have h9 : olderNussleinAuxiliaryCount 9 = 8 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 9 3 (by decide) (by decide), h4]
-  have h10 : olderNussleinAuxiliaryCount 10 = 8 := by
-    rw [older_nusslein_recurrence_all_boundaries]
-    norm_num [hs 10 3 (by decide) (by decide), h4]
-  simp only [List.map_cons, List.map_nil, h4, h5, h6, h7, h8, h9, h10]
-
-theorem older_k_sat_four_to_ten_auxiliary_counts :
-    ([4,5,6,7,8,9,10] : List Nat).map (fun k => (k-1).log2)=
-      [1,2,2,2,2,3,3] := by
-  decide
-
-/-! ## The newer paper: width-capped parity rows -/
-
-/-- A split counts the shared marker in both the emitted and residual rows. -/
-def cappedParityWidths (limit : Nat) (valid : 3≤limit) (weight : Nat) : List Nat :=
-  if active : limit<weight then limit::cappedParityWidths limit valid (weight-limit+2) else [weight]
-termination_by weight
-decreasing_by omega
-
-theorem capped_parity_widths_bounded (limit : Nat) (valid : 3≤limit) (weight : Nat) :
-    ∀ width∈cappedParityWidths limit valid weight,width≤limit := by
-  induction weight using Nat.strongRecOn with
-  | ind weight ih =>
-    intro width member
-    rw [cappedParityWidths] at member
-    by_cases active : limit < weight
-    · simp only [dite_eq_left active, List.mem_cons] at member
-      rcases member with rfl | inTail
-      · exact Nat.le_refl _
-      · exact ih (weight - limit + 2) (by omega) width inTail
-    · simp only [dite_eq_right active, List.mem_singleton] at member
-      omega
+/-- An attaining real QUBO and the lower bound on the total separate-clause auxiliary width. -/
+theorem older_k_sat_manuscript_separate_clause_optimum {n : Nat}
+    (cs : List (WeightedIndexedClause n)) (k : Nat)
+    (hk : ∀ c∈cs,c.literals.length=k) (hw : ∀ c∈cs,0≤c.weight) :
+    (∃ (c : ℝ) (Q : Fin (n+cs.length*(k-1).log2) → Fin (n+cs.length*(k-1).log2) → ℝ),
+      RealRealizesCost
+        (fun (x : Assignment n) (s : Assignment (cs.length*(k-1).log2)) =>
+          c+realBoolMatrixEnergy Q (realBooleanDegreeJoin x s))
+        (fun x => (indexedFamilyCost cs x : ℝ))) ∧
+    ∀ (widths : Fin cs.length → Nat) (flags : Fin cs.length → Assignment k)
+      (offsets : Fin cs.length → ℝ)
+      (matrices : (i : Fin cs.length) → Fin (k+widths i) → Fin (k+widths i) → ℝ),
+      (∀ i,RealEncodes
+        (fun (x : Assignment k) (s : Assignment (widths i)) =>
+          offsets i+realBoolMatrixEnergy (matrices i) (realBooleanDegreeJoin x s))
+        (fun x => disjunction k (clauseLiteralAssignment (flags i) x)=true)) →
+      cs.length*(k-1).log2≤(List.ofFn widths).sum := by
+  sorry
 
 end CryptoQUBO
